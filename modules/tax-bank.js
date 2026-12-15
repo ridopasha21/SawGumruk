@@ -65,3 +65,58 @@ export function makeItem(recipe, quantity, date) {
   const result=calculateItem(row,request,'İthalat');
   return {...row,...result.fields,_savedCalc:request,_calcDirection:'İthalat',_bankDate:date};
 }
+
+const BACKUP_FORMAT='saw-gumruk-urun-arsivi';
+export const BACKUP_MAX_BYTES=512*1024;
+const backupKey=recipe=>recipe.name.trim().normalize('NFC').toLocaleLowerCase('tr-TR')+'\u0000'+recipe.date;
+function backupRecipe(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('Ürün kaydı geçersiz.');
+  const name=typeof raw.name==='string'?raw.name.trim().normalize('NFC'):'';
+  if(!name||name.length>120||/[\u0000-\u001f\u007f]/.test(name))throw new Error('Ürün adı geçersiz.');
+  const date=raw.date;
+  if(!validDate(date))throw new Error('Hesap tarihi geçersiz.');
+  const gtip=typeof raw.gtip==='string'?normalizeTariff(raw.gtip):null;
+  if(!gtip||gtip.startsWith('24'))throw new Error('GTİP bu arşiv türüne uygun değil.');
+  const value=typeof raw.unitValue==='string'?cents(raw.unitValue):null;
+  if(value===null||value<=0n)throw new Error('Birim kıymet geçersiz.');
+  const rates=Object.fromEntries(applicable.map(([,key])=>{
+    const r=raw.rates?.[key];
+    if(typeof r?.rate!=='string'||!/^\d{1,8}(?:\.\d{1,8})?$/.test(r.rate))throw new Error('Vergi oranı geçersiz: '+key+'.');
+    const source=typeof r.source==='string'&&r.source.length<=300&&
+      (r.source==='Kullanıcı girişi'||/^https:\/\//i.test(r.source))?r.source:'';
+    const since=validDate(r.since)&&r.since<=date?r.since:'';
+    return [key,{rate:r.rate,source,since}];
+  }));
+  return {name,gtip,date,unitValue:asTl(value),rates};
+}
+function validateBackupEntries(entries){
+  if(!Array.isArray(entries)||entries.length>LIMIT)throw new Error('Yedek en fazla '+LIMIT+' ürün içermeli.');
+  return entries.map((entry,index)=>{
+    try{return backupRecipe(entry);}
+    catch(e){throw new Error((index+1)+'. ürün: '+e.message);}
+  });
+}
+export function exportBackup(storage=localStorage){
+  const entries=validateBackupEntries(readBank(storage));
+  if(!entries.length)throw new Error('Yedeklenecek ürün yok.');
+  return JSON.stringify({format:BACKUP_FORMAT,version:1,entries},null,2);
+}
+export function importBackup(raw,storage=localStorage){
+  if(typeof raw!=='string'||new TextEncoder().encode(raw).byteLength>BACKUP_MAX_BYTES)throw new Error('Yedek dosyası en fazla 512 KB olabilir.');
+  let parsed;
+  try {parsed=JSON.parse(raw.replace(/^\uFEFF/,''));}
+  catch {throw new Error('Dosya geçerli bir JSON yedeği değil.');}
+  if(parsed?.format!==BACKUP_FORMAT||parsed.version!==1)throw new Error('Bu dosya SAW GÜMRÜK ürün arşivi yedeği değil veya sürümü desteklenmiyor.');
+  const imported=validateBackupEntries(parsed.entries);
+  const current=readBank(storage);
+  const seen=new Set(current.map(backupKey));
+  const fresh=[];
+  for(const recipe of imported){
+    const key=backupKey(recipe);
+    if(seen.has(key))continue;
+    seen.add(key);fresh.push({...recipe,id:crypto.randomUUID()});
+  }
+  if(current.length+fresh.length>LIMIT)throw new Error('Arşiv sınırı '+LIMIT+' ürün. Hiçbir kayıt değiştirilmedi.');
+  if(fresh.length)storage.setItem(KEY,JSON.stringify([...current,...fresh]));
+  return {added:fresh.length,skipped:imported.length-fresh.length,total:current.length+fresh.length};
+}

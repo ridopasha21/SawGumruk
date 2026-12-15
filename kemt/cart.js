@@ -1,4 +1,4 @@
-import { makeItem, readBank, removeRecipe, todayTR } from '../modules/tax-bank.js';
+import { BACKUP_MAX_BYTES, exportBackup, importBackup, makeItem, readBank, removeRecipe, todayTR } from '../modules/tax-bank.js';
 import { asTl, cents } from './model.js';
 
 const keys=['gv','igv','otvTotal','kdv'];
@@ -116,6 +116,31 @@ export function mountCart(transfer) {
     }
     renderTotals();
   }
+
+  const backupStatus=message=>$('bank-backup-status').textContent=message;
+  $('bank-export').onclick=()=>{
+    try {
+      const url=URL.createObjectURL(new Blob([exportBackup()],{type:'application/json'}));
+      const a=node('a');
+      a.href=url;a.download='saw-gumruk-urun-arsivi-'+todayTR()+'.json';
+      document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      backupStatus('Yedek indirmesi başlatıldı.');
+    } catch(e){backupStatus(e.message);}
+  };
+  const fileInput=$('bank-file');
+  $('bank-import').onclick=()=>fileInput.click();
+  fileInput.onchange=async()=>{
+    try{
+      const file=fileInput.files?.[0];
+      if(!file)return;
+      if(file.size>BACKUP_MAX_BYTES)throw new Error('Yedek dosyası en fazla 512 KB olabilir.');
+      const result=importBackup(await file.text());
+      refresh();
+      backupStatus(result.added+' yeni ürün eklendi. '+result.skipped+' mevcut veya tekrarlı kayıt atlandı. Mevcut kayıtlar değiştirilmedi.');
+    } catch(e){backupStatus(e.message);}
+    finally{fileInput.value='';}
+  };
 
   search.addEventListener('input',renderProducts);
   date.addEventListener('input',()=>{renderProducts();renderCart();});

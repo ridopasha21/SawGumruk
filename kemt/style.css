@@ -183,3 +183,5 @@ dialog::backdrop{background:#08101dc8}
 .quantity-control button,.catalog-actions button{min-height:34px;font-size:.76rem;padding:4px 8px}
 #bank-totals,#bank-status{font-size:.8rem;color:var(--muted)}#bank-totals:empty,#bank-status:empty{display:none}
 @media(max-width:720px){.catalog-layout{grid-template-columns:minmax(0,1fr)}}
+.archive-backup{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-block:10px;background:var(--sub)}
+#bank-backup-status{font-size:.8rem;color:var(--muted);margin-bottom:0}#bank-backup-status:empty{display:none}
