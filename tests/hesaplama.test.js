@@ -101,7 +101,7 @@ test('genel pilotta tam teyitli girdilerle koşullu KDV, ÖTV ve toplam hesaplan
   const {calculateCustomsOnly}=await import('../hesaplama.js');
   const i={date:'2026-12-15',value:'1000',manualGv:'10',manualIgv:'0',manualOtvAmount:'0',
     manualKdvBase:'1100',manualKdvRate:'20',otherTaxAmount:'0',completeTaxes:'yes'};
-  assert.deepEqual(calculateCustomsOnly(i).totals,{tax:'320.00',customsValueWithTax:'1320.00',label:'Girilen tutarlarla koşullu toplam'});
+  assert.deepEqual(calculateCustomsOnly(i).totals,{tax:'320.00',customsValueWithTax:'1320.00',label:'Verilen girdilerle koşullu toplam'});
   assert.equal(calculateCustomsOnly({...i,otherTaxAmount:''}).totals,null);
   assert.equal(calculateCustomsOnly({...i,completeTaxes:''}).totals,null);
   assert.throws(()=>calculateCustomsOnly({...i,manualKdvBase:''}),/Oran ve matrah/);
@@ -111,4 +111,16 @@ test('alkol tütünde aynı toplam, doğrulanmış ÖTV öncelikli ve bira alt s
     manualKdvAmount:'200',otherTaxAmount:'0',completeTaxes:'yes'};
   assert.equal(calculate(i).totals.tax,'269.65');
   assert.throws(()=>calculate({...beer,manualOtvAmount:'5'}),/asgari tutardan düşük/);
+});
+
+test('resmî 15 Aralık D.Ü. snapshot exact GTİP ve tarih ile, manuelden önce çalışır',async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const i={date:'2026-12-15',gtip:'851632000019',value:'1000',manualGv:'1',manualIgv:'0'};
+  const v=calculateCustomsOnly(i);
+  assert.deepEqual(v.rows.map(r=>r.amount),['27.00','300.00']);
+  assert.equal(v.rows[1].verificationOnly,true);
+  assert.match(v.rows[1].notes,/tavanı/);
+  assert.deepEqual(calculateCustomsOnly({...i,date:'2026-12-14'}).rows.map(r=>r.amount),['10.00','0.00']);
+  assert.equal(calculateCustomsOnly({...i,gtip:'851632',manualGv:'',manualIgv:''}).rows.length,0);
+  assert.equal(getCustomsRate('İGV','2203.00','2026-12-15').percent,'20');
 });

@@ -12,7 +12,7 @@
 <p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Veri göndermez ve kaydetmez. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
 <div class="fields"><label>Belge no (isteğe bağlı) <input id="doc-no" maxlength="80"></label><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label><label>İşlem yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label></div>
 <details open><summary>Excel’den toplu giriş</summary>
-<p>İlk satır başlık olabilir. Temel 10 sütunlu tablo veya vergi türleri ekli 21 sütunlu tablo yapıştır. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
+<p>İlk satır başlık olabilir. Temel 10 sütunlu tablo veya vergi türleri ekli 20 sütunlu tablo yapıştır. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
 <button id="template" type="button">Ayrıntılı Excel başlıklarını kopyala</button>
 <label for="paste">Excel satırları (sekmeli tablo)</label><textarea id="paste" maxlength="2000000" rows="5"></textarea>
 <button id="append" type="button">Kalemleri ekle ve önizle</button>
@@ -43,10 +43,11 @@
 </div>
 <p class="muted">İthalatta CIF varsa doğrudan gir; yoksa FOB, navlun ve sigortadan hesapla. Birim FOB boşsa satırdaki toplam FOB kullanılır.</p>
 <div class="scroll calc-table-wrap" tabindex="0" aria-label="Vergi matrahı, oranı ve tutarı">
-<table class="calc-table"><thead><tr><th scope="col">Vergi</th><th scope="col">Doğrudan tutar (TL)</th><th scope="col">Oran (%)</th><th scope="col">Matrah (TL)</th></tr></thead><tbody id="calc-taxes"></tbody></table>
+<table class="calc-table"><thead><tr><th scope="col">Vergi</th><th scope="col">Matrah (TL)</th><th scope="col">Oran (%)</th><th scope="col">Doğrudan tutar (TL)</th></tr></thead><tbody id="calc-taxes"></tbody></table>
 </div>
 <label class="check-label"><input type="checkbox" id="all-taxes"> Bu kalem için gümrüklenmiş değere eklenecek vergilerin tamamını girdim.</label>
 <p class="muted">Gümrüklenmiş değer için kural: <a href="https://mevzuat.adalet.gov.tr/mevzuat/103106" rel="noopener noreferrer">5607 sayılı Kanun m.2/1-b</a>. Kıymet tespitinin ve vergilerin doğruluğunu uygulama denetlemez.</p>
+<p id="calc-preview" class="calc-preview" role="status">Kıymet ve vergi girdikçe ön hesap burada görünür.</p>
 <p id="calc-error" role="alert" hidden></p>
 <div class="buttons"><button class="primary" type="submit">Hesapla ve satıra aktar</button></div>
 </form>
@@ -55,11 +56,12 @@
 <header class="document-heading"><p class="draft-mark">TASLAK · RESMÎ BELGE DEĞİLDİR</p><h2>Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2>
 <dl id="metadata" class="document-meta"></dl></header>
 <div class="scroll"><table id="lines" aria-label="Eşya, kıymet ve ana vergi sütunları"><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+<p id="short-code-legend" hidden><small>† Kısa tarife numarasıdır; kesin 12 haneli GTİP değildir.</small></p>
 <p id="partial-legend" hidden><small>* Bir bileşen veya tutar eksik. Gösterilen değer kısmi; boş alan sıfır sayılmaz.</small></p>
-<section id="tax-appendix" hidden><h3>Ek vergi dökümü (TL)</h3><p><small>ÖTV alt türleri ve diğer kalemler ana tablodaki toplamın dökümüdür. Tekrar eklenmez.</small></p>
+<section id="tax-appendix" hidden><h3>Ek vergi dökümü (TL)</h3><p><small>Diğer kalemler ana tablodaki vergi toplamının dökümüdür. Tekrar eklenmez.</small></p>
 <div class="scroll"><table id="tax-appendix-table"><thead></thead><tbody></tbody></table></div></section>
 <section id="doc-notes" hidden><h3>Ek notlar</h3><p id="notes-text"></p></section>
 <section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><p>Toplamlar girilen/hesaplanan satırlardan alınmıştır. Vergi ve kıymet uygulamasını ayrıca doğrulayın.</p>
 <blockquote class="doc-disclaimer">Kıymet veya vergi doğrulaması eksikse bu taslak resmî işlemde kullanılmamalıdır.</blockquote>
-<div class="signatures" aria-label="İmza alanları"><span>Ambar görevlisi</span><span>Teslim eden</span><span>İlgili kişi (varsa)</span><span>Muayene memuru</span></div></section>
+<p class="handover">Teslim/ambar kaydı (varsa): ............................................................ <span>Tarih: .... / .... / ........</span></p><div class="signatures" aria-label="İmza alanları"><span>Ambar görevlisi</span><span>Teslim eden</span><span>İlgili kişi (varsa)</span><span>Muayene memuru</span></div></section>
 </section></main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../vergi/">Genel vergi</a><a href="../alkol-tutun/">Alkol / tütün</a><a href="../kemt/" aria-current="page">KEMT</a></nav></body></html>

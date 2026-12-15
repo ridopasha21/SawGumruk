@@ -101,7 +101,7 @@ function render(input, result) {
   }
   for (const row of result.rows) {
     show(row.label, trMoney(row.amount));
-    const when = row.manual ? 'Hesap tarihi: ' + row.manualDate : 'Yürürlük: ' + row.start;
+    const when = row.manual ? 'Hesap tarihi: ' + row.manualDate : (row.verificationOnly?'Kaynak kontrolü: ':'Yürürlük: ') + row.start;
     const detail = (row.basis ? 'Matrah/ölçü: ' + row.basis + ' · ' : '') + row.rate
       + ' · ' + when + (row.notes ? ' · ' + row.notes : '');
     const source = create(row.manual ? 'span' : 'a', row.authority);
@@ -116,7 +116,7 @@ function render(input, result) {
     const displayDecimals = value => value.replace(/(\d)\.(?=\d)/g, '$1,');
     if (row.basis) fields.append(create('dt', 'Matrah / ölçü'), create('dd', displayDecimals(row.basis)));
     fields.append(create('dt', 'Oran / maktu'), create('dd', row.rate),
-      create('dt', row.manual ? 'Hesap tarihi' : 'Yürürlük'),
+      create('dt', row.manual?'Hesap tarihi':row.verificationOnly?'Kaynak kontrolü':'Yürürlük'),
       create('dd', (row.manual ? row.manualDate : row.start).split('-').reverse().join('.')));
     const linked = create('dd', '');
     linked.append(source);

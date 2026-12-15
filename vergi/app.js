@@ -50,8 +50,9 @@ form.addEventListener('submit',e=>{
       group.append(tag('span',row.label),tag('strong',tl(row.amount)));
       const note=tag('small',(row.basis?(row.basis.includes('TL')?row.basis:tl(row.basis))+' matrah · ':'')+row.rate+' · ');
       note.className='tax-evidence';
-      if(row.source){const a=tag('a',row.authority);a.href=row.source;a.rel='noopener noreferrer';note.append(a,' · Yürürlük: '+row.start);}
+      if(row.source){const a=tag('a',row.authority);a.href=row.source;a.rel='noopener noreferrer';note.append(a,(row.verificationOnly?' · Kaynak kontrolü: ':' · Yürürlük: ')+row.start);}
       else note.append('Manuel, doğrulanmadı · '+row.authority);
+      if(row.notes)note.append(' · '+row.notes);
       lines.append(group,note);
     }
     $('total-state').textContent=result.totals?result.totals.label+' · Resmî tahakkuk değildir.':

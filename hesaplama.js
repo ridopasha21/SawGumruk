@@ -99,7 +99,7 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
     pilotGtip:rule?.gtip ?? null, totals };
 }
 
-const sourceInfo = rule => ({ start:rule.start, authority:rule.authority, source:rule.source });
+const sourceInfo = rule => ({ start:rule.start, authority:rule.authority, source:rule.source, verificationOnly:rule.verificationOnly===true });
 const rateLabel = rule => ['%' + rule.percent, rule.minimum.replace('.', ',') + ' ' + rule.unit,
   rule.specific ? rule.specific.replace('.', ',') + ' ' + rule.specificUnit : null].filter(Boolean).join(' · ');
 
@@ -111,7 +111,8 @@ function customsLines(input, gtip, date, customsValue, customsRules) {
     const manualText = String(input[manualKey] ?? '').trim();
     if (tariff) {
       rows.push({key:kind,label:kind, amount:fixed(divideBy(mul(customsValue, d(tariff.percent)), 100)),
-        basis:fixed(customsValue), rate:'%' + tariff.percent, ...sourceInfo(tariff)});
+        basis:fixed(customsValue), rate:'%' + tariff.percent, ...sourceInfo(tariff),
+        notes:tariff.verificationOnly?(kind==='İGV'?'D.Ü. tablo oranıyla ön hesap. Tercihli menşe, muafiyet ve İGV tavanı ayrıca kontrol edilmeli.':'D.Ü. tablo oranıyla ön hesap. Tercihli işlem veya muafiyet ayrıca kontrol edilmeli.'):undefined});
     } else if (manualText) {
       const manualRate = d(manualText, kind + ' manuel oranı');
       const note = String(input[kind === 'GV' ? 'manualGvSource' : 'manualIgvSource'] ?? '').trim().slice(0,200);
@@ -184,5 +185,5 @@ function finishTaxes(input,customsValue,rows,unresolved,floor,date){
   const tax=keys.map(key=>d(rows.find(row=>row.key===key).amount,key))
     .reduce(add,d('0'));
   return {tax:fixed(tax),customsValueWithTax:fixed(add(d(fixed(customsValue),'Gümrük kıymeti'),tax)),
-    label:'Girilen tutarlarla koşullu toplam'};
+    label:'Verilen girdilerle koşullu toplam'};
 }

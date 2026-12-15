@@ -142,3 +142,27 @@ dialog::backdrop{background:#08101dc8}
  #tax-appendix-table{border-collapse:collapse;font-size:8pt}
  #tax-appendix h3{break-after:avoid}
 }
+@media print{
+ @page{size:A4 landscape;margin:11mm 9mm 13mm;@bottom-left{content:"SAW GÜMRÜK  ·  KEMTV TASLAĞI";font-size:7.5pt;color:#465264}@bottom-right{content:"Sayfa " counter(page) " / " counter(pages);font-size:7.5pt;color:#465264}}
+ .document-heading{border:1px solid #22354a;border-top:3px solid #22354a;border-radius:0;background:white;box-shadow:none}
+ .document-heading .draft-mark{color:#3d4654;letter-spacing:.08em}
+ .document-meta{font-size:8pt}
+ #document .doc-groups th{background:#e6ecf2;color:#182938;font-weight:750;print-color-adjust:exact}
+ #document .column-head th{background:#f2f5f8;print-color-adjust:exact}
+ #document .scroll{margin:5pt 0}
+ #doc-notes{border:1px solid #888;padding:4pt 6pt}
+ #totals .document-totals{border:1px solid #555;gap:0}
+ #totals .document-totals>div{padding:4pt 6pt}
+ #totals .document-totals>div+div{border-left:1px solid #555}
+ #totals h3{padding-bottom:2pt;border-bottom:1px solid #aaa;margin-bottom:2pt}
+ #totals dl{margin:3pt 0;row-gap:1pt}
+ #totals .signatures{margin-top:11pt}
+ #document p{margin:2pt 0}
+}
+.calc-preview{margin-top:9px;padding:8px 10px;background:var(--sub);border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums;font-size:.8rem}
+.handover{border:1px solid var(--line);padding:5px 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem}
+@media print{.handover{margin:4pt 0!important;padding:3pt 5pt}}
+@media print{
+ #lines .column-head th:nth-child(3),#lines .column-head th:nth-child(5){white-space:nowrap;font-size:7.2pt;letter-spacing:-.025em}
+ #lines sup{vertical-align:super;font-size:6pt;line-height:0}
+}

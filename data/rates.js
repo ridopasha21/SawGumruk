@@ -1,7 +1,30 @@
 // lastChecked is a conservative pilot cutoff, not a legal expiry date.
 export const LAST_CHECKED = '2026-12-15';
 export const OTHER_COUNTRIES = 'Diğer Ülkeler';
-export const CUSTOMS_RATES = Object.freeze([]); // Only date- and GTİP-verified official rows may be added here.
+// Exact reviewed rows: 3350 List II and 3351 Annex 1/2, DÜ (or column 7).
+// A verification snapshot, not a claim that a rate first entered into force on this day.
+const gvZip='https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip';
+const igvZip='https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/%C4%B0GV.zip';
+const checked='2026-12-15';
+const reviewedPairs=[
+  ['8516.32.00.00.11','2.7','30','85 · satır 319','Ek-1 · satır 4056'],
+  ['8516.32.00.00.12','2.7','30','85 · satır 320','Ek-1 · satır 4057'],
+  ['8516.32.00.00.19','2.7','30','85 · satır 321','Ek-1 · satır 4058'],
+  ['9504.50.00.00.00','0','20','95 · satır 50','Ek-1 · satır 4494'],
+  ['9617.00.00.00.12','6.7','20','96 · satır 89','Ek-1 · satır 4596'],
+  ['2203.00.01.00.00','0','20','04–24 · satır 170','Ek-2 · satır 17'],
+  ['2203.00.09.00.00','0','20','04–24 · satır 171','Ek-2 · satır 18'],
+  ['2203.00.10.00.00','0','20','04–24 · satır 172','Ek-2 · satır 19'],
+  // All three underlying entries shown above carry the same two rates.
+  ['2203.00','0','20','04–24 · satır 170–172 (üç alt satır)','Ek-2 · satır 17–19 (üç alt satır)'],
+];
+export const CUSTOMS_RATES=Object.freeze(reviewedPairs.flatMap(([gtip,gv,igv,gvRow,igvRow])=>[
+  ['GV',gv,gvZip,'3350 sayılı Karar, II sayılı Liste · '+gvRow],
+  ['İGV',igv,igvZip,'3351 sayılı Karar · '+igvRow]
+].map(([kind,percent,source,authority])=>Object.freeze({
+  kind,gtip,percent,source,authority,column:OTHER_COUNTRIES,start:checked,end:checked,
+  verificationOnly:true
+}))));
 export const EXCISE_RATES = Object.freeze([
   Object.freeze({
     profile: 'sigara', gtip: '2402.20', start: '2026-07-03', end: null,

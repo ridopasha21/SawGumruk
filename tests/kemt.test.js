@@ -31,9 +31,9 @@ test('bozuk sütun, geçersiz satır ve tırnaklı Excel hücresi',()=>{
 
 const line = {description:'Kurgusal eşya',quantity:'1',unit:'adet',gtip:'1234.56'};
 const allZero = Object.fromEntries(taxColumns.map(([k])=>[k,'0']));
-test('21 sütun: 100 kalemde vergi türleri ayrı toplanır ve genel vergi tek sayılır',()=>{
+test('20 sütun: 100 kalemde vergi türleri ayrı toplanır ve genel vergi tek sayılır',()=>{
   const input=Array.from({length:100},()=>({
-    ...line,...allZero,fob:'100',cif:'100',gv:'7,25',igv:'2,75',kdv:'22',otvApplied:'5',tax:'37',value:'137'
+    ...line,...allZero,fob:'100',cif:'100',gv:'7,25',igv:'2,75',kdv:'22',otvTotal:'5',tax:'37',value:'137'
   }));
   const tsv=extendedColumns.map(c=>c[1]).join('\t')+'\n'+input.map(row=>extendedColumns.map(([k])=>row[k]??'').join('\t')).join('\n');
   const {items,sums,byTax,unallocated}=validate(parseTsv(tsv));
@@ -73,4 +73,14 @@ test('yazdırma için GV, İGV, ÖTV, KDV ayrı; ÖTV alt türleri tek toplama d
   assert.equal(c.kdv.amount,1400n);assert.equal(c.otv.amount,500n);assert.equal(c.otv.partial,false);
   const partial=primaryTaxes(validate([{description:'Sentetik test',quantity:'1',unit:'adet',otvFixed:'2'}]).items[0]);
   assert.equal(partial.otv.amount,200n);assert.equal(partial.otv.partial,true);assert.equal(partial.gv.amount,null);
+});
+
+test('yeni tek ÖTV sütunu eski maktu/nispi girdilerini çift saymaz',()=>{
+  const v=validate([{description:'Test',unit:'adet',quantity:'1',otvTotal:'10',otvFixed:'3',otvApplied:'4'}]);
+  assert.equal(v.byTax.otvTotal.amount,1000n);
+  assert.equal(v.sums.tax.amount,1000n);
+  const old=['Test','','','1','adet','','','','','','','','','','','3','4','','','',''].join('\t');
+  const prev=validate(parseTsv(old));
+  assert.equal(prev.byTax.otvTotal.amount,700n);
+  assert.equal(prev.items[0].otvPartial,false);
 });
