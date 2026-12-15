@@ -1,134 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gümrük Pro</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101a29;color:#eef4ff;font:16px Arial,sans-serif;padding:16px}
-main{max-width:650px;margin:auto}
-section{background:#1b2a40;border-radius:16px;padding:18px;margin:14px 0}
-h1{letter-spacing:2px}h2{font-size:18px;color:#a6caff}
-label{display:block;margin:12px 0 6px;color:#c3d2e8;font-size:14px}
-input,select{width:100%;padding:12px;border:1px solid #536782;border-radius:8px;background:#111e30;color:white;font-size:16px}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#2875d8;color:white;font-size:16px;font-weight:bold;margin-top:14px}
-.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #3a4a60}
-.total{font-size:26px;color:#79ddb2;font-weight:bold}
-small{color:#bdc9db;line-height:1.6}
-[hidden]{display:none!important}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gümrük Muayene Asistanı</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
 </head>
 <body><main>
-<h1>GÜMRÜK PRO</h1>
-<p>Alkol ve Tütün TTB Asistanı</p>
-<small>Test sürümü | Manuel vergi oranları</small>
+<p>SAW GÜMRÜK · TEST</p>
+<h1>Gümrük Muayene Asistanı</h1>
+<p>Alkol ve tütün vergi hesabı · Pilot</p>
+<p><a href="./kemt/">KEMT varakası taslağı</a></p>
 <form id="form">
-<section><h2>01 — Eşya bilgileri</h2>
-<label>Eşya türü</label>
-<select id="tur">
-<option value="sigara">Sigara</option>
-<option value="tutun">Nargile tütünü</option>
-<option value="tutun">Puro</option>
-<option value="tutun">Sigarillo</option>
-<option value="tutun">Sarmalık tütün</option>
-<option value="tutun">Pipo tütünü</option>
-<option value="tutun">Diğer tütünler</option>
-<option value="makaron">Makaron</option>
-<option value="alkol">Viski</option>
-<option value="alkol">Rakı</option>
-<option value="alkol">Votka</option>
-<option value="alkol">Cin</option>
-<option value="alkol">Rom</option>
-<option value="alkol">Tekila</option>
-<option value="alkol">Likör</option>
-<option value="sarap">Şarap</option>
-<option value="sarap">Köpüklü şarap</option>
-<option value="bira">Bira</option>
+<section>
+<h2>Eşya bilgileri</h2>
+<label for="profile">Eşya türü</label>
+<select id="profile" name="profile" required></select>
+<label for="date">Vergiye esas tarih</label>
+<input id="date" name="date" type="date" required>
+<label for="quantity" id="quantity-label">Toplam miktar</label>
+<input id="quantity" name="quantity" type="number" min="1" step="1" required>
+<div id="alcohol-fields" hidden>
+<label for="ml">Kap başına hacim (ml)</label>
+<input id="ml" name="ml" type="number" min="0.01" step="any" disabled>
+<label for="abv">Alkol derecesi (%)</label>
+<input id="abv" name="abv" type="number" min="0.01" max="100" step="any" disabled>
+</div>
+<div id="retail-fields" hidden>
+<label for="retail">Toplam perakende satış fiyatı (TL)</label>
+<input id="retail" name="retail" type="number" min="0.01" step="any" disabled aria-describedby="retail-help">
+<small id="retail-help">Partinin tamamı için nihai tüketici fiyatı. Gümrük kıymetinden ayrı girilir.</small>
+</div>
+</section>
+<section>
+<h2>Kıymet</h2>
+<label for="value-mode">Kıymet girişi</label>
+<select id="value-mode" name="valueMode">
+<option value="customs">Belirlenmiş gümrük kıymetini kullan</option>
+<option value="fob">FOB kıymeti ve eklemelerden örnek hesapla</option>
 </select>
-<label>Marka</label><input id="marka">
-<label>GTİP</label><input id="gtip">
-<label>Menşe</label><input id="mense">
-<label>Vergiye esas tarih</label><input id="tarih" type="date" required>
-<label id="me">Toplam sigara adedi</label>
-<input id="miktar" type="number" min="0.001" step="any" required>
-<div id="alkolAlan" hidden>
-<label>Şişe hacmi (ml)</label><input id="hacim" type="number" min="1" step="any" value="700">
-<label>Alkol derecesi (%)</label><input id="derece" type="number" min="0" max="100" step="any" value="40">
-</div></section>
-<section><h2>02 — Gümrük kıymeti</h2>
-<label>Para birimi</label><select id="para"><option>TL</option><option>USD</option><option>EUR</option><option>GBP</option></select>
-<label>Döviz kuru (TL)</label><input id="kur" type="number" min="0.000001" step="any" value="1" required readonly>
-<label>Toplam FOB</label><input id="fob" type="number" min="0" step="any" required>
-<label>Navlun (TL)</label><input id="navlun" type="number" min="0" step="any" value="0" required>
-<label>Sigorta (TL)</label><input id="sigorta" type="number" min="0" step="any" value="0" required>
-</section>
-<section><h2>03 — Vergi oranları</h2>
-<small>İşlem tarihinde geçerli oranları doğrulayınız. Uygulanmayan vergi için 0 giriniz.</small>
-<label>GV (%)</label><input id="gv" type="number" min="0" step="any" required>
-<label>İGV (%)</label><input id="igv" type="number" min="0" step="any" required>
-<label>Tütün fonu (TL)</label><input id="fon" type="number" min="0" step="any" value="0" required>
-<label>Diğer ithalat vergileri (TL)</label><input id="diger" type="number" min="0" step="any" value="0" required>
-<label>İlave matrah giderleri (TL)</label><input id="gider" type="number" min="0" step="any" value="0" required>
-<label>Nispi ÖTV (%)</label><input id="nispi" type="number" min="0" step="any" required>
-<div id="psfAlan">
-<label>Toplam perakende satış fiyatı (TL)</label><input id="psf" type="number" min="0" step="any">
+<label for="value" id="value-label">Toplam gümrük kıymeti (TL)</label>
+<input id="value" name="value" type="number" min="0.01" step="any" required>
+<div id="fob-fields" hidden>
+<label for="currency">FOB para birimi</label>
+<select id="currency" name="currency" disabled><option>TL</option><option>USD</option><option>EUR</option><option>GBP</option></select>
+<div id="fx-fields" hidden>
+<label for="fx">Manuel döviz kuru (TL)</label><input id="fx" name="fx" type="number" min="0.000001" step="any" disabled>
+<label for="fx-date">Kur tarihi</label><input id="fx-date" name="fxDate" type="date" disabled>
+<label for="fx-source">Kur kaynağı</label><input id="fx-source" name="fxSource" maxlength="200" disabled>
+<small>Otomatik kur bağlantısı yok. Girilen kurun hukuken esas alınacak kur olduğunu doğrulayın.</small>
 </div>
-<label id="ae">Asgari maktu ÖTV (TL/adet)</label><input id="asgari" type="number" min="0" step="any" required>
-<div id="maktuAlan">
-<label id="ma">Maktu ÖTV (TL/20 adet)</label><input id="maktu" type="number" min="0" step="any" required>
+<label for="freight">Navlun (TL)</label><input id="freight" name="freight" type="number" min="0" step="any" value="0" disabled>
+<label for="insurance">Sigorta (TL)</label><input id="insurance" name="insurance" type="number" min="0" step="any" value="0" disabled>
+<label for="adjustments">Kıymete eklenecek diğer unsurlar (TL)</label><input id="adjustments" name="adjustments" type="number" min="0" step="any" value="0" disabled>
+<small>Dahil edilmiş bir gideri tekrar eklemeyin. Bu giriş, mevzuata göre kıymet belirleme yönteminin yerine geçmez.</small>
 </div>
-<label>KDV (%)</label><input id="kdv" type="number" min="0" max="100" step="any" value="20" required>
-<label>Mevzuat kaynağı</label><input id="kaynak">
-<button type="submit">VERGİLERİ HESAPLA</button>
-</section></form>
-<section id="sonuc" hidden>
-<h2>04 — Hesaplama sonucu</h2><div id="detay"></div>
-<p>Toplam ithalat vergileri</p><div class="total" id="vergi"></div>
-<p>Gümrüklenmiş değer</p><div class="total" id="toplam"></div>
-<button id="copy">SONUCU KOPYALA</button>
-<button onclick="window.print()">YAZDIR / PDF</button>
+<details id="beer-extra" hidden>
+<summary>İleri düzey: bira nispi ÖTV matrahı</summary>
+<label for="excise-base">Doğrulanmış ÖTV hariç ithalat KDV matrahı (TL)</label>
+<input name="exciseBase" id="excise-base" type="number" min="0.01" step="any" disabled>
+<small>Bu matrah bilinmiyorsa boş bırakın. Yalnız ÖTV alt sınırı gösterilir.</small>
+</details>
+<button type="submit">Hesapla</button>
+<p id="message" role="alert" hidden></p>
 </section>
-<section><small>4760 sayılı Kanun m.11-12, 3065 sayılı Kanun m.21, 5607 sayılı Kanun m.2. Test amaçlıdır. Vergi oranları, birimler, istisnalar ve TTB hükümleri ayrıca doğrulanmalıdır. Kurum içi gizli bilgi girmeyiniz.</small></section>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const n=id=>Number($(id).value);
-const tl=x=>x.toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
-let rapor="";
-function isB(t){return ["sigara","tutun","makaron"].includes(t)}
-function show(id,active){$(id).hidden=!active;$(id).querySelectorAll("input").forEach(e=>e.disabled=!active)}
-function ayarla(){
-let t=$("tur").value,B=isB(t);
-show("alkolAlan",!B);show("psfAlan",B);show("maktuAlan",B);
-$("me").textContent=t==="sigara"?"Toplam sigara adedi":t==="makaron"?"Toplam makaron adedi":B?"Toplam net gram":"Şişe adedi";
-$("ae").textContent="Asgari maktu ÖTV ("+(t==="sigara"||t==="makaron"?"TL/adet":B?"TL/gram":t==="sarap"?"TL/litre":t==="bira"?"TL/litre/derece":"TL/saf alkol litresi")+")";
-$("ma").textContent="Maktu ÖTV ("+(t==="sigara"?"TL/20 adet":t==="makaron"?"TL/50 adet":"TL/50 gram")+")";
-$("psf").required=B&&n("nispi")>0;
-$("sonuc").hidden=true;
-}
-$("tur").onchange=()=>{["nispi","asgari","maktu","psf","miktar","gtip","kaynak"].forEach(id=>$(id).value="");ayarla()};
-$("nispi").oninput=ayarla;
-$("para").onchange=()=>{$("kur").readOnly=$("para").value==="TL";$("kur").value=$("kur").readOnly?"1":""};
-$("form").oninput=()=>{$("sonuc").hidden=true};
-$("form").onsubmit=e=>{
-e.preventDefault();
-let t=$("tur").value,B=isB(t),m=n("miktar"),litre=0,saf=0;
-if(!B){litre=m*n("hacim")/1000;saf=litre*n("derece")/100;m=t==="sarap"?litre:t==="bira"?litre*n("derece"):saf}
-if(m<=0||(B&&n("nispi")>0&&n("psf")<=0)){alert("Miktar veya perakende fiyatını kontrol edin.");return}
-let fob=n("fob")*n("kur"),cif=fob+n("navlun")+n("sigorta"),gv=cif*n("gv")/100,igv=cif*n("igv")/100;
-let fon=n("fon"),diger=n("diger"),gider=n("gider"),temel=cif+gv+igv+fon+diger;
-let matrah=B?n("psf"):temel+gider;
-let nispi=matrah*n("nispi")/100,asgari=m*n("asgari"),maktu=B?m/(t==="sigara"?20:50)*n("maktu"):0;
-let otv=Math.max(nispi,asgari)+maktu,kmat=temel+gider+otv,kdv=kmat*n("kdv")/100,vergi=gv+igv+fon+diger+otv+kdv;
-let rows=[["FOB",tl(fob)],["CIF",tl(cif)],["GV",tl(gv)],["İGV",tl(igv)],["Tütün fonu",tl(fon)],["Diğer vergiler",tl(diger)],["Nispi ÖTV matrahı",tl(matrah)],["Nispi ÖTV",tl(nispi)],["Asgari maktu ÖTV",tl(asgari)],["Maktu ÖTV",tl(maktu)],["Toplam ÖTV",tl(otv)],["KDV matrahı",tl(kmat)],["KDV",tl(kdv)]];
-if(!B)rows.unshift(["Toplam litre",litre.toFixed(4)],["Saf alkol",saf.toFixed(4)]);
-$("detay").replaceChildren();
-rows.forEach(r=>{let d=document.createElement("div");d.className="line";let a=document.createElement("span"),b=document.createElement("strong");a.textContent=r[0];b.textContent=r[1];d.append(a,b);$("detay").append(d)});
-$("vergi").textContent=tl(vergi);$("toplam").textContent=tl(cif+vergi);
-rapor=["GÜMRÜK PRO - TEST","Tarih: "+$("tarih").value,"Eşya: "+$("tur").selectedOptions[0].text,"Marka: "+$("marka").value,"GTİP: "+$("gtip").value,"Menşe: "+$("mense").value,"Kaynak: "+$("kaynak").value,...rows.map(r=>r.join(": ")),"Toplam vergi: "+tl(vergi),"Gümrüklenmiş değer: "+tl(cif+vergi)].join(String.fromCharCode(10));
-$("sonuc").hidden=false;$("sonuc").scrollIntoView({behavior:"smooth"});
-};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(rapor);alert("Kopyalandı")}catch(e){prompt("Sonucu kopyalayın",rapor)}};
-ayarla();
-</script></body></html>
+</form>
+<section id="result" aria-live="polite" hidden>
+<h2>Pilot hesap sonucu</h2>
+<p id="result-scope"></p>
+<div id="lines"></div>
+<p class="notice"><strong>Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.</strong></p>
+<ul id="unresolved"></ul>
+<div class="result-actions"><button id="copy" type="button">Sonucu kopyala</button><button id="print" type="button">Yazdır</button></div>
+<p id="copy-status" aria-live="polite"></p>
+</section>
+<section><small>SAW GÜMRÜK, bağımsız olarak geliştirilen bir gümrük vergisi hesaplama ve karar destek uygulamasıdır. Herhangi bir kamu kurumunun resmî uygulaması değildir. Test ve bilgilendirme amaçlıdır. Hesaplamalar resmî tahakkuk yerine geçmez. Yürürlükteki mevzuat ve yetkili idarenin işlemleri esastır.</small>
+<p><small>Gerçek beyanname, yolcu, kimlik veya kurum içi bilgi girmeyin. Vergi hesabı, eşyanın ithal edilebileceği anlamına gelmez.</small></p>
+</section>
+</main></body></html>

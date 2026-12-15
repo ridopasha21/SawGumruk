@@ -1,0 +1,26 @@
+# Pilot değişiklik notu · 15.12.2026
+
+## Amaç ve kapsam
+Görünen adı “Gümrük Muayene Asistanı” yap, manuel oran ve menşe alanlarını gösterme, tek dosyadaki motoru ayır. İşlem tarihi geçerli resmî satırın yürürlük penceresinde ve son doğrulama tarihinde olmalı. Geçmiş sürümler yeni kayıt eklenerek korunmalı. Son doğrulama tarihi hukuki bitiş tarihi değildir.
+
+| Ürün grubu | GTİP satırı | Oran/tutar | Yürürlük ve kaynak |
+|---|---|---|---|
+| Tütün içeren sigara | 2402.20 | %42; 2,2953 TL/adet; 23,7404 TL/20 adet | [11489 sayılı Karar](https://www.resmigazete.gov.tr/eskiler/2026/07/20260703M1-2.pdf), 03.07.2026 |
+| Malttan üretilen bira | 2203.00 | %63; 17,8270 TL/litre/alkol derecesi | [12129 sayılı Karar](https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-2.pdf#page=2), 13.12.2026 |
+
+[4760 sayılı Kanun m.11](https://gib.gov.tr/mevzuat/kanun/437/madde/8010): sigarada nihai tüketici perakende satış fiyatı esas alınır; nispi ve asgari tutardan yükseğe maktu eklenir. Birada nispi tutar ile litre × alkol derecesi × asgari maktu karşılaştırılır. İthalatta biranın nispi matrahı, ÖTV hariç KDV matrahını oluşturan unsurlardır. Bu matrah verilmezse birada yalnız alt sınır gösterilir. Diğer alkollü içkilerde bu sürüm yalnız hacim ve saf alkol dönüşümü yapar.
+
+GV ve İGV seçimi yalnız resmî tablonun “Diğer Ülkeler” sütununu kabul eder ([3350 ve 3351](https://ticaret.gov.tr/ithalat/ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri)). Bu pakette o satırların ürün ve tarih eşlemesi henüz doğrulanmadığından aktif GV/İGV oranı yoktur. KDV, KKDF, fon ve diğer kalemler ile genel toplam gösterilmez; bilinmeyen değer sıfıra dönüştürülmez. Örnek FOB yolu, resmî kıymet tespiti veya TCMB kur doğrulaması değildir. Ülke sütunu varsayımı yasal menşe tespiti sayılmaz.
+
+## Dosyalar ve inceleme
+- `index.html`, `style.css`, `app.js`: sade form, matrah/kaynak ayrımı ve kopyalama.
+- `hesaplama.js`, `modules/decimal.js`, `data/rates.js`: kural seçimi ve hesap çekirdeği.
+- `tests/hesaplama.test.js`: yürürlük sınırı, miktar ve kur girdisi, iki ÖTV karşılaştırma dalı ve kuruş gösterimi.
+- Kesin ondalık ara hesap yapılır. Son satır tutarı en yakın kuruşa, yarım yukarı yuvarlanır. BİLGE’nin işlem bazlı tahakkuk yuvarlaması bu pilotta doğrulanmış sayılmaz.
+- Üçüncü taraf kütüphane, servis, API anahtarı ve veri iletimi eklenmedi. Çıktılar sentetik test içindir.
+
+## Risk ve geri dönüş
+Yalnız desteklenen ürün ve tarihleri kullanın. Beyan, tahakkuk, TTB, 235/3 ve KEMT henüz kapsam dışı. Dal ana dala birleştirilmediyse mevcut sürüm etkilenmez. Birleştirilirse yetkili geliştirici değişiklik commit’ini `git revert` ile geri alabilir. Kaynak kontrol penceresi dolduğunda yeni doğrulanmış oran kaydı eklenmelidir; bitiş tarihi tahmin edilmemelidir.
+
+## KEMT taslak eki
+`kemt/` ekranı en çok 1000 satırı tek belgeye alır. Excel’den 10 sütunu sekmeli olarak yapıştırın veya elle satır ekleyin. Tarayıcının **Yazdır → PDF olarak kaydet** seçeneği tek, çok sayfalı PDF üretir. Sütun başlıkları tekrarlanır, genel toplamlar son bölümde bir kez yer alır. Tutarlar TL kuruşu üzerinden toplanır; boş hücre sıfır değildir. Arayüz bir vergi veya kıymet tespiti yapmaz. Resmî KEMT şablonu bu değişiklik kapsamında doğrulanmadı; çıktı taslaktır.
