@@ -61,3 +61,92 @@ test('tam ondalık gösterim ve yuvarlama', () => {
   assert.equal(fixed(decimal('1.0049','test')),'1.00');
   assert.throws(() => decimal('1e4','test'), /geçerli/);
 });
+
+test('Diğer Ülkeler manuel oranı yalnız otomatik kayıt yoksa uygulanır; sıfır açık giriş', () => {
+  const manual={...tobacco, value:'1000', manualGv:'3,7', manualIgv:'0', manualGvSource:'Kurgusal tarife'};
+  const rows=calculate(manual).rows;
+  assert.equal(rows[0].amount,'37.00');
+  assert.equal(rows[0].manual,true);
+  assert.equal(rows[0].source,null);
+  assert.equal(rows[0].authority,'Kurgusal tarife');
+  assert.equal(rows[0].manualDate,tobacco.date);
+  assert.equal(rows[1].amount,'0.00');
+  assert.equal(calculate({...manual,manualIgv:''}).rows.some(r=>r.label.startsWith('İGV')),false);
+  assert.equal(calculate(manual).totals,null);
+  const official=[{kind:'GV',gtip:'2402.20',column:'Diğer Ülkeler',percent:'2',
+    start:'2026-07-03',source:'https://example.invalid/test',authority:'KURGUSAL'}];
+  assert.equal(calculate(manual,official).rows[0].amount,'20.00');
+  assert.notEqual(calculate(manual,official).rows[0].manual,true);
+});
+
+test('otomatik ÖTV kaydı olmayan üründe manuel GV/İGV hesaplanır; boş diğer vergiler tahmin edilmez', () => {
+  const result=calculate({...tobacco,profile:'viski',quantity:'1',ml:'700',abv:'40',manualGv:'12,5'});
+  assert.equal(result.rows[0].amount,'12.50');
+  assert.equal(result.rows[0].manual,true);
+  assert.match(result.unresolved.join(' '),/ÖTV/);
+  assert.equal(result.totals,null);
+  assert.throws(()=>calculate({...tobacco,manualGv:'-1'}),/geçerli/);
+});
+
+test('genel vergi pilotu ürün profili olmadan yalnız GV/İGV çalıştırır', async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const result=calculateCustomsOnly({date:'2026-12-15',gtip:'847130',value:'1000',manualGv:'5',manualIgv:'0'});
+  assert.equal(result.tariff,'8471.30');
+  assert.deepEqual(result.rows.map(r=>r.amount),['50.00','0.00']);
+  assert.equal(result.totals,null);
+  assert.throws(()=>calculateCustomsOnly({date:'2026-12-15',gtip:'12345',value:'100'}),/GTİP/);
+});
+
+test('genel pilotta tam teyitli girdilerle koşullu KDV, ÖTV ve toplam hesaplanır',async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const i={date:'2026-12-15',value:'1000',manualGv:'10',manualIgv:'0',manualOtvAmount:'0',
+    manualKdvBase:'1100',manualKdvRate:'20',otherTaxAmount:'0',bandrolMode:'none',completeTaxes:'yes'};
+  assert.deepEqual(calculateCustomsOnly(i).totals,{tax:'320.00',customsValueWithTax:'1320.00',label:'Verilen girdilerle koşullu toplam'});
+  assert.equal(calculateCustomsOnly({...i,otherTaxAmount:''}).totals,null);
+  assert.equal(calculateCustomsOnly({...i,completeTaxes:''}).totals,null);
+  assert.throws(()=>calculateCustomsOnly({...i,manualKdvBase:''}),/Oran ve matrah/);
+});
+test('alkol tütünde aynı toplam, doğrulanmış ÖTV öncelikli ve bira alt sınırı korunur',()=>{
+  const i={...tobacco,value:'1000',manualGv:'0',manualIgv:'0',manualOtvAmount:'0',
+    manualKdvAmount:'200',otherTaxAmount:'0',bandrolMode:'none',completeTaxes:'yes'};
+  assert.equal(calculate(i).totals.tax,'269.65');
+  assert.throws(()=>calculate({...beer,manualOtvAmount:'5'}),/asgari tutardan düşük/);
+});
+
+test('resmî 15 Aralık D.Ü. snapshot exact GTİP ve tarih ile, manuelden önce çalışır',async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const i={date:'2026-12-15',gtip:'851632000019',value:'1000',manualGv:'1',manualIgv:'0'};
+  const v=calculateCustomsOnly(i);
+  assert.deepEqual(v.rows.map(r=>r.amount),['27.00','300.00']);
+  assert.equal(v.rows[1].verificationOnly,true);
+  assert.match(v.rows[1].notes,/tavanı/);
+  assert.deepEqual(calculateCustomsOnly({...i,date:'2026-12-14'}).rows.map(r=>r.amount),['10.00','0.00']);
+  assert.equal(calculateCustomsOnly({...i,gtip:'851632',manualGv:'',manualIgv:''}).rows.length,0);
+  assert.equal(getCustomsRate('İGV','2203.00','2026-12-15').percent,'20');
+});
+
+
+test('ticari bandrol, ardından nispi ÖTV ve en son KDV; hiçbir satır çift sayılmaz',async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const result=calculateCustomsOnly({date:'2026-12-15',value:'1000',manualGv:'0',manualIgv:'0',bandrolMode:'rated',
+    bandrolBase:'1000',bandrolRate:'10',standardOtv:'yes',manualOtvRate:'10',
+    standardKdv:'yes',manualKdvRate:'20',otherTaxAmount:'0',completeTaxes:'yes'});
+  assert.deepEqual(result.rows.filter(row=>['Bandrol','ÖTV','KDV'].includes(row.key)).map(({amount,basis})=>[amount,basis]),
+    [['100.00','1000.00 TL (ÖTV ve bandrol hariç)'],['110.00','1100.00 TL'],['242.00','1210.00 TL']]);
+  assert.equal(result.totals.tax,'452.00');
+});
+test('bandrol bilinmiyorsa toplam oluşmaz, iki farklı matrah yöntemi aynı anda uygulanmaz',async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const i={date:'2026-12-15',value:'1000',manualGv:'0',manualIgv:'0',manualOtvAmount:'0',manualKdvAmount:'200',otherTaxAmount:'0',completeTaxes:'yes'};
+  assert.equal(calculateCustomsOnly(i).totals,null);
+  assert.throws(()=>calculateCustomsOnly({...i,standardKdv:'yes',manualKdvBase:'1000',manualKdvAmount:'',manualKdvRate:'20'}),/yalnız oran/);
+  assert.throws(()=>calculateCustomsOnly({...i,bandrolMode:'rated',bandrolRate:'10'}),/başlangıç matrahı/);
+});
+test('diğer vergilerde tek toplam veya ayrı kalemler, birlikte değil',async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const i={date:'2026-12-15',value:'1000',manualGv:'0',manualIgv:'0',manualOtvAmount:'0',manualKdvAmount:'200',bandrolMode:'none',
+    otherFund:'10',otherKkdf:'2',otherEmy:'3',completeTaxes:'yes'};
+  const r=calculateCustomsOnly(i);assert.equal(r.rows.find(x=>x.key==='Diğer').amount,'15.00');
+  assert.equal(r.totals.tax,'215.00');
+  assert.throws(()=>calculateCustomsOnly({...i,otherTaxAmount:'15'}),/tek toplamı ya da kalemleri/);
+});

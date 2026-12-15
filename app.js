@@ -1,8 +1,10 @@
-import { calculate, getExciseRate, profiles } from './hesaplama.js';
+import { syncBandrol } from './modules/bandrol-controls.js';
+import { calculate, getExciseRate, getCustomsRate, profiles, validDate } from './hesaplama.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('form'), element = byId('profile'), date = byId('date');
 let report = '';
+let manualContext = '';
 const create = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const trMoney = value => {
   const [integer, decimal] = value.split('.');
@@ -23,6 +25,29 @@ function adjust() {
   const unit = profiles[element.value][1];
   const fob = byId('value-mode').value === 'fob';
   const tobacco = getExciseRate('sigara', date.value);
+  const context = element.value + ':' + date.value;
+  if (manualContext !== context) {
+    for (const id of ['manual-gv','manual-gv-source','manual-igv','manual-igv-source']) byId(id).value = '';
+    byId('manual-duties').open = false;
+    const extra= form.querySelector('#finish-taxes');
+    extra.open=false;
+    for(const field of extra.querySelectorAll('input, select')) {
+      if(field.type==='checkbox') field.checked=false;
+      else field.value='';
+    }
+    manualContext = context;
+  }
+  const gtip = getExciseRate(element.value, date.value)?.gtip;
+  const missingGv = validDate(date.value) && !getCustomsRate('GV', gtip, date.value);
+  const missingIgv = validDate(date.value) && !getCustomsRate('İGV', gtip, date.value);
+  byId('manual-duties').hidden = !missingGv && !missingIgv;
+  const excise=getExciseRate(element.value,date.value);
+  const calculated=excise&&(element.value==='sigara'||(element.value==='bira'&&byId('excise-base').value.trim()));
+  displayGroup('finish-otv',!calculated);
+  syncBandrol(form);
+
+  displayGroup('manual-gv-fields', missingGv);
+  displayGroup('manual-igv-fields', missingIgv);
   byId('quantity-label').textContent = 'Toplam miktar (' + unit + ')';
   byId('quantity').step = unit === 'gram' ? 'any' : '1';
   byId('quantity').min = unit === 'gram' ? '0.001' : '1';
@@ -45,7 +70,10 @@ date.addEventListener('change', () => {
   byId('excise-base').value = '';
   byId('beer-extra').open = false;
 });
-form.addEventListener('input', adjust);
+form.addEventListener('input', event=>{
+  if(event.target.name!=='completeTaxes') form.elements.completeTaxes.checked=false;
+  adjust();
+});
 form.addEventListener('change', adjust);
 adjust();
 
@@ -75,17 +103,39 @@ function render(input, result) {
   }
   for (const row of result.rows) {
     show(row.label, trMoney(row.amount));
+    const when = row.manual ? 'Hesap tarihi: ' + row.manualDate : (row.verificationOnly?'Kaynak kontrolü: ':'Yürürlük: ') + row.start;
     const detail = (row.basis ? 'Matrah/ölçü: ' + row.basis + ' · ' : '') + row.rate
-      + ' · Yürürlük: ' + row.start + (row.notes ? ' · ' + row.notes : '');
-    const source = create('a', row.authority);
-    source.href = row.source;
-    source.rel = 'noopener noreferrer';
-    const note = create('small', detail + ' · Kaynak: ');
-    note.append(source);
-    lines.append(note);
-    summary.push(detail, row.authority + ': ' + row.source);
+      + ' · ' + when + (row.notes ? ' · ' + row.notes : '');
+    const linkedSource = row.legalSource || (!row.manual && row.source);
+    const source = create(linkedSource ? 'a' : 'span', row.authority);
+    if (linkedSource) {
+      source.href = linkedSource;
+      source.rel = 'noopener noreferrer';
+    }
+    const evidence = create('details', '');
+    evidence.className = 'tax-evidence';
+    evidence.open = true;
+    const fields = create('dl', '');
+    const displayDecimals = value => value.replace(/(\d)\.(?=\d)/g, '$1,');
+    if (row.basis) fields.append(create('dt', 'Matrah / ölçü'), create('dd', displayDecimals(row.basis)));
+    fields.append(create('dt', 'Oran / maktu'), create('dd', row.rate),
+      create('dt', row.manual?'Hesap tarihi':row.verificationOnly?'Kaynak kontrolü':'Yürürlük'),
+      create('dd', (row.manual ? row.manualDate : row.start).split('-').reverse().join('.')));
+    const linked = create('dd', '');
+    linked.append(source);
+    fields.append(create('dt', row.manual && !linkedSource ? 'Girilen kaynak' : 'Dayanak'), linked);
+    evidence.append(create('summary', row.label + ' · Hesap dökümü'), fields);
+    if (row.notes) evidence.append(create('p', displayDecimals(row.notes)));
+    lines.append(evidence);
+    summary.push(detail, linkedSource ? row.authority + ': ' + linkedSource : 'Girilen kaynak: ' + row.authority);
   }
-  summary.push('Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.', ...result.unresolved);
+  byId('total-state').textContent = result.totals ? result.totals.label+' · Resmî tahakkuk değildir.'
+    : 'Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.';
+  if(result.totals){
+    show('Vergi toplamı (koşullu)',trMoney(result.totals.tax));
+    show('Gümrüklenmiş değer (koşullu)',trMoney(result.totals.customsValueWithTax));
+  }
+  summary.push(byId('total-state').textContent, ...result.unresolved);
   report = summary.join('\n');
   byId('result').hidden = false;
 }

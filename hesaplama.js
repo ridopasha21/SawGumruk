@@ -54,7 +54,7 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
   }
   const rows = [];
   const unresolved = [];
-  let litres, pure, degrees;
+  let litres, pure, degrees, exciseFloor=null;
   if (unit.startsWith('şişe')) {
     const ml = d(input.ml, 'Kap hacmi', {positive:true});
     degrees = d(input.abv, 'Alkol derecesi', {positive:true});
@@ -63,24 +63,22 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
     pure = divideBy(mul(litres, degrees), 100);
   }
   const rule = getExciseRate(profile, date);
-  for (const kind of ['GV', 'İGV']) {
-    const tariff = getCustomsRate(kind, rule?.gtip, date, customsRules);
-    if (!tariff) unresolved.push(kind + ': “Diğer Ülkeler” için doğrulanmış oran yok.');
-    else rows.push({label:kind, amount:fixed(divideBy(mul(customsValue, d(tariff.percent)), 100)),
-      basis:fixed(customsValue), rate:'%' + tariff.percent, ...sourceInfo(tariff)});
-  }
+  const duties = customsLines(input, rule?.gtip, date, customsValue, customsRules);
+  rows.push(...duties.rows);
+  unresolved.push(...duties.unresolved);
   if (!rule) unresolved.push('ÖTV: Bu eşya veya tarih için doğrulanmış tarife kaydı bulunamadı.');
   else if (profile === 'sigara') {
     const retail = d(input.retail, 'Toplam perakende satış fiyatı', {positive:true});
     const minimum = mul(quantity, d(rule.minimum));
     const proportional = divideBy(mul(retail, d(rule.percent)), 100);
     const specific = mul(divideBy(quantity, rule.packageSize), d(rule.specific));
-    rows.push({label:'ÖTV (pilot)', amount:fixed(add(max(minimum, proportional), specific)),
+    rows.push({key:'ÖTV',label:'ÖTV (pilot)', amount:fixed(add(max(minimum, proportional), specific)),
       basis:fixed(retail) + ' TL toplam PSF', rate:rateLabel(rule),
       notes:'Nispi: ' + fixed(proportional) + ' TL · Asgari: ' + fixed(minimum) + ' TL · Maktu: ' + fixed(specific) + ' TL',
       ...sourceInfo(rule)});
   } else if (profile === 'bira') {
     const minimum = mul(mul(litres, degrees), d(rule.minimum));
+    exciseFloor = minimum;
     if (!input.exciseBase?.trim()) {
       rows.push({label:'ÖTV alt sınırı (nihai tutar değil)', amount:fixed(minimum),
         basis:fixed(litres,4) + ' L × ' + fixed(degrees,4) + ' derece', rate:rateLabel(rule), ...sourceInfo(rule)});
@@ -90,17 +88,158 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
       if (basis[0] * customsValue[1] < customsValue[0] * basis[1])
         throw new Error('Bu pilotta girilen matrah gümrük kıymetinden küçük olamaz.');
       const proportional = divideBy(mul(basis, d(rule.percent)), 100);
-      rows.push({label:'ÖTV (beyan edilen matrahla koşullu)', amount:fixed(max(minimum, proportional)),
+      rows.push({key:'ÖTV',label:'ÖTV (beyan edilen matrahla koşullu)', amount:fixed(max(minimum, proportional)),
         basis:fixed(basis) + ' TL (kullanıcı girişi)', rate:rateLabel(rule),
         notes:'Nispi: ' + fixed(proportional) + ' TL · Asgari: ' + fixed(minimum) + ' TL', ...sourceInfo(rule)});
     }
   }
-  unresolved.push('KDV, KKDF, fon ve diğer yükümlülüklerin işlem kapsamı/matrahı bu pilotta doğrulanmıyor.');
+  const totals = finishTaxes(input, customsValue, rows, unresolved, exciseFloor, date);
   return { customsValue:fixed(customsValue), litres:litres ? fixed(litres,4) : null,
     pure:pure ? fixed(pure,4) : null, rows, unresolved, originColumn:OTHER_COUNTRIES,
-    pilotGtip:rule?.gtip ?? null, totals:null };
+    pilotGtip:rule?.gtip ?? null, totals };
 }
 
-const sourceInfo = rule => ({ start:rule.start, authority:rule.authority, source:rule.source });
+const sourceInfo = rule => ({ start:rule.start, authority:rule.authority, source:rule.source, verificationOnly:rule.verificationOnly===true });
 const rateLabel = rule => ['%' + rule.percent, rule.minimum.replace('.', ',') + ' ' + rule.unit,
   rule.specific ? rule.specific.replace('.', ',') + ' ' + rule.specificUnit : null].filter(Boolean).join(' · ');
+
+function customsLines(input, gtip, date, customsValue, customsRules) {
+  const rows = [], unresolved = [];
+  for (const kind of ['GV', 'İGV']) {
+    const tariff = getCustomsRate(kind, gtip, date, customsRules);
+    const manualKey = kind === 'GV' ? 'manualGv' : 'manualIgv';
+    const manualText = String(input[manualKey] ?? '').trim();
+    if (tariff) {
+      rows.push({key:kind,label:kind, amount:fixed(divideBy(mul(customsValue, d(tariff.percent)), 100)),
+        basis:fixed(customsValue), rate:'%' + tariff.percent, ...sourceInfo(tariff),
+        notes:tariff.verificationOnly?(kind==='İGV'?'D.Ü. tablo oranıyla ön hesap. Tercihli menşe, muafiyet ve İGV tavanı ayrıca kontrol edilmeli.':'D.Ü. tablo oranıyla ön hesap. Tercihli işlem veya muafiyet ayrıca kontrol edilmeli.'):undefined});
+    } else if (manualText) {
+      const manualRate = d(manualText, kind + ' manuel oranı');
+      const note = String(input[kind === 'GV' ? 'manualGvSource' : 'manualIgvSource'] ?? '').trim().slice(0,200);
+      rows.push({key:kind,label:kind + ' (manuel)', amount:fixed(divideBy(mul(customsValue, manualRate), 100)),
+        basis:fixed(customsValue), rate:'%' + manualText.replace('.',','),
+        authority:note || 'Kaynak belirtilmedi', source:null,
+        manual:true, manualDate:date, notes:'Kullanıcı girişi. Resmî oran ve yürürlük doğrulanmadı.'});
+    } else {
+      unresolved.push(kind + ': “Diğer Ülkeler” için doğrulanmış oran veya manuel giriş yok.');
+    }
+  }
+  return { rows, unresolved };
+}
+
+export function normalizeTariff(input) {
+  const original = String(input ?? '').trim();
+  const digits = original.replace(/\./g,'');
+  if(original && !/^(?:\d{6}|\d{8}|\d{10}|\d{12})$/.test(digits))
+    throw new Error('GTİP alanı boş veya 6, 8, 10, 12 haneli olabilir.');
+  return digits ? digits.slice(0,4)+'.'+digits.slice(4).match(/.{2}/g).join('.') : null;
+}
+
+export function calculateCustomsOnly(input, customsRules = CUSTOMS_RATES) {
+  const { date } = input;
+  if (!validDate(date)) throw new Error('Geçerli bir vergiye esas tarih girin.');
+  const tariffKey = normalizeTariff(input.gtip);
+  const value = d(input.value, 'Gümrük kıymeti', {positive:true});
+  const {rows,unresolved}=customsLines(input, tariffKey, date, value, customsRules);
+  const totals=finishTaxes(input,value,rows,unresolved,null,date);
+  return { customsValue:fixed(value), tariff:tariffKey, rows, unresolved, totals };
+}
+
+
+const hasValue=value=>String(value??'').trim()!=='';
+function manualTax(input,key,prefix,date,floor=null){
+  const [amount,base,rate]=[input[prefix+'Amount'],input[prefix+'Base'],input[prefix+'Rate']];
+  const direct=hasValue(amount), byRate=hasValue(base)||hasValue(rate);
+  if(!direct&&!byRate)return null;
+  if(direct&&byRate)throw new Error(key+': TL tutarı veya oran + matrah seçeneklerinden yalnız birini girin.');
+  if(byRate&&(!hasValue(base)||!hasValue(rate)))throw new Error(key+': Oran ve matrahı birlikte girin.');
+  const value=direct?d(amount,key+' tutarı'):divideBy(mul(d(base,key+' matrahı'),d(rate,key+' oranı')),100);
+  if(floor && fixed(max(floor,value))!==fixed(value))throw new Error(key+': Manuel tutar doğrulanmış asgari tutardan düşük olamaz.');
+  return {key,label:key+' (manuel)',amount:fixed(value),basis:byRate?fixed(d(base,key+' matrahı'))+' TL':null,
+    rate:byRate?'%'+String(rate).trim().replace('.',','):'Doğrudan tutar',
+    manual:true,manualDate:date,authority:'Kullanıcı girişi',source:null,
+    notes:'Uygulanabilirlik, tutar ve yasal matrah resmen doğrulanmadı.'};
+}
+export const BANDROL_LAW = 'https://www.trt.net.tr/bandrol/mevzuat/3093-sayili-turkiye-radyo-televizyon-kurumu-gelirleri-kanunu';
+export const BANDROL_ORDER = 'https://ticaret.gov.tr/data/5d483f6c13b8762b40ceaeec/b236eb641bd35273c091b4e13e04bba7.pdf';
+
+export function commercialBandrol(input, date) {
+  const mode=input.bandrolMode;
+  if(mode==='none') {
+    if(hasValue(input.bandrolRate))throw new Error('Bandrol uygulanmıyor seçildiyse bandrol oranı girilmemeli.');
+    return {key:'Bandrol',label:'TRT bandrolü (uygulanmıyor)',amount:'0.00',rate:'Kullanıcının kapsam seçimi',
+      manual:true,manualDate:date,authority:'3093 sayılı Kanun m.4/a',legalSource:BANDROL_LAW,
+      notes:'Bandrol uygulanmadığı kullanıcı tarafından belirtildi.'};
+  }
+  if(mode!=='rated') return null;
+  const basis=d(input.bandrolBase,'ÖTV ve bandrol hariç KDV başlangıç matrahı');
+  const rate=d(input.bandrolRate,'Ticari TRT bandrol oranı');
+  if(rate[0]>100n*rate[1])throw new Error('Bandrol oranı %100’ü aşamaz.');
+  return {key:'Bandrol',label:'TRT bandrolü (ticari)',amount:fixed(divideBy(mul(basis,rate),100)),
+    basis:fixed(basis)+' TL (ÖTV ve bandrol hariç)',rate:'%'+String(input.bandrolRate).trim().replace('.',','),
+    manual:true,manualDate:date,authority:'3093 m.4/a ve Genelge 2015/13',legalSource:BANDROL_ORDER,
+    notes:'Matrah ve oran kullanıcı girdisidir. Yolcu eşyası, özel matrah veya tarife uygunluğu doğrulanmaz.'};
+}
+
+function standardInput(input,key,prefix,rows,bandrol) {
+  const opt=key==='ÖTV'?'standardOtv':'standardKdv';
+  if(input[opt]!=='yes')return input;
+  if(hasValue(input[prefix+'Amount'])||hasValue(input[prefix+'Base']))
+    throw new Error(key+': Standart zincir seçildiyse yalnız oran girin.');
+  if(!bandrol)throw new Error(key+': Önce TRT bandrol işlemini belirtin.');
+  // Calculate with displayed, cent-rounded charge amounts, not a recursively tax-inclusive base.
+  const base=d(input.bandrolBase,'ÖTV ve bandrol hariç KDV başlangıç matrahı');
+  let next=add(base,d(bandrol.amount));
+  if(key==='KDV'){
+    const otv=rows.find(r=>r.key==='ÖTV');
+    if(!otv)throw new Error('KDV zinciri için önce uygulanacak ÖTV tutarını belirleyin. Uygulanmıyorsa açıkça 0 girin.');
+    next=add(next,d(otv.amount));
+  }
+  return {...input,[prefix+'Base']:fixed(next)};
+}
+
+function recordOtherTaxes(input,date,rows,unresolved) {
+  const kinds=[['otherKkdf','KKDF'],['otherFund','Fon'],['otherEmy','Ek mali yükümlülük'],['otherRemaining','Kalan mali yükümlülükler']];
+  const parts=kinds.filter(([id])=>hasValue(input[id]));
+  if(parts.length&&hasValue(input.otherTaxAmount))throw new Error('Diğer vergilerde ya tek toplamı ya da kalemleri kullanın.');
+  if(!parts.length&&!hasValue(input.otherTaxAmount)){
+    unresolved.push('Diğer vergiler: Toplam veya ayrı kalem tutarları girilmedi. Uygulanmıyorsa açıkça 0 girin.');
+    return;
+  }
+  const breakdown=parts.map(([id,label])=>[label,d(input[id],label)]);
+  const amount=parts.length ? breakdown.map(([,amount])=>amount).reduce(add,d('0')) : d(input.otherTaxAmount,'Diğer vergiler');
+  rows.push({key:'Diğer',label:'Diğer vergiler ve yükümlülükler (manuel)',amount:fixed(amount),
+    rate:parts.length?'Kalemlerin toplamı':'Doğrudan tutar',manual:true,manualDate:date,authority:'Kullanıcı girişi',source:null,
+    notes:parts.length ? breakdown.map(([label,value])=>label+': '+fixed(value)+' TL').join(' · '):
+      'Bandrol, GV, İGV, ÖTV veya KDV bu tutara ikinci kez eklenmez.'});
+}
+
+function finishTaxes(input,customsValue,rows,unresolved,floor,date){
+  const bandrol=commercialBandrol(input,date);
+  if(bandrol)rows.push(bandrol);
+  else unresolved.push('TRT bandrolü: Ticari bandrol kapsamı veya tutarı henüz belirlenmedi.');
+  for(const [key,prefix] of [['ÖTV','manualOtv'],['KDV','manualKdv']]){
+    if(rows.some(row=>row.key===key))continue;
+    const prepared=standardInput(input,key,prefix,rows,bandrol);
+    const manual=manualTax(prepared,key,prefix,date,key==='ÖTV'?floor:null);
+    if(manual){
+      const chain=input[key==='ÖTV'?'standardOtv':'standardKdv']==='yes';
+      if(chain)Object.assign(manual,{legalSource:BANDROL_ORDER,authority:'Ticaret Bakanlığı Genelge 2015/13',
+        notes:key==='ÖTV'?'Başlangıç matrahı + bandrol. Yalnız teyit edilen standart nispi ithalat örneği.':'Başlangıç matrahı + bandrol + ÖTV. Yalnız teyit edilen standart ithalat örneği.'});
+      if(key==='ÖTV'){
+        const lower=rows.findIndex(row=>row.label.startsWith('ÖTV alt sınırı'));
+        if(lower>=0)rows.splice(lower,1);
+        for(let i=unresolved.length-1;i>=0;i--)if(unresolved[i].startsWith('ÖTV:')||unresolved[i].startsWith('Bira nihai ÖTV')) unresolved.splice(i,1);
+      }
+      rows.push(manual);
+    } else if (!unresolved.some(note=>note.startsWith(key+':')||(key==='ÖTV'&&note.startsWith('Bira nihai ÖTV')))) {
+      unresolved.push(key+': Doğrulanmış hesap veya açık manuel giriş yok.');
+    }
+  }
+  recordOtherTaxes(input,date,rows,unresolved);
+  const keys=['GV','İGV','Bandrol','ÖTV','KDV','Diğer'];
+  if(input.completeTaxes!=='yes'||keys.some(key=>!rows.some(row=>row.key===key)))return null;
+  const tax=keys.map(key=>d(rows.find(row=>row.key===key).amount,key)).reduce(add,d('0'));
+  return {tax:fixed(tax),customsValueWithTax:fixed(add(d(fixed(customsValue),'Gümrük kıymeti'),tax)),
+    label:'Verilen girdilerle koşullu toplam'};
+}

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {asTl,cents,columns,parseTsv,validate} from '../kemt/model.js';
+import {asTl,cents,columns,extendedColumns,parseTsv,taxColumns,validate} from '../kemt/model.js';
 
 test('100 satır Excel girişinden tek liste, kesin TL toplamı ve sıfır kaybı',()=>{
   const header=columns.map(x=>x[1]).join('\t');
@@ -22,9 +22,65 @@ test('binlik, virgül ve nokta tutarları',()=>{
   assert.throws(()=>cents('-30'),/kontrol/);
 });
 test('bozuk sütun, geçersiz satır ve tırnaklı Excel hücresi',()=>{
-  assert.throws(()=>parseTsv('a\tb'),/10 sütun/);
+  assert.throws(()=>parseTsv('a\tb'),/10 temel/);
   assert.throws(()=>parseTsv('"a'),/tırnak/);
   const [r]=parseTsv('"a\tb"\t"Marka\nModel"\t\t1\tadet\t0\t\t\t\t');
   assert.equal(r.description,'a\tb');assert.equal(r.model,'Marka\nModel');
   assert.throws(()=>validate([{...r,quantity:'0'}]),/pozitif/);
+});
+
+const line = {description:'Kurgusal eşya',quantity:'1',unit:'adet',gtip:'1234.56'};
+const allZero = Object.fromEntries(taxColumns.map(([k])=>[k,'0']));
+test('20 sütun: 100 kalemde vergi türleri ayrı toplanır ve genel vergi tek sayılır',()=>{
+  const input=Array.from({length:100},()=>({
+    ...line,...allZero,fob:'100',cif:'100',gv:'7,25',igv:'2,75',kdv:'22',otvTotal:'5',tax:'37',value:'137'
+  }));
+  const tsv=extendedColumns.map(c=>c[1]).join('\t')+'\n'+input.map(row=>extendedColumns.map(([k])=>row[k]??'').join('\t')).join('\n');
+  const {items,sums,byTax,unallocated}=validate(parseTsv(tsv));
+  assert.equal(items.length,100);
+  assert.equal(asTl(byTax.gv.amount),'725,00');
+  assert.equal(asTl(byTax.igv.amount),'275,00');
+  assert.equal(asTl(byTax.kdv.amount),'2.200,00');
+  assert.equal(asTl(sums.tax.amount),'3.700,00');
+  assert.equal(sums.tax.missing,0);
+  assert.equal(unallocated,0n);
+});
+test('boş satır atlanır, kısmi tutarlar ve ayrılmamış fark korunur',()=>{
+  const v=validate([{}, {...line,tax:'40',gv:'10'}, {...line,kdv:'10'}]);
+  assert.equal(v.items.length,2);
+  assert.equal(v.items[0].shortGtip,true);
+  assert.equal(v.items[0].unallocatedTax,3000n);
+  assert.equal(v.items[1].taxPartial,true);
+  assert.equal(v.sums.tax.amount,5000n);
+  assert.equal(v.sums.tax.missing,1);
+  assert.equal(v.byTax.gv.missing,1);
+  assert.equal(v.byTax.igv.entered,0);
+  assert.equal(v.unallocated,3000n);
+});
+test('kısa kod kesin 12 haneli sayılmaz ve tutarsız vergi toplamı sonuç üretmez',()=>{
+  assert.equal(validate([{...line,gtip:'123456789012'}]).items[0].shortGtip,false);
+  assert.throws(()=>validate([{...line,gtip:'12345'}]),/6, 8, 10 veya 12/);
+  assert.throws(()=>validate([{...line,tax:'9',gv:'10'}]),/uyuşmuyor/);
+  assert.throws(()=>validate([{...line,...allZero,tax:'21',gv:'20'}]),/uyuşmuyor/);
+});
+
+test('yazdırma için GV, İGV, ÖTV, KDV ayrı; ÖTV alt türleri tek toplama dönüşür', async()=>{
+  const {primaryTaxes}=await import('../kemt/model.js');
+  const [item]=validate([{description:'Sentetik test',quantity:'1',unit:'adet',gv:'12',igv:'0',otvFixed:'2',otvApplied:'3',kdv:'14'}]).items;
+  const c=primaryTaxes(item);
+  assert.deepEqual(Object.keys(c),['gv','igv','otv','kdv','tax']);
+  assert.equal(c.gv.amount,1200n);assert.equal(c.igv.amount,0n);
+  assert.equal(c.kdv.amount,1400n);assert.equal(c.otv.amount,500n);assert.equal(c.otv.partial,false);
+  const partial=primaryTaxes(validate([{description:'Sentetik test',quantity:'1',unit:'adet',otvFixed:'2'}]).items[0]);
+  assert.equal(partial.otv.amount,200n);assert.equal(partial.otv.partial,true);assert.equal(partial.gv.amount,null);
+});
+
+test('yeni tek ÖTV sütunu eski maktu/nispi girdilerini çift saymaz',()=>{
+  const v=validate([{description:'Test',unit:'adet',quantity:'1',otvTotal:'10',otvFixed:'3',otvApplied:'4'}]);
+  assert.equal(v.byTax.otvTotal.amount,1000n);
+  assert.equal(v.sums.tax.amount,1000n);
+  const old=['Test','','','1','adet','','','','','','','','','','','3','4','','','',''].join('\t');
+  const prev=validate(parseTsv(old));
+  assert.equal(prev.byTax.otvTotal.amount,700n);
+  assert.equal(prev.items[0].otvPartial,false);
 });
