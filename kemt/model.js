@@ -99,6 +99,7 @@ export function validate(rows) {
     catch(err) {throw new Error(num+'. kalem · Kıymet: '+err.message);}
     item.shortGtip=Boolean(gtip && gtip.length<12);
     item.calculated=Boolean(r._savedCalc);
+    item.bankDate=typeof r._bankDate==="string"?r._bankDate:"";
     const readMoney=(key,label)=>{
       try {return cents(item[key]);}
       catch(err) {throw new Error(num+'. kalem · '+label+': '+err.message);}

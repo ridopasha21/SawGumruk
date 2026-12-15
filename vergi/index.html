@@ -20,7 +20,7 @@
 <div class="panel-header"><div><p class="eyebrow">Girdi</p><h2>Eşya ve kıymet</h2><p id="general-valuation-note" class="muted"></p></div></div>
 <div class="field-grid"><div><label for="general-date">Vergiye esas tarih</label><input type="date" id="general-date" name="date" required></div>
 <div><label for="general-gtip">GTİP (varsa)</label><input id="general-gtip" name="gtip" inputmode="decimal" maxlength="20"></div>
-<div class="wide"><label for="general-value">Toplam gümrük kıymeti (TL)</label><input type="number" id="general-value" name="value" step="0.01" min="0.01" required></div></div>
+<div class="wide"><label for="general-value">Kıymet (TL)</label><input type="number" id="general-value" name="value" step="0.01" min="0.01" required></div></div>
 <details id="general-manual" class="manual-duties" hidden><summary>Diğer Ülkeler oranını elle gir</summary>
 <small>Otomatik oran yoksa kullan. Boş alan hesaplanmaz; geçerli oran sıfırsa 0 yaz.</small>
 <div class="field-grid extra-grid"><div id="general-gv-group"><label for="general-gv">GV (%)</label><input id="general-gv" name="manualGv" min="0" step="any" type="number">
@@ -28,11 +28,14 @@
 <div id="general-igv-group"><label for="general-igv">İGV (%)</label><input id="general-igv" name="manualIgv" min="0" step="any" type="number">
 <label for="general-igv-source">Kaynak notu (isteğe bağlı)</label><input id="general-igv-source" name="manualIgvSource" maxlength="200"></div></div></details>
 <details class="manual-duties" id="finish-taxes"><summary>Bandrol, ÖTV, KDV ve diğer vergiler</summary>
+<label class="confirm-tax"><input type="checkbox" name="autoTaxBase" value="yes"> Standart ithalat: ÖTV ve KDV matrahını otomatik oluştur</label>
+<small>Kıymet, GV, İGV ve matraha giren diğer tutarlar baz alınır. Bandrol durumunu belirt; diğer yükümlülük yoksa tek toplama 0 yaz. Özel matrah veya istisna varsa bu modu kullanma. Manuel tutar ya da matrah girersen o satırda manuel yöntem geçerli olur.</small>
+<div id="tax-base-extras" hidden><label>Matraha giren, vergiler dışında kalan gider ve ödemeler (TL, varsa)<input type="number" min="0" step="0.01" name="taxBaseExtras" disabled></label></div>
 <small>Eksik vergi için ya doğrudan tutar ya da oran ve doğrulanmış matrah girin. Bir vergi uygulanmıyorsa ve bunu doğruladıysanız tutarına açıkça 0 yazın.</small>
 <fieldset><legend>TRT bandrolü · ticari ithalat</legend>
 <label for="bandrol-mode">Bandrol durumu</label><select id="bandrol-mode" name="bandrolMode"><option value="">Belirtilmedi</option><option value="none">Uygulanmıyor</option><option value="rated">Ticari bandrol uygulanıyor · oran gir</option></select>
 <div id="bandrol-inputs" class="field-grid extra-grid" hidden>
-<div><label for="bandrol-base">Başlangıç matrahı (TL)</label><input id="bandrol-base" name="bandrolBase" type="number" min="0" step="any" disabled></div>
+<div id="bandrol-base-group"><label for="bandrol-base">Başlangıç matrahı (TL)</label><input id="bandrol-base" name="bandrolBase" type="number" min="0" step="any" disabled></div>
 <div id="bandrol-rate-group"><label for="bandrol-rate">Bandrol oranı (%)</label><input id="bandrol-rate" name="bandrolRate" type="number" min="0" max="100" step="any" disabled></div>
 </div>
 <small>Başlangıç: ÖTV ve TRT bandrolü dahil edilmemiş, doğruladığın KDV matrahı. Yolcu eşyasındaki maktu bandrol kapsam dışıdır.</small></fieldset><fieldset id="finish-otv"><legend>ÖTV · manuel</legend><div class="field-grid">
@@ -58,6 +61,10 @@
 <aside class="result-column" aria-label="Hesap özeti"><section class="panel" id="empty-summary"><h2>Hesap özeti</h2><p class="muted">Hesaplanan vergi kalemleri burada görünür.</p></section>
 <section id="result" class="panel" aria-live="polite" hidden><h2>Vergi hesabı sonucu</h2><p id="scope" class="result-scope"></p><div id="general-lines"></div><ul id="unresolved"></ul>
 <p class="warning notice" id="total-state">Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.</p>
+<details class="no-print"><summary>Kayıtlı hesaplara ekle</summary>
+<p class="muted">Yalnız ürün adı, GTİP, tarih, birim kıymet ve oranlar bu tarayıcıda saklanır. Kişi veya dosya bilgisi yazma.</p>
+<label>Ürün adı<input id="bank-name" maxlength="120"></label><label>Bu hesabın toplam adedi<input id="bank-count" type="number" min="1" step="1" value="1"></label>
+<button id="bank-save" type="button">Hesabı kaydet</button><p id="bank-status" role="status"></p></details>
 <div class="result-actions no-print"><button id="batch-apply" class="primary" type="button">Hesabı satıra aktar</button></div></section></aside></div>
 </dialog><section class="batch-print" aria-label="Genel vergi hesap dökümü">
 <header><p class="eyebrow">SAW GÜMRÜK · RESMÎ TAHAKKUK DEĞİLDİR</p><h1>Genel vergi hesap dökümü</h1><p>Diğer Ülkeler varsayımı · Tutarlar TL</p></header><table id="batch-document"><thead></thead><tbody></tbody></table>

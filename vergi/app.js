@@ -1,3 +1,4 @@
+import { fromGeneral, storeRecipe } from '../modules/tax-bank.js';
 import { formatMoney, moneyInput, readSheet, aggregate, rowAmounts, hasInput, COLUMNS, TAXES } from './sheet.js';
 import { syncBandrol } from '../modules/bandrol-controls.js';
 import { calculateCustomsOnly, getCustomsRate, normalizeTariff, validDate } from '../hesaplama.js';
@@ -78,25 +79,27 @@ form.addEventListener('submit',e=>{
 
 const status=text=>$('batch-status').textContent=text;
 function runCalculation(data,key){
-  const preliminary=!hasInput(key.cif)&&hasInput(key.fob)&&moneyInput(key.fob)===data.value;
+  if(hasInput(key.cif)&&hasInput(key.value))throw new Error('Kıymet ve CIF aynı kalemde ayrı ayrı kullanılmaz. Bir alanı boş bırakın.');
+  const preliminary=!hasInput(key.value)&&!hasInput(key.cif)&&hasInput(key.fob)&&moneyInput(key.fob)===data.value;
   const result=calculateCustomsOnly(preliminary?{...data,completeTaxes:''}:data);
   if(preliminary){result.preliminary=true;result.unresolved.unshift('Ön hesap: FOB kullanıldı. İthalat CIF kıymeti doğrulanmadan nihai toplam gösterilmez.');}
   return result;
 }
 function openRow(record,index){
   active=record;pending=null;
+  $('bank-name').value=record.key.name||'';$('bank-count').value='1';$('bank-status').textContent='';
   form.reset();context=null;
   date.value=record.key.date||today;gtip.value=record.key.gtip||'';
   controls();
   if(record.data)for(const [key,value] of Object.entries(record.data)){
     const input=form.elements.namedItem(key);
-    if(!input||input.disabled||key==='date'||key==='gtip'||key==='value')continue;
+    if(!input||key==='date'||key==='gtip'||key==='value')continue;
     if(input.type==='checkbox')input.checked=value===input.value;else input.value=value;
   }
-  const raw=record.key.cif||record.key.fob||'';
+  const raw=record.key.value||record.key.cif||record.key.fob||'';
   try{$('general-value').value=moneyInput(raw);}catch{$('general-value').value='';}
-  $('general-value').readOnly=!hasInput(record.key.cif)&&hasInput(record.key.fob);
-  $('general-valuation-note').textContent=record.key.cif?'CIF, tablodan getirildi.':record.key.fob?'FOB ile ön hesap. Kesinleşmesi için tabloda CIF gir.':'Kıymeti buraya yaz veya tablodan gir.';
+  $('general-value').readOnly=!hasInput(record.key.value)&&!hasInput(record.key.cif)&&hasInput(record.key.fob);
+  $('general-valuation-note').textContent=record.key.value?'Kıymet tablodan getirildi.':record.key.cif?'CIF, tablodan getirildi.':record.key.fob?'FOB ile ön hesap. Kesinleşmesi için tabloda CIF gir.':'Kıymeti buraya yaz veya tablodan gir.';
   $('batch-dialog-title').textContent=(index+1)+'. kalem · '+(record.key.name||'Vergi hesabı');
   $('empty-summary').hidden=false;
   controls(); $('batch-dialog').showModal();
@@ -136,7 +139,7 @@ function paint(){
       const td=tag('td'),input=tag('input');input.value=rec.key[key]||'';
       input.setAttribute('aria-label',(i+1)+'. kalem '+label);input.maxLength=key==='name'?150:20;
       if(key==='date'){input.type='date';input.value=rec.key[key]||'';}
-      if(key==='fob'||key==='cif')input.inputMode='decimal';
+      if(['fob','cif','value'].includes(key))input.inputMode='decimal';
       input.addEventListener('input',()=>{
         rec.key[key]=input.value;rec.result=null;rec.data=null;rec.error='';
         updateCells(rec,tr);refreshSummary();
@@ -154,7 +157,7 @@ function paint(){
   });
   body.replaceChildren(frag);refreshSummary();
 }
-function rowUsed(rec){return !!(rec.key.name||rec.key.gtip||rec.key.fob||rec.key.cif||rec.result);}
+function rowUsed(rec){return !!(rec.key.name||rec.key.gtip||rec.key.fob||rec.key.cif||rec.key.value||rec.result);}
 function range(){return records.map((rec,i)=>({rec,i})).filter(({rec})=>rowUsed(rec));}
 function refreshSummary(){
   const selected=range();$('batch-count').textContent=selected.length+' kalem';
@@ -162,8 +165,8 @@ function refreshSummary(){
   for(const [target,note] of [['batch-summary','batch-note'],['batch-doc-summary','batch-doc-note']]){
     const dl=$(target);
     dl.replaceChildren();
-    for(const [key,title] of [['fob','Girilen FOB'],['cif','Girilen CIF'],...TAXES,['tax','Toplam vergi'],['total','Gümrüklenmiş değer']]){
-      const value=key==='fob'||key==='cif'?sumInputs(selected,key):totals[key];
+    for(const [key,title] of [['fob','Girilen FOB'],['cif','Girilen CIF'],['value','Girilen kıymet'],...TAXES,['tax','Toplam vergi'],['total','Gümrüklenmiş değer']]){
+      const value=['fob','cif','value'].includes(key)?sumInputs(selected,key):totals[key];
       dl.append(tag('dt',title),tag('dd',formatMoney(value)));
     }
     const pending=selected.filter(({rec})=>!rec.result?.totals).length;
@@ -195,7 +198,7 @@ $('batch-calc').onclick=()=>{
     rec.error='';
     if(rec.result)continue;
     try{
-      const data={date:rec.key.date||today,gtip:rec.key.gtip||'',value:moneyInput(rec.key.cif||rec.key.fob||'')};
+      const data={date:rec.key.date||today,gtip:rec.key.gtip||'',value:moneyInput(rec.key.value||rec.key.cif||rec.key.fob||'')};
       rec.result=runCalculation(data,rec.key);rec.data=data;
     }catch(e){rec.error=e.message;}
   }
@@ -208,10 +211,17 @@ $('batch-apply').onclick=()=>{
   const {data,result}=pending;
   const usedFob=result.preliminary;
   active.key.date=data.date;active.key.gtip=data.gtip;
-  if(!usedFob)active.key.cif=data.value;
+  if(!usedFob)active.key[hasInput(active.key.cif)?'cif':'value']=data.value;
   active.data=data;active.result=result;active.error='';
   $('batch-dialog').close();paint();
   status(usedFob?'FOB ön hesabı satıra aktarıldı.':'Kalem hesabı satıra aktarıldı.');
+};
+$('bank-save').onclick=()=>{
+  if(!pending)return;
+  try {
+    storeRecipe(fromGeneral($('bank-name').value,$('bank-count').value,pending.data,pending.result));
+    $('bank-status').textContent='Kaydedildi. Aynı tarayıcıda KEMTV’nin kayıtlı hesaplar listesinden ekleyebilirsin.';
+  } catch (e) {$('bank-status').textContent=e.message;}
 };
 $('batch-print').onclick=()=>{
   const selected=range();if(!selected.length){status('Yazdırmak için en az bir kalem gir.');return;}
