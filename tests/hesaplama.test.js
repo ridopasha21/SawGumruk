@@ -150,3 +150,16 @@ test('diğer vergilerde tek toplam veya ayrı kalemler, birlikte değil',async()
   assert.equal(r.totals.tax,'215.00');
   assert.throws(()=>calculateCustomsOnly({...i,otherTaxAmount:'15'}),/tek toplamı ya da kalemleri/);
 });
+
+test('genel vergi: Dyson testinde ÖTV ve KDV matrahı yeniden girilmez', async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const input={gtip:'851632',date:'2026-12-15',value:'11000',manualGv:'2.7',manualIgv:'30',
+    autoTaxBase:'yes',bandrolMode:'none',otherTaxAmount:'0',manualOtvRate:'6.7',manualKdvRate:'20',completeTaxes:'yes'};
+  const x=calculateCustomsOnly(input);
+  const get=key=>x.rows.find(r=>r.key===key);
+  assert.deepEqual([get('ÖTV').basis,get('ÖTV').amount,get('KDV').basis,get('KDV').amount,x.totals.tax],
+    ['14597.00 TL','978.00','15575.00 TL','3115.00','7690.00']);
+  assert.throws(()=>calculateCustomsOnly({...input,otherTaxAmount:''}),/diğer yükümlülükleri/);
+  assert.throws(()=>calculateCustomsOnly({...input,bandrolMode:''}),/bandrolünün/);
+  assert.equal(calculateCustomsOnly({...input,manualOtvBase:'10000'}).rows.find(r=>r.key==='ÖTV').amount,'670.00');
+});

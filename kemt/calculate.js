@@ -20,6 +20,9 @@ export function calculateItem(row, input, direction) {
   const qty=decimal(row.quantity,'Eşya miktarı',{positive:true});
   const unitFob=money(input.unitFob,'Birim FOB');
   const fob=unitFob===null ? money(row.fob,'Satır FOB') : roundedProduct(unitFob,qty);
+  const directValue=money(input.directValue,'Kıymet');
+  if(directValue!==null&&(fob!==null||input.zeroCosts===true||[input.cif,input.freight,input.insurance].some(entered)))
+    throw new Error('Kıymet alanını veya ayrıntılı kıymet alanlarını kullanın; ikisini birlikte doldurmayın.');
   let cif=null;
   if(direction==='İthalat'){
     cif=money(input.cif,'Doğrudan CIF');
@@ -38,8 +41,8 @@ export function calculateItem(row, input, direction) {
   }
   if(direction==='İhracat'&&fob===null) cif=money(input.cif,'Doğrudan CIF');
   const primaryBase=direction==='İthalat'?cif:fob;
-  const otherBase=direction==='İthalat'?fob:cif;
-  const provisionalBasis=primaryBase===null&&otherBase!==null?(direction==='İthalat'?'FOB':'CIF'):'';
+  const otherBase=directValue??(direction==='İthalat'?fob:cif);
+  const provisionalBasis=primaryBase===null&&otherBase!==null?(directValue!==null?'Kıymet':direction==='İthalat'?'FOB':'CIF'):'';
   const taxAmounts={};
   const audit=[];
   const standard=input.standardImport===true;
@@ -73,7 +76,7 @@ export function calculateItem(row, input, direction) {
       if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
       if(basis!==null&&key==='kdv')basis+=taxAmounts.otvTotal??0n;
     } else basis=(useValue||defaultValue)?(primaryBase??otherBase):money(calc.base,label+' matrahı');
-    if(hasRate&&basis===null)throw new Error(label+': Matrah eksik. Otomatik varsayılmadı.');
+    if(hasRate&&basis===null)throw new Error(label+': Matrah eksik. Standart ithalat hesabını açın veya bu vergi için matrahı girin.');
     const amount=direct??(hasRate?roundedProduct(basis,divideBy(parsePercent(calc.rate,label+' oranı'),100)):null);
     if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key)});
     taxAmounts[key]=amount;
@@ -85,8 +88,8 @@ export function calculateItem(row, input, direction) {
   const value=complete&&primaryBase!==null ? primaryBase+sum : null;
   if(primaryBase===null && sum===null && otherBase===null) throw new Error('Kıymet veya vergi girdisi yok.');
   return {
-    fields:{fob:plain(fob),cif:plain(cif),tax:complete?plain(sum):'',value:plain(value),
+    fields:{directValue:plain(directValue),fob:plain(fob),cif:plain(cif),tax:complete?plain(sum):'',value:plain(value),
       ...Object.fromEntries(Object.entries(taxAmounts).map(([key,amount])=>[key,plain(amount)]))},
-    knownTax:plain(sum), direction, complete, audit, provisionalBasis
+    knownTax:plain(sum), directTotal:plain(directValue!==null&&sum!==null?directValue+sum:null), direction, complete, audit, provisionalBasis
   };
 }

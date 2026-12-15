@@ -1,3 +1,4 @@
+import { makeItem, readBank, removeRecipe, todayTR } from '../modules/tax-bank.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, taxColumns, validate } from './model.js';
 import { calculateItem } from './calculate.js';
 
@@ -10,9 +11,10 @@ let documentDirection="İthalat";
 const preferredKeys=['gv','igv','otvTotal','kdv'];
 const coreTaxFields=preferredKeys.map(key=>taxColumns.find(([k])=>k===key));
 const extraTaxFields=taxColumns.filter(([key])=>!preferredKeys.includes(key));
-const documentColumns=[...columns.slice(0,7),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],
+const directColumn=['directValue','Kıymet (TL)'];
+const documentColumns=direct=>[...columns.slice(0,7),...(direct?[directColumn]:[]),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],
   ['tax','Vergi toplamı'],...columns.slice(8).filter(([key])=>key!=='source')];
-const editorColumns=()=>[...columns.slice(0,7),...coreTaxFields,...(showTaxes?extraTaxFields:[]),...columns.slice(7).filter(([key])=>key!=='source')];
+const editorColumns=()=>[...columns.slice(0,7),directColumn,...coreTaxFields,...(showTaxes?extraTaxFields:[]),...columns.slice(7).filter(([key])=>key!=='source')];
 const widths=[3,12,8,8,5,4,8,8,6,6,6,6,9,11];
 const status=text=>$('status').textContent=text;
 function resetSummary() {
@@ -35,15 +37,15 @@ function invalidate() {
   resetSummary();
   status('Kalemler değişti. Yazdırmadan önce önizlemeyi güncelleyin.');
 }
-function makeHeader(table, editor=false) {
-  const schema=editor ? editorColumns() : documentColumns;
+function makeHeader(table, editor=false, direct=false) {
+  const schema=editor ? editorColumns() : documentColumns(direct);
   const tr=tag('tr');tr.className='column-head';
   tr.append(tag('th','No'));
   for(const [,title] of schema)tr.append(tag('th',title));
   if(editor)tr.append(tag('th','İşlem'));
   for(const th of tr.children) th.scope='col';
   const groups=tag('tr');groups.className='doc-groups';
-  const partitions=[['Eşya kimliği',4],['Miktar',2],['Kıymet (TL)',2],
+  const partitions=[['Eşya kimliği',4],['Miktar',2],['Kıymet (TL)',editor||direct?3:2],
     ['Vergiler (TL)',editor?5+(showTaxes?extraTaxFields.length:0):5],['Sonuç',editor?2:1]];
   for(const [label,count] of partitions) {
     const cell=tag('th',label);cell.colSpan=count;cell.scope='colgroup';groups.append(cell);
@@ -63,7 +65,7 @@ function editor() {
       }
       if(taxColumns.some(([k])=>k===key)||key==='tax')td.classList.add('tax-cell');
       input.setAttribute('aria-label',(i+1)+'. kalem '+label);
-      if(moneyKeys.includes(key)||taxColumns.some(([k])=>k===key)||key==='quantity') input.inputMode='decimal';
+      if(key==='directValue'||moneyKeys.includes(key)||taxColumns.some(([k])=>k===key)||key==='quantity') input.inputMode='decimal';
       input.addEventListener('input',()=>{
         row[key]=input.value;
         if(key==='otvTotal'){delete row.otvFixed;delete row.otvApplied;}
@@ -98,19 +100,22 @@ function show() {
     $('notes-text').textContent=$('notes').value.trim();
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
-    colgroup.replaceChildren(...widths.map(width=>{const el=tag('col');el.style.width=width+'%';return el;}));
-    head.replaceChildren();makeHeader(head);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
+    const direct=items.some(row=>row.directValue!==null);
+    const docWidths=direct?[3,10,7,8,5,4,7,7,8,5,5,5,5,9,12]:widths;
+    colgroup.replaceChildren(...docWidths.map(width=>{const el=tag('col');el.style.width=width+'%';return el;}));
+    head.replaceChildren();makeHeader(head,false,direct);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
     let anyPartial=false;
     items.forEach((row,i)=>{
       const tr=tag('tr');tr.append(tag('td',i+1));
       const taxes=primaryTaxes(row);
-      for (const [key] of documentColumns) {
+      for (const [key] of documentColumns(direct)) {
         const entry=taxes[key];
-        const numerical=Boolean(entry)||moneyKeys.includes(key);
+        const numerical=Boolean(entry)||key==='directValue'||moneyKeys.includes(key);
         const value=entry?entry.amount:row[key];
         const td=tag('td',numerical?(value===null?'—':asTl(value)):(value||'—'));
         if(numerical) td.className='amount';
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
+        if(key==='description'&&row.bankDate)td.append(tag('small',' · Hesap kaydı '+row.bankDate.split('-').reverse().join('.')));
         if(entry?.partial){td.append(tag('small','*'));anyPartial=true;}
         if(key==='tax'&&row.calculated)td.append(tag('small',' · koşullu'));
         tr.append(td);
@@ -118,6 +123,7 @@ function show() {
       body.append(tr);
     });
     $('partial-legend').hidden=!anyPartial;
+    $('direct-value-legend').hidden=!direct;
     $('short-code-legend').hidden=!items.some(row=>row.shortGtip);
     const extraKeys=taxColumns.filter(([key])=>!['gv','igv','kdv','otvTotal'].includes(key) &&
       items.some(row=>row.taxes[key]!==null&&row.taxes[key]!==0n));
@@ -224,6 +230,9 @@ function openCalculator(row, number) {
     catch { return ''; }
   };
   $('calc-error').hidden=true;
+  form.elements.directValue.value=rowValue(row.directValue);
+  form.elements.directValue.dataset.entered=String(Boolean(form.elements.directValue.value));
+  $('detailed-values').open=Boolean(row.fob||row.cif||prior?.freight||prior?.insurance||prior?.zeroCosts);
   form.elements.unitFob.value=row._editedKeys?.has('fob')?'':prior?.unitFob??'';
   form.elements.totalFob.value=form.elements.unitFob.value?'':rowValue(row.fob);
   form.elements.cif.value=row._editedKeys?.has('cif')?rowValue(row.cif):prior?.cif??rowValue(row.cif);
@@ -266,7 +275,7 @@ function calcInputs() {
   const taxes=Object.fromEntries(taxColumns.map(([key])=>[key,{
     amount:data.get(key+'-amount')??'',rate:data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
-  return {unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
+  return {directValue:data.get('directValue')??'',unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
     insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes};
 }
 function readCalcRow(){
@@ -287,7 +296,10 @@ function updateCalcPreview() {
   for(const el of $('calc-taxes').querySelectorAll('input[data-auto-basis]')){delete el.dataset.autoBasis;el.placeholder=el.dataset.defaultValue?($('direction').value==='İthalat'?'Otomatik: CIF':'Otomatik: FOB'):'';}
   try {
     const result=calculateItem(readCalcRow(),calcInputs(),$('direction').value), f=result.fields;
-    $('calc-preview').textContent='FOB '+(f.fob||'—')+' · CIF '+(f.cif||'—')+
+    $('calc-preview').textContent=f.directValue
+      ? 'Kıymet '+f.directValue+' TL · Hesaplanan vergi '+(result.knownTax||'—')+
+        ' TL · Kıymet + hesaplanan vergi '+(result.directTotal||'—')+' TL (ön hesap)'
+      : 'FOB '+(f.fob||'—')+' · CIF '+(f.cif||'—')+
       ' · Vergi '+(result.knownTax||'—')+' · Gümrüklenmiş değer '+(f.value||'—')+' (TL)'+
       (result.provisionalBasis?' · '+result.provisionalBasis+' üzerinden ön hesap. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik.':'');
     const calculated=result.audit.filter(t=>t.automatic).map(t=>{
@@ -319,6 +331,13 @@ function updateStandardFields(){
   $('row-calc').elements.vatExtras.disabled=!enabled;
 }
 $('standard-import').addEventListener('input',updateStandardFields);
+$('row-calc').elements.directValue.addEventListener('input',()=>{
+  const control=$('row-calc').elements.directValue;
+  const first=Boolean(control.value)&&control.dataset.entered!=='true';
+  control.dataset.entered=String(Boolean(control.value));
+  if(first&&$('direction').value==='İthalat'&&!/^24/.test($('row-calc').elements.gtip.value.replace(/\D/g,'')))
+    $('standard-import').checked=true;
+});
 $('direction').addEventListener('change',()=>{updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
 $('row-calc').addEventListener('input',()=>{updateDirectionFields();updateCalcPreview();});
 $('row-calc').addEventListener('submit',event=>{
@@ -328,7 +347,7 @@ $('row-calc').addEventListener('submit',event=>{
   try {
     const draft=readCalcRow();
     const activeIndex=rows.indexOf(activeRow);
-    const hasCalculation=draft.fob||[request.unitFob,request.cif,request.freight,request.insurance,request.vatExtras].some(Boolean)||
+    const hasCalculation=draft.fob||[request.directValue,request.unitFob,request.cif,request.freight,request.insurance,request.vatExtras].some(Boolean)||
       request.zeroCosts||request.complete||Object.values(request.taxes).some(t=>t.amount||t.base||t.rate);
     const result=hasCalculation?calculateItem(draft,request,$('direction').value):null;
     if(activeIndex<0){if(rows.length>=LIMIT)throw new Error('Kalem sınırına ulaşıldı.');rows.push(activeRow);}
@@ -336,12 +355,12 @@ $('row-calc').addEventListener('submit',event=>{
     delete activeRow.otvFixed;delete activeRow.otvApplied;
     const itemKeys=Object.fromEntries(['description','model','gtip','quantity','unit','fob'].map(key=>[key,draft[key]]));
     const blankTax=Object.fromEntries(taxColumns.map(([key])=>[key,'']));
-    Object.assign(activeRow,itemKeys,result?.fields??{...blankTax,cif:'',tax:'',value:''},
+    Object.assign(activeRow,itemKeys,result?.fields??{...blankTax,cif:'',tax:'',value:'',directValue:''},
       {_savedCalc:result?request:null,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null});
     const at=rows.indexOf(activeRow),next=at+1;
     editor();
     if(show() && !result?.complete) status(result?.provisionalBasis
-      ? result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
+      ? result.provisionalBasis==='Kıymet'?'Kıymet üzerinden vergi ön hesabı kaydedildi. Resmî gümrüklenmiş değer hesaplanmadı.':result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
       : result?'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.':'Eşya kalemi kaydedildi. Kıymet ve vergiler boş bırakıldı.');
     if(event.submitter?.id==='save-next-item'&&next<LIMIT)openCalculator(rows[next]??{},next+1);
     else $('row-dialog').close();
@@ -349,3 +368,40 @@ $('row-calc').addEventListener('submit',event=>{
     $('calc-error').textContent=err.message;$('calc-error').hidden=false;
   }
 });
+
+
+const bankStatus=message=>$('bank-status').textContent=message;
+function refreshBank(){
+  try {
+    const entries=readBank();
+    const selector=$('bank-recipe');
+    const previous=selector.value;
+    selector.replaceChildren(new Option(entries.length?'Ürün seç':'Henüz kayıt yok',''));
+    for(const item of entries)selector.append(new Option(item.name+' · '+item.date+' · '+item.unitValue+' TL/adet',item.id));
+    selector.value=entries.some(x=>x.id===previous)?previous:'';
+    if(entries.length===1&&!selector.value)selector.value=entries[0].id;
+    $('bank-add').disabled=$('bank-remove').disabled=!entries.length;
+  } catch(e) {bankStatus('Kayıtlı hesaplar okunamadı.');$('bank-add').disabled=$('bank-remove').disabled=true;}
+}
+$('bank-date').value=todayTR();
+$('tax-bank').addEventListener('toggle',()=>{if($('tax-bank').open)refreshBank();});
+window.addEventListener('storage',refreshBank);
+$('bank-add').onclick=()=>{
+  try {
+    if(rows.length>=LIMIT)throw new Error('Belgede en fazla '+LIMIT+' kalem olabilir.');
+    if(documentDirection!=='İthalat')throw new Error('Bu kayıt yalnız ithalat yönünde kullanılabilir.');
+    const item=makeItem(readBank().find(row=>row.id===$('bank-recipe').value),$('bank-quantity').value,$('bank-date').value);
+    rows.push(item);
+    $('filter').value='';editor();show();
+    bankStatus(item.description+' · '+item.quantity+' adet belgeye eklendi. Tutarlar yeniden hesaplandı.');
+  } catch(e){bankStatus(e.message);}
+};
+$('bank-remove').onclick=()=>{
+  try {
+    const id=$('bank-recipe').value;
+    if(!id)throw new Error('Silmek için bir ürün seçin.');
+    if(!window.confirm('Kayıtlı ürün hesabı silinsin mi? Belgeye eklenmiş satırlar silinmez.'))return;
+    removeRecipe(id);refreshBank();bankStatus('Kayıt silindi.');
+  } catch(e){bankStatus(e.message);}
+};
+refreshBank();

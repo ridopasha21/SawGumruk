@@ -61,3 +61,17 @@ test('tütünde ve ihracatta otomatik nispi zincir kapalı; mevcut manuel matrah
   const y=calculateItem({...item,fob:'1000'},{standardImport:true,complete:true,taxes:{kdv:{rate:'20'}}},'İthalat');
   assert.equal(y.fields.kdv,'200,00');assert.equal(y.fields.value,'');assert.equal(y.provisionalBasis,'FOB');
 });
+
+test('Dyson Airwrap: doğrudan 11.000 TL kıymetten GV, İGV, ÖTV ve KDV ön hesabı',()=>{
+  const dyson={description:'Dyson Airwrap',gtip:'851632',quantity:'1',unit:'adet'};
+  const rates={gv:{rate:'2,7'},igv:{rate:'30'},otvTotal:{rate:'6,7'},kdv:{rate:'20'}};
+  const x=calculateItem(dyson,{directValue:'11000',standardImport:true,complete:true,taxes:rates},'İthalat');
+  assert.deepEqual(x.audit.map(a=>[a.basis,a.amount]),
+    [['11000,00','297,00'],['11000,00','3300,00'],['14597,00','978,00'],['15575,00','3115,00']]);
+  assert.equal(x.fields.directValue,'11000,00');
+  assert.equal(x.knownTax,'7690,00');
+  assert.equal(x.directTotal,'18690,00');
+  assert.deepEqual([x.fields.fob,x.fields.cif,x.fields.value,x.fields.tax,x.complete,x.provisionalBasis],['','','','',false,'Kıymet']);
+  assert.throws(()=>calculateItem(dyson,{directValue:'11000',cif:'11000'},'İthalat'),/birlikte/);
+  assert.throws(()=>calculateItem(dyson,{directValue:'11000',standardImport:false,taxes:rates},'İthalat'),/Matrah eksik/);
+});
