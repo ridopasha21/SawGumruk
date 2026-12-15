@@ -9,7 +9,7 @@
 <header class="hero no-print"><p class="eyebrow">Çok kalemli belge</p><h1>KEMT varakası</h1><p class="muted">Excel’den getir, tabloda düzenle, tamamını tek PDF’ye aktar.</p><span class="status-badge">Taslak · Resmî belge değildir</span></header>
 <div class="controls no-print">
 <section class="panel setup"><div class="panel-header"><div><p class="eyebrow">01 · Dosya</p><h2>Belge bilgileri ve içe aktarım</h2></div></div>
-<p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Veri göndermez ve kaydetmez. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
+<p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Belge satırları gönderilmez veya saklanmaz. Yalnızca açıkça kaydettiğin ürün hesapları tarayıcıda kalır. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
 <div class="fields"><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label></div>
 <details open><summary>Excel’den toplu giriş</summary>
 <p>İlk satır başlık olabilir. Yeni şablon 9 temel veya 19 ayrıntılı sütunlu. Eski 10, 20 ve 21 sütunlu şablonlar da kabul edilir. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
@@ -17,6 +17,17 @@
 <label for="paste">Excel satırları (sekmeli tablo)</label><textarea id="paste" maxlength="2000000" rows="5"></textarea>
 <button id="append" type="button">Kalemleri ekle ve önizle</button>
 </details></section>
+<section class="panel catalog-panel"><details id="tax-bank">
+<summary><strong>Kayıtlı ürünler</strong> <span id="bank-badge" class="status-badge">Sepet: 0</span></summary>
+<p class="muted">Genel Vergi’de kaydettiğin ürünleri seç, sepette biriktir ve KEMT varakasına aktar. Hesap kayıtları bu tarayıcıda saklanır.</p>
+<div class="fields catalog-tools">
+<label>Ürün veya GTİP ara<input id="bank-search" type="search" autocomplete="off" placeholder="Ör. Dyson, 851632"></label>
+<label>Vergiye esas tarih<input id="bank-date" type="date"></label></div>
+<div class="catalog-layout"><div><h3>Ürün kataloğu</h3><div id="bank-products" class="catalog-products"></div></div>
+<section class="catalog-cart" aria-labelledby="cart-title"><h3 id="cart-title">Sepet</h3>
+<div id="bank-cart"></div><p id="bank-totals"></p>
+<button id="bank-transfer" class="primary" type="button" disabled>Sepeti belgeye aktar</button></section></div>
+<p id="bank-status" role="status"></p></details></section>
 <section class="panel sheet-panel" aria-labelledby="sheet-title">
 <div class="panel-header"><div><p class="eyebrow">02 · Kalemler</p><h2 id="sheet-title">Eşya tablosu</h2></div><span id="sheet-count" class="status-badge">0 kalem</span></div>
 <div class="sheet-bar"><label for="filter" class="sheet-search">Kalemlerde ara <input type="search" id="filter" placeholder="Eşya, marka veya GTİP" autocomplete="off"></label><small id="filter-status" role="status"></small><button type="button" id="tax-columns" aria-pressed="false">Ek vergi sütunlarını aç</button><button type="button" id="wide-table" aria-pressed="false">Geniş tablo</button></div>
@@ -28,14 +39,6 @@
 <aside id="kemt-summary" class="panel no-print" aria-label="Belge özeti" tabindex="-1"><p class="eyebrow">03 · Belge özeti</p>
 <h2>Genel toplamlar</h2><div id="screen-summary"><p class="muted">Önizlemeyi güncellediğinde FOB, CIF, vergiler ve gümrüklenmiş değer burada görünür.</p></div>
 <p class="warning">Eksik tutarlar sıfır sayılmaz. Özet, tablodaki tüm kalemleri kapsar.</p></aside>
-<section class="panel no-print"><details id="tax-bank"><summary>Kayıtlı hesaplardan belgeye ekle</summary>
-<p class="muted">Genel Vergide kaydettiğin ürünler aynı tarayıcıda görünür. Adedi değiştir, tutarlar yeniden hesaplansın. Kayıtlar yalnız kaydedildikleri hesap tarihinde kullanılabilir.</p>
-<div class="fields">
-<label>Kayıtlı ürün<select id="bank-recipe"></select></label>
-<label>Vergiye esas tarih<input id="bank-date" type="date"></label>
-<label>Adet<input id="bank-quantity" type="number" min="1" step="1" value="1"></label></div>
-<div class="actions"><button type="button" id="bank-add">Belgeye ekle</button><button type="button" id="bank-remove">Kaydı sil</button></div>
-<p id="bank-status" role="status"></p></details></section>
 <dialog id="row-dialog" aria-labelledby="calc-title">
 <form id="row-calc">
 <div class="panel-header"><div><p class="eyebrow">Kalem hesabı · Taslak</p><h2 id="calc-title">Kalemi hesapla</h2></div><button type="button" id="calc-close">Kapat</button></div>

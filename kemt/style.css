@@ -169,3 +169,17 @@ dialog::backdrop{background:#08101dc8}
  #lines .column-head th:nth-child(3),#lines .column-head th:nth-child(5){white-space:nowrap;font-size:7.2pt;letter-spacing:-.025em}
  #lines sup{vertical-align:super;font-size:6pt;line-height:0}
 }
+
+.catalog-panel summary{cursor:pointer}
+.catalog-panel summary .status-badge{margin-left:.4rem}
+.catalog-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:12px}
+.catalog-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.catalog-product,.catalog-cart,.cart-line{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--sub);min-width:0}
+.catalog-product p,.catalog-product small,.cart-line small{display:block;color:var(--muted);font-size:.77rem;margin:5px 0}
+.catalog-product h4,.catalog-layout h3{margin:0 0 6px;font-size:.92rem;overflow-wrap:anywhere}
+.catalog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.catalog-cart h3{margin-bottom:8px}.cart-line{background:var(--panel);margin-bottom:8px;overflow-wrap:anywhere}
+.quantity-control{display:flex;align-items:center}.quantity-control input{width:64px;text-align:center;min-height:34px;padding:3px}
+.quantity-control button,.catalog-actions button{min-height:34px;font-size:.76rem;padding:4px 8px}
+#bank-totals,#bank-status{font-size:.8rem;color:var(--muted)}#bank-totals:empty,#bank-status:empty{display:none}
+@media(max-width:720px){.catalog-layout{grid-template-columns:minmax(0,1fr)}}
