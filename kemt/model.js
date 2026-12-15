@@ -95,6 +95,8 @@ export function validate(rows) {
     const gtip=item.gtip.replace(/\./g,'');
     if(item.gtip && !/^(?:\d{6}|\d{8}|\d{10}|\d{12})$/.test(gtip))
       throw new Error(num+'. kalem: Tarife no 6, 8, 10 veya 12 haneli olmalı ya da boş bırakılmalı.');
+    try {item.directValue=cents(r.directValue);}
+    catch(err) {throw new Error(num+'. kalem · Kıymet: '+err.message);}
     item.shortGtip=Boolean(gtip && gtip.length<12);
     item.calculated=Boolean(r._savedCalc);
     const readMoney=(key,label)=>{
