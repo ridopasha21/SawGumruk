@@ -21,6 +21,13 @@
 <section class="panel catalog-panel"><details id="tax-bank">
 <summary><strong>Kayıtlı ürünler</strong> <span id="bank-badge" class="status-badge">Sepet: 0</span></summary>
 <p class="muted">Genel Vergi’de kaydettiğin ürünleri seç, sepette biriktir ve KEMT varakasına aktar. Hesap kayıtları bu tarayıcıda saklanır.</p>
+<details class="archive-backup"><summary>Arşiv yedeği</summary>
+<p class="muted">Yalnız kayıtlı ürünler, birim kıymetleri ve oranları yedeklenir. Belge taslağı, sepet ve notlar dosyaya girmez. Dosya şifreli değildir; sakladığın yere dikkat et.</p>
+<div class="buttons">
+<button id="bank-export" type="button">Yedek indir</button>
+<button id="bank-import" type="button">Yedeği geri yükle</button>
+<input id="bank-file" type="file" accept=".json,application/json" hidden>
+</div><p id="bank-backup-status" role="status"></p></details>
 <div class="fields catalog-tools">
 <label>Ürün veya GTİP ara<input id="bank-search" type="search" autocomplete="off" placeholder="Ör. Dyson, 851632"></label>
 <label>Vergiye esas tarih<input id="bank-date" type="date"></label></div>
