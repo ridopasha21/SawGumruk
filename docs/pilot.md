@@ -21,3 +21,6 @@ GV ve İGV seçimi yalnız resmî tablonun “Diğer Ülkeler” sütununu kabul
 
 ## Risk ve geri dönüş
 Yalnız desteklenen ürün ve tarihleri kullanın. Beyan, tahakkuk, TTB, 235/3 ve KEMT henüz kapsam dışı. Dal ana dala birleştirilmediyse mevcut sürüm etkilenmez. Birleştirilirse yetkili geliştirici değişiklik commit’ini `git revert` ile geri alabilir. Kaynak kontrol penceresi dolduğunda yeni doğrulanmış oran kaydı eklenmelidir; bitiş tarihi tahmin edilmemelidir.
+
+## KEMT taslak eki
+`kemt/` ekranı en çok 1000 satırı tek belgeye alır. Excel’den 10 sütunu sekmeli olarak yapıştırın veya elle satır ekleyin. Tarayıcının **Yazdır → PDF olarak kaydet** seçeneği tek, çok sayfalı PDF üretir. Sütun başlıkları tekrarlanır, genel toplamlar son bölümde bir kez yer alır. Tutarlar TL kuruşu üzerinden toplanır; boş hücre sıfır değildir. Arayüz bir vergi veya kıymet tespiti yapmaz. Resmî KEMT şablonu bu değişiklik kapsamında doğrulanmadı; çıktı taslaktır.
