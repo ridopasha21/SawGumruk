@@ -1,8 +1,9 @@
-import { calculate, getExciseRate, profiles } from './hesaplama.js';
+import { calculate, getExciseRate, getCustomsRate, profiles, validDate } from './hesaplama.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('form'), element = byId('profile'), date = byId('date');
 let report = '';
+let manualContext = '';
 const create = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const trMoney = value => {
   const [integer, decimal] = value.split('.');
@@ -23,6 +24,18 @@ function adjust() {
   const unit = profiles[element.value][1];
   const fob = byId('value-mode').value === 'fob';
   const tobacco = getExciseRate('sigara', date.value);
+  const context = element.value + ':' + date.value;
+  if (manualContext !== context) {
+    for (const id of ['manual-gv','manual-gv-source','manual-igv','manual-igv-source']) byId(id).value = '';
+    byId('manual-duties').open = false;
+    manualContext = context;
+  }
+  const gtip = getExciseRate(element.value, date.value)?.gtip;
+  const missingGv = validDate(date.value) && !getCustomsRate('GV', gtip, date.value);
+  const missingIgv = validDate(date.value) && !getCustomsRate('İGV', gtip, date.value);
+  byId('manual-duties').hidden = !missingGv && !missingIgv;
+  displayGroup('manual-gv-fields', missingGv);
+  displayGroup('manual-igv-fields', missingIgv);
   byId('quantity-label').textContent = 'Toplam miktar (' + unit + ')';
   byId('quantity').step = unit === 'gram' ? 'any' : '1';
   byId('quantity').min = unit === 'gram' ? '0.001' : '1';
@@ -75,11 +88,14 @@ function render(input, result) {
   }
   for (const row of result.rows) {
     show(row.label, trMoney(row.amount));
+    const when = row.manual ? 'Hesap tarihi: ' + row.manualDate : 'Yürürlük: ' + row.start;
     const detail = (row.basis ? 'Matrah/ölçü: ' + row.basis + ' · ' : '') + row.rate
-      + ' · Yürürlük: ' + row.start + (row.notes ? ' · ' + row.notes : '');
-    const source = create('a', row.authority);
-    source.href = row.source;
-    source.rel = 'noopener noreferrer';
+      + ' · ' + when + (row.notes ? ' · ' + row.notes : '');
+    const source = create(row.manual ? 'span' : 'a', row.authority);
+    if (!row.manual) {
+      source.href = row.source;
+      source.rel = 'noopener noreferrer';
+    }
     const evidence = create('details', '');
     evidence.className = 'tax-evidence';
     evidence.open = true;
@@ -87,14 +103,15 @@ function render(input, result) {
     const displayDecimals = value => value.replace(/(\d)\.(?=\d)/g, '$1,');
     if (row.basis) fields.append(create('dt', 'Matrah / ölçü'), create('dd', displayDecimals(row.basis)));
     fields.append(create('dt', 'Oran / maktu'), create('dd', row.rate),
-      create('dt', 'Yürürlük'), create('dd', row.start.split('-').reverse().join('.')));
+      create('dt', row.manual ? 'Hesap tarihi' : 'Yürürlük'),
+      create('dd', (row.manual ? row.manualDate : row.start).split('-').reverse().join('.')));
     const linked = create('dd', '');
     linked.append(source);
-    fields.append(create('dt', 'Dayanak'), linked);
+    fields.append(create('dt', row.manual ? 'Girilen kaynak' : 'Dayanak'), linked);
     evidence.append(create('summary', row.label + ' · Hesap dökümü'), fields);
     if (row.notes) evidence.append(create('p', displayDecimals(row.notes)));
     lines.append(evidence);
-    summary.push(detail, row.authority + ': ' + row.source);
+    summary.push(detail, row.manual ? 'Girilen kaynak: ' + row.authority : row.authority + ': ' + row.source);
   }
   summary.push('Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.', ...result.unresolved);
   report = summary.join('\n');

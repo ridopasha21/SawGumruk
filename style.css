@@ -36,3 +36,6 @@
 .tax-evidence dl{display:grid;grid-template-columns:minmax(69px,1fr) minmax(0,1.65fr);gap:4px 7px;margin:0 0 5px}
 .tax-evidence dd{margin:0;color:var(--fg);font-variant-numeric:tabular-nums}
 .tax-evidence p{border-top:1px solid var(--line);padding-top:5px}
+.manual-duties{margin-top:10px;border-top:1px solid var(--line)}
+.manual-duties [id$="-source"]{margin-top:0}
+.manual-duties label[for$="-source"]{margin-top:6px}

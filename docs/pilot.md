@@ -27,3 +27,6 @@ Yalnız desteklenen ürün ve tarihleri kullanın. Beyan, tahakkuk, TTB, 235/3 v
 
 ### KEMT: tür bazlı vergi dökümü
 Tür alanlarına hesaplanmış TL tutarı girilir, oran veya tarife mevzuatı uygulanmaz. GV, İGV, Toplu Konut Fonu, EMY, TRT bandrolü, maktu ÖTV, uygulanan nispi/asgari ÖTV, KDV, KKDF, tütün fonu ve diğer yükümlülükler ayrı gösterilir. Nispi ve asgari ÖTV adaylarını iki kez girmeyin: yalnız uygulanan tutar tek hücreye girilir. Temel 10 sütunlu yapıştırma çalışmaya devam eder; ayrıntılı şablon 21 sütundur. Eski vergi toplamı yeni tür tutarlarıyla çift sayılmaz. Bilinmeyen kalemler kısmi, türlere ayrılamayan fark ayrı gösterilir. Kısa tarife numarası taslakta saklanır ve kesin 12 haneli GTİP olarak kullanılmaz.
+
+### Diğer Ülkeler: manuel GV/İGV yedeği
+Doğrulanmış otomatik oran yoksa gelişmiş alandan GV ve/veya İGV yüzdesi ayrı girilebilir. Bu girişler yalnız kıymete göre yüzde hesabı içindir ve resmî oran olarak doğrulanmaz. Boş bırakılan kalem hesaplanmaz, açıkça girilen 0 geçerli bir manuel girdidir. Tarih veya eşya değişince manuel girişler temizlenir. Otomatik oran her zaman önceliklidir. Diğer eksik vergiler varsa tam ithalat toplamı üretilmez.

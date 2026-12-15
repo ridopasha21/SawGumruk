@@ -65,9 +65,21 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
   const rule = getExciseRate(profile, date);
   for (const kind of ['GV', 'İGV']) {
     const tariff = getCustomsRate(kind, rule?.gtip, date, customsRules);
-    if (!tariff) unresolved.push(kind + ': “Diğer Ülkeler” için doğrulanmış oran yok.');
-    else rows.push({label:kind, amount:fixed(divideBy(mul(customsValue, d(tariff.percent)), 100)),
-      basis:fixed(customsValue), rate:'%' + tariff.percent, ...sourceInfo(tariff)});
+    const manualKey = kind === 'GV' ? 'manualGv' : 'manualIgv';
+    const manualText = String(input[manualKey] ?? '').trim();
+    if (tariff) {
+      rows.push({label:kind, amount:fixed(divideBy(mul(customsValue, d(tariff.percent)), 100)),
+        basis:fixed(customsValue), rate:'%' + tariff.percent, ...sourceInfo(tariff)});
+    } else if (manualText) {
+      const manualRate = d(manualText, kind + ' manuel oranı');
+      const note = String(input[kind === 'GV' ? 'manualGvSource' : 'manualIgvSource'] ?? '').trim().slice(0,200);
+      rows.push({label:kind + ' (manuel)', amount:fixed(divideBy(mul(customsValue, manualRate), 100)),
+        basis:fixed(customsValue), rate:'%' + manualText.replace('.',','),
+        authority:note || 'Kaynak belirtilmedi', source:null,
+        manual:true, manualDate:date, notes:'Kullanıcı girişi. Resmî oran ve yürürlük doğrulanmadı.'});
+    } else {
+      unresolved.push(kind + ': “Diğer Ülkeler” için doğrulanmış oran veya manuel giriş yok.');
+    }
   }
   if (!rule) unresolved.push('ÖTV: Bu eşya veya tarih için doğrulanmış tarife kaydı bulunamadı.');
   else if (profile === 'sigara') {

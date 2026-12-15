@@ -23,7 +23,7 @@
 <div class="topbar no-print"><p class="breadcrumb">Gümrük Muayene Asistanı / Vergi hesabı</p>
 <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
 <header class="hero no-print"><p class="eyebrow">Gümrük çalışma paneli</p><h1>Alkol ve tütün<br class="mobile-break"> vergi hesabı</h1>
-<p class="muted">Eşya ve kıymet bilgilerini gir. Doğrulanan matrah, oran ve dayanak hesap özetinde görünür.</p><span class="status-badge">Pilot · Doğrulanmış kapsam</span></header>
+<p class="muted">Eşya ve kıymet bilgilerini gir. Matrah, oran, tutar ve dayanak hesap özetinde görünür.</p><span class="status-badge">Pilot · Doğrulanmış kapsam</span></header>
 <div class="workgrid" id="vergi-hesabi"><form id="form" class="tax-form" aria-label="Alkol ve tütün vergi hesabı">
 <section class="panel">
 <div class="panel-header"><div><p class="eyebrow">01 · Eşya</p><h2>Eşya bilgileri</h2></div></div>
@@ -76,7 +76,21 @@
 <input name="exciseBase" id="excise-base" type="number" min="0.01" step="any" disabled>
 <small>Bu matrah bilinmiyorsa boş bırakın. Yalnız ÖTV alt sınırı gösterilir.</small>
 </details></div>
-<div class="submit-row"><button class="primary" type="submit">Hesapla</button><small>Yalnız doğrulanmış kalemler gösterilir.</small></div>
+<details id="manual-duties" class="manual-duties" hidden>
+<summary>Diğer Ülkeler · GV / İGV oranını elle gir</summary>
+<small id="manual-help">Yalnız otomatik oran bulunamayan vergi için kullanılır. Boş alan hesaplanmaz. Geçerli oran sıfırsa açıkça 0 girin. Sonuçta manuel olduğu belirtilir.</small>
+<div class="field-grid extra-grid">
+<div id="manual-gv-fields" hidden>
+<label for="manual-gv">Gümrük vergisi (GV %)</label><input id="manual-gv" name="manualGv" type="number" min="0" step="any" disabled aria-describedby="manual-help">
+<label for="manual-gv-source">GV kaynak notu (isteğe bağlı)</label><input id="manual-gv-source" name="manualGvSource" maxlength="200" disabled>
+</div>
+<div id="manual-igv-fields" hidden>
+<label for="manual-igv">İlave gümrük vergisi (İGV %)</label><input id="manual-igv" name="manualIgv" type="number" min="0" step="any" disabled aria-describedby="manual-help">
+<label for="manual-igv-source">İGV kaynak notu (isteğe bağlı)</label><input id="manual-igv-source" name="manualIgvSource" maxlength="200" disabled>
+</div>
+</div>
+</details>
+<div class="submit-row"><button class="primary" type="submit">Hesapla</button><small>Doğrulanmış oranlar ve işaretli manuel girişler gösterilir.</small></div>
 <p id="message" role="alert" hidden></p>
 </section>
 </form>

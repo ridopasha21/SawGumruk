@@ -61,3 +61,29 @@ test('tam ondalık gösterim ve yuvarlama', () => {
   assert.equal(fixed(decimal('1.0049','test')),'1.00');
   assert.throws(() => decimal('1e4','test'), /geçerli/);
 });
+
+test('Diğer Ülkeler manuel oranı yalnız otomatik kayıt yoksa uygulanır; sıfır açık giriş', () => {
+  const manual={...tobacco, value:'1000', manualGv:'3,7', manualIgv:'0', manualGvSource:'Kurgusal tarife'};
+  const rows=calculate(manual).rows;
+  assert.equal(rows[0].amount,'37.00');
+  assert.equal(rows[0].manual,true);
+  assert.equal(rows[0].source,null);
+  assert.equal(rows[0].authority,'Kurgusal tarife');
+  assert.equal(rows[0].manualDate,tobacco.date);
+  assert.equal(rows[1].amount,'0.00');
+  assert.equal(calculate({...manual,manualIgv:''}).rows.some(r=>r.label.startsWith('İGV')),false);
+  assert.equal(calculate(manual).totals,null);
+  const official=[{kind:'GV',gtip:'2402.20',column:'Diğer Ülkeler',percent:'2',
+    start:'2026-07-03',source:'https://example.invalid/test',authority:'KURGUSAL'}];
+  assert.equal(calculate(manual,official).rows[0].amount,'20.00');
+  assert.notEqual(calculate(manual,official).rows[0].manual,true);
+});
+
+test('otomatik ÖTV kaydı olmayan üründe manuel GV/İGV hesaplanır; boş diğer vergiler tahmin edilmez', () => {
+  const result=calculate({...tobacco,profile:'viski',quantity:'1',ml:'700',abv:'40',manualGv:'12,5'});
+  assert.equal(result.rows[0].amount,'12.50');
+  assert.equal(result.rows[0].manual,true);
+  assert.match(result.unresolved.join(' '),/ÖTV/);
+  assert.equal(result.totals,null);
+  assert.throws(()=>calculate({...tobacco,manualGv:'-1'}),/geçerli/);
+});
