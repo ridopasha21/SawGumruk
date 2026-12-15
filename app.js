@@ -28,12 +28,22 @@ function adjust() {
   if (manualContext !== context) {
     for (const id of ['manual-gv','manual-gv-source','manual-igv','manual-igv-source']) byId(id).value = '';
     byId('manual-duties').open = false;
+    const extra= form.querySelector('#finish-taxes');
+    extra.open=false;
+    for(const field of extra.querySelectorAll('input')) {
+      if(field.type==='checkbox') field.checked=false;
+      else field.value='';
+    }
     manualContext = context;
   }
   const gtip = getExciseRate(element.value, date.value)?.gtip;
   const missingGv = validDate(date.value) && !getCustomsRate('GV', gtip, date.value);
   const missingIgv = validDate(date.value) && !getCustomsRate('İGV', gtip, date.value);
   byId('manual-duties').hidden = !missingGv && !missingIgv;
+  const excise=getExciseRate(element.value,date.value);
+  const calculated=excise&&(element.value==='sigara'||(element.value==='bira'&&byId('excise-base').value.trim()));
+  displayGroup('finish-otv',!calculated);
+
   displayGroup('manual-gv-fields', missingGv);
   displayGroup('manual-igv-fields', missingIgv);
   byId('quantity-label').textContent = 'Toplam miktar (' + unit + ')';
@@ -58,7 +68,10 @@ date.addEventListener('change', () => {
   byId('excise-base').value = '';
   byId('beer-extra').open = false;
 });
-form.addEventListener('input', adjust);
+form.addEventListener('input', event=>{
+  if(event.target.name!=='completeTaxes') form.elements.completeTaxes.checked=false;
+  adjust();
+});
 form.addEventListener('change', adjust);
 adjust();
 
@@ -113,7 +126,13 @@ function render(input, result) {
     lines.append(evidence);
     summary.push(detail, row.manual ? 'Girilen kaynak: ' + row.authority : row.authority + ': ' + row.source);
   }
-  summary.push('Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.', ...result.unresolved);
+  byId('total-state').textContent = result.totals ? result.totals.label+' · Resmî tahakkuk değildir.'
+    : 'Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.';
+  if(result.totals){
+    show('Vergi toplamı (koşullu)',trMoney(result.totals.tax));
+    show('Gümrüklenmiş değer (koşullu)',trMoney(result.totals.customsValueWithTax));
+  }
+  summary.push(byId('total-state').textContent, ...result.unresolved);
   report = summary.join('\n');
   byId('result').hidden = false;
 }

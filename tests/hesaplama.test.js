@@ -87,3 +87,28 @@ test('otomatik ÖTV kaydı olmayan üründe manuel GV/İGV hesaplanır; boş di�
   assert.equal(result.totals,null);
   assert.throws(()=>calculate({...tobacco,manualGv:'-1'}),/geçerli/);
 });
+
+test('genel vergi pilotu ürün profili olmadan yalnız GV/İGV çalıştırır', async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const result=calculateCustomsOnly({date:'2026-12-15',gtip:'847130',value:'1000',manualGv:'5',manualIgv:'0'});
+  assert.equal(result.tariff,'8471.30');
+  assert.deepEqual(result.rows.map(r=>r.amount),['50.00','0.00']);
+  assert.equal(result.totals,null);
+  assert.throws(()=>calculateCustomsOnly({date:'2026-12-15',gtip:'12345',value:'100'}),/GTİP/);
+});
+
+test('genel pilotta tam teyitli girdilerle koşullu KDV, ÖTV ve toplam hesaplanır',async()=>{
+  const {calculateCustomsOnly}=await import('../hesaplama.js');
+  const i={date:'2026-12-15',value:'1000',manualGv:'10',manualIgv:'0',manualOtvAmount:'0',
+    manualKdvBase:'1100',manualKdvRate:'20',otherTaxAmount:'0',completeTaxes:'yes'};
+  assert.deepEqual(calculateCustomsOnly(i).totals,{tax:'320.00',customsValueWithTax:'1320.00',label:'Girilen tutarlarla koşullu toplam'});
+  assert.equal(calculateCustomsOnly({...i,otherTaxAmount:''}).totals,null);
+  assert.equal(calculateCustomsOnly({...i,completeTaxes:''}).totals,null);
+  assert.throws(()=>calculateCustomsOnly({...i,manualKdvBase:''}),/Oran ve matrah/);
+});
+test('alkol tütünde aynı toplam, doğrulanmış ÖTV öncelikli ve bira alt sınırı korunur',()=>{
+  const i={...tobacco,value:'1000',manualGv:'0',manualIgv:'0',manualOtvAmount:'0',
+    manualKdvAmount:'200',otherTaxAmount:'0',completeTaxes:'yes'};
+  assert.equal(calculate(i).totals.tax,'269.65');
+  assert.throws(()=>calculate({...beer,manualOtvAmount:'5'}),/asgari tutardan düşük/);
+});

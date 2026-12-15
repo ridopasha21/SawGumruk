@@ -39,3 +39,7 @@
 .manual-duties{margin-top:10px;border-top:1px solid var(--line)}
 .manual-duties [id$="-source"]{margin-top:0}
 .manual-duties label[for$="-source"]{margin-top:6px}
+#finish-taxes fieldset{border:1px solid var(--line);border-radius:9px;padding:9px;margin:8px 0;min-width:0}
+#finish-taxes legend{font-size:.8rem;font-weight:700;color:var(--fg);padding-inline:4px}
+#finish-taxes .confirm-tax{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:.78rem}
+#finish-taxes .confirm-tax input{width:auto;min-height:0}

@@ -59,3 +59,13 @@ small{font-size:.8rem}
 @media (max-width:920px){.sidebar{display:none}.workspace{margin:0;padding:16px 16px 90px}.mobile-nav{position:fixed;z-index:4;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:5px 8px max(5px,env(safe-area-inset-bottom));background:var(--nav);border-top:1px solid #40516b}.mobile-nav a{color:var(--nav-fg);text-align:center;padding:9px 3px;text-decoration:none;border-radius:7px;font-weight:650;font-size:.83rem}.mobile-nav a[aria-current=page]{background:#26364a;color:#f8dead}}
 @media(max-width:640px){.workgrid{grid-template-columns:minmax(0,1fr)}.topbar{margin-bottom:14px;padding-bottom:10px}.hero{margin-bottom:14px}.panel{padding:12px}.theme-control{min-height:36px}.hero .muted{font-size:.87rem}}
 @media print{html,body{background:white!important;color:black!important;--fg:#111;--muted:#333;--panel:#fff;--sub:#fff;--line:#999;--link:#111;--gold:#333;--warning:#111;--warning-bg:white;--shadow:none}.no-print,.sidebar,.mobile-nav,.skip,.footer{display:none!important}.workspace{margin:0;max-width:none;padding:0}.workgrid{display:block}.panel{border:0;box-shadow:none;padding:0}a{text-decoration:none}}
+.related{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px}
+.related>a{font-weight:650;font-size:.82rem}
+.tool-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tool-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-decoration:none;color:var(--fg);min-height:194px}
+.tool-card:hover{border-color:var(--gold)}
+.tool-card p{color:var(--muted);font-size:.84rem}
+.tool-card strong{margin-top:auto;font-size:.82rem;color:var(--link)}
+.tool-index{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--sub);color:var(--gold);font:750 .75rem ui-monospace,monospace}
+@media(max-width:920px){.mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.mobile-nav a{font-size:.75rem}}
+@media(max-width:600px){.tool-deck{grid-template-columns:minmax(0,1fr)}.tool-card{min-height:0}}

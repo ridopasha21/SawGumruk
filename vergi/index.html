@@ -1,0 +1,41 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genel vergi hesabı · SAW GÜMRÜK</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="../style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js"></script></head>
+<body><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../vergi/" aria-current="page"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="../alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="../kemt/"><span class="nav-code">03</span> KEMT varakası</a>
+<details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
+<p class="sidebar-note">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb">SAW GÜMRÜK / Genel vergi hesabı</p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="hero no-print"><p class="eyebrow">01 · Genel vergi hesabı</p><h1>Genel vergi hesabı</h1><p class="muted">GV, İGV, ÖTV ve KDV için bileşen bazlı hesap. Diğer Ülkeler sütunu esas alınır.</p>
+<div class="related"><span class="status-badge">Sınırlı pilot</span><a class="action" href="../alkol-tutun/">Alkol ve tütün hesabına geç →</a></div></header>
+<div class="workgrid"><form id="general-form" class="tax-form"><section class="panel">
+<div class="panel-header"><div><p class="eyebrow">Girdi</p><h2>Eşya ve kıymet</h2></div></div>
+<div class="field-grid"><div><label for="general-date">Vergiye esas tarih</label><input type="date" id="general-date" name="date" required></div>
+<div><label for="general-gtip">GTİP (varsa)</label><input id="general-gtip" name="gtip" inputmode="decimal" maxlength="20"></div>
+<div class="wide"><label for="general-value">Toplam gümrük kıymeti (TL)</label><input type="number" id="general-value" name="value" step="any" min="0.01" required></div></div>
+<details id="general-manual" class="manual-duties" hidden><summary>Diğer Ülkeler oranını elle gir</summary>
+<small>Otomatik oran yoksa kullan. Boş alan hesaplanmaz; geçerli oran sıfırsa 0 yaz.</small>
+<div class="field-grid extra-grid"><div id="general-gv-group"><label for="general-gv">GV (%)</label><input id="general-gv" name="manualGv" min="0" step="any" type="number">
+<label for="general-gv-source">Kaynak notu (isteğe bağlı)</label><input id="general-gv-source" name="manualGvSource" maxlength="200"></div>
+<div id="general-igv-group"><label for="general-igv">İGV (%)</label><input id="general-igv" name="manualIgv" min="0" step="any" type="number">
+<label for="general-igv-source">Kaynak notu (isteğe bağlı)</label><input id="general-igv-source" name="manualIgvSource" maxlength="200"></div></div></details>
+<details class="manual-duties" id="finish-taxes"><summary>ÖTV, KDV ve toplam hesabı</summary>
+<small>Eksik vergi için ya doğrudan tutar ya da oran ve doğrulanmış matrah girin. Bir vergi uygulanmıyorsa ve bunu doğruladıysanız tutarına açıkça 0 yazın.</small>
+<fieldset id="finish-otv"><legend>ÖTV · manuel</legend><div class="field-grid">
+<div><label for="extra-otv-amount">ÖTV Doğrudan tutar (TL)</label><input id="extra-otv-amount" name="manualOtvAmount" type="number" min="0" step="any"></div>
+<div><label for="extra-otv-rate">ÖTV Oran (%)</label><input id="extra-otv-rate" name="manualOtvRate" type="number" min="0" step="any"></div>
+<div><label for="extra-otv-base">ÖTV Matrah (TL)</label><input id="extra-otv-base" name="manualOtvBase" type="number" min="0" step="any"></div>
+</div></fieldset>
+<fieldset id="finish-kdv"><legend>KDV · manuel</legend><div class="field-grid">
+<div><label for="extra-kdv-amount">KDV Doğrudan tutar (TL)</label><input id="extra-kdv-amount" name="manualKdvAmount" type="number" min="0" step="any"></div>
+<div><label for="extra-kdv-rate">KDV Oran (%)</label><input id="extra-kdv-rate" name="manualKdvRate" type="number" min="0" step="any"></div>
+<div><label for="extra-kdv-base">KDV Matrah (TL)</label><input id="extra-kdv-base" name="manualKdvBase" type="number" min="0" step="any"></div>
+</div></fieldset>
+<label for="other-tax">Diğer uygulanabilir vergilerin toplamı (TL)</label><input id="other-tax" name="otherTaxAmount" type="number" min="0" step="any">
+<label class="confirm-tax"><input name="completeTaxes" type="checkbox" value="yes"> Uygulanacak tüm vergi kalemlerini kontrol ettim ve girdim.</label></details>
+<div class="submit-row"><button type="submit" class="primary">Vergileri hesapla</button></div><p id="message" role="alert" hidden></p></section></form>
+<aside class="result-column" aria-label="Hesap özeti"><section class="panel" id="empty-summary"><h2>Hesap özeti</h2><p class="muted">Hesaplanan vergi kalemleri burada görünür.</p></section>
+<section id="result" class="panel" aria-live="polite" hidden><h2>Vergi hesabı sonucu</h2><p id="scope" class="result-scope"></p><div id="general-lines"></div><ul id="unresolved"></ul>
+<p class="warning notice" id="total-state">Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.</p>
+<div class="result-actions no-print"><button id="general-print" type="button">Yazdır</button></div></section></aside></div>
+<footer class="footer">Bağımsız test uygulaması · Resmî tahakkuk yerine geçmez.</footer></main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../vergi/" aria-current="page">Genel vergi</a><a href="../alkol-tutun/">Alkol / tütün</a><a href="../kemt/">KEMT</a></nav></body></html>

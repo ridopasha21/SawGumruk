@@ -1,119 +1,17 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="./panel.css">
-<link rel="stylesheet" href="./style.css">
-<script type="module" src="./panel.js"></script>
-<script type="module" src="./app.js"></script>
-</head>
-<body><a class="skip" href="#workspace">Çalışma alanına geç</a>
-<aside class="sidebar" aria-label="Çalışma paneli">
-  <a class="brand" href="./"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
-  <p class="nav-label">Kullanılabilir araçlar</p>
-  <nav class="nav-list" aria-label="Kullanılabilir araçlar">
-    <a class="nav-link" href="./" aria-current="page"><span class="nav-code">01</span> Alkol ve tütün</a>
-    <a class="nav-link" href="./kemt/"><span class="nav-code">02</span> KEMT varakası</a>
-    <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP araştırması</li><li>Kıymet araştırması</li></ul></details>
-  </nav>
-  <p class="sidebar-note">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir.</p>
-</aside><main class="workspace" id="workspace">
-<div class="topbar no-print"><p class="breadcrumb">Gümrük Muayene Asistanı / Vergi hesabı</p>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gümrük Muayene Asistanı · SAW GÜMRÜK</title><link rel="stylesheet" href="./panel.css"><link rel="stylesheet" href="./style.css"><script type="module" src="./panel.js"></script></head>
+<body><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="./"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="./" aria-current="page"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="./vergi/"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="./alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="./kemt/"><span class="nav-code">03</span> KEMT varakası</a>
+<details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
+<p class="sidebar-note">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb">SAW GÜMRÜK / Ana sayfa</p>
 <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
-<header class="hero no-print"><p class="eyebrow">Gümrük çalışma paneli</p><h1>Alkol ve tütün<br class="mobile-break"> vergi hesabı</h1>
-<p class="muted">Eşya ve kıymet bilgilerini gir. Matrah, oran, tutar ve dayanak hesap özetinde görünür.</p><span class="status-badge">Pilot · Doğrulanmış kapsam</span></header>
-<div class="workgrid" id="vergi-hesabi"><form id="form" class="tax-form" aria-label="Alkol ve tütün vergi hesabı">
-<section class="panel">
-<div class="panel-header"><div><p class="eyebrow">01 · Eşya</p><h2>Eşya bilgileri</h2></div></div>
-<div class="field-grid"><div class="wide">
-<label for="profile">Eşya türü</label>
-<select id="profile" name="profile" required></select></div>
-<div><label for="date">Vergiye esas tarih</label>
-<input id="date" name="date" type="date" required></div>
-<div><label for="quantity" id="quantity-label">Toplam miktar</label>
-<input id="quantity" name="quantity" type="number" min="1" step="1" required></div>
-<div id="alcohol-fields" class="field-grid wide" hidden><div>
-<label for="ml">Kap başına hacim (ml)</label>
-<input id="ml" name="ml" type="number" min="0.01" step="any" disabled></div>
-<div><label for="abv">Alkol derecesi (%)</label>
-<input id="abv" name="abv" type="number" min="0.01" max="100" step="any" disabled></div>
-</div>
-<div id="retail-fields" class="wide" hidden>
-<label for="retail">Toplam perakende satış fiyatı (TL)</label>
-<input id="retail" name="retail" type="number" min="0.01" step="any" disabled aria-describedby="retail-help">
-<small id="retail-help">Partinin tamamı için nihai tüketici fiyatı. Gümrük kıymetinden ayrı girilir.</small>
-</div></div>
-</section>
-<section class="panel">
-<div class="panel-header"><div><p class="eyebrow">02 · Kıymet</p><h2>Gümrük kıymeti</h2></div></div>
-<div class="field-grid"><div class="wide">
-<label for="value-mode">Kıymet girişi</label>
-<select id="value-mode" name="valueMode">
-<option value="customs">Belirlenmiş gümrük kıymetini kullan</option>
-<option value="fob">FOB kıymeti ve eklemelerden örnek hesapla</option>
-</select></div>
-<div class="wide"><label for="value" id="value-label">Toplam gümrük kıymeti (TL)</label>
-<input id="value" name="value" type="number" min="0.01" step="any" required></div>
-<div id="fob-fields" class="wide" hidden>
-<label for="currency">FOB para birimi</label>
-<select id="currency" name="currency" disabled><option>TL</option><option>USD</option><option>EUR</option><option>GBP</option></select>
-<div id="fx-fields" hidden>
-<label for="fx">Manuel döviz kuru (TL)</label><input id="fx" name="fx" type="number" min="0.000001" step="any" disabled>
-<label for="fx-date">Kur tarihi</label><input id="fx-date" name="fxDate" type="date" disabled>
-<label for="fx-source">Kur kaynağı</label><input id="fx-source" name="fxSource" maxlength="200" disabled>
-<small>Otomatik kur bağlantısı yok. Girilen kurun hukuken esas alınacak kur olduğunu doğrulayın.</small>
-</div>
-<label for="freight">Navlun (TL)</label><input id="freight" name="freight" type="number" min="0" step="any" value="0" disabled>
-<label for="insurance">Sigorta (TL)</label><input id="insurance" name="insurance" type="number" min="0" step="any" value="0" disabled>
-<label for="adjustments">Kıymete eklenecek diğer unsurlar (TL)</label><input id="adjustments" name="adjustments" type="number" min="0" step="any" value="0" disabled>
-<small>Dahil edilmiş bir gideri tekrar eklemeyin. Bu giriş, mevzuata göre kıymet belirleme yönteminin yerine geçmez.</small>
-</div>
-<details id="beer-extra" class="wide" hidden>
-<summary>İleri düzey: bira nispi ÖTV matrahı</summary>
-<label for="excise-base">Doğrulanmış ÖTV hariç ithalat KDV matrahı (TL)</label>
-<input name="exciseBase" id="excise-base" type="number" min="0.01" step="any" disabled>
-<small>Bu matrah bilinmiyorsa boş bırakın. Yalnız ÖTV alt sınırı gösterilir.</small>
-</details></div>
-<details id="manual-duties" class="manual-duties" hidden>
-<summary>Diğer Ülkeler · GV / İGV oranını elle gir</summary>
-<small id="manual-help">Yalnız otomatik oran bulunamayan vergi için kullanılır. Boş alan hesaplanmaz. Geçerli oran sıfırsa açıkça 0 girin. Sonuçta manuel olduğu belirtilir.</small>
-<div class="field-grid extra-grid">
-<div id="manual-gv-fields" hidden>
-<label for="manual-gv">Gümrük vergisi (GV %)</label><input id="manual-gv" name="manualGv" type="number" min="0" step="any" disabled aria-describedby="manual-help">
-<label for="manual-gv-source">GV kaynak notu (isteğe bağlı)</label><input id="manual-gv-source" name="manualGvSource" maxlength="200" disabled>
-</div>
-<div id="manual-igv-fields" hidden>
-<label for="manual-igv">İlave gümrük vergisi (İGV %)</label><input id="manual-igv" name="manualIgv" type="number" min="0" step="any" disabled aria-describedby="manual-help">
-<label for="manual-igv-source">İGV kaynak notu (isteğe bağlı)</label><input id="manual-igv-source" name="manualIgvSource" maxlength="200" disabled>
-</div>
-</div>
-</details>
-<div class="submit-row"><button class="primary" type="submit">Hesapla</button><small>Doğrulanmış oranlar ve işaretli manuel girişler gösterilir.</small></div>
-<p id="message" role="alert" hidden></p>
-</section>
-</form>
-
-<aside class="result-column" id="hesap-ozeti" aria-label="Hesaplama özeti" tabindex="-1">
-<section id="empty-summary" class="panel"><p class="eyebrow">Hesap özeti</p><h2>Sonuç bekleniyor</h2><span class="empty-total" aria-hidden="true">—</span>
-<p class="muted">Hesapladığında tutar, matrah, oran ve dayanak burada ayrı ayrı görünür.</p></section>
-<section id="result" class="panel" aria-live="polite" hidden>
-<div class="panel-header"><div><p class="eyebrow">Sonuç</p><h2>Pilot hesap sonucu</h2></div></div>
-<p id="result-scope" class="result-scope"></p>
-<div id="lines"></div>
-<p class="notice warning"><strong>Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.</strong></p>
-<ul id="unresolved"></ul>
-<div class="result-actions"><button id="copy" type="button">Sonucu kopyala</button><button id="print" type="button">Yazdır</button></div>
-<p id="copy-status" aria-live="polite"></p>
-</section>
-</aside></div>
-<details class="module-notes no-print"><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP araştırması</li><li>Kıymet araştırması</li></ul><p>Bu modüller henüz hesap üretmiyor.</p></details>
-<footer class="footer"><small>SAW GÜMRÜK, bağımsız olarak geliştirilen bir gümrük vergisi hesaplama ve karar destek uygulamasıdır. Herhangi bir kamu kurumunun resmî uygulaması değildir. Test ve bilgilendirme amaçlıdır. Hesaplamalar resmî tahakkuk yerine geçmez. Yürürlükteki mevzuat ve yetkili idarenin işlemleri esastır.</small>
-<p><small>Gerçek beyanname, yolcu, kimlik veya kurum içi bilgi girmeyin. Vergi hesabı, eşyanın ithal edilebileceği anlamına gelmez.</small></p>
-</footer>
-</main><nav class="mobile-nav" aria-label="Mobil gezinme">
-  <a href="./" aria-current="page">Vergi hesabı</a>
-  <a href="./kemt/">KEMT</a>
-  <a href="#hesap-ozeti">Özet</a>
-</nav></body></html>
+<header class="hero"><p class="eyebrow">Gümrük çalışma paneli</p><h1>Gümrük Muayene Asistanı</h1>
+<p class="muted">Kıymet ve vergi hesabından belge taslağına, kullanacağın aracı seç.</p><span class="status-badge">Bağımsız pilot uygulama</span></header>
+<nav class="tool-deck" aria-label="Çalışma araçları">
+<a class="panel tool-card" href="./vergi/"><span class="tool-index">01</span><h2>Genel vergi hesabı</h2><p>GV, İGV, ÖTV ve KDV bileşenleri. Tüm girdiler doğrulandıysa koşullu toplam.</p><strong>Hesaba geç →</strong></a>
+<a class="panel tool-card" href="./alkol-tutun/"><span class="tool-index">02</span><h2>Alkol ve tütün</h2><p>Ürün, adet, hacim ve doğrulanmış ÖTV örnekleri.</p><strong>Hesaba geç →</strong></a>
+<a class="panel tool-card" href="./kemt/"><span class="tool-index">03</span><h2>KEMT varakası</h2><p>Kalem hesabı, Excel’den giriş ve çok sayfalı tek taslak PDF.</p><strong>Belgeye geç →</strong></a></nav>
+<details class="module-notes"><summary>Henüz kullanıma açılmayanlar</summary><ul><li>Tam otomatik tarife, matrah ve uygulanabilirlik doğrulaması</li><li>235/3 yolcu işlemleri, altın ve özel KDV</li><li>TTB, GTİP araştırması ve kıymet arşivi</li></ul></details>
+<footer class="footer">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir. Gerçek yolcu, kimlik, dosya ve kurum içi veri girmeyin.</footer>
+</main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="./" aria-current="page">Ana sayfa</a><a href="./vergi/">Genel vergi</a><a href="./alkol-tutun/">Alkol / tütün</a><a href="./kemt/">KEMT</a></nav></body></html>
