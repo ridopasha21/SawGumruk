@@ -1,5 +1,5 @@
 import { asTl, cents } from '../kemt/model.js';
-export const COLUMNS=[['name','Eşya cinsi'],['gtip','GTİP'],['date','Tarih'],['fob','FOB (TL)'],['cif','CIF (TL)']];
+export const COLUMNS=[['name','Eşya cinsi'],['gtip','GTİP'],['date','Tarih'],['fob','FOB (TL)'],['cif','CIF (TL)'],['value','Kıymet (TL)']];
 export const TAXES=[['GV','GV'],['İGV','İGV'],['ÖTV','ÖTV'],['KDV','KDV'],['Bandrol','TRT bandrolü'],['Diğer','Diğer']];
 export const hasInput=v=>String(v??'').trim()!=='';
 export function moneyInput(v){

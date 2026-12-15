@@ -76,7 +76,7 @@ function adjust() {
   byId('quantity-label').textContent='Toplam miktar ('+shownUnit+')';
   byId('quantity').step=unit==='gram'||unit==='kg'?'any':'1';
   byId('quantity').min=unit==='gram'||unit==='kg'?'0.001':'1';
-  byId('value-label').textContent = fob ? 'Toplam FOB kıymeti' : 'Toplam gümrük kıymeti (TL)';
+  byId('value-label').textContent = fob ? 'Toplam FOB kıymeti' : 'Kıymet (TL)';
   displayGroup('fob-fields', fob, true);
   displayGroup('fx-fields', fob && byId('currency').value !== 'TL', true);
   displayGroup('alcohol-fields', unit.startsWith('şişe'), true);

@@ -28,6 +28,14 @@
 <aside id="kemt-summary" class="panel no-print" aria-label="Belge özeti" tabindex="-1"><p class="eyebrow">03 · Belge özeti</p>
 <h2>Genel toplamlar</h2><div id="screen-summary"><p class="muted">Önizlemeyi güncellediğinde FOB, CIF, vergiler ve gümrüklenmiş değer burada görünür.</p></div>
 <p class="warning">Eksik tutarlar sıfır sayılmaz. Özet, tablodaki tüm kalemleri kapsar.</p></aside>
+<section class="panel no-print"><details id="tax-bank"><summary>Kayıtlı hesaplardan belgeye ekle</summary>
+<p class="muted">Genel Vergide kaydettiğin ürünler aynı tarayıcıda görünür. Adedi değiştir, tutarlar yeniden hesaplansın. Kayıtlar yalnız kaydedildikleri hesap tarihinde kullanılabilir.</p>
+<div class="fields">
+<label>Kayıtlı ürün<select id="bank-recipe"></select></label>
+<label>Vergiye esas tarih<input id="bank-date" type="date"></label>
+<label>Adet<input id="bank-quantity" type="number" min="1" step="1" value="1"></label></div>
+<div class="actions"><button type="button" id="bank-add">Belgeye ekle</button><button type="button" id="bank-remove">Kaydı sil</button></div>
+<p id="bank-status" role="status"></p></details></section>
 <dialog id="row-dialog" aria-labelledby="calc-title">
 <form id="row-calc">
 <div class="panel-header"><div><p class="eyebrow">Kalem hesabı · Taslak</p><h2 id="calc-title">Kalemi hesapla</h2></div><button type="button" id="calc-close">Kapat</button></div>

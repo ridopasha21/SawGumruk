@@ -26,3 +26,13 @@ test('manuel şarap hacimle, damıtılmış içki saf alkolle, sarmalık tütün
  const tobacco=calculate({...a,profile:'sarmalik',specialGtip:'2403.19.10.00.00',quantity:'50',specialPct:'10',specialMin:'0.5',specialFixed:'3',retail:'100'});
  assert.equal(tobacco.rows.find(x=>x.key==='ÖTV').amount,'28.00');
 });
+
+test('özel sigara hesabı PSF üzerinden korunur; KDV matrahı ÖTV ile otomatik tamamlanır',()=>{
+ const x=calculate({profile:'sigara',date:'2026-12-15',quantity:'20',value:'100',retail:'100',
+   autoTaxBase:'yes',manualGv:'0',manualIgv:'0',bandrolMode:'none',otherTaxAmount:'0',manualKdvRate:'20',completeTaxes:'yes'},[]);
+ const get=k=>x.rows.find(r=>r.key===k);
+ assert.equal(get('ÖTV').amount,'69.65');
+ assert.equal(get('KDV').basis,'169.65 TL');
+ assert.equal(get('KDV').amount,'33.93');
+ assert.equal(x.totals.tax,'103.58');
+});

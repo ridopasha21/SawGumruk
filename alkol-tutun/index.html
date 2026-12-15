@@ -71,10 +71,10 @@
 <div class="field-grid"><div class="wide">
 <label for="value-mode">Kıymet girişi</label>
 <select id="value-mode" name="valueMode">
-<option value="customs">Belirlenmiş gümrük kıymetini kullan</option>
+<option value="customs">Kıymeti doğrudan gir (TL)</option>
 <option value="fob">FOB kıymeti ve eklemelerden örnek hesapla</option>
 </select></div>
-<div class="wide"><label for="value" id="value-label">Toplam gümrük kıymeti (TL)</label>
+<div class="wide"><label for="value" id="value-label">Kıymet (TL)</label>
 <input id="value" name="value" type="number" min="0.01" step="any" required></div>
 <div id="fob-fields" class="wide" hidden>
 <label for="currency">FOB para birimi</label>
@@ -111,11 +111,14 @@
 </div>
 </details>
 <details class="manual-duties" id="finish-taxes"><summary>Bandrol, ÖTV, KDV ve diğer vergiler</summary>
+<label class="confirm-tax"><input type="checkbox" name="autoTaxBase" value="yes"> Standart ithalat: ÖTV ve KDV matrahını otomatik oluştur</label>
+<small>Kıymet, GV, İGV ve matraha giren diğer tutarlar baz alınır. Bandrol durumunu belirt; diğer yükümlülük yoksa tek toplama 0 yaz. Özel matrah veya istisna varsa bu modu kullanma. Manuel tutar ya da matrah girersen o satırda manuel yöntem geçerli olur.</small>
+<div id="tax-base-extras" hidden><label>Matraha giren, vergiler dışında kalan gider ve ödemeler (TL, varsa)<input type="number" min="0" step="0.01" name="taxBaseExtras" disabled></label></div>
 <small>Eksik vergi için ya doğrudan tutar ya da oran ve doğrulanmış matrah girin. Bir vergi uygulanmıyorsa ve bunu doğruladıysanız tutarına açıkça 0 yazın.</small>
 <fieldset><legend>TRT bandrolü · ticari ithalat</legend>
 <label for="bandrol-mode">Bandrol durumu</label><select id="bandrol-mode" name="bandrolMode"><option value="">Belirtilmedi</option><option value="none">Uygulanmıyor</option><option value="rated">Ticari bandrol uygulanıyor · oran gir</option></select>
 <div id="bandrol-inputs" class="field-grid extra-grid" hidden>
-<div><label for="bandrol-base">Başlangıç matrahı (TL)</label><input id="bandrol-base" name="bandrolBase" type="number" min="0" step="any" disabled></div>
+<div id="bandrol-base-group"><label for="bandrol-base">Başlangıç matrahı (TL)</label><input id="bandrol-base" name="bandrolBase" type="number" min="0" step="any" disabled></div>
 <div id="bandrol-rate-group"><label for="bandrol-rate">Bandrol oranı (%)</label><input id="bandrol-rate" name="bandrolRate" type="number" min="0" max="100" step="any" disabled></div>
 </div>
 <small>Başlangıç: ÖTV ve TRT bandrolü dahil edilmemiş, doğruladığın KDV matrahı. Yolcu eşyasındaki maktu bandrol kapsam dışıdır.</small></fieldset><fieldset id="finish-otv"><legend>ÖTV · manuel</legend><div class="field-grid">

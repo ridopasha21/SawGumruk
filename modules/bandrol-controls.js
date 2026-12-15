@@ -6,8 +6,12 @@ export function syncBandrol(form) {
   const standardKdv=form.elements.standardKdv;
   const showBase=mode==='rated'||standardKdv.checked||(!otv.hidden&&standardOtv.checked);
   const base=form.querySelector('#bandrol-inputs'),rate=form.querySelector('#bandrol-rate-group');
-  base.hidden=!showBase;
-  form.elements.bandrolBase.disabled=!showBase;
+  const auto=form.elements.autoTaxBase.checked;
+  base.hidden=!(mode==='rated'||(showBase&&!auto));
+  form.querySelector('#bandrol-base-group').hidden=!showBase||auto;
+  form.elements.bandrolBase.disabled=!showBase||auto;
+  form.querySelector('#tax-base-extras').hidden=!auto;
+  form.elements.taxBaseExtras.disabled=!auto;
   rate.hidden=mode!=='rated';
   form.elements.bandrolRate.disabled=mode!=='rated';
   for (const [key, check, show] of [['Otv',standardOtv,!otv.hidden],['Kdv',standardKdv,true]]) {
