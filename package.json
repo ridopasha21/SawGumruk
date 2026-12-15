@@ -1,0 +1,6 @@
+{
+  "name": "saw-gumruk-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test"}
+}
