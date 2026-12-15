@@ -1,0 +1,23 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script></head><body><main>
+<h1>KEMT Varakası Taslağı</h1>
+<p>SAW GÜMRÜK · Resmî belge değildir.</p>
+<div class="controls">
+<p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Veri göndermez ve kaydetmez. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
+<div class="fields"><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label><label>İşlem yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label></div>
+<details open><summary>Excel’den toplu giriş</summary>
+<p>İlk satır başlık olabilir. Aşağıdaki sırada 10 sütun seçip tabloyu kopyala. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. GTİP sütununu Excel’de metin biçiminde tut.</p>
+<button id="template" type="button">Excel başlık sırasını kopyala</button>
+<label for="paste">Excel satırları (sekmeli tablo)</label><textarea id="paste" maxlength="2000000" rows="5"></textarea>
+<button id="append" type="button">Kalemleri ekle ve önizle</button>
+</details>
+<div id="editor" class="scroll"></div>
+<div class="buttons"><button id="add" type="button">Boş kalem ekle</button><button id="preview" type="button">Önizlemeyi güncelle</button><button id="print" type="button">Yazdır / tek PDF kaydet</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+</div>
+<section id="document" hidden aria-label="KEMT taslak belgesi">
+<header><h2>Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2><p><strong>TASLAK · Resmî belge değildir.</strong></p><p id="metadata"></p></header>
+<div class="scroll"><table id="lines"><thead></thead><tbody></tbody></table></div>
+<section id="totals"><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl><p>Toplamlar girilen satırlardan alınmıştır. Vergi, kıymet, kur veya ithalat/ihracat hükümlerini ayrıca doğrulayın.</p></section>
+</section></main></body></html>
