@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {asTl,cents,columns,extendedColumns,parseTsv,taxColumns,validate} from '../kemt/model.js';
+import {asTl,cents,columns,extendedColumns,parseTsv,taxColumns,templateColumns,validate} from '../kemt/model.js';
 
 test('100 satır Excel girişinden tek liste, kesin TL toplamı ve sıfır kaybı',()=>{
   const header=columns.map(x=>x[1]).join('\t');
@@ -22,7 +22,7 @@ test('binlik, virgül ve nokta tutarları',()=>{
   assert.throws(()=>cents('-30'),/kontrol/);
 });
 test('bozuk sütun, geçersiz satır ve tırnaklı Excel hücresi',()=>{
-  assert.throws(()=>parseTsv('a\tb'),/10 temel/);
+  assert.throws(()=>parseTsv('a\tb'),/9, 10, 19, 20 veya 21/);
   assert.throws(()=>parseTsv('"a'),/tırnak/);
   const [r]=parseTsv('"a\tb"\t"Marka\nModel"\t\t1\tadet\t0\t\t\t\t');
   assert.equal(r.description,'a\tb');assert.equal(r.model,'Marka\nModel');
@@ -83,4 +83,15 @@ test('yeni tek ÖTV sütunu eski maktu/nispi girdilerini çift saymaz',()=>{
   const prev=validate(parseTsv(old));
   assert.equal(prev.byTax.otvTotal.amount,700n);
   assert.equal(prev.items[0].otvPartial,false);
+});
+
+test('Kıymet kaynağı çıkarılan 9 ve 19 sütunlu şablonlar doğru içe aktarılır',()=>{
+  const base=['Örnek','Model','','1','adet','10,00','12,00','0,00','12,00'];
+  const [basic]=parseTsv(base.join('\t'));
+  assert.equal(basic.source,undefined);
+  const values=Object.fromEntries(taxColumns.map(([key])=>[key,'0']));
+  const [row]=parseTsv(templateColumns.map(x=>x[1]).join('\t')+'\n'+[...base,...taxColumns.map(([key])=>values[key])].join('\t'));
+  assert.equal(row.source,undefined);
+  assert.equal(row.kdv,'0');
+  assert.equal(validate([row]).items[0].value,1200n);
 });

@@ -20,6 +20,8 @@ export const taxColumns = [
   ['otherTax','Diğer vergiler / yükümlülükler','Diğer']
 ];
 export const extendedColumns = [...columns, ...taxColumns];
+const templateBasic=columns.filter(([key])=>key!=='source');
+export const templateColumns=[...templateBasic,...taxColumns];
 const legacyExcise = [['otvFixed','ÖTV (maktu)'],['otvApplied','ÖTV (uygulanan nispi/asgari)']];
 const legacyInputColumns = [...columns,...taxColumns.flatMap(entry=>entry[0]==='otvTotal'?legacyExcise:[entry])];
 export function exciseInput(row) {
@@ -67,8 +69,8 @@ export function parseTsv(source) {
   if ((table[0]?.[0] ?? '').trim().toLocaleLowerCase('tr-TR')==='eşya cinsi') table.shift();
   if (!table.length || table.length>LIMIT) throw new Error('1–'+LIMIT+' kalem yapıştırın.');
   return table.map((r,i)=>{
-    const schema = r.length===columns.length ? columns : r.length===legacyInputColumns.length ? legacyInputColumns : extendedColumns;
-    if (r.length!==schema.length) throw new Error((i+1)+'. veri satırı: 10 temel, '+extendedColumns.length+' ayrıntılı veya 21 eski ayrıntılı sütun olmalı.');
+    const schema=[templateBasic,columns,templateColumns,extendedColumns,legacyInputColumns].find(entries=>entries.length===r.length);
+    if (!schema) throw new Error((i+1)+'. veri satırı: 9, 10, 19, 20 veya 21 sütun olmalı.');
     return Object.fromEntries(schema.map(([key],j)=>[key,r[j].trim()]));
   });
 }

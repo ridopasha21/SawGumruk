@@ -10,9 +10,9 @@
 <div class="controls no-print">
 <section class="panel setup"><div class="panel-header"><div><p class="eyebrow">01 · Dosya</p><h2>Belge bilgileri ve içe aktarım</h2></div></div>
 <p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Veri göndermez ve kaydetmez. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
-<div class="fields"><label>Belge no (isteğe bağlı) <input id="doc-no" maxlength="80"></label><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label><label>İşlem yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label></div>
+<div class="fields"><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label></div>
 <details open><summary>Excel’den toplu giriş</summary>
-<p>İlk satır başlık olabilir. Temel 10 sütunlu tablo veya vergi türleri ekli 20 sütunlu tablo yapıştır. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
+<p>İlk satır başlık olabilir. Yeni şablon 9 temel veya 19 ayrıntılı sütunlu. Eski 10, 20 ve 21 sütunlu şablonlar da kabul edilir. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
 <button id="template" type="button">Ayrıntılı Excel başlıklarını kopyala</button>
 <label for="paste">Excel satırları (sekmeli tablo)</label><textarea id="paste" maxlength="2000000" rows="5"></textarea>
 <button id="append" type="button">Kalemleri ekle ve önizle</button>
@@ -32,6 +32,7 @@
 <form id="row-calc">
 <div class="panel-header"><div><p class="eyebrow">Kalem hesabı · Taslak</p><h2 id="calc-title">Kalemi hesapla</h2></div><button type="button" id="calc-close">Kapat</button></div>
 <p id="calc-item" class="muted"></p>
+<details class="calc-direction"><summary>Hesap yönünü değiştir</summary><label>Belgenin hesap yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label><small>Değişiklik bu kalem uygulandığında belgeye yansır. Önceki hesaplanan kalemler yeniden hesaplanmalıdır.</small></details>
 <p class="warning">Oran ve matrahı yalnız doğruladıysan gir. Tutar ya da oran + matrah yöntemlerinden birini kullan. GTİP’ten otomatik vergi seçilmez. Ticari TRT bandrolü için matraha ÖTV ve TRT bandrolünü dahil etme. Yolcuya ilişkin maktu bandrolü bu yüzde akışıyla hesaplama.</p>
 <div class="fields" id="calc-values">
 <label>Birim FOB (TL, isteğe bağlı)<input id="unit-fob" name="unitFob" type="number" min="0" step="0.01"></label>
@@ -54,7 +55,8 @@
 </dialog>
 <section id="document" hidden aria-label="KEMT taslak belgesi">
 <header class="document-heading"><p class="draft-mark">TASLAK · RESMÎ BELGE DEĞİLDİR</p><h2>Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2>
-<dl id="metadata" class="document-meta"></dl></header>
+<dl id="metadata" class="document-meta"></dl>
+<div class="document-person"><strong>Hakkında işlem yapılan kişinin adı, soyadı ve kimlik bilgileri (varsa):</strong><span class="write-line" aria-hidden="true"></span></div></header>
 <div class="scroll"><table id="lines" aria-label="Eşya, kıymet ve ana vergi sütunları"><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
 <p id="short-code-legend" hidden><small>† Kısa tarife numarasıdır; kesin 12 haneli GTİP değildir.</small></p>
 <p id="partial-legend" hidden><small>* Bir bileşen veya tutar eksik. Gösterilen değer kısmi; boş alan sıfır sayılmaz.</small></p>
