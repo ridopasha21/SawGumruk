@@ -42,7 +42,21 @@ export function calculateItem(row, input, direction) {
   const provisionalBasis=primaryBase===null&&otherBase!==null?(direction==='İthalat'?'FOB':'CIF'):'';
   const taxAmounts={};
   const audit=[];
-  for(const [key,label,short] of taxColumns){
+  const standard=input.standardImport===true;
+  if(standard&&direction!=='İthalat')throw new Error('Standart matrah zinciri yalnız ithalat için kullanılabilir.');
+  const units=['gv','igv','tkf','emy','kkdf','tutunFon','otherTax'];
+  const applicable=key=>entered(input.taxes?.[key]?.rate)&&!entered(input.taxes?.[key]?.base);
+  if(standard&&applicable('otvTotal')&&/^24/.test(String(row.gtip??'').replace(/\D/g,'')))
+    throw new Error('Tütün için otomatik nispi ÖTV matrahı kullanılmaz. Uygulanacak ÖTV tutarını özel hesaptan girin.');
+  const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
+  const chainOrder=[...units,'trt','otvTotal','kdv'];
+  const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
+  const autoBasis=k=>usingAuto(k)||(['gv','igv'].includes(k)&&applicable(k));
+  let starting=null;
+  for(const k of chainOrder){
+    const [key,label,short]=taxColumns.find(entry=>entry[0]===k);
+    if(key==='trt'&&(primaryBase??otherBase)!==null)
+      starting=(primaryBase??otherBase)+extra+units.reduce((n,k)=>n+(taxAmounts[k]??0n),0n);
     const calc=input.taxes?.[key] ?? {};
     const direct=money(calc.amount,label+' tutarı');
     const hasRate=entered(calc.rate), hasBase=entered(calc.base), useValue=calc.useValue===true;
@@ -52,10 +66,16 @@ export function calculateItem(row, input, direction) {
     if(hasRate&&useValue&&hasBase)throw new Error(label+': Bir matrah seçin; kıymet ve elle matrah birlikte kullanılamaz.');
     if(hasRate&&useValue&&!['gv','igv'].includes(key))throw new Error(label+' için matrahı açıkça girin.');
     const defaultValue=hasRate&&!hasBase&&['gv','igv'].includes(key);
-    const basis=(useValue||defaultValue)?(primaryBase??otherBase):money(calc.base,label+' matrahı');
+    const automatic=usingAuto(key);
+    let basis;
+    if(automatic){
+      basis=starting;
+      if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
+      if(basis!==null&&key==='kdv')basis+=taxAmounts.otvTotal??0n;
+    } else basis=(useValue||defaultValue)?(primaryBase??otherBase):money(calc.base,label+' matrahı');
     if(hasRate&&basis===null)throw new Error(label+': Matrah eksik. Otomatik varsayılmadı.');
     const amount=direct??(hasRate?roundedProduct(basis,divideBy(parsePercent(calc.rate,label+' oranı'),100)):null);
-    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount)});
+    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key)});
     taxAmounts[key]=amount;
   }
   const known=Object.values(taxAmounts).filter(amount=>amount!==null);

@@ -176,8 +176,7 @@ $('append').addEventListener('click',()=>{
 });
 $('add').addEventListener('click',()=>{
   if(rows.length>=LIMIT){status('Kalem sınırına ulaşıldı.');return;}
-  rows.push({});editor();invalidate();
-  $('editor').querySelector('tbody tr:last-child input')?.focus();
+  openCalculator({},rows.length+1);
 });
 $('filter').addEventListener('input',applyFilter);
 $('notes').addEventListener('input',invalidate);
@@ -213,6 +212,9 @@ function openCalculator(row, number) {
   const direction=documentDirection;
   const form=$('row-calc');
   form.reset();
+  for(const name of ['description','model','gtip','quantity','unit']){
+    const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;
+  }
   $('direction').value=direction;
   $('direction').closest('details').open=false;
   $('calc-title').textContent='Kalem '+number+' · Hesapla';
@@ -223,14 +225,18 @@ function openCalculator(row, number) {
   };
   $('calc-error').hidden=true;
   form.elements.unitFob.value=row._editedKeys?.has('fob')?'':prior?.unitFob??'';
+  form.elements.totalFob.value=form.elements.unitFob.value?'':rowValue(row.fob);
   form.elements.cif.value=row._editedKeys?.has('cif')?rowValue(row.cif):prior?.cif??rowValue(row.cif);
   form.elements.freight.value=row._editedKeys?.has('cif')?'':prior?.freight??'';
   form.elements.insurance.value=row._editedKeys?.has('cif')?'':prior?.insurance??'';
   form.elements.zeroCosts.checked=!row._editedKeys?.has('cif')&&prior?.zeroCosts===true;
+  form.elements.standardImport.checked=prior?.standardImport===true&&direction==='İthalat';
+  form.elements.vatExtras.value=prior?.vatExtras??'';
+  updateStandardFields();
   $('all-taxes').checked=prior?.complete===true && !row._calcStale && row._calcDirection===direction;
   const taxBody=$('calc-taxes');taxBody.replaceChildren();
   for(const [key,label] of taxColumns) {
-    const tr=tag('tr'), head=tag('th',label);head.scope='row';tr.append(head);
+    const tr=tag('tr'), head=tag('th',key==='otvTotal'?'ÖTV':label);head.scope='row';tr.append(head);
     let existing=row[key];
     if(key==='otvTotal'&&existing==null){
       try { const v=exciseInput(row); existing=v.amount===null?'':asTl(v.amount); } catch {}
@@ -239,7 +245,7 @@ function openCalculator(row, number) {
     for(const [field,title] of [['base','Matrah'],['rate','Oran'],['amount','Doğrudan tutar']]) {
       const td=tag('td'), control=tag('input');
       control.name=key+'-'+field;control.type='number';control.step=field==='rate'?'any':'0.01';control.min='0';
-      control.setAttribute('aria-label',label+' '+title);
+      control.setAttribute('aria-label',(key==='otvTotal'?'ÖTV':label)+' '+title);
       control.value=values[field]??'';td.append(control);
       if(field==='base'&&['gv','igv'].includes(key)){
         control.dataset.defaultValue='true';control.placeholder=direction==='İthalat'?'Otomatik: CIF':'Otomatik: FOB';
@@ -248,7 +254,9 @@ function openCalculator(row, number) {
     }
     taxBody.append(tr);
   }
-  $('row-dialog').showModal();
+  if(!$('row-dialog').open)$('row-dialog').showModal();
+  $('row-dialog').scrollTop=0;
+  $('calc-description').focus();
   updateCalcPreview();
 }
 $('calc-close').addEventListener('click',()=>$('row-dialog').close());
@@ -259,15 +267,35 @@ function calcInputs() {
     amount:data.get(key+'-amount')??'',rate:data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
   return {unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
-    insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),complete:$('all-taxes').checked,taxes};
+    insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes};
+}
+function readCalcRow(){
+  const data=new FormData($('row-calc'));
+  const candidate={...activeRow};
+  for(const name of ['description','model','gtip','quantity','unit'])candidate[name]=String(data.get(name)??'').trim();
+  candidate.fob=String(data.get('totalFob')??'').trim();
+  if(candidate.fob&&String(data.get('unitFob')??'').trim())throw new Error('Toplam FOB veya birim FOB’dan yalnız birini girin.');
+  if(!candidate.description||!candidate.unit||!/^\d{1,12}(?:\.\d{1,6})?$/.test(candidate.quantity)||Number(candidate.quantity)<=0)
+    throw new Error('Eşya cinsi, pozitif miktar ve birim gerekli.');
+  if(candidate.gtip&&!/^(?:\d{6}|\d{8}|\d{10}|\d{12})$/.test(candidate.gtip.replace(/\./g,'')))
+    throw new Error('GTİP 6, 8, 10 veya 12 haneli olmalı ya da boş bırakılmalı.');
+  return candidate;
 }
 function updateCalcPreview() {
   if(!activeRow)return;
+  $('calc-bases').textContent='';
+  for(const el of $('calc-taxes').querySelectorAll('input[data-auto-basis]')){delete el.dataset.autoBasis;el.placeholder=el.dataset.defaultValue?($('direction').value==='İthalat'?'Otomatik: CIF':'Otomatik: FOB'):'';}
   try {
-    const result=calculateItem(activeRow,calcInputs(),$('direction').value), f=result.fields;
+    const result=calculateItem(readCalcRow(),calcInputs(),$('direction').value), f=result.fields;
     $('calc-preview').textContent='FOB '+(f.fob||'—')+' · CIF '+(f.cif||'—')+
       ' · Vergi '+(result.knownTax||'—')+' · Gümrüklenmiş değer '+(f.value||'—')+' (TL)'+
       (result.provisionalBasis?' · '+result.provisionalBasis+' üzerinden ön hesap. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik.':'');
+    const calculated=result.audit.filter(t=>t.automatic).map(t=>{
+      const el=$('calc-taxes').querySelector('[name="'+t.key+'-base"]');
+      if(el){el.dataset.autoBasis='true';el.placeholder=t.basis+' TL';}
+      return t.short+' matrahı: '+t.basis+' TL';
+    });
+    $('calc-bases').textContent=calculated.join(' · ');
   } catch {
     $('calc-preview').textContent='Kıymet ve vergi girdikçe ön hesap burada görünür. Eksik girdiler sıfır sayılmaz.';
   }
@@ -275,26 +303,48 @@ function updateCalcPreview() {
 function updateDirectionFields(){
   if(!activeRow)return;
   const direction=$('direction').value,row=activeRow;
-  $('calc-item').textContent=[row.description||'Eşya cinsi girilmedi',row.quantity&&row.unit?row.quantity+' '+row.unit:'Miktar/birim girilmedi',direction].join(' · ');
+  const form=$('row-calc');
+  const label=form.elements.description.value.trim(), qty=form.elements.quantity.value, unit=form.elements.unit.value.trim();
+  $('calc-item').textContent=[label||'Eşya cinsi girilmedi',qty&&unit?qty+' '+unit:'Miktar/birim girilmedi',direction].join(' · ');
   $('import-values').hidden=direction!=='İthalat';
+  $('standard-import-fields').hidden=direction!=='İthalat';
+  $('standard-import').disabled=direction!=='İthalat';
+  updateStandardFields();
   for(const input of $('import-values').querySelectorAll('input'))input.disabled=direction!=='İthalat';
   for(const el of $('calc-taxes').querySelectorAll('input[data-default-value]'))el.placeholder=direction==='İthalat'?'Otomatik: CIF':'Otomatik: FOB';
 }
+function updateStandardFields(){
+  const enabled=!$('standard-import').disabled&&$('standard-import').checked;
+  $('standard-import-more').hidden=!enabled;
+  $('row-calc').elements.vatExtras.disabled=!enabled;
+}
+$('standard-import').addEventListener('input',updateStandardFields);
 $('direction').addEventListener('change',()=>{updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
-$('row-calc').addEventListener('input',updateCalcPreview);
+$('row-calc').addEventListener('input',()=>{updateDirectionFields();updateCalcPreview();});
 $('row-calc').addEventListener('submit',event=>{
   event.preventDefault();
   if(!activeRow) return;
   const request=calcInputs();
   try {
-    const result=calculateItem(activeRow,request,$('direction').value);
-    documentDirection=result.direction;
+    const draft=readCalcRow();
+    const activeIndex=rows.indexOf(activeRow);
+    const hasCalculation=draft.fob||[request.unitFob,request.cif,request.freight,request.insurance,request.vatExtras].some(Boolean)||
+      request.zeroCosts||request.complete||Object.values(request.taxes).some(t=>t.amount||t.base||t.rate);
+    const result=hasCalculation?calculateItem(draft,request,$('direction').value):null;
+    if(activeIndex<0){if(rows.length>=LIMIT)throw new Error('Kalem sınırına ulaşıldı.');rows.push(activeRow);}
+    documentDirection=$('direction').value;
     delete activeRow.otvFixed;delete activeRow.otvApplied;
-    Object.assign(activeRow,result.fields,{_savedCalc:request,_calcDirection:result.direction,_calcStale:false,_editedKeys:null});
-    $('row-dialog').close();editor();
-    if(show() && !result.complete) status(result.provisionalBasis
+    const itemKeys=Object.fromEntries(['description','model','gtip','quantity','unit','fob'].map(key=>[key,draft[key]]));
+    const blankTax=Object.fromEntries(taxColumns.map(([key])=>[key,'']));
+    Object.assign(activeRow,itemKeys,result?.fields??{...blankTax,cif:'',tax:'',value:''},
+      {_savedCalc:result?request:null,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null});
+    const at=rows.indexOf(activeRow),next=at+1;
+    editor();
+    if(show() && !result?.complete) status(result?.provisionalBasis
       ? result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
-      : 'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.');
+      : result?'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.':'Eşya kalemi kaydedildi. Kıymet ve vergiler boş bırakıldı.');
+    if(event.submitter?.id==='save-next-item'&&next<LIMIT)openCalculator(rows[next]??{},next+1);
+    else $('row-dialog').close();
   } catch(err) {
     $('calc-error').textContent=err.message;$('calc-error').hidden=false;
   }

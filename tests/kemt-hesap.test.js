@@ -41,3 +41,23 @@ test('İthalatta sadece FOB ile hesap, navlun ve sigorta yokluğu onaylandığı
   assert.deepEqual([a.fields.cif,a.fields.gv],['500,00','50,00']);
   assert.throws(()=>calculateItem({...item,fob:'500'},{zeroCosts:true,cif:'600'},'İthalat'),/boş bırakın/);
 });
+
+test('standart ithalatta 5.000 CIF + GV ve İGV üzerinden nispi ÖTV ve KDV matrahları',()=>{
+  const x=calculateItem(item,{cif:'5000',standardImport:true,complete:true,taxes:{gv:{rate:'5'},igv:{rate:'10'},otvTotal:{rate:'30'},kdv:{rate:'20'}}},'İthalat');
+  assert.deepEqual([x.fields.gv,x.fields.igv,x.fields.otvTotal,x.fields.kdv,x.fields.tax,x.fields.value],['250,00','500,00','1725,00','1495,00','3970,00','8970,00']);
+  assert.deepEqual(x.audit.map(a=>a.basis),['5000,00','5000,00','5750,00','7475,00']);
+});
+test('bandrol önce, ÖTV sonra, KDV en son; gider matraha girer ama vergi değildir',()=>{
+  const x=calculateItem(item,{cif:'1000',vatExtras:'50',standardImport:true,complete:true,
+    taxes:{gv:{rate:'10'},kkdf:{amount:'50'},trt:{rate:'10'},otvTotal:{rate:'10'},kdv:{rate:'20'}}},'İthalat');
+  assert.deepEqual([x.fields.trt,x.fields.otvTotal,x.fields.kdv,x.fields.tax],['120,00','132,00','290,40','692,40']);
+  assert.deepEqual(x.audit.filter(t=>t.automatic).map(a=>a.basis),['1000,00','1200,00','1320,00','1452,00']);
+});
+test('tütünde ve ihracatta otomatik nispi zincir kapalı; mevcut manuel matrah korunur',()=>{
+  assert.throws(()=>calculateItem({...item,gtip:'2402.20.90.00.18'},{cif:'1000',standardImport:true,taxes:{otvTotal:{rate:'10'}}},'İthalat'),/Tütün/);
+  assert.throws(()=>calculateItem({...item,fob:'1000'},{standardImport:true},'İhracat'),/yalnız ithalat/);
+  const x=calculateItem(item,{cif:'1000',standardImport:true,taxes:{otvTotal:{rate:'10',base:'1100'},kdv:{rate:'20'}}},'İthalat');
+  assert.deepEqual([x.fields.otvTotal,x.fields.kdv],['110,00','222,00']);
+  const y=calculateItem({...item,fob:'1000'},{standardImport:true,complete:true,taxes:{kdv:{rate:'20'}}},'İthalat');
+  assert.equal(y.fields.kdv,'200,00');assert.equal(y.fields.value,'');assert.equal(y.provisionalBasis,'FOB');
+});
