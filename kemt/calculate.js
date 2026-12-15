@@ -24,6 +24,11 @@ export function calculateItem(row, input, direction) {
   if(direction==='İthalat'){
     cif=money(input.cif,'Doğrudan CIF');
     const freight=money(input.freight,'Toplam navlun'), insurance=money(input.insurance,'Toplam sigorta');
+    if(input.zeroCosts===true){
+      if(cif!==null||freight!==null||insurance!==null)throw new Error('CIF = FOB seçildiğinde CIF, navlun ve sigorta alanlarını boş bırakın.');
+      if(fob===null)throw new Error('CIF = FOB seçildiğinde FOB kıymeti gerekir.');
+      cif=fob;
+    }
     if(cif!==null&&(freight!==null||insurance!==null))throw new Error('Ya doğrudan CIF girin ya da navlun ve sigortayı girin; ikisini birden kullanmayın.');
     if(cif===null&&(freight!==null||insurance!==null)){
       if(fob===null||freight===null||insurance===null)throw new Error('CIF hesabı için FOB, navlun ve sigorta gerekir. Yalnız uygulanmayan gider için 0 girin.');
@@ -31,9 +36,27 @@ export function calculateItem(row, input, direction) {
     }
     if(cif!==null&&fob!==null&&cif<fob)throw new Error('CIF tutarı bu hesapta FOB tutarından düşük olamaz.');
   }
+  if(direction==='İhracat'&&fob===null) cif=money(input.cif,'Doğrudan CIF');
+  const primaryBase=direction==='İthalat'?cif:fob;
+  const otherBase=direction==='İthalat'?fob:cif;
+  const provisionalBasis=primaryBase===null&&otherBase!==null?(direction==='İthalat'?'FOB':'CIF'):'';
   const taxAmounts={};
   const audit=[];
-  for(const [key,label,short] of taxColumns){
+  const standard=input.standardImport===true;
+  if(standard&&direction!=='İthalat')throw new Error('Standart matrah zinciri yalnız ithalat için kullanılabilir.');
+  const units=['gv','igv','tkf','emy','kkdf','tutunFon','otherTax'];
+  const applicable=key=>entered(input.taxes?.[key]?.rate)&&!entered(input.taxes?.[key]?.base);
+  if(standard&&applicable('otvTotal')&&/^24/.test(String(row.gtip??'').replace(/\D/g,'')))
+    throw new Error('Tütün için otomatik nispi ÖTV matrahı kullanılmaz. Uygulanacak ÖTV tutarını özel hesaptan girin.');
+  const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
+  const chainOrder=[...units,'trt','otvTotal','kdv'];
+  const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
+  const autoBasis=k=>usingAuto(k)||(['gv','igv'].includes(k)&&applicable(k));
+  let starting=null;
+  for(const k of chainOrder){
+    const [key,label,short]=taxColumns.find(entry=>entry[0]===k);
+    if(key==='trt'&&(primaryBase??otherBase)!==null)
+      starting=(primaryBase??otherBase)+extra+units.reduce((n,k)=>n+(taxAmounts[k]??0n),0n);
     const calc=input.taxes?.[key] ?? {};
     const direct=money(calc.amount,label+' tutarı');
     const hasRate=entered(calc.rate), hasBase=entered(calc.base), useValue=calc.useValue===true;
@@ -42,22 +65,28 @@ export function calculateItem(row, input, direction) {
     if(!hasRate&&(hasBase||useValue))throw new Error(label+': Oran girin.');
     if(hasRate&&useValue&&hasBase)throw new Error(label+': Bir matrah seçin; kıymet ve elle matrah birlikte kullanılamaz.');
     if(hasRate&&useValue&&!['gv','igv'].includes(key))throw new Error(label+' için matrahı açıkça girin.');
-    const basis=useValue?(direction==='İthalat'?cif:fob):money(calc.base,label+' matrahı');
+    const defaultValue=hasRate&&!hasBase&&['gv','igv'].includes(key);
+    const automatic=usingAuto(key);
+    let basis;
+    if(automatic){
+      basis=starting;
+      if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
+      if(basis!==null&&key==='kdv')basis+=taxAmounts.otvTotal??0n;
+    } else basis=(useValue||defaultValue)?(primaryBase??otherBase):money(calc.base,label+' matrahı');
     if(hasRate&&basis===null)throw new Error(label+': Matrah eksik. Otomatik varsayılmadı.');
     const amount=direct??(hasRate?roundedProduct(basis,divideBy(parsePercent(calc.rate,label+' oranı'),100)):null);
-    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount)});
+    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key)});
     taxAmounts[key]=amount;
   }
   const known=Object.values(taxAmounts).filter(amount=>amount!==null);
   const sum=known.length ? known.reduce((a,b)=>a+b,0n) : null;
-  const complete=input.complete===true;
-  if(complete&&sum===null)throw new Error('Vergilerin tamamı girildiyse en az bir vergi tutarı belirtin. Vergi yoksa ilgili kaleme açıkça 0 yazın.');
-  const base=direction==='İthalat'?cif:fob;
-  const value=complete&&base!==null ? base+sum : null;
-  if(base===null && sum===null && fob===null) throw new Error('Kıymet veya vergi girdisi yok.');
+  const complete=input.complete===true&&!provisionalBasis;
+  if(input.complete===true&&sum===null)throw new Error('Vergilerin tamamı girildiyse en az bir vergi tutarı belirtin. Vergi yoksa ilgili kaleme açıkça 0 yazın.');
+  const value=complete&&primaryBase!==null ? primaryBase+sum : null;
+  if(primaryBase===null && sum===null && otherBase===null) throw new Error('Kıymet veya vergi girdisi yok.');
   return {
     fields:{fob:plain(fob),cif:plain(cif),tax:complete?plain(sum):'',value:plain(value),
       ...Object.fromEntries(Object.entries(taxAmounts).map(([key,amount])=>[key,plain(amount)]))},
-    knownTax:plain(sum), direction, complete, audit
+    knownTax:plain(sum), direction, complete, audit, provisionalBasis
   };
 }
