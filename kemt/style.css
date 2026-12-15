@@ -84,3 +84,43 @@ dd{margin:0;text-align:right;font-weight:750;font-variant-numeric:tabular-nums;m
  #lines th:is(:nth-child(7),:nth-child(8)):nth-child(n){width:8%}
  #lines th:nth-child(9):nth-child(n){width:19%}
 }
+#editor td:last-child{position:sticky;right:0;z-index:1;min-width:112px;background:var(--sub);white-space:nowrap}
+#editor th:last-child{right:0;z-index:2}
+#editor td:last-child button+button{margin-left:4px}
+dialog{color:var(--fg);background:var(--panel);width:min(830px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:16px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+dialog::backdrop{background:#08101dc8}
+#calc-item{margin-bottom:8px}#calc-error{color:var(--error);margin-top:8px}
+#calc-values{align-items:flex-start}#import-values{margin:0}
+.calc-table-wrap{max-height:42vh;border:1px solid var(--line);border-radius:8px}
+.calc-table{min-width:545px}.calc-table thead th{position:sticky;top:0;z-index:1}
+.calc-table td input:not([type=checkbox]){min-width:80px;width:100%}
+.kemt-page label.check-label{display:flex;align-items:center;gap:6px;margin-block:5px}
+.kemt-page label.check-label input{display:inline;min-height:0;margin:0}
+.document-heading{border:1px solid var(--line);padding:9px;break-inside:avoid}
+.document-heading h2{text-align:center}
+.document-heading .draft-mark{text-align:center;font-size:.76rem;font-weight:800;letter-spacing:.055em}
+.document-meta{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:5px 10px}
+.document-meta dd{text-align:left;max-width:none;overflow-wrap:anywhere}
+.doc-groups th{text-align:center;padding:4px}
+.doc-disclaimer{margin:5px 0;font-size:.75rem}
+.signatures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:21px;text-align:center;font-size:.76rem}
+.signatures span{border-top:1px solid var(--line);padding-top:3px}
+@media print{
+ dialog{display:none!important}
+ .document-heading{padding:4pt}.document-meta{margin:4pt 0}.document-heading .draft-mark{font-size:8pt}
+ .signatures{margin-top:20pt}
+}
+@media print{
+ #lines col:nth-child(1){width:4%}#lines col:nth-child(2){width:13%}#lines col:nth-child(3){width:9%}
+ #lines col:nth-child(4){width:8%}#lines col:nth-child(5),#lines col:nth-child(6){width:5%}
+ #lines col:nth-child(7),#lines col:nth-child(8){width:8%}#lines col:nth-child(9){width:19%}
+ #lines col:nth-child(10){width:9%}#lines col:nth-child(11){width:12%}
+ #lines thead tr.doc-groups th{width:auto!important}
+}
+@media print{
+ .kemt-page{font-size:9pt;line-height:1.35}
+ .document-heading h2{font-size:13pt}
+ .document-meta,#totals dl{row-gap:2pt}
+ #totals h3,#doc-notes h3{font-size:10pt}
+ #totals .signatures{margin-top:13pt}
+}

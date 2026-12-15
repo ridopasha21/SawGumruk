@@ -30,3 +30,7 @@ Tür alanlarına hesaplanmış TL tutarı girilir, oran veya tarife mevzuatı uy
 
 ### Diğer Ülkeler: manuel GV/İGV yedeği
 Doğrulanmış otomatik oran yoksa gelişmiş alandan GV ve/veya İGV yüzdesi ayrı girilebilir. Bu girişler yalnız kıymete göre yüzde hesabı içindir ve resmî oran olarak doğrulanmaz. Boş bırakılan kalem hesaplanmaz, açıkça girilen 0 geçerli bir manuel girdidir. Tarih veya eşya değişince manuel girişler temizlenir. Otomatik oran her zaman önceliklidir. Diğer eksik vergiler varsa tam ithalat toplamı üretilmez.
+
+### KEMT: kalem hesabı ve yazdırma düzeni
+Tabloda **Hesapla** ile miktar × birim FOB, doğrudan CIF ya da FOB + açıkça girilen navlun/sigorta; her vergi için doğrudan tutar veya kullanıcı matrahı × yüzde. GV/İGV için kıymeti matrah olarak kullanmak açık bir seçimdir; KDV/ÖTV matrahı ve oranı tahmin edilmez. [5607 sayılı Kanun m.2/1-b](https://mevzuat.adalet.gov.tr/mevzuat/103106) uyarınca ithalat için CIF ve ihracat için FOB esas alınır, gümrük vergileri eklenir. Kullanıcı dahil vergilerin tamamını girdiğini işaretlemedikçe gümrüklenmiş değer çıkarılmaz. Hesaplanan satırın eşya, miktar, tarife, kıymet veya vergi girdisi değişirse ya da işlem yönü farklılaşırsa satır yeniden hesaplanmadan belge oluşturulamaz. Kur, kıymet, uygulanabilir vergi ve KDV/ÖTV matrahını hukuken doğrulamaz.
+Yazdır/PDF düzeni belge bilgileri, gruplu eşya listesi, ek notlar, türlere göre vergi, genel toplam ve boş imza alanlarını tek dosyada toplar. Çıktı logolu veya resmî şablon iddiasıyla sunulmaz; üzerinde **TASLAK** ibaresi vardır.

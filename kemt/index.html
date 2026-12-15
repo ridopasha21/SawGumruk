@@ -16,7 +16,7 @@
 <div class="controls no-print">
 <section class="panel setup"><div class="panel-header"><div><p class="eyebrow">01 · Dosya</p><h2>Belge bilgileri ve içe aktarım</h2></div></div>
 <p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Veri göndermez ve kaydetmez. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
-<div class="fields"><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label><label>İşlem yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label></div>
+<div class="fields"><label>Belge no (isteğe bağlı) <input id="doc-no" maxlength="80"></label><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label><label>İşlem yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label></div>
 <details open><summary>Excel’den toplu giriş</summary>
 <p>İlk satır başlık olabilir. Temel 10 sütunlu tablo veya vergi türleri ekli 21 sütunlu tablo yapıştır. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
 <button id="template" type="button">Ayrıntılı Excel başlıklarını kopyala</button>
@@ -34,11 +34,37 @@
 <aside id="kemt-summary" class="panel no-print" aria-label="Belge özeti" tabindex="-1"><p class="eyebrow">03 · Belge özeti</p>
 <h2>Genel toplamlar</h2><div id="screen-summary"><p class="muted">Önizlemeyi güncellediğinde FOB, CIF, vergiler ve gümrüklenmiş değer burada görünür.</p></div>
 <p class="warning">Eksik tutarlar sıfır sayılmaz. Özet, tablodaki tüm kalemleri kapsar.</p></aside>
+<dialog id="row-dialog" aria-labelledby="calc-title">
+<form id="row-calc">
+<div class="panel-header"><div><p class="eyebrow">Kalem hesabı · Taslak</p><h2 id="calc-title">Kalemi hesapla</h2></div><button type="button" id="calc-close">Kapat</button></div>
+<p id="calc-item" class="muted"></p>
+<p class="warning">Oran ve matrahı yalnız doğruladıysan gir. Tutar ya da oran + matrah yöntemlerinden birini kullan. GTİP’ten otomatik vergi seçilmez.</p>
+<div class="fields" id="calc-values">
+<label>Birim FOB (TL, isteğe bağlı)<input id="unit-fob" name="unitFob" type="number" min="0" step="0.01"></label>
+<div id="import-values" class="fields">
+<label>Doğrudan CIF (TL)<input id="calc-cif" name="cif" type="number" min="0" step="0.01"></label>
+<label>Toplam navlun (TL)<input name="freight" type="number" min="0" step="0.01"></label>
+<label>Toplam sigorta (TL)<input name="insurance" type="number" min="0" step="0.01"></label>
+</div>
+</div>
+<p class="muted">İthalatta CIF varsa doğrudan gir; yoksa FOB, navlun ve sigortadan hesapla. Birim FOB boşsa satırdaki toplam FOB kullanılır.</p>
+<div class="scroll calc-table-wrap" tabindex="0" aria-label="Vergi matrahı, oranı ve tutarı">
+<table class="calc-table"><thead><tr><th scope="col">Vergi</th><th scope="col">Doğrudan tutar (TL)</th><th scope="col">Oran (%)</th><th scope="col">Matrah (TL)</th></tr></thead><tbody id="calc-taxes"></tbody></table>
+</div>
+<label class="check-label"><input type="checkbox" id="all-taxes"> Bu kalem için gümrüklenmiş değere eklenecek vergilerin tamamını girdim.</label>
+<p class="muted">Gümrüklenmiş değer için kural: <a href="https://mevzuat.adalet.gov.tr/mevzuat/103106" rel="noopener noreferrer">5607 sayılı Kanun m.2/1-b</a>. Kıymet tespitinin ve vergilerin doğruluğunu uygulama denetlemez.</p>
+<p id="calc-error" role="alert" hidden></p>
+<div class="buttons"><button class="primary" type="submit">Hesapla ve satıra aktar</button></div>
+</form>
+</dialog>
 <section id="document" hidden aria-label="KEMT taslak belgesi">
-<header><h2>Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2><p><strong>TASLAK · Resmî belge değildir.</strong></p><p id="metadata"></p></header>
-<div class="scroll"><table id="lines"><thead></thead><tbody></tbody></table></div>
+<header class="document-heading"><p class="draft-mark">TASLAK · RESMÎ BELGE DEĞİLDİR</p><h2>Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2>
+<dl id="metadata" class="document-meta"></dl></header>
+<div class="scroll"><table id="lines"><colgroup><col><col><col><col><col><col><col><col><col><col><col></colgroup><thead></thead><tbody></tbody></table></div>
 <section id="doc-notes" hidden><h3>Ek notlar</h3><p id="notes-text"></p></section>
-<section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><p>Toplamlar girilen satırlardan alınmıştır. Vergi, kıymet, kur veya ithalat/ihracat hükümlerini ayrıca doğrulayın.</p></section>
+<section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><p>Toplamlar girilen/hesaplanan satırlardan alınmıştır. Vergi ve kıymet uygulamasını ayrıca doğrulayın.</p>
+<blockquote class="doc-disclaimer">Kıymet veya vergi doğrulaması eksikse bu taslak resmî işlemde kullanılmamalıdır.</blockquote>
+<div class="signatures" aria-label="İmza alanları"><span>Ambar görevlisi</span><span>Teslim eden</span><span>İlgili kişi (varsa)</span><span>Muayene memuru</span></div></section>
 </section></main><nav class="mobile-nav" aria-label="Mobil gezinme">
   <a href="../">Vergi hesabı</a>
   <a href="./" aria-current="page">KEMT</a>

@@ -87,6 +87,7 @@ export function validate(rows) {
     if(item.gtip && !/^(?:\d{6}|\d{8}|\d{10}|\d{12})$/.test(gtip))
       throw new Error(num+'. kalem: Tarife no 6, 8, 10 veya 12 haneli olmalı ya da boş bırakılmalı.');
     item.shortGtip=Boolean(gtip && gtip.length<12);
+    item.calculated=Boolean(r._savedCalc);
     const readMoney=(key,label)=>{
       try {return cents(item[key]);}
       catch(err) {throw new Error(num+'. kalem · '+label+': '+err.message);}
