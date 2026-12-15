@@ -1,3 +1,4 @@
+import { syncBandrol } from './modules/bandrol-controls.js';
 import { calculate, getExciseRate, getCustomsRate, profiles, validDate } from './hesaplama.js';
 
 const byId = id => document.getElementById(id);
@@ -30,7 +31,7 @@ function adjust() {
     byId('manual-duties').open = false;
     const extra= form.querySelector('#finish-taxes');
     extra.open=false;
-    for(const field of extra.querySelectorAll('input')) {
+    for(const field of extra.querySelectorAll('input, select')) {
       if(field.type==='checkbox') field.checked=false;
       else field.value='';
     }
@@ -43,6 +44,7 @@ function adjust() {
   const excise=getExciseRate(element.value,date.value);
   const calculated=excise&&(element.value==='sigara'||(element.value==='bira'&&byId('excise-base').value.trim()));
   displayGroup('finish-otv',!calculated);
+  syncBandrol(form);
 
   displayGroup('manual-gv-fields', missingGv);
   displayGroup('manual-igv-fields', missingIgv);
@@ -104,9 +106,10 @@ function render(input, result) {
     const when = row.manual ? 'Hesap tarihi: ' + row.manualDate : (row.verificationOnly?'Kaynak kontrolü: ':'Yürürlük: ') + row.start;
     const detail = (row.basis ? 'Matrah/ölçü: ' + row.basis + ' · ' : '') + row.rate
       + ' · ' + when + (row.notes ? ' · ' + row.notes : '');
-    const source = create(row.manual ? 'span' : 'a', row.authority);
-    if (!row.manual) {
-      source.href = row.source;
+    const linkedSource = row.legalSource || (!row.manual && row.source);
+    const source = create(linkedSource ? 'a' : 'span', row.authority);
+    if (linkedSource) {
+      source.href = linkedSource;
       source.rel = 'noopener noreferrer';
     }
     const evidence = create('details', '');
@@ -120,11 +123,11 @@ function render(input, result) {
       create('dd', (row.manual ? row.manualDate : row.start).split('-').reverse().join('.')));
     const linked = create('dd', '');
     linked.append(source);
-    fields.append(create('dt', row.manual ? 'Girilen kaynak' : 'Dayanak'), linked);
+    fields.append(create('dt', row.manual && !linkedSource ? 'Girilen kaynak' : 'Dayanak'), linked);
     evidence.append(create('summary', row.label + ' · Hesap dökümü'), fields);
     if (row.notes) evidence.append(create('p', displayDecimals(row.notes)));
     lines.append(evidence);
-    summary.push(detail, row.manual ? 'Girilen kaynak: ' + row.authority : row.authority + ': ' + row.source);
+    summary.push(detail, linkedSource ? row.authority + ': ' + linkedSource : 'Girilen kaynak: ' + row.authority);
   }
   byId('total-state').textContent = result.totals ? result.totals.label+' · Resmî tahakkuk değildir.'
     : 'Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.';

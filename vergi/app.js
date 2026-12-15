@@ -1,3 +1,4 @@
+import { syncBandrol } from '../modules/bandrol-controls.js';
 import { calculateCustomsOnly, getCustomsRate, normalizeTariff, validDate } from '../hesaplama.js';
 const $ = id => document.getElementById(id);
 const form = $('general-form'), date = $('general-date'), gtip = $('general-gtip');
@@ -11,7 +12,7 @@ function controls(){
     $('general-manual').open=false;
     const extra= form.querySelector('#finish-taxes');
     extra.open=false;
-    for(const field of extra.querySelectorAll('input')) {
+    for(const field of extra.querySelectorAll('input, select')) {
       if(field.type==='checkbox') field.checked=false;
       else field.value='';
     }
@@ -26,7 +27,7 @@ function controls(){
     for(const f of $(id).querySelectorAll('input'))f.disabled=!active;
     any ||= active;
   }
-  $('general-manual').hidden=!any;$('result').hidden=true;$('message').hidden=true;
+  $('general-manual').hidden=!any;syncBandrol(form);$('result').hidden=true;$('message').hidden=true;
 }
 form.addEventListener('input', event=>{
   if(event.target.name!=='completeTaxes') form.elements.completeTaxes.checked=false;
@@ -50,8 +51,11 @@ form.addEventListener('submit',e=>{
       group.append(tag('span',row.label),tag('strong',tl(row.amount)));
       const note=tag('small',(row.basis?(row.basis.includes('TL')?row.basis:tl(row.basis))+' matrah · ':'')+row.rate+' · ');
       note.className='tax-evidence';
-      if(row.source){const a=tag('a',row.authority);a.href=row.source;a.rel='noopener noreferrer';note.append(a,(row.verificationOnly?' · Kaynak kontrolü: ':' · Yürürlük: ')+row.start);}
-      else note.append('Manuel, doğrulanmadı · '+row.authority);
+      if(row.source||row.legalSource){
+        const a=tag('a',row.authority);a.href=row.legalSource||row.source;a.rel='noopener noreferrer';note.append(a);
+        if(row.start)note.append((row.verificationOnly?' · Kaynak kontrolü: ':' · Yürürlük: ')+row.start);
+        if(row.manual)note.append(' · Kullanıcı girdisi');
+      }else note.append('Manuel, doğrulanmadı · '+row.authority);
       if(row.notes)note.append(' · '+row.notes);
       lines.append(group,note);
     }

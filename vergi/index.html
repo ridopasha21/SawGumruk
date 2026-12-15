@@ -19,19 +19,32 @@
 <label for="general-gv-source">Kaynak notu (isteğe bağlı)</label><input id="general-gv-source" name="manualGvSource" maxlength="200"></div>
 <div id="general-igv-group"><label for="general-igv">İGV (%)</label><input id="general-igv" name="manualIgv" min="0" step="any" type="number">
 <label for="general-igv-source">Kaynak notu (isteğe bağlı)</label><input id="general-igv-source" name="manualIgvSource" maxlength="200"></div></div></details>
-<details class="manual-duties" id="finish-taxes"><summary>ÖTV, KDV ve toplam hesabı</summary>
+<details class="manual-duties" id="finish-taxes"><summary>Bandrol, ÖTV, KDV ve diğer vergiler</summary>
 <small>Eksik vergi için ya doğrudan tutar ya da oran ve doğrulanmış matrah girin. Bir vergi uygulanmıyorsa ve bunu doğruladıysanız tutarına açıkça 0 yazın.</small>
-<fieldset id="finish-otv"><legend>ÖTV · manuel</legend><div class="field-grid">
+<fieldset><legend>TRT bandrolü · ticari ithalat</legend>
+<label for="bandrol-mode">Bandrol durumu</label><select id="bandrol-mode" name="bandrolMode"><option value="">Belirtilmedi</option><option value="none">Uygulanmıyor</option><option value="rated">Ticari bandrol uygulanıyor · oran gir</option></select>
+<div id="bandrol-inputs" class="field-grid extra-grid" hidden>
+<div><label for="bandrol-base">Başlangıç matrahı (TL)</label><input id="bandrol-base" name="bandrolBase" type="number" min="0" step="any" disabled></div>
+<div id="bandrol-rate-group"><label for="bandrol-rate">Bandrol oranı (%)</label><input id="bandrol-rate" name="bandrolRate" type="number" min="0" max="100" step="any" disabled></div>
+</div>
+<small>Başlangıç: ÖTV ve TRT bandrolü dahil edilmemiş, doğruladığın KDV matrahı. Yolcu eşyasındaki maktu bandrol kapsam dışıdır.</small></fieldset><fieldset id="finish-otv"><legend>ÖTV · manuel</legend><div class="field-grid">
 <div><label for="extra-otv-amount">ÖTV Doğrudan tutar (TL)</label><input id="extra-otv-amount" name="manualOtvAmount" type="number" min="0" step="any"></div>
 <div><label for="extra-otv-rate">ÖTV Oran (%)</label><input id="extra-otv-rate" name="manualOtvRate" type="number" min="0" step="any"></div>
 <div><label for="extra-otv-base">ÖTV Matrah (TL)</label><input id="extra-otv-base" name="manualOtvBase" type="number" min="0" step="any"></div>
-</div></fieldset>
+</div><label class="confirm-tax"><input type="checkbox" name="standardOtv" value="yes"> Standart nispi ÖTV: doğruladığım başlangıç matrahına Bandrol’ü ekle (yalnız oran gir).</label></fieldset>
 <fieldset id="finish-kdv"><legend>KDV · manuel</legend><div class="field-grid">
 <div><label for="extra-kdv-amount">KDV Doğrudan tutar (TL)</label><input id="extra-kdv-amount" name="manualKdvAmount" type="number" min="0" step="any"></div>
 <div><label for="extra-kdv-rate">KDV Oran (%)</label><input id="extra-kdv-rate" name="manualKdvRate" type="number" min="0" step="any"></div>
 <div><label for="extra-kdv-base">KDV Matrah (TL)</label><input id="extra-kdv-base" name="manualKdvBase" type="number" min="0" step="any"></div>
-</div></fieldset>
-<label for="other-tax">Diğer uygulanabilir vergilerin toplamı (TL)</label><input id="other-tax" name="otherTaxAmount" type="number" min="0" step="any">
+</div><label class="confirm-tax"><input type="checkbox" name="standardKdv" value="yes"> Standart KDV: başlangıç matrahına Bandrol ve uygulanacak ÖTV’yi ekle (yalnız oran gir).</label></fieldset>
+<fieldset><legend>Diğer vergiler ve mali yükümlülükler</legend>
+<label for="other-tax">Tek toplam (TL, Bandrol hariç)</label><input id="other-tax" name="otherTaxAmount" type="number" min="0" step="any">
+<details><summary>Ya da kalemleri ayrı gir</summary><div class="field-grid extra-grid">
+<div><label for="extra-kkdf">KKDF (TL)</label><input id="extra-kkdf" name="otherKkdf" type="number" min="0" step="any"></div>
+<div><label for="extra-fund">Fon (TL)</label><input id="extra-fund" name="otherFund" type="number" min="0" step="any"></div>
+<div><label for="extra-emy">Ek mali yükümlülük (TL)</label><input id="extra-emy" name="otherEmy" type="number" min="0" step="any"></div>
+<div><label for="extra-remaining">Kalan tutarlar (TL)</label><input id="extra-remaining" name="otherRemaining" type="number" min="0" step="any"></div>
+</div></details><small>İki yöntemden birini kullan. Üstte zaten girilmiş vergi ve Bandrol bu gruba tekrar yazılmaz.</small></fieldset>
 <label class="confirm-tax"><input name="completeTaxes" type="checkbox" value="yes"> Uygulanacak tüm vergi kalemlerini kontrol ettim ve girdim.</label></details>
 <div class="submit-row"><button type="submit" class="primary">Vergileri hesapla</button></div><p id="message" role="alert" hidden></p></section></form>
 <aside class="result-column" aria-label="Hesap özeti"><section class="panel" id="empty-summary"><h2>Hesap özeti</h2><p class="muted">Hesaplanan vergi kalemleri burada görünür.</p></section>
