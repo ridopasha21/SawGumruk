@@ -80,9 +80,20 @@ function render(input, result) {
     const source = create('a', row.authority);
     source.href = row.source;
     source.rel = 'noopener noreferrer';
-    const note = create('small', detail + ' · Kaynak: ');
-    note.append(source);
-    lines.append(note);
+    const evidence = create('details', '');
+    evidence.className = 'tax-evidence';
+    evidence.open = true;
+    const fields = create('dl', '');
+    const displayDecimals = value => value.replace(/(\d)\.(?=\d)/g, '$1,');
+    if (row.basis) fields.append(create('dt', 'Matrah / ölçü'), create('dd', displayDecimals(row.basis)));
+    fields.append(create('dt', 'Oran / maktu'), create('dd', row.rate),
+      create('dt', 'Yürürlük'), create('dd', row.start.split('-').reverse().join('.')));
+    const linked = create('dd', '');
+    linked.append(source);
+    fields.append(create('dt', 'Dayanak'), linked);
+    evidence.append(create('summary', row.label + ' · Hesap dökümü'), fields);
+    if (row.notes) evidence.append(create('p', displayDecimals(row.notes)));
+    lines.append(evidence);
     summary.push(detail, row.authority + ': ' + row.source);
   }
   summary.push('Toplam ithalat vergisi ve gümrüklenmiş değer hesaplanmadı.', ...result.unresolved);

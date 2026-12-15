@@ -1,10 +1,20 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script></head><body><main>
-<h1>KEMT Varakası Taslağı</h1>
-<p>SAW GÜMRÜK · Resmî belge değildir.</p>
-<div class="controls">
-<p><a href="../">← Gümrük Muayene Asistanı ana ekranı</a></p>
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a>
+<aside class="sidebar" aria-label="Çalışma paneli">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
+  <p class="nav-label">Kullanılabilir araçlar</p>
+  <nav class="nav-list" aria-label="Kullanılabilir araçlar">
+    <a class="nav-link" href="../"><span class="nav-code">01</span> Alkol ve tütün</a>
+    <a class="nav-link" href="./" aria-current="page"><span class="nav-code">02</span> KEMT varakası</a>
+    <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP araştırması</li><li>Kıymet araştırması</li></ul></details>
+  </nav>
+  <p class="sidebar-note">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir.</p>
+</aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb">SAW GÜMRÜK / KEMT varakası</p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="hero no-print"><p class="eyebrow">Çok kalemli belge</p><h1>KEMT varakası</h1><p class="muted">Excel’den getir, tabloda düzenle, tamamını tek PDF’ye aktar.</p><span class="status-badge">Taslak · Resmî belge değildir</span></header>
+<div class="controls no-print">
+<section class="panel setup"><div class="panel-header"><div><p class="eyebrow">01 · Dosya</p><h2>Belge bilgileri ve içe aktarım</h2></div></div>
 <p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Veri göndermez ve kaydetmez. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
 <div class="fields"><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label><label>İşlem yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label></div>
 <details open><summary>Excel’den toplu giriş</summary>
@@ -12,13 +22,23 @@
 <button id="template" type="button">Excel başlık sırasını kopyala</button>
 <label for="paste">Excel satırları (sekmeli tablo)</label><textarea id="paste" maxlength="2000000" rows="5"></textarea>
 <button id="append" type="button">Kalemleri ekle ve önizle</button>
-</details>
-<div id="editor" class="scroll"></div>
-<div class="buttons"><button id="add" type="button">Boş kalem ekle</button><button id="preview" type="button">Önizlemeyi güncelle</button><button id="print" type="button">Yazdır / tek PDF kaydet</button></div>
-<p id="status" role="status" aria-live="polite"></p>
+</details></section>
+<section class="panel sheet-panel" aria-labelledby="sheet-title">
+<div class="panel-header"><div><p class="eyebrow">02 · Kalemler</p><h2 id="sheet-title">Eşya tablosu</h2></div><span id="sheet-count" class="status-badge">0 kalem</span></div>
+<div class="sheet-bar"><label for="filter" class="sheet-search">Kalemlerde ara <input type="search" id="filter" placeholder="Eşya, marka veya GTİP" autocomplete="off"></label><small id="filter-status" role="status"></small><button type="button" id="wide-table" aria-pressed="false">Geniş tablo</button></div>
+<div id="editor" class="scroll" tabindex="0" aria-label="Düzenlenebilir eşya tablosu"></div>
+<div class="buttons"><button id="add" type="button">Boş kalem ekle</button><button id="preview" type="button">Önizlemeyi güncelle</button><button id="print" class="primary" type="button">Yazdır / tek PDF kaydet</button></div>
+<p id="status" role="status" aria-live="polite"></p></section>
 </div>
+<aside id="kemt-summary" class="panel no-print" aria-label="Belge özeti" tabindex="-1"><p class="eyebrow">03 · Belge özeti</p>
+<h2>Genel toplamlar</h2><div id="screen-summary"><p class="muted">Önizlemeyi güncellediğinde FOB, CIF, vergiler ve gümrüklenmiş değer burada görünür.</p></div>
+<p class="warning">Eksik tutarlar sıfır sayılmaz. Özet, tablodaki tüm kalemleri kapsar.</p></aside>
 <section id="document" hidden aria-label="KEMT taslak belgesi">
 <header><h2>Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2><p><strong>TASLAK · Resmî belge değildir.</strong></p><p id="metadata"></p></header>
 <div class="scroll"><table id="lines"><thead></thead><tbody></tbody></table></div>
 <section id="totals"><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl><p>Toplamlar girilen satırlardan alınmıştır. Vergi, kıymet, kur veya ithalat/ihracat hükümlerini ayrıca doğrulayın.</p></section>
-</section></main></body></html>
+</section></main><nav class="mobile-nav" aria-label="Mobil gezinme">
+  <a href="../">Vergi hesabı</a>
+  <a href="./" aria-current="page">KEMT</a>
+  <a href="#kemt-summary">Özet</a>
+</nav></body></html>

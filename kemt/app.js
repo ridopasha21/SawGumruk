@@ -4,8 +4,24 @@ const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
 let rows=[];
 const status=text=>$('status').textContent=text;
+function resetSummary() {
+  $('screen-summary').replaceChildren(tag('p','Önizlemeyi güncelleyerek tüm kalemlerin toplamını görün.'));
+}
+function applyFilter() {
+  const query=$('filter').value.trim().toLocaleLowerCase('tr-TR');
+  let visible=0;
+  const rendered=$('editor').querySelectorAll('tbody tr');
+  rows.forEach((row,i)=>{
+    const match=!query || ['description','model','gtip'].some(key=>String(row[key] ?? '').toLocaleLowerCase('tr-TR').includes(query));
+    rendered[i].hidden=!match;
+    if(match) visible++;
+  });
+  $('sheet-count').textContent=rows.length+' kalem';
+  $('filter-status').textContent=query ? visible+' / '+rows.length+' kalem görünüyor. Belgeye tümü alınır.' : '';
+}
 function invalidate() {
   $('document').hidden=true;
+  resetSummary();
   status('Kalemler değişti. Yazdırmadan önce önizlemeyi güncelleyin.');
 }
 function makeHeader(table, editor=false) {
@@ -34,7 +50,7 @@ function editor() {
     button.addEventListener('click',()=>{rows.splice(i,1);editor();invalidate();});
     td.append(button);tr.append(td);body.append(tr);
   });
-  table.append(head,body);$('editor').replaceChildren(table);
+  table.append(head,body);$('editor').replaceChildren(table);applyFilter();
 }
 function show() {
   try {
@@ -61,8 +77,11 @@ function show() {
       summary.append(tag('dt',title),tag('dd',desc));
     }
     $('document').hidden=false;status(items.length+' kalem tek belgeye alındı.');
+    const live=tag('dl');
+    for (const child of summary.children) live.append(child.cloneNode(true));
+    $('screen-summary').replaceChildren(live);
     return true;
-  } catch(err) { $('document').hidden=true; status(err.message); return false; }
+  } catch(err) { $('document').hidden=true; resetSummary(); status(err.message); return false; }
 }
 $('template').addEventListener('click',async()=>{
   const text=columns.map(([,label])=>label).join('\t');
@@ -82,6 +101,21 @@ $('add').addEventListener('click',()=>{
   if(rows.length>=LIMIT){status('Kalem sınırına ulaşıldı.');return;}
   rows.push({});editor();invalidate();
   $('editor').querySelector('tbody tr:last-child input')?.focus();
+});
+$('filter').addEventListener('input',applyFilter);
+$('wide-table').addEventListener('click',()=>{
+  const wide=document.body.classList.toggle('wide-sheet');
+  $('wide-table').setAttribute('aria-pressed',String(wide));
+  $('wide-table').textContent=wide?'Özeti geri aç':'Geniş tablo';
+});
+$('editor').addEventListener('keydown',event=>{
+  if(event.key!=='Enter' || event.isComposing || event.altKey || !event.target.matches('input')) return;
+  const td=event.target.closest('td');
+  const step=event.shiftKey ? 'previousElementSibling' : 'nextElementSibling';
+  let next=td.parentElement[step];
+  while(next?.hidden) next=next[step];
+  const input=next?.cells[td.cellIndex]?.querySelector('input');
+  if(input){event.preventDefault();input.focus();input.select();}
 });
 $('preview').addEventListener('click',show);
 $('print').addEventListener('click',()=>{if(show())window.print();});
