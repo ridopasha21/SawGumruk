@@ -1,4 +1,4 @@
-import { makeItem, readBank, removeRecipe, todayTR } from '../modules/tax-bank.js';
+import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, taxColumns, validate } from './model.js';
 import { calculateItem } from './calculate.js';
 
@@ -370,38 +370,15 @@ $('row-calc').addEventListener('submit',event=>{
 });
 
 
-const bankStatus=message=>$('bank-status').textContent=message;
-function refreshBank(){
-  try {
-    const entries=readBank();
-    const selector=$('bank-recipe');
-    const previous=selector.value;
-    selector.replaceChildren(new Option(entries.length?'Ürün seç':'Henüz kayıt yok',''));
-    for(const item of entries)selector.append(new Option(item.name+' · '+item.date+' · '+item.unitValue+' TL/adet',item.id));
-    selector.value=entries.some(x=>x.id===previous)?previous:'';
-    if(entries.length===1&&!selector.value)selector.value=entries[0].id;
-    $('bank-add').disabled=$('bank-remove').disabled=!entries.length;
-  } catch(e) {bankStatus('Kayıtlı hesaplar okunamadı.');$('bank-add').disabled=$('bank-remove').disabled=true;}
-}
-$('bank-date').value=todayTR();
-$('tax-bank').addEventListener('toggle',()=>{if($('tax-bank').open)refreshBank();});
-window.addEventListener('storage',refreshBank);
-$('bank-add').onclick=()=>{
-  try {
-    if(rows.length>=LIMIT)throw new Error('Belgede en fazla '+LIMIT+' kalem olabilir.');
-    if(documentDirection!=='İthalat')throw new Error('Bu kayıt yalnız ithalat yönünde kullanılabilir.');
-    const item=makeItem(readBank().find(row=>row.id===$('bank-recipe').value),$('bank-quantity').value,$('bank-date').value);
-    rows.push(item);
-    $('filter').value='';editor();show();
-    bankStatus(item.description+' · '+item.quantity+' adet belgeye eklendi. Tutarlar yeniden hesaplandı.');
-  } catch(e){bankStatus(e.message);}
-};
-$('bank-remove').onclick=()=>{
-  try {
-    const id=$('bank-recipe').value;
-    if(!id)throw new Error('Silmek için bir ürün seçin.');
-    if(!window.confirm('Kayıtlı ürün hesabı silinsin mi? Belgeye eklenmiş satırlar silinmez.'))return;
-    removeRecipe(id);refreshBank();bankStatus('Kayıt silindi.');
-  } catch(e){bankStatus(e.message);}
-};
-refreshBank();
+mountCart(items=>{
+  if(documentDirection!=='İthalat')throw new Error('Kayıtlı hesaplar yalnız ithalat yönünde kullanılabilir.');
+  if(rows.length+items.length>LIMIT)throw new Error('Belgede en fazla '+LIMIT+' kalem olabilir.');
+  const count=rows.length;
+  rows.push(...items);
+  if(!show()){
+    const reason=$('status').textContent;
+    rows.length=count;
+    throw new Error('Sepet aktarılmadı. '+reason);
+  }
+  $('filter').value='';editor();
+});
