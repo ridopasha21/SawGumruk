@@ -8,10 +8,24 @@
 <script type="module" src="./app.js"></script>
 </head>
 <body><main>
-<p>SAW GÜMRÜK · TEST</p>
+<header class="home">
+<p class="eyebrow">SAW GÜMRÜK · BAĞIMSIZ TEST UYGULAMASI</p>
 <h1>Gümrük Muayene Asistanı</h1>
-<p>Alkol ve tütün vergi hesabı · Pilot</p>
-<p><a href="./kemt/">KEMT varakası taslağı</a></p>
+<p>Yapmak istediğin işlemi seç.</p>
+<nav class="module-nav" aria-label="Kullanılabilir araçlar">
+<a class="module" href="#vergi-hesabi"><strong>Vergi hesabı</strong><span>Alkol ve tütün pilotu · Doğrulanmış vergi kalemleri</span></a>
+<a class="module" href="./kemt/"><strong>KEMT varakası</strong><span>Excel’den toplu giriş · Tek taslak PDF</span></a>
+</nav>
+<details class="roadmap"><summary>Henüz kullanıma açılmayanlar</summary>
+<ul>
+<li>Genel vergi hesabı ve güvenilir toplam: GV, İGV, KDV ve diğer uygulanabilir kalemler</li>
+<li>Yolcu işlemleri ve 235/3</li>
+<li>Altın, mücevher ve özel KDV matrahı</li>
+<li>TTB, GTİP araştırması ve kıymet arşivi</li>
+</ul>
+</details>
+</header>
+<h2 id="vergi-hesabi" tabindex="-1">Alkol ve tütün vergi hesabı</h2>
 <form id="form">
 <section>
 <h2>Eşya bilgileri</h2>
