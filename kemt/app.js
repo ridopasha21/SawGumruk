@@ -226,6 +226,7 @@ function openCalculator(row, number) {
   form.elements.cif.value=row._editedKeys?.has('cif')?rowValue(row.cif):prior?.cif??rowValue(row.cif);
   form.elements.freight.value=row._editedKeys?.has('cif')?'':prior?.freight??'';
   form.elements.insurance.value=row._editedKeys?.has('cif')?'':prior?.insurance??'';
+  form.elements.zeroCosts.checked=!row._editedKeys?.has('cif')&&prior?.zeroCosts===true;
   $('all-taxes').checked=prior?.complete===true && !row._calcStale && row._calcDirection===direction;
   const taxBody=$('calc-taxes');taxBody.replaceChildren();
   for(const [key,label] of taxColumns) {
@@ -241,9 +242,7 @@ function openCalculator(row, number) {
       control.setAttribute('aria-label',label+' '+title);
       control.value=values[field]??'';td.append(control);
       if(field==='base'&&['gv','igv'].includes(key)){
-        const lab=tag('label',''), box=tag('input');box.type='checkbox';box.name=key+'-useValue';
-        box.checked=values.useValue===true;
-        lab.className='check-label';lab.append(box,tag('span',(direction==='İthalat'?'CIF':'FOB')+' matrahını kullan'));td.append(lab);
+        control.dataset.defaultValue='true';control.placeholder=direction==='İthalat'?'Otomatik: CIF':'Otomatik: FOB';
       }
       tr.append(td);
     }
@@ -257,18 +256,18 @@ $('row-dialog').addEventListener('close',()=>{activeRow=null;});
 function calcInputs() {
   const data=new FormData($('row-calc'));
   const taxes=Object.fromEntries(taxColumns.map(([key])=>[key,{
-    amount:data.get(key+'-amount')??'',rate:data.get(key+'-rate')??'',base:data.get(key+'-base')??'',
-    useValue:data.has(key+'-useValue')
+    amount:data.get(key+'-amount')??'',rate:data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
   return {unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
-    insurance:data.get('insurance')??'',complete:$('all-taxes').checked,taxes};
+    insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),complete:$('all-taxes').checked,taxes};
 }
 function updateCalcPreview() {
   if(!activeRow)return;
   try {
     const result=calculateItem(activeRow,calcInputs(),$('direction').value), f=result.fields;
     $('calc-preview').textContent='FOB '+(f.fob||'—')+' · CIF '+(f.cif||'—')+
-      ' · Girilen vergi '+(result.knownTax||'—')+' · Gümrüklenmiş değer '+(f.value||'—')+' (TL)';
+      ' · Vergi '+(result.knownTax||'—')+' · Gümrüklenmiş değer '+(f.value||'—')+' (TL)'+
+      (result.provisionalBasis?' · '+result.provisionalBasis+' üzerinden ön hesap. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik.':'');
   } catch {
     $('calc-preview').textContent='Kıymet ve vergi girdikçe ön hesap burada görünür. Eksik girdiler sıfır sayılmaz.';
   }
@@ -279,7 +278,7 @@ function updateDirectionFields(){
   $('calc-item').textContent=[row.description||'Eşya cinsi girilmedi',row.quantity&&row.unit?row.quantity+' '+row.unit:'Miktar/birim girilmedi',direction].join(' · ');
   $('import-values').hidden=direction!=='İthalat';
   for(const input of $('import-values').querySelectorAll('input'))input.disabled=direction!=='İthalat';
-  for(const el of $('calc-taxes').querySelectorAll('input[name$="-useValue"] + span'))el.textContent=(direction==='İthalat'?'CIF':'FOB')+' matrahını kullan';
+  for(const el of $('calc-taxes').querySelectorAll('input[data-default-value]'))el.placeholder=direction==='İthalat'?'Otomatik: CIF':'Otomatik: FOB';
 }
 $('direction').addEventListener('change',()=>{updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
 $('row-calc').addEventListener('input',updateCalcPreview);
@@ -293,7 +292,9 @@ $('row-calc').addEventListener('submit',event=>{
     delete activeRow.otvFixed;delete activeRow.otvApplied;
     Object.assign(activeRow,result.fields,{_savedCalc:request,_calcDirection:result.direction,_calcStale:false,_editedKeys:null});
     $('row-dialog').close();editor();
-    if(show() && !result.complete) status('Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.');
+    if(show() && !result.complete) status(result.provisionalBasis
+      ? result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
+      : 'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.');
   } catch(err) {
     $('calc-error').textContent=err.message;$('calc-error').hidden=false;
   }

@@ -25,3 +25,19 @@ test('çift CIF girdisi ve çift vergi girdisi reddedilir',()=>{
   assert.throws(()=>calculateItem(item,{unitFob:'100',freight:'10'},'İthalat'),/FOB, navlun ve sigorta/);
   assert.throws(()=>calculateItem(item,{cif:'100',taxes:{gv:{amount:'20',rate:'20',base:'100'}}},'İthalat'),/Ya doğrudan/);
 });
+
+test('GV ve İGV oranı girildiğinde ithalatta CIF ve ihracatta FOB otomatik matrah olur',()=>{
+  const a=calculateItem(item,{cif:'1000',taxes:{gv:{rate:'10'},igv:{rate:'20'}}},'İthalat');
+  assert.deepEqual([a.fields.gv,a.fields.igv],['100,00','200,00']);
+  const b=calculateItem({...item,fob:'500'},{taxes:{gv:{rate:'10'}}},'İhracat');
+  assert.equal(b.fields.gv,'50,00');
+  const estimate=calculateItem({...item,fob:'500'},{complete:true,taxes:{gv:{rate:'10'}}},'İthalat');
+  assert.deepEqual([estimate.fields.gv,estimate.fields.cif,estimate.fields.value,estimate.fields.tax,estimate.provisionalBasis],['50,00','','','','FOB']);
+  const exportEstimate=calculateItem(item,{cif:'800',complete:true,taxes:{gv:{rate:'10'}}},'İhracat');
+  assert.deepEqual([exportEstimate.fields.gv,exportEstimate.fields.fob,exportEstimate.fields.value,exportEstimate.provisionalBasis],['80,00','','','CIF']);
+});
+test('İthalatta sadece FOB ile hesap, navlun ve sigorta yokluğu onaylandığında yapılır',()=>{
+  const a=calculateItem({...item,fob:'500'},{zeroCosts:true,taxes:{gv:{rate:'10'}}},'İthalat');
+  assert.deepEqual([a.fields.cif,a.fields.gv],['500,00','50,00']);
+  assert.throws(()=>calculateItem({...item,fob:'500'},{zeroCosts:true,cif:'600'},'İthalat'),/boş bırakın/);
+});
