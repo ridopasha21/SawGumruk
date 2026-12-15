@@ -1,3 +1,4 @@
+import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, taxColumns, validate } from './model.js';
 import { calculateItem } from './calculate.js';
@@ -370,7 +371,7 @@ $('row-calc').addEventListener('submit',event=>{
 });
 
 
-mountCart(items=>{
+const cartDraft=mountCart(items=>{
   if(documentDirection!=='İthalat')throw new Error('Kayıtlı hesaplar yalnız ithalat yönünde kullanılabilir.');
   if(rows.length+items.length>LIMIT)throw new Error('Belgede en fazla '+LIMIT+' kalem olabilir.');
   const count=rows.length;
@@ -381,4 +382,92 @@ mountCart(items=>{
     throw new Error('Sepet aktarılmadı. '+reason);
   }
   $('filter').value='';editor();
+});
+
+const draftFields=['office','event-date','detection-date','paste','notes','filter'];
+let draftTimer;
+function getDialogDraft(){
+  if(!$('row-dialog').open||!activeRow)return null;
+  const form=$('row-calc');
+  return {
+    row:rows.indexOf(activeRow),direction:$('direction').value,
+    detailed:$('detailed-values').open,
+    fields:Object.fromEntries([...form.querySelectorAll('input[name],select[name]')]
+      .map(el=>[el.name,el.type==='checkbox'?el.checked:el.value])),
+    allTaxes:$('all-taxes').checked,
+  };
+}
+function persistDraft(){
+  clearTimeout(draftTimer);
+  try {
+    const fields=Object.fromEntries(draftFields.map(id=>[id,$(id).value]));
+    const dialog=getDialogDraft(),cart=cartDraft.snapshot();
+    if(!rows.length&&!dialog&&!cart.entries.length&&!Object.values(fields).some(Boolean)){
+      clearDraft();$('draft-status').textContent='Taslak aynı sekmede otomatik saklanır.';return;
+    }
+    saveDraft({
+      rows,direction:documentDirection,showTaxes,bankOpen:$('tax-bank').open,
+      noteOpen:$('notes').closest('details').open,
+      fields,dialog,cart
+    });
+    $('draft-status').textContent='Taslak bu sekmede kaydedildi.';
+  } catch(e){
+    $('draft-status').textContent='Taslak kaydedilemedi. Bu sekmeyi yenilemeden önce belgeyi yazdır.';
+  }
+}
+function queueDraft(){
+  clearTimeout(draftTimer);
+  draftTimer=setTimeout(persistDraft,200);
+}
+function restoreDraft(){
+  try {
+    const draft=readDraft();
+    if(!draft)return;
+    rows=draft.rows;
+    documentDirection=draft.direction==='İhracat'?'İhracat':'İthalat';
+    for(const id of draftFields)if(typeof draft.fields[id]==='string')$(id).value=draft.fields[id];
+    $('tax-bank').open=Boolean(draft.bankOpen);
+    $('notes').closest('details').open=Boolean(draft.noteOpen);
+    showTaxes=Boolean(draft.showTaxes);
+    $('tax-columns').setAttribute('aria-pressed',String(showTaxes));
+    $('tax-columns').textContent=showTaxes?'Ek vergi sütunlarını gizle':'Ek vergi sütunlarını aç';
+    cartDraft.restore(draft.cart);
+    editor();
+    if(rows.length)show();
+    if(draft.dialog){
+      const i=draft.dialog.row, form=$('row-calc');
+      if(i===-1||Number.isInteger(i)&&rows[i]){
+        openCalculator(i===-1?{}:rows[i],i===-1?rows.length+1:i+1);
+        for(const el of form.querySelectorAll('input[name],select[name]')){
+          const value=draft.dialog.fields?.[el.name];
+          if(el.type==='checkbox'){if(typeof value==='boolean')el.checked=value;}
+          else if(typeof value==='string')el.value=value;
+        }
+        $('direction').value=draft.dialog.direction==='İhracat'?'İhracat':'İthalat';
+        $('all-taxes').checked=Boolean(draft.dialog.allTaxes);
+        $('detailed-values').open=Boolean(draft.dialog.detailed);
+        form.elements.directValue.dataset.entered=String(Boolean(form.elements.directValue.value));
+        updateDirectionFields();
+        updateCalcPreview();
+      }
+    }
+    $('draft-status').textContent='Taslak bu sekmede geri yüklendi.';
+  } catch(e){$('draft-status').textContent='Bu sekmedeki taslak açılamadı. Yeni bir belgeyle devam edebilirsin.';}
+}
+restoreDraft();
+for(const event of ['input','change','submit','click']){
+  // Save after row, dialog and cart event handlers have updated application state.
+  $('workspace').addEventListener(event,queueDraft);
+}
+$('row-dialog').addEventListener('close',queueDraft);
+window.addEventListener('pagehide',persistDraft);
+$('draft-clear').addEventListener('click',()=>{
+  if(!window.confirm('Bu sekmedeki belge taslağı ve sepet temizlensin mi? Kayıtlı ürünler silinmez.'))return;
+  if($('row-dialog').open)$('row-dialog').close();
+  activeRow=null;rows=[];documentDirection='İthalat';
+  for(const id of draftFields)$(id).value='';
+  cartDraft.restore(null);
+  try{clearDraft();}catch {}
+  editor();invalidate();
+  $('draft-status').textContent='Taslak temizlendi. Kayıtlı ürünler duruyor.';
 });

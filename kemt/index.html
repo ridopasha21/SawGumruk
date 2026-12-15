@@ -9,8 +9,9 @@
 <header class="hero no-print"><p class="eyebrow">Çok kalemli belge</p><h1>KEMT varakası</h1><p class="muted">Excel’den getir, tabloda düzenle, tamamını tek PDF’ye aktar.</p><span class="status-badge">Taslak · Resmî belge değildir</span></header>
 <div class="controls no-print">
 <section class="panel setup"><div class="panel-header"><div><p class="eyebrow">01 · Dosya</p><h2>Belge bilgileri ve içe aktarım</h2></div></div>
-<p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Belge satırları gönderilmez veya saklanmaz. Yalnızca açıkça kaydettiğin ürün hesapları tarayıcıda kalır. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
+<p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Belge taslağı ve sepet, F5 sonrası geri gelsin diye yalnız bu sekmede tutulur. Sunucuya gönderilmez. Genel Vergi’de kaydettiğin ürünler bu tarayıcıda kalır. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
 <div class="fields"><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label></div>
+<div class="buttons"><button type="button" id="draft-clear">Taslağı ve sepeti temizle</button><small id="draft-status" role="status">Taslak aynı sekmede otomatik saklanır.</small></div>
 <details open><summary>Excel’den toplu giriş</summary>
 <p>İlk satır başlık olabilir. Yeni şablon 9 temel veya 19 ayrıntılı sütunlu. Eski 10, 20 ve 21 sütunlu şablonlar da kabul edilir. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
 <button id="template" type="button">Ayrıntılı Excel başlıklarını kopyala</button>

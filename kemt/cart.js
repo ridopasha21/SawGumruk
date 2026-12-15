@@ -129,4 +129,18 @@ export function mountCart(transfer) {
     } catch(e){status(e.message);}
   };
   refresh();
+  return {
+    snapshot:()=>({entries:[...cart],date:date.value,search:search.value}),
+    restore(data){
+      cart.clear();
+      date.value=typeof data?.date==='string'?data.date:todayTR();
+      search.value=typeof data?.search==='string'?data.search:'';
+      if(Array.isArray(data?.entries)){
+        for(const pair of data.entries.slice(0,250)){
+          if(Array.isArray(pair)&&typeof pair[0]==='string'&&typeof pair[1]==='string')cart.set(pair[0],pair[1]);
+        }
+      }
+      refresh();
+    }
+  };
 }
