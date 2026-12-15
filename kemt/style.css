@@ -62,3 +62,25 @@ dd{margin:0;text-align:right;font-weight:750;font-variant-numeric:tabular-nums;m
 #wide-table{min-height:34px;align-self:flex-end;font-size:.76rem}
 @media(min-width:1131px){.wide-sheet .workspace{grid-template-columns:minmax(0,1fr)}.wide-sheet #kemt-summary{display:none}}
 @media(max-width:1130px){#wide-table{display:none}}
+#tax-columns{min-height:34px;align-self:flex-end;font-size:.76rem}
+#editor table.tax-expanded{min-width:2200px}
+#editor table.tax-expanded th:nth-child(n+12):not(:last-child){color:var(--gold)}
+#editor table.tax-expanded td:nth-child(n+12):not(:last-child) input{text-align:right;font-variant-numeric:tabular-nums}
+.sheet-notes summary{margin-block:6px}
+#notes{width:100%}
+#totals{max-width:none}
+#doc-notes{break-inside:avoid;margin:8px 0}
+#notes-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.row-tax-details{display:block;white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:.7rem;color:var(--muted)}
+.document-totals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media screen and (max-width:640px){.document-totals{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ .document-totals{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10mm}
+ #lines th:nth-child(2){width:13%}#lines th:nth-child(3){width:9%}#lines th:nth-child(5),#lines th:nth-child(6){width:5%}
+ #lines th:nth-child(9){width:16%}#lines th:last-child{width:12%}
+ .row-tax-details{font-size:7.5pt}
+}
+@media print{
+ #lines th:is(:nth-child(7),:nth-child(8)):nth-child(n){width:8%}
+ #lines th:nth-child(9):nth-child(n){width:19%}
+}

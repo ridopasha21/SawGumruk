@@ -1,8 +1,9 @@
-import { LIMIT, asTl, columns, moneyKeys, parseTsv, validate } from './model.js';
+import { LIMIT, asTl, columns, extendedColumns, moneyKeys, parseTsv, taxColumns, validate } from './model.js';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
 let rows=[];
+let showTaxes=false;
 const status=text=>$('status').textContent=text;
 function resetSummary() {
   $('screen-summary').replaceChildren(tag('p','Önizlemeyi güncelleyerek tüm kalemlerin toplamını görün.'));
@@ -27,7 +28,8 @@ function invalidate() {
 function makeHeader(table, editor=false) {
   const tr=tag('tr');
   tr.append(tag('th','No'));
-  for(const [,title] of columns) tr.append(tag('th',title));
+  const schema=editor && showTaxes ? extendedColumns : columns;
+  for(const [key,title] of schema) tr.append(tag('th',!editor&&key==='tax' ? 'Vergi toplamı ve türleri (TL)' : title));
   if(editor) tr.append(tag('th','İşlem'));
   for(const th of tr.children) th.scope='col';
   table.append(tr);
@@ -37,11 +39,11 @@ function editor() {
   makeHeader(head,true);
   rows.forEach((row,i)=>{
     const tr=tag('tr');tr.append(tag('td',i+1));
-    for (const [key,label] of columns) {
+    for (const [key,label] of (showTaxes ? extendedColumns : columns)) {
       const td=tag('td'), input=tag('input');
       input.value=row[key]??'';input.maxLength=300;
       input.setAttribute('aria-label',(i+1)+'. kalem '+label);
-      if(moneyKeys.includes(key)||key==='quantity') input.inputMode='decimal';
+      if(moneyKeys.includes(key)||taxColumns.some(([k])=>k===key)||key==='quantity') input.inputMode='decimal';
       input.addEventListener('input',()=>{row[key]=input.value; invalidate();});
       td.append(input);tr.append(td);
     }
@@ -50,41 +52,65 @@ function editor() {
     button.addEventListener('click',()=>{rows.splice(i,1);editor();invalidate();});
     td.append(button);tr.append(td);body.append(tr);
   });
+  table.classList.toggle('tax-expanded',showTaxes);
   table.append(head,body);$('editor').replaceChildren(table);applyFilter();
 }
 function show() {
   try {
-    const {items,sums}=validate(rows);
+    const {items,sums,byTax,unallocated}=validate(rows);
     $('metadata').textContent=[items.length+' kalem',$('direction').value,
       $('event-date').value ? 'Olay: '+$('event-date').value : '',
       $('detection-date').value ? 'Tespit: '+$('detection-date').value : ''].filter(Boolean).join(' · ');
     const head=$('lines').tHead,body=$('lines').tBodies[0], summary=$('summary');
-    head.replaceChildren();makeHeader(head);body.replaceChildren();summary.replaceChildren();
+    const taxSummary=$('tax-summary');
+    $('notes-text').textContent=$('notes').value.trim();
+    $('doc-notes').hidden=!$('notes-text').textContent;
+    head.replaceChildren();makeHeader(head);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
     items.forEach((row,i)=>{
       const tr=tag('tr'); tr.append(tag('td',i+1));
       for(const [key] of columns) {
         const amount=moneyKeys.includes(key);
         const td=tag('td',amount ? (row[key]===null?'—':asTl(row[key])) : (row[key]||'—'));
         if(amount) td.className='amount';
+        if(key==='gtip' && row.shortGtip) td.append(tag('small',' (kısa tarife no)'));
+        if(key==='tax') {
+          if(row.taxPartial) td.append(tag('small',' Kısmi'));
+          const breakout=taxColumns.filter(([k])=>row.taxes[k]!==null && row.taxes[k]!==0n)
+            .map(([k,,short])=>short+' '+asTl(row.taxes[k]));
+          if(row.unallocatedTax>0n) breakout.push('Ayrılmamış '+asTl(row.unallocatedTax));
+          if(breakout.length) {
+            const details=tag('small',breakout.join(' · '));
+            details.className='row-tax-details';
+            td.append(details);
+          }
+        }
         tr.append(td);
       }
       body.append(tr);
     });
+    const describe=({amount,missing,entered})=> !entered ? '— (tutar girilmedi)' :
+      asTl(amount)+' TL'+(missing ? ' (kısmi; '+missing+' kalem eksik)' : '');
     for(const [key,title] of columns.filter(([key])=>moneyKeys.includes(key))) {
-      const {amount,missing}=sums[key];
-      const desc=missing===items.length ? '— (tutar girilmedi)' :
-        asTl(amount)+' TL'+(missing ? ' (kısmi toplam; '+missing+' kalem eksik)' : '');
-      summary.append(tag('dt',title),tag('dd',desc));
+      summary.append(tag('dt',title),tag('dd',describe(sums[key])));
     }
+    for(const [key,title] of taxColumns) {
+      taxSummary.append(tag('dt',title),tag('dd',describe(byTax[key])));
+    }
+    if(unallocated>0n) taxSummary.append(tag('dt','Türlere ayrılamayan vergi'),
+      tag('dd',asTl(unallocated)+' TL'));
     $('document').hidden=false;status(items.length+' kalem tek belgeye alındı.');
-    const live=tag('dl');
-    for (const child of summary.children) live.append(child.cloneNode(true));
-    $('screen-summary').replaceChildren(live);
+    const live=summary.cloneNode(true);
+    live.removeAttribute('id');
+    const liveTaxes=taxSummary.cloneNode(true);
+    liveTaxes.removeAttribute('id');
+    const taxSection=tag('details','');
+    taxSection.append(tag('summary','Vergi türleri'),liveTaxes);
+    $('screen-summary').replaceChildren(live,taxSection);
     return true;
   } catch(err) { $('document').hidden=true; resetSummary(); status(err.message); return false; }
 }
 $('template').addEventListener('click',async()=>{
-  const text=columns.map(([,label])=>label).join('\t');
+  const text=extendedColumns.map(([,label])=>label).join('\t');
   try {await navigator.clipboard.writeText(text);status('Başlıklar kopyalandı.');}
   catch { if (!$('paste').value.trim()) { $('paste').value=text; $('paste').select(); status('Seçili başlıkları kopyalayın.'); }
     else status('Pano erişimi yok. Sütun sırası düzenleme tablosunda gösteriliyor.'); }
@@ -103,6 +129,13 @@ $('add').addEventListener('click',()=>{
   $('editor').querySelector('tbody tr:last-child input')?.focus();
 });
 $('filter').addEventListener('input',applyFilter);
+$('notes').addEventListener('input',invalidate);
+$('tax-columns').addEventListener('click',()=>{
+  showTaxes=!showTaxes;
+  $('tax-columns').setAttribute('aria-pressed',String(showTaxes));
+  $('tax-columns').textContent=showTaxes?'Vergi sütunlarını gizle':'Vergi sütunlarını aç';
+  editor();
+});
 $('wide-table').addEventListener('click',()=>{
   const wide=document.body.classList.toggle('wide-sheet');
   $('wide-table').setAttribute('aria-pressed',String(wide));

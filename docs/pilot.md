@@ -24,3 +24,6 @@ Yalnız desteklenen ürün ve tarihleri kullanın. Beyan, tahakkuk, TTB, 235/3 v
 
 ## KEMT taslak eki
 `kemt/` ekranı en çok 1000 satırı tek belgeye alır. Excel’den 10 sütunu sekmeli olarak yapıştırın veya elle satır ekleyin. Tarayıcının **Yazdır → PDF olarak kaydet** seçeneği tek, çok sayfalı PDF üretir. Sütun başlıkları tekrarlanır, genel toplamlar son bölümde bir kez yer alır. Tutarlar TL kuruşu üzerinden toplanır; boş hücre sıfır değildir. Arayüz bir vergi veya kıymet tespiti yapmaz. Resmî KEMT şablonu bu değişiklik kapsamında doğrulanmadı; çıktı taslaktır.
+
+### KEMT: tür bazlı vergi dökümü
+Tür alanlarına hesaplanmış TL tutarı girilir, oran veya tarife mevzuatı uygulanmaz. GV, İGV, Toplu Konut Fonu, EMY, TRT bandrolü, maktu ÖTV, uygulanan nispi/asgari ÖTV, KDV, KKDF, tütün fonu ve diğer yükümlülükler ayrı gösterilir. Nispi ve asgari ÖTV adaylarını iki kez girmeyin: yalnız uygulanan tutar tek hücreye girilir. Temel 10 sütunlu yapıştırma çalışmaya devam eder; ayrıntılı şablon 21 sütundur. Eski vergi toplamı yeni tür tutarlarıyla çift sayılmaz. Bilinmeyen kalemler kısmi, türlere ayrılamayan fark ayrı gösterilir. Kısa tarife numarası taslakta saklanır ve kesin 12 haneli GTİP olarak kullanılmaz.
