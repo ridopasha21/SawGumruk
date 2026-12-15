@@ -40,3 +40,6 @@ GitHub Pages kökü ana sayfadır. Genel vergi ekranı (`vergi/`) GV ve İGV yü
 
 ### İki ekranda koşullu toplam
 Genel vergi ve alkol/tütün ekranları aynı yüzde/matrah hesap yolunu kullanır. Otomatik doğrulanmış kalemler önceliklidir. KDV ve desteklenmeyen ÖTV’de, tutar veya kullanıcının doğruladığı matrah ve oran beklenir. Hangi matrahın hukuken uygulanacağı tahmin edilmez. Tüm beş bölüm (GV, İGV, ÖTV, KDV, diğer yükümlülükler) açıkça belirlenir ve kullanıcı eksiksizliği onaylarsa görünen satır tutarları üzerinden koşullu toplam oluşur. Boş değer sıfır değildir. Bir girdi değişirse eksiksizlik onayı yeniden alınır. Tam otomatik veya resmî tahakkuk değildir.
+
+### KEMTV sütunları
+Düzenleme tablosunda FOB/CIF ayrı kıymet grubudur; GV, İGV, ÖTV maktu, ÖTV nispi/asgari ve KDV her biri görünür sütundur. Diğer vergi türleri ek sütun olarak açılabilir. Baskı/PDF ana tablosunda GV, İGV, ÖTV, KDV ve vergi toplamı ayrı sütunlardır. Uygulanan ÖTV bileşenleri ve diğer tutarlar mevcutsa, aynı tek PDF'de satır numarasına bağlı ek vergi dökümü bulunur; ikinci kez toplanmaz. Boş hücre '—', eksik bileşeni olan tutar 'kısmi' olarak işaretlenir. Excel yapıştırma şablonunun sütun sırası ve hesaplama motoru değişmemiştir.

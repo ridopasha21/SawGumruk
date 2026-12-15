@@ -124,3 +124,21 @@ dialog::backdrop{background:#08101dc8}
  #totals h3,#doc-notes h3{font-size:10pt}
  #totals .signatures{margin-top:13pt}
 }
+#editor table{min-width:1470px}
+#editor table.tax-expanded{min-width:2370px}
+#editor .column-head th{top:26px}
+#editor .doc-groups th{height:26px;padding:4px 6px;line-height:17px;color:var(--muted);text-align:left}
+#editor .doc-groups th:last-child{right:auto}
+#editor .doc-groups th:first-child{left:auto}
+#editor .tax-cell input{text-align:right;font-variant-numeric:tabular-nums}
+#tax-appendix{margin:10px 0}
+#tax-appendix h3{margin-bottom:3px}
+#lines th,#lines td{overflow-wrap:anywhere}
+@media screen{#lines{min-width:1000px}#tax-appendix-table{min-width:500px}}
+@media print{
+ #lines{font-size:8pt}
+ #lines th,#lines td{width:auto!important}
+ #lines th.amount,#lines td.amount{font-variant-numeric:tabular-nums}
+ #tax-appendix-table{border-collapse:collapse;font-size:8pt}
+ #tax-appendix h3{break-after:avoid}
+}

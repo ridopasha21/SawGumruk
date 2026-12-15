@@ -63,3 +63,14 @@ test('kısa kod kesin 12 haneli sayılmaz ve tutarsız vergi toplamı sonuç ür
   assert.throws(()=>validate([{...line,tax:'9',gv:'10'}]),/uyuşmuyor/);
   assert.throws(()=>validate([{...line,...allZero,tax:'21',gv:'20'}]),/uyuşmuyor/);
 });
+
+test('yazdırma için GV, İGV, ÖTV, KDV ayrı; ÖTV alt türleri tek toplama dönüşür', async()=>{
+  const {primaryTaxes}=await import('../kemt/model.js');
+  const [item]=validate([{description:'Sentetik test',quantity:'1',unit:'adet',gv:'12',igv:'0',otvFixed:'2',otvApplied:'3',kdv:'14'}]).items;
+  const c=primaryTaxes(item);
+  assert.deepEqual(Object.keys(c),['gv','igv','otv','kdv','tax']);
+  assert.equal(c.gv.amount,1200n);assert.equal(c.igv.amount,0n);
+  assert.equal(c.kdv.amount,1400n);assert.equal(c.otv.amount,500n);assert.equal(c.otv.partial,false);
+  const partial=primaryTaxes(validate([{description:'Sentetik test',quantity:'1',unit:'adet',otvFixed:'2'}]).items[0]);
+  assert.equal(partial.otv.amount,200n);assert.equal(partial.otv.partial,true);assert.equal(partial.gv.amount,null);
+});

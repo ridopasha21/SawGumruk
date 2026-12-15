@@ -122,3 +122,14 @@ export function validate(rows) {
   });
   return {items,sums,byTax,unallocated};
 }
+
+export function primaryTaxes(item) {
+  const taxes=item.taxes;
+  const otv=[taxes.otvFixed,taxes.otvApplied];
+  const known=otv.filter(v=>v!==null);
+  return {
+    gv:{amount:taxes.gv},igv:{amount:taxes.igv},
+    otv:{amount:known.length?known.reduce((a,b)=>a+b,0n):null,partial:known.length===1},
+    kdv:{amount:taxes.kdv},tax:{amount:item.tax,partial:item.taxPartial}
+  };
+}

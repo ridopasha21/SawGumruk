@@ -19,7 +19,7 @@
 </details></section>
 <section class="panel sheet-panel" aria-labelledby="sheet-title">
 <div class="panel-header"><div><p class="eyebrow">02 · Kalemler</p><h2 id="sheet-title">Eşya tablosu</h2></div><span id="sheet-count" class="status-badge">0 kalem</span></div>
-<div class="sheet-bar"><label for="filter" class="sheet-search">Kalemlerde ara <input type="search" id="filter" placeholder="Eşya, marka veya GTİP" autocomplete="off"></label><small id="filter-status" role="status"></small><button type="button" id="tax-columns" aria-pressed="false">Vergi sütunlarını aç</button><button type="button" id="wide-table" aria-pressed="false">Geniş tablo</button></div>
+<div class="sheet-bar"><label for="filter" class="sheet-search">Kalemlerde ara <input type="search" id="filter" placeholder="Eşya, marka veya GTİP" autocomplete="off"></label><small id="filter-status" role="status"></small><button type="button" id="tax-columns" aria-pressed="false">Ek vergi sütunlarını aç</button><button type="button" id="wide-table" aria-pressed="false">Geniş tablo</button></div>
 <div id="editor" class="scroll" tabindex="0" aria-label="Düzenlenebilir eşya tablosu"></div>
 <div class="buttons"><button id="add" type="button">Boş kalem ekle</button><button id="preview" type="button">Önizlemeyi güncelle</button><button id="print" class="primary" type="button">Yazdır / tek PDF kaydet</button></div>
 <details class="sheet-notes"><summary>Ek notlar</summary><label for="notes">Çıktıya eklenecek not</label><textarea id="notes" maxlength="1200" rows="2" placeholder="Kurgusal örnek veya kıymet açıklaması. Kişi ve dosya bilgisi girmeyin."></textarea></details>
@@ -54,7 +54,10 @@
 <section id="document" hidden aria-label="KEMT taslak belgesi">
 <header class="document-heading"><p class="draft-mark">TASLAK · RESMÎ BELGE DEĞİLDİR</p><h2>Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2>
 <dl id="metadata" class="document-meta"></dl></header>
-<div class="scroll"><table id="lines"><colgroup><col><col><col><col><col><col><col><col><col><col><col></colgroup><thead></thead><tbody></tbody></table></div>
+<div class="scroll"><table id="lines" aria-label="Eşya, kıymet ve ana vergi sütunları"><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
+<p id="partial-legend" hidden><small>* Bir bileşen veya tutar eksik. Gösterilen değer kısmi; boş alan sıfır sayılmaz.</small></p>
+<section id="tax-appendix" hidden><h3>Ek vergi dökümü (TL)</h3><p><small>ÖTV alt türleri ve diğer kalemler ana tablodaki toplamın dökümüdür. Tekrar eklenmez.</small></p>
+<div class="scroll"><table id="tax-appendix-table"><thead></thead><tbody></tbody></table></div></section>
 <section id="doc-notes" hidden><h3>Ek notlar</h3><p id="notes-text"></p></section>
 <section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><p>Toplamlar girilen/hesaplanan satırlardan alınmıştır. Vergi ve kıymet uygulamasını ayrıca doğrulayın.</p>
 <blockquote class="doc-disclaimer">Kıymet veya vergi doğrulaması eksikse bu taslak resmî işlemde kullanılmamalıdır.</blockquote>
