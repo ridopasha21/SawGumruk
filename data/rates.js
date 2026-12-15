@@ -1,3 +1,4 @@
+import { TEA_ROWS } from '../modules/special.js';
 // lastChecked is a conservative pilot cutoff, not a legal expiry date.
 export const LAST_CHECKED = '2026-12-15';
 export const OTHER_COUNTRIES = 'Diğer Ülkeler';
@@ -18,13 +19,13 @@ const reviewedPairs=[
   // All three underlying entries shown above carry the same two rates.
   ['2203.00','0','20','04–24 · satır 170–172 (üç alt satır)','Ek-2 · satır 17–19 (üç alt satır)'],
 ];
-export const CUSTOMS_RATES=Object.freeze(reviewedPairs.flatMap(([gtip,gv,igv,gvRow,igvRow])=>[
+export const CUSTOMS_RATES=Object.freeze([...reviewedPairs.flatMap(([gtip,gv,igv,gvRow,igvRow])=>[
   ['GV',gv,gvZip,'3350 sayılı Karar, II sayılı Liste · '+gvRow],
   ['İGV',igv,igvZip,'3351 sayılı Karar · '+igvRow]
 ].map(([kind,percent,source,authority])=>Object.freeze({
   kind,gtip,percent,source,authority,column:OTHER_COUNTRIES,start:checked,end:checked,
   verificationOnly:true
-}))));
+}))),...TEA_ROWS.map(({gtip,row,note})=>Object.freeze({kind:'GV',gtip,percent:'7',source:gvZip,authority:'3350 sayılı Karar, I sayılı Liste · 9. Fasıl · satır '+row+' · dipnot '+note,column:OTHER_COUNTRIES,start:checked,end:checked,verificationOnly:true}))]);
 export const EXCISE_RATES = Object.freeze([
   Object.freeze({
     profile: 'sigara', gtip: '2402.20', start: '2026-07-03', end: null,
@@ -38,3 +39,4 @@ export const EXCISE_RATES = Object.freeze([
     authority: '12129 sayılı Cumhurbaşkanı Kararı', source: 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-2.pdf#page=2'
   }),
 ]);
+

@@ -1,8 +1,11 @@
+import { formatMoney, moneyInput, readSheet, aggregate, rowAmounts, hasInput, COLUMNS, TAXES } from './sheet.js';
 import { syncBandrol } from '../modules/bandrol-controls.js';
 import { calculateCustomsOnly, getCustomsRate, normalizeTariff, validDate } from '../hesaplama.js';
 const $ = id => document.getElementById(id);
 const form = $('general-form'), date = $('general-date'), gtip = $('general-gtip');
-date.value = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+date.value=today;
+let active=null,pending=null; const records=[];
 let context;
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
 function controls(){
@@ -27,7 +30,7 @@ function controls(){
     for(const f of $(id).querySelectorAll('input'))f.disabled=!active;
     any ||= active;
   }
-  $('general-manual').hidden=!any;syncBandrol(form);$('result').hidden=true;$('message').hidden=true;
+  $('general-manual').hidden=!any;syncBandrol(form);$('result').hidden=true;$('message').hidden=true;pending=null;
 }
 form.addEventListener('input', event=>{
   if(event.target.name!=='completeTaxes') form.elements.completeTaxes.checked=false;
@@ -42,7 +45,9 @@ function tl(amount){
 form.addEventListener('submit',e=>{
   e.preventDefault();
   try {
-    const result=calculateCustomsOnly(Object.fromEntries(new FormData(form)));
+    const data=Object.fromEntries(new FormData(form));
+    const result=runCalculation(data,active?.key??{});
+    pending={data,result};
     $('scope').textContent= date.value.split('-').reverse().join('.')+' · Diğer Ülkeler'+(result.tariff?' · '+result.tariff:'');
     $('unresolved').replaceChildren(...result.unresolved.map(text=>tag('li',text)));
     const lines=$('general-lines');lines.replaceChildren();
@@ -66,7 +71,171 @@ form.addEventListener('submit',e=>{
         const row=tag('div');row.className='line';row.append(tag('strong',label),tag('strong',tl(amount)));lines.append(row);
       }
     }
-    $('result').hidden=false;
+    $('empty-summary').hidden=true;$('result').hidden=false;
   } catch(err){$('message').textContent=err.message;$('message').hidden=false;}
 });
-$('general-print').addEventListener('click',()=>window.print());
+
+
+const status=text=>$('batch-status').textContent=text;
+function runCalculation(data,key){
+  const preliminary=!hasInput(key.cif)&&hasInput(key.fob)&&moneyInput(key.fob)===data.value;
+  const result=calculateCustomsOnly(preliminary?{...data,completeTaxes:''}:data);
+  if(preliminary){result.preliminary=true;result.unresolved.unshift('Ön hesap: FOB kullanıldı. İthalat CIF kıymeti doğrulanmadan nihai toplam gösterilmez.');}
+  return result;
+}
+function openRow(record,index){
+  active=record;pending=null;
+  form.reset();context=null;
+  date.value=record.key.date||today;gtip.value=record.key.gtip||'';
+  controls();
+  if(record.data)for(const [key,value] of Object.entries(record.data)){
+    const input=form.elements.namedItem(key);
+    if(!input||input.disabled||key==='date'||key==='gtip'||key==='value')continue;
+    if(input.type==='checkbox')input.checked=value===input.value;else input.value=value;
+  }
+  const raw=record.key.cif||record.key.fob||'';
+  try{$('general-value').value=moneyInput(raw);}catch{$('general-value').value='';}
+  $('general-value').readOnly=!hasInput(record.key.cif)&&hasInput(record.key.fob);
+  $('general-valuation-note').textContent=record.key.cif?'CIF, tablodan getirildi.':record.key.fob?'FOB ile ön hesap. Kesinleşmesi için tabloda CIF gir.':'Kıymeti buraya yaz veya tablodan gir.';
+  $('batch-dialog-title').textContent=(index+1)+'. kalem · '+(record.key.name||'Vergi hesabı');
+  $('empty-summary').hidden=false;
+  controls(); $('batch-dialog').showModal();
+}
+function appendEvidence(target,result){
+  const list=tag('ul');
+  for(const row of result.rows){
+    const li=tag('li',row.label+' · '+tl(row.amount)+' · '+(row.basis?'Matrah '+row.basis+' · ':'')+(row.rate||'')+' · ');
+    const src=row.legalSource||row.source;
+    if(src){const a=tag('a',row.authority||'Kaynak');try{const url=new URL(src);if(['https:','http:'].includes(url.protocol))a.href=url.href;}catch{}a.rel='noopener noreferrer';li.append(a);}
+    else li.append('Manuel / '+(row.authority||'kaynak doğrulanmadı'));
+    if(row.start)li.append((row.verificationOnly?' · Kaynak kontrolü: ':' · Yürürlük: ')+row.start);
+    if(row.manual)li.append(' · Kullanıcı girdisi');
+    list.append(li);
+  }
+  target.append(list);
+}
+function renderHeader(t,edit){
+  const row=tag('tr');
+  for(const label of ['No',...COLUMNS.map(x=>x[1]),...TAXES.map(x=>x[1]),'Vergi toplamı','Gümrüklenmiş değer',...(edit?['İşlem']:[])]){
+    const th=tag('th',label);th.scope='col';row.append(th);
+  }
+  t.tHead.replaceChildren(row);
+}
+function updateCells(record,tr){
+  const amounts=rowAmounts(record.result);
+  for(const output of tr.querySelectorAll('[data-amount]'))output.textContent=formatMoney(amounts[output.dataset.amount]);
+  const badge=tr.querySelector('.batch-row-status');
+  badge.textContent=record.error||(!record.result?'':record.result.preliminary?'FOB ön hesabı':record.result.totals?'Koşullu sonuç':'Eksik vergi');
+}
+function paint(){
+  const t=$('batch-table');renderHeader(t,true);
+  const body=t.tBodies[0], frag=document.createDocumentFragment();
+  records.forEach((rec,i)=>{
+    const tr=tag('tr');tr.append(tag('td',i+1));
+    for(const [key,label] of COLUMNS){
+      const td=tag('td'),input=tag('input');input.value=rec.key[key]||'';
+      input.setAttribute('aria-label',(i+1)+'. kalem '+label);input.maxLength=key==='name'?150:20;
+      if(key==='date'){input.type='date';input.value=rec.key[key]||'';}
+      if(key==='fob'||key==='cif')input.inputMode='decimal';
+      input.addEventListener('input',()=>{
+        rec.key[key]=input.value;rec.result=null;rec.data=null;rec.error='';
+        updateCells(rec,tr);refreshSummary();
+      });
+      td.append(input);tr.append(td);
+    }
+    for(const key of [...TAXES.map(x=>x[0]),'tax','total']){
+      const td=tag('td');td.className='batch-amount';td.dataset.amount=key;tr.append(td);
+    }
+    const action=tag('td'), edit=tag('button','Hesapla'), del=tag('button','Sil'), badge=tag('small');
+    badge.className='batch-row-status';badge.style.display='block';
+    edit.type=del.type='button';edit.setAttribute('aria-label',(i+1)+'. kalemi hesapla');del.setAttribute('aria-label',(i+1)+'. kalemi sil');
+    edit.onclick=()=>openRow(rec,i);del.onclick=()=>{records.splice(i,1);paint();};
+    action.append(edit,del,badge);tr.append(action);frag.append(tr);updateCells(rec,tr);
+  });
+  body.replaceChildren(frag);refreshSummary();
+}
+function rowUsed(rec){return !!(rec.key.name||rec.key.gtip||rec.key.fob||rec.key.cif||rec.result);}
+function range(){return records.map((rec,i)=>({rec,i})).filter(({rec})=>rowUsed(rec));}
+function refreshSummary(){
+  const selected=range();$('batch-count').textContent=selected.length+' kalem';
+  const totals=aggregate(selected.map(x=>x.rec.result));
+  for(const [target,note] of [['batch-summary','batch-note'],['batch-doc-summary','batch-doc-note']]){
+    const dl=$(target);
+    dl.replaceChildren();
+    for(const [key,title] of [['fob','Girilen FOB'],['cif','Girilen CIF'],...TAXES,['tax','Toplam vergi'],['total','Gümrüklenmiş değer']]){
+      const value=key==='fob'||key==='cif'?sumInputs(selected,key):totals[key];
+      dl.append(tag('dt',title),tag('dd',formatMoney(value)));
+    }
+    const pending=selected.filter(({rec})=>!rec.result?.totals).length;
+    $(note).textContent=pending?pending+' kalem eksik veya ön hesap. Vergi türlerinde yalnız bulunan tutarlar toplanır; genel vergi ve gümrüklenmiş değer toplamı kesinleştirilmez.':'Toplamlar verilen girdilere bağlıdır. Boş tutar sıfır sayılmaz.';
+  }
+}
+function sumInputs(selected,key){
+  let sum=null;
+  for(const {rec} of selected){
+    try {const n=moneyInput(rec.key[key]);if(n)sum=(sum??0n)+BigInt(n.replace('.',''));}catch {}
+  }
+  return sum;
+}
+$('batch-add').onclick=()=>{
+  if(records.length>=1000){status('En fazla 1.000 kalem eklenebilir.');return;}
+  records.push({key:{date:today}});paint();$('batch-table').querySelector('tbody tr:last-child input')?.focus();
+};
+$('batch-import').onclick=()=>{
+  try{
+    const next=readSheet($('batch-paste').value,today);
+    if(records.filter(rowUsed).length+next.length>1000)throw new Error('En fazla 1.000 kalem eklenebilir.');
+    const used=records.filter(rowUsed);records.splice(0,records.length,...used,...next.map(key=>({key})));
+    $('batch-paste').value='';paint();status(next.length+' kalem eklendi.');
+  }catch(err){status(err.message);}
+};
+$('batch-calc').onclick=()=>{
+  const selected=range();
+  for(const {rec} of selected){
+    rec.error='';
+    if(rec.result)continue;
+    try{
+      const data={date:rec.key.date||today,gtip:rec.key.gtip||'',value:moneyInput(rec.key.cif||rec.key.fob||'')};
+      rec.result=runCalculation(data,rec.key);rec.data=data;
+    }catch(e){rec.error=e.message;}
+  }
+  paint();status(selected.length+' kalem kontrol edildi. Eksik oran veya matrah için satırdaki Hesapla seçeneğini aç.');
+};
+$('batch-close').onclick=()=>$('batch-dialog').close();
+$('batch-dialog').addEventListener('close',()=>{active=null;pending=null;});
+$('batch-apply').onclick=()=>{
+  if(!active||!pending)return;
+  const {data,result}=pending;
+  const usedFob=result.preliminary;
+  active.key.date=data.date;active.key.gtip=data.gtip;
+  if(!usedFob)active.key.cif=data.value;
+  active.data=data;active.result=result;active.error='';
+  $('batch-dialog').close();paint();
+  status(usedFob?'FOB ön hesabı satıra aktarıldı.':'Kalem hesabı satıra aktarıldı.');
+};
+$('batch-print').onclick=()=>{
+  const selected=range();if(!selected.length){status('Yazdırmak için en az bir kalem gir.');return;}
+  const table=$('batch-document');renderHeader(table,false);
+  const lines=document.createDocumentFragment(), evidence=document.createDocumentFragment();
+  for(const {rec,i} of selected){
+    const row=tag('tr');row.append(tag('td',i+1));
+    for(const [key] of COLUMNS)row.append(tag('td',rec.key[key]||'-'));
+    const amounts=rowAmounts(rec.result);
+    for(const key of [...TAXES.map(x=>x[0]),'tax','total']){
+      const td=tag('td',formatMoney(amounts[key]));td.className='batch-amount';row.append(td);
+    }
+    lines.append(row);
+    if(rec.result){
+      const a=tag('article');a.append(tag('h3',(i+1)+'. kalem · '+(rec.key.name||rec.key.gtip||'Eşya')));
+      appendEvidence(a,rec.result);
+      for(const note of rec.result.unresolved)a.append(tag('p',note));
+      if(rec.result.totals)a.append(tag('p','Verilen girdilerle koşullu toplam.'));
+      evidence.append(a);
+    }
+  }
+  table.tBodies[0].replaceChildren(lines);$('batch-evidence-list').replaceChildren(evidence);
+  $('batch-evidence').hidden=!$('batch-evidence-list').children.length;
+  refreshSummary();window.print();
+};
+records.push({key:{date:today}});paint();
+
