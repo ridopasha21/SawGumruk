@@ -1,8 +1,10 @@
 import { CUSTOMS_RATES, EXCISE_RATES, LAST_CHECKED, OTHER_COUNTRIES } from './data/rates.js';
+import { TEA_ROWS, teaLevy, confirmedExcise, passengerInfo, specialQuantity } from './modules/special.js';
 import { add, decimal as d, divideBy, fixed, max, mul } from './modules/decimal.js';
 
 export const profiles = Object.freeze({
   sigara: ['Tütün içeren sigara', 'adet'],
+  cay: ['Kuru çay (09.02)', 'kg'],
   bira: ['Malttan üretilen bira', 'şişe/kutu'],
   viski: ['Viski', 'şişe'], raki: ['Rakı', 'şişe'], votka: ['Votka', 'şişe'],
   cin: ['Cin', 'şişe'], rom: ['Rom', 'şişe'], tekila: ['Tekila', 'şişe'],
@@ -40,7 +42,7 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
   if (!validDate(date)) throw new Error('Geçerli bir vergiye esas tarih girin.');
   if (!['TL', 'USD', 'EUR', 'GBP'].includes(currency)) throw new Error('Para birimini kontrol edin.');
   const unit = profiles[profile][1];
-  const quantity = d(input.quantity, 'Miktar', {positive:true, integer:unit !== 'gram'});
+  const quantity = specialQuantity(input,profile,unit);
   let customsValue;
   if (input.valueMode === 'fob') {
     const rate = currency === 'TL' ? d('1') : d(input.fx, 'Döviz kuru', {positive:true});
@@ -63,10 +65,17 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
     pure = divideBy(mul(litres, degrees), 100);
   }
   const rule = getExciseRate(profile, date);
-  const duties = customsLines(input, rule?.gtip, date, customsValue, customsRules);
+  const enteredGtip=normalizeTariff(profile==='cay'?input.teaGtip:input.specialGtip);
+  if(profile==='cay'&&enteredGtip&&!TEA_ROWS.some(r=>r.gtip===enteredGtip))throw new Error('Kuru çay için doğrulanmış 09.02 alt satırını seçin.');
+  if(rule&&enteredGtip&&!enteredGtip.startsWith(rule.gtip))throw new Error('Girilen GTİP, doğrulanmış eşya grubuyla uyuşmuyor.');
+  const duties = customsLines(input, enteredGtip||rule?.gtip, date, customsValue, customsRules);
   rows.push(...duties.rows);
   unresolved.push(...duties.unresolved);
-  if (!rule) unresolved.push('ÖTV: Bu eşya veya tarih için doğrulanmış tarife kaydı bulunamadı.');
+  if (!rule) {
+    const manual=confirmedExcise(input,{profile,quantity,litres,pure,degrees,customsValue,gtip:enteredGtip});
+    if(manual)rows.push(manual);
+    else unresolved.push('ÖTV: Bu eşya veya tarih için doğrulanmış tarife kaydı bulunamadı.');
+  }
   else if (profile === 'sigara') {
     const retail = d(input.retail, 'Toplam perakende satış fiyatı', {positive:true});
     const minimum = mul(quantity, d(rule.minimum));
@@ -93,10 +102,23 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
         notes:'Nispi: ' + fixed(proportional) + ' TL · Asgari: ' + fixed(minimum) + ' TL', ...sourceInfo(rule)});
     }
   }
-  const totals = finishTaxes(input, customsValue, rows, unresolved, exciseFloor, date);
+  let taxInput=input;
+  if(profile==='cay'){
+    const levy=teaLevy(input,quantity);
+    if(levy){
+      if(input.otherEmy?.trim()||input.otherTaxAmount?.trim())throw new Error('Otomatik çay EMY’si açıkken EMY veya tek toplamı tekrar girmeyin.');
+      rows.push({label:'Çay EMY (diğer yükümlülüklere dahil)',...levy});
+      taxInput={...input,otherEmy:levy.amount};
+    } else if(!input.otherEmy?.trim()&&!input.otherTaxAmount?.trim()){
+      unresolved.push('Çay EMY: GTİP, hesap tarihi ve USD/TL kuru doğrulanmadı. Geçerli tutarı ayrıca girin.');
+      taxInput={...input,completeTaxes:''};
+    }
+  }
+  const totals = finishTaxes(taxInput, customsValue, rows, unresolved, exciseFloor, date);
   return { customsValue:fixed(customsValue), litres:litres ? fixed(litres,4) : null,
     pure:pure ? fixed(pure,4) : null, rows, unresolved, originColumn:OTHER_COUNTRIES,
-    pilotGtip:rule?.gtip ?? null, totals };
+    passenger:passengerInfo(profile,{quantity,litres,degrees}), count:fixed(quantity,unit==='kg'||unit==='gram'?3:0),
+    pilotGtip:enteredGtip||rule?.gtip||null, totals };
 }
 
 const sourceInfo = rule => ({ start:rule.start, authority:rule.authority, source:rule.source, verificationOnly:rule.verificationOnly===true });
@@ -243,3 +265,4 @@ function finishTaxes(input,customsValue,rows,unresolved,floor,date){
   return {tax:fixed(tax),customsValueWithTax:fixed(add(d(fixed(customsValue),'Gümrük kıymeti'),tax)),
     label:'Verilen girdilerle koşullu toplam'};
 }
+
