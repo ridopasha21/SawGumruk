@@ -138,9 +138,9 @@ function render(input, result) {
   }
   for (const row of result.rows) {
     show(row.label, trMoney(row.amount));
-    const when = row.manual ? 'Hesap tarihi: ' + row.manualDate : (row.verificationOnly?'Kaynak kontrolü: ':'Yürürlük: ') + row.start;
+    const when = row.manual ? 'Hesap tarihi: ' + row.manualDate : (row.verificationOnly?'Tablo kapsamı: ':'Yürürlük: ') + row.start;
     const detail = (row.basis ? 'Matrah/ölçü: ' + row.basis + ' · ' : '') + row.rate
-      + ' · ' + when + (row.notes ? ' · ' + row.notes : '');
+      + ' · ' + when + (row.checkedThrough ? ' · Pilot kapsamı sonu: ' + row.checkedThrough : '') + (row.notes ? ' · ' + row.notes : '');
     const linkedSource = row.legalSource || (!row.manual && row.source);
     const source = create(linkedSource ? 'a' : 'span', row.authority);
     if (linkedSource) {
@@ -154,8 +154,9 @@ function render(input, result) {
     const displayDecimals = value => value.replace(/(\d)\.(?=\d)/g, '$1,');
     if (row.basis) fields.append(create('dt', 'Matrah / ölçü'), create('dd', displayDecimals(row.basis)));
     fields.append(create('dt', 'Oran / maktu'), create('dd', row.rate),
-      create('dt', row.manual?'Hesap tarihi':row.verificationOnly?'Kaynak kontrolü':'Yürürlük'),
+      create('dt', row.manual?'Hesap tarihi':row.verificationOnly?'Tablo kapsamı başlangıcı':'Yürürlük'),
       create('dd', (row.manual ? row.manualDate : row.start).split('-').reverse().join('.')));
+    if(row.checkedThrough)fields.append(create('dt','Pilot kapsamı sonu'),create('dd',row.checkedThrough.split('-').reverse().join('.')));
     const linked = create('dd', '');
     linked.append(source);
     fields.append(create('dt', row.manual && !linkedSource ? 'Girilen kaynak' : 'Dayanak'), linked);

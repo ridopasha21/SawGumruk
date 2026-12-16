@@ -1,7 +1,7 @@
 import { add, decimal as d, divideBy, fixed, max, mul } from './decimal.js';
 
 export const TEA_SOURCE='https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip';
-export const TEA_CHECK='2026-12-15';
+export const TEA_WINDOW=Object.freeze({start:'2026-12-15',checkedThrough:'2026-12-16'});
 export const OTV_UNITS='https://gib.gov.tr/mevzuat/kanun/437/madde/8010';
 export const OTV_METHOD='https://gib.gov.tr/mevzuat/kanun/437/madde/8016';
 export const PASSENGERS='https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri';
@@ -15,13 +15,13 @@ export function specialQuantity(input,profile,unit){
 }
 export function teaLevy({date,teaFx,teaFxDate,teaGtip,teaFxSource},kg){
  const rule=TEA_ROWS.find(r=>r.gtip===teaGtip);
- if(!rule||date!==TEA_CHECK||!present(teaFx))return null;
+ if(!rule||!date||date<TEA_WINDOW.start||date>TEA_WINDOW.checkedThrough||!present(teaFx))return null;
  if(!/^\d{4}-\d{2}-\d{2}$/.test(teaFxDate??'')||teaFxDate>date||new Date(teaFxDate).toISOString().slice(0,10)!==teaFxDate||!present(teaFxSource))
    throw new Error('Çay EMY için geçerli TCMB kur tarihi ve kaynak notu gerekli.');
  const usd=divideBy(mul(kg,d(rule.emy)),1000);
  const rate=d(teaFx,'USD/TL kuru',{positive:true});
  return {amount:fixed(mul(usd,rate)),basis:fixed(kg,4)+' kg',rate:rule.emy+' USD/ton',
-  start:TEA_CHECK,verificationOnly:true,authority:'3350 sayılı Karar, I sayılı Liste · 9. Fasıl · satır '+rule.row+' · dipnot '+rule.note,
+  ...TEA_WINDOW,verificationOnly:true,authority:'3350 sayılı Karar, I sayılı Liste · 9. Fasıl · satır '+rule.row+' · dipnot '+rule.note,
   source:TEA_SOURCE,notes:fixed(usd)+' USD × '+teaFx+' TL · '+teaFxDate+' · '+String(teaFxSource).slice(0,160)};
 }
 export function confirmedExcise(input,{profile,quantity,litres,pure,degrees,customsValue,gtip}){
