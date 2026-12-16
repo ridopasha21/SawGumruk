@@ -59,7 +59,8 @@ form.addEventListener('submit',e=>{
       note.className='tax-evidence';
       if(row.source||row.legalSource){
         const a=tag('a',row.authority);a.href=row.legalSource||row.source;a.rel='noopener noreferrer';note.append(a);
-        if(row.start)note.append((row.verificationOnly?' · Kaynak kontrolü: ':' · Yürürlük: ')+row.start);
+        if(row.start)note.append((row.verificationOnly?' · Tablo kapsamı: ':' · Yürürlük: ')+row.start);
+        if(row.checkedThrough)note.append(' · Pilot kapsamı sonu: '+row.checkedThrough);
         if(row.manual)note.append(' · Kullanıcı girdisi');
       }else note.append('Manuel, doğrulanmadı · '+row.authority);
       if(row.notes)note.append(' · '+row.notes);
@@ -111,7 +112,8 @@ function appendEvidence(target,result){
     const src=row.legalSource||row.source;
     if(src){const a=tag('a',row.authority||'Kaynak');try{const url=new URL(src);if(['https:','http:'].includes(url.protocol))a.href=url.href;}catch{}a.rel='noopener noreferrer';li.append(a);}
     else li.append('Manuel / '+(row.authority||'kaynak doğrulanmadı'));
-    if(row.start)li.append((row.verificationOnly?' · Kaynak kontrolü: ':' · Yürürlük: ')+row.start);
+    if(row.start)li.append((row.verificationOnly?' · Tablo kapsamı: ':' · Yürürlük: ')+row.start);
+    if(row.checkedThrough)li.append(' · Pilot kapsamı sonu: '+row.checkedThrough);
     if(row.manual)li.append(' · Kullanıcı girdisi');
     list.append(li);
   }

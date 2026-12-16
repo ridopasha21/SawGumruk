@@ -1,4 +1,4 @@
-import { CUSTOMS_RATES, EXCISE_RATES, LAST_CHECKED, OTHER_COUNTRIES } from './data/rates.js';
+import { CUSTOMS_RATES, EXCISE_RATES, OTHER_COUNTRIES } from './data/rates.js';
 import { TEA_ROWS, teaLevy, confirmedExcise, passengerInfo, specialQuantity } from './modules/special.js';
 import { add, decimal as d, divideBy, fixed, max, mul } from './modules/decimal.js';
 
@@ -23,14 +23,15 @@ export function validDate(date) {
   const parsed = new Date(date + 'T00:00:00Z');
   return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date;
 }
-const inEffect = (rule, date) => date >= rule.start && (!rule.end || date <= rule.end);
+const inEffect = (rule, date) => date >= rule.start && (!rule.end || date <= rule.end) &&
+  (!rule.checkedThrough || date <= rule.checkedThrough);
 export function getExciseRate(profile, date) {
-  if (!validDate(date) || date > LAST_CHECKED) return null;
+  if (!validDate(date)) return null;
   const matches = EXCISE_RATES.filter(rule => rule.profile === profile && inEffect(rule, date));
   return matches.length === 1 ? matches[0] : null;
 }
 export function getCustomsRate(kind, gtip, date, rules = CUSTOMS_RATES) {
-  if (!['GV','İGV'].includes(kind) || !gtip || !validDate(date) || date > LAST_CHECKED) return null;
+  if (!['GV','İGV'].includes(kind) || !gtip || !validDate(date)) return null;
   const matches = rules.filter(r => r.kind === kind && r.gtip === gtip &&
     r.column === OTHER_COUNTRIES && r.source && inEffect(r, date));
   // No preferential column, ambiguous data, or implicit 0%.
@@ -74,7 +75,11 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
   if (!rule) {
     const manual=confirmedExcise(input,{profile,quantity,litres,pure,degrees,customsValue,gtip:enteredGtip});
     if(manual)rows.push(manual);
-    else unresolved.push('ÖTV: Bu eşya veya tarih için doğrulanmış tarife kaydı bulunamadı.');
+    else {
+      const expired=latestCoverage(EXCISE_RATES.filter(r=>r.profile===profile),date);
+      unresolved.push(expired ? 'ÖTV: Pilot kapsamı '+expired+' tarihinde bitiyor. Bu işlem tarihinin tutarını kaynaktan doğrulayarak girin.'
+        : 'ÖTV: Bu eşya veya tarih için doğrulanmış tarife kaydı bulunamadı.');
+    }
   }
   else if (profile === 'sigara') {
     const retail = d(input.retail, 'Toplam perakende satış fiyatı', {positive:true});
@@ -121,9 +126,14 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
     pilotGtip:enteredGtip||rule?.gtip||null, totals };
 }
 
-const sourceInfo = rule => ({ start:rule.start, authority:rule.authority, source:rule.source, verificationOnly:rule.verificationOnly===true });
+const sourceInfo = rule => ({ start:rule.start, checkedThrough:rule.checkedThrough, authority:rule.authority, source:rule.source, verificationOnly:rule.verificationOnly===true });
 const rateLabel = rule => ['%' + rule.percent, rule.minimum.replace('.', ',') + ' ' + rule.unit,
   rule.specific ? rule.specific.replace('.', ',') + ' ' + rule.specificUnit : null].filter(Boolean).join(' · ');
+
+function latestCoverage(rules,date) {
+  const last = rules.map(r=>r.checkedThrough).filter(Boolean).sort().at(-1);
+  return last && last < date ? last : null;
+}
 
 function customsLines(input, gtip, date, customsValue, customsRules) {
   const rows = [], unresolved = [];
@@ -143,7 +153,9 @@ function customsLines(input, gtip, date, customsValue, customsRules) {
         authority:note || 'Kaynak belirtilmedi', source:null,
         manual:true, manualDate:date, notes:'Kullanıcı girişi. Resmî oran ve yürürlük doğrulanmadı.'});
     } else {
-      unresolved.push(kind + ': “Diğer Ülkeler” için doğrulanmış oran veya manuel giriş yok.');
+      const expired=latestCoverage(customsRules.filter(r=>r.kind===kind&&r.gtip===gtip&&r.column===OTHER_COUNTRIES),date);
+      unresolved.push(expired ? kind+': “Diğer Ülkeler” tablosu '+expired+' tarihine kadar kontrol edildi. Bu tarih için oranı kaynaktan doğrulayıp manuel girin.'
+        : kind+': “Diğer Ülkeler” için doğrulanmış oran veya manuel giriş yok.');
     }
   }
   return { rows, unresolved };

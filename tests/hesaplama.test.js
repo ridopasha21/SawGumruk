@@ -8,9 +8,11 @@ const beer = {profile:'bira', date:'2026-12-13', quantity:'2', ml:'500', abv:'5'
 test('2402.20 sigarada asgari + maktu dalı', () => assert.equal(calculate(tobacco).rows[0].amount, '69.65'));
 test('2402.20 sigarada nispi + maktu dalı, erkenden yuvarlama yok', () =>
   assert.equal(calculate({...tobacco, retail:'150'}).rows[0].amount, '86.74'));
-test('2402.20 kuralı yürürlükten bir gün önce ve doğrulama tarihinden sonra kullanılmaz', () => {
+test('2402.20 kuralı yürürlükten bir gün önce ve pilot kapsamından sonra kullanılmaz', () => {
   assert.equal(getExciseRate('sigara','2026-07-02'),null);
-  assert.equal(getExciseRate('sigara','2026-12-16'),null);
+  assert.equal(getExciseRate('sigara','2026-12-31').percent,'42');
+  assert.equal(getExciseRate('sigara','2027-01-01'),null);
+  assert.equal(calculate({...tobacco,date:'2026-12-16'}).rows.find(x=>x.key==='ÖTV').amount,'69.65');
   assert.equal(calculate({...tobacco,date:'2026-07-02'}).rows.length,0);
 });
 test('kesirli adet, boş PSF ve olmayan tarih reddedilir', () => {
@@ -113,7 +115,7 @@ test('alkol tütünde aynı toplam, doğrulanmış ÖTV öncelikli ve bira alt s
   assert.throws(()=>calculate({...beer,manualOtvAmount:'5'}),/asgari tutardan düşük/);
 });
 
-test('resmî 15 Aralık D.Ü. snapshot exact GTİP ve tarih ile, manuelden önce çalışır',async()=>{
+test('resmî 15–16 Aralık D.Ü. snapshot exact GTİP ve tarih ile, manuelden önce çalışır',async()=>{
   const {calculateCustomsOnly}=await import('../hesaplama.js');
   const i={date:'2026-12-15',gtip:'851632000019',value:'1000',manualGv:'1',manualIgv:'0'};
   const v=calculateCustomsOnly(i);
@@ -162,4 +164,24 @@ test('genel vergi: Dyson testinde ÖTV ve KDV matrahı yeniden girilmez', async(
   assert.throws(()=>calculateCustomsOnly({...input,otherTaxAmount:''}),/diğer yükümlülükleri/);
   assert.throws(()=>calculateCustomsOnly({...input,bandrolMode:''}),/bandrolünün/);
   assert.equal(calculateCustomsOnly({...input,manualOtvBase:'10000'}).rows.find(r=>r.key==='ÖTV').amount,'670.00');
+});
+
+test('GV/İGV kapsamı bittiğinde sigara ve bira ÖTV’si durmaz; doğrulanmamış oran sıfır olmaz',()=>{
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-16').percent,'2.7');
+  assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-12-16').percent,'30');
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-17'),null);
+  const next=calculate({...beer,date:'2026-12-17'});
+  assert.equal(next.rows.find(r=>r.label.startsWith('ÖTV')).amount,'89.14');
+  assert.match(next.unresolved.find(s=>s.startsWith('GV:')),/2026-12-16/);
+  assert.equal(next.totals,null);
+  assert.equal(getExciseRate('bira','2027-01-01'),null);
+});
+
+test('GV ve İGV kapsamları birbirinden bağımsızdır',()=>{
+  const source='https://example.invalid';
+  const base={gtip:'8516.32.00.00.19',column:'Diğer Ülkeler',start:'2026-12-15',source};
+  const rules=[{...base,kind:'GV',percent:'2.7',checkedThrough:'2026-12-16'},
+    {...base,kind:'İGV',percent:'30',checkedThrough:'2026-12-15'}];
+  assert.equal(getCustomsRate('GV',base.gtip,'2026-12-16',rules).percent,'2.7');
+  assert.equal(getCustomsRate('İGV',base.gtip,'2026-12-16',rules),null);
 });

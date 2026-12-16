@@ -1,12 +1,13 @@
-import { TEA_ROWS } from '../modules/special.js';
-// lastChecked is a conservative pilot cutoff, not a legal expiry date.
-export const LAST_CHECKED = '2026-12-15';
+import { TEA_ROWS, TEA_WINDOW } from '../modules/special.js';
 export const OTHER_COUNTRIES = 'Diğer Ülkeler';
 // Exact reviewed rows: 3350 List II and 3351 Annex 1/2, DÜ (or column 7).
 // A verification snapshot, not a claim that a rate first entered into force on this day.
 const gvZip='https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip';
 const igvZip='https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/%C4%B0GV.zip';
-const checked='2026-12-15';
+// Pilot coverage, not statutory start/end dates. Move each window only after
+// checking the applicable official source and any changes for the added dates.
+const gvWindow={start:'2026-12-15',checkedThrough:'2026-12-16'};
+const igvWindow={start:'2026-12-15',checkedThrough:'2026-12-16'};
 const reviewedPairs=[
   ['8516.32.00.00.11','2.7','30','85 · satır 319','Ek-1 · satır 4056'],
   ['8516.32.00.00.12','2.7','30','85 · satır 320','Ek-1 · satır 4057'],
@@ -20,21 +21,22 @@ const reviewedPairs=[
   ['2203.00','0','20','04–24 · satır 170–172 (üç alt satır)','Ek-2 · satır 17–19 (üç alt satır)'],
 ];
 export const CUSTOMS_RATES=Object.freeze([...reviewedPairs.flatMap(([gtip,gv,igv,gvRow,igvRow])=>[
-  ['GV',gv,gvZip,'3350 sayılı Karar, II sayılı Liste · '+gvRow],
-  ['İGV',igv,igvZip,'3351 sayılı Karar · '+igvRow]
-].map(([kind,percent,source,authority])=>Object.freeze({
-  kind,gtip,percent,source,authority,column:OTHER_COUNTRIES,start:checked,end:checked,
+  ['GV',gv,gvZip,gvWindow,'3350 sayılı Karar, II sayılı Liste · '+gvRow],
+  ['İGV',igv,igvZip,igvWindow,'3351 sayılı Karar · '+igvRow]
+].map(([kind,percent,source,window,authority])=>Object.freeze({
+  kind,gtip,percent,source,authority,column:OTHER_COUNTRIES,...window,
   verificationOnly:true
-}))),...TEA_ROWS.map(({gtip,row,note})=>Object.freeze({kind:'GV',gtip,percent:'7',source:gvZip,authority:'3350 sayılı Karar, I sayılı Liste · 9. Fasıl · satır '+row+' · dipnot '+note,column:OTHER_COUNTRIES,start:checked,end:checked,verificationOnly:true}))]);
+}))),...TEA_ROWS.map(({gtip,row,note})=>Object.freeze({kind:'GV',gtip,percent:'7',source:gvZip,authority:'3350 sayılı Karar, I sayılı Liste · 9. Fasıl · satır '+row+' · dipnot '+note,column:OTHER_COUNTRIES,...TEA_WINDOW,verificationOnly:true}))]);
+// Recheck the III-list January update before using these records in 2027.
 export const EXCISE_RATES = Object.freeze([
   Object.freeze({
-    profile: 'sigara', gtip: '2402.20', start: '2026-07-03', end: null,
+    profile: 'sigara', gtip: '2402.20', start: '2026-07-03', checkedThrough: '2026-12-31',
     percent: '42', minimum: '2.2953', unit: 'TL/adet', specific: '23.7404',
     packageSize: '20', specificUnit: 'TL/20 adet',
     authority: '11489 sayılı Cumhurbaşkanı Kararı', source: 'https://www.resmigazete.gov.tr/eskiler/2026/07/20260703M1-2.pdf'
   }),
   Object.freeze({
-    profile: 'bira', gtip: '2203.00', start: '2026-12-13', end: null,
+    profile: 'bira', gtip: '2203.00', start: '2026-12-13', checkedThrough: '2026-12-31',
     percent: '63', minimum: '17.8270', unit: 'TL/litre/alkol derecesi',
     authority: '12129 sayılı Cumhurbaşkanı Kararı', source: 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-2.pdf#page=2'
   }),
