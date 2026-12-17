@@ -135,13 +135,30 @@ export function validate(rows) {
     if(stated!==null && (stated<knownTax || ((knownCount===kemtTaxColumns.length||knownLegacyCount===legacyTaxColumns.length) && stated!==knownTax)))
       throw new Error(num+'. kalem: Vergi toplamı ile vergi türlerinin toplamı uyuşmuyor.');
     item.tax=stated ?? (Object.values(item.taxes).some(amount=>amount!==null) ? knownTax : null);
-    item.taxPartial=stated===null && item.tax!==null && knownCount<kemtTaxColumns.length && knownLegacyCount<legacyTaxColumns.length;
+    item.taxPartial=stated===null && item.tax!==null && (item.calculated || (knownCount<kemtTaxColumns.length && knownLegacyCount<legacyTaxColumns.length));
     item.unallocatedTax=stated===null?0n:stated-knownTax;
     unallocated+=item.unallocatedTax;
     addSum(sums.tax,item.tax,item.taxPartial);
     return item;
   });
   return {items,sums,byTax,unallocated};
+}
+
+// Reporting only: a direct value is not automatically the statutory CIF/FOB.
+export function reportTotals(items,direction) {
+  const provisional={amount:0n,missing:0,entered:0};
+  const basisKey=direction==='İhracat'?'fob':'cif';
+  const firstUnchecked=items.findIndex(row=>
+    row[basisKey]===null || row.directValue!==null || row.tax===null || row.taxPartial ||
+    row.otvPartial || (!row.calculated && kemtTaxColumns.some(([key])=>row.taxes[key]===null)) ||
+    row.unallocatedTax>0n || row.value===null || row.value!==row[basisKey]+row.tax);
+  for(const row of items) {
+    if(row.directValue===null || row[basisKey]!==null || row.value!==null)continue;
+    if(row.tax===null){provisional.missing++;continue;}
+    provisional.entered++;
+    provisional.amount+=row.directValue+row.tax;
+  }
+  return {provisional,firstUnchecked,basisKey};
 }
 
 export function primaryTaxes(item) {
