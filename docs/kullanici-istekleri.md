@@ -18,6 +18,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
    - **Tarife çalışma** (17.12.2026): “Genç muayene memurları için bir tarife çalışma bölümü yap; tarifeleri onlara bir tarife arama motoruyla öğret.” Karşılığı `tarife/` sayfasıdır.
 3. **Pratik kullanım:** “Pratik bir uygulama geliştirmeme yardımcı ol.” Teori değil, sahada işe yarayan akış.
 
+4. **GTİP ve BTB araştırması** (17.12.2026): “Bağlayıcı Tarife Bilgisi araması ekleyelim. GTİP araştırmasına ana ekrandaki Genel Vergi girişinden başlayabilelim.” Uygulama yorumu: araştırma öne alınır; Genel Vergi hesabı ayrı bir araç olarak korunur ve seçilen 12 haneli GTİP ile vergiye esas tarih hesap kalemine aktarılabilir.
+
 ## 2. KEMT'te istediği akış (en önemli kullanım)
 
 Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve matrahlar otomatik dolsun. Daha önce hesaplanan eşyalar bir havuza kaydedilsin; aynı eşya tekrar geldiğinde onu havuzdan, internetten alışveriş yapar gibi hızlıca sepete ve oradan belgeye ekleyebileyim.”

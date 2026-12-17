@@ -197,3 +197,11 @@ Proje sahibinin isteği: genç muayene memurlarına tarifeyi bir tarife arama mo
 - `kemt/` dosyalarına dokunulmadı. Ana sayfaya 07 numaralı kart, eğitim sayfasına bağlantı eklendi.
 - **Maviş için:** 2027 TGTC yayımlanınca (beklenen 30.12.2026) betik yeni ZIP ile yeniden çalıştırılmalı; ÖTV/KDV listeleri gelince detay paneli de onları gösterecek.
 
+
+## 17 Aralık 2026 · Maviş — GTİP ve BTB araştırması
+
+- **PR:** [#44](https://github.com/ridopasha21/Sawmua/pull/44). `npm test`: 113 birim ve 7 Chromium testi başarılı.
+- Ana sayfanın ilk aracı GTİP ve BTB araştırması; Genel Vergi hesabı ayrı araç olarak korunuyor. Araştırmadaki 12 haneli kod ve girilmişse geçerli vergiye esas tarih, hesap tablosunun ilk kalemine aktarılır; oran veya kıymet taşınmaz ve kendiliğinden hesap yapılmaz.
+- BTB sorgusu [Ticaret Bakanlığının geçerli kayıtlar aramasında](https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama) yürütülür. GTİP ve eşya adı ayrı ayrı kopyalanabilir. Resmî form durum bilgisiyle POST yaptığı için uygulama sorgu göndermiyor veya sonuçları gösteriyormuş gibi davranmıyor.
+- Dosyalar: `index.html`, `gtip/index.html`, `gtip/research.js`, `vergi/index.html`, `vergi/app.js`, `modules/research-handoff.js`, birim ve Chromium testleri. Vergi motoru, vergi verisi ve KEMT değişmedi.
+- Açık kalanlar: Resmî BTB için uygulama içi sonuç entegrasyonu yok. Birleştirme ve Pages yayını proje sahibinin onayına bağlı.

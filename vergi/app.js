@@ -1,5 +1,6 @@
 import { fromGeneral, storeRecipe } from '../modules/tax-bank.js';
 import { formatMoney, moneyInput, readSheet, aggregate, rowAmounts, hasInput, COLUMNS, TAXES } from './sheet.js';
+import { readResearchHandoff } from '../modules/research-handoff.js';
 import { syncBandrol } from '../modules/bandrol-controls.js';
 import { calculateCustomsOnly, getCustomsRate, getNispiExcise, normalizeTariff, validDate } from '../hesaplama.js';
 const $ = id => document.getElementById(id);
@@ -257,5 +258,6 @@ $('batch-print').onclick=()=>{
   $('batch-evidence').hidden=!$('batch-evidence-list').children.length;
   refreshSummary();window.print();
 };
-records.push({key:{date:today}});paint();
-
+const research=readResearchHandoff(location.search);
+records.push({key:{date:research?.date||today,gtip:research?.gtip||''}});paint();
+if(research)status('Araştırmadaki GTİP ilk kaleme aktarıldı. Kıymeti ekleyip hesabı açabilirsin.');
