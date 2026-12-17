@@ -179,3 +179,12 @@ Proje sahibinin isteği: hiçbir vergi elle girilmesin; GTİP girilince oranlar 
 - KEMT dosyalarına dokunulmadı; KEMT tablo oranlarını mevcut `gtipTaxes` yolundan alıyor. GTİP sayfası dipnotları gösteriyor.
 - **Maviş:** ÖTV için GİB (I)–(IV) listeleri, KDV için 2007/13033 (I) ve (II) listeleri gerekiyor (#36). Gelince aynı yöntemle ÖTV ve KDV de otomatik olacak.
 
+## 17 Aralık 2026 · Claude — eşya adından GTİP önerisi
+
+Proje sahibinin isteği: eşyanın adı yazılınca GTİP gelsin.
+- `modules/gtip-ad-arama.js`: resmî 2026 TGTC tanımları (`data/tgtc`) üzerinde Türkçe metin araması; ek kırpma, tam ifade puanı ve Claude'un yazdığı kısa “günlük dil → cetvel ifadesi” sözlüğü (`ESANLAM`). Ticari program verisi yok.
+- `modules/ad-gtip-oneri.js`: `data-gtip-oneri="<hedef>"` özelliği olan alana bağlanır; en fazla 6 öneri; dokununca hedef GTİP dolar ve `input/change` gönderilir. Elle yazılmış ya da kayıttan gelen GTİP'in üzerine yazmaz; pencere kapanınca liste gizlenir.
+- **`kemt/index.html` (Maviş'in alanı):** yalnız eşya adı kutusuna `data-gtip-oneri="[name=gtip]"` özelliği ve bir `<script>` satırı eklendi; `kemt/app.js` değişmedi. Havuz eşleşmesi (#23) önce çalışır; havuzdan GTİP dolarsa öneri gösterilmez.
+- GTİP araştırması sayfasına “Eşya adıyla ara” kutusu eklendi.
+- Test: `tests/gtip-ad-arama.test.js` ve `e2e/ad-gtip.spec.js` (ad → öneri → GTİP → GV/İGV otomatik; elle girilen GTİP korunur).
+

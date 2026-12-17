@@ -1,6 +1,7 @@
 # Değişiklik geçmişi
 
 ## 17.12.2026
+- Eşya adı yazılınca resmî cetvel tanımlarından GTİP önerisi (KEMT ve GTİP araştırması). Öneriye dokununca GTİP ve GV/İGV dolar; elle girilen GTİP korunur.
 - GV ve İGV, cetveldeki bütün GTİP'ler için resmî 3350/3351 tablolarından otomatik geliyor (Diğer Ülkeler, dipnotlarıyla). Bileşik/maktu GV ve III/IV sayılı listeler otomatik değil. İGV eklerinde olmayan eşyada İGV “uygulanmaz” olarak işaretli.
 - GV/İGV (12 satır) ve çay kayıtları 3350/3351 konsolide tablolarıyla yeniden doğrulandı; otomatik kullanım GV ve çay için 27.08–31.12.2026, İGV için 11.07–31.12.2026. Airwrap ÖTV/KDV doğrulanamadı, süresi doldu.
 - Yeni “Temel eğitim” sayfası (`egitim/`): kıymet ve vergi zinciri, KEMT, yolcu muafiyetleri ve GTİP konularında ders, alıştırma ve kısa sınav. Alıştırma cevapları hesap motoruyla üretilir; içerik onaylanana kadar taslak.

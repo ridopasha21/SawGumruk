@@ -29,7 +29,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Hiçbir vergi elle girilmesin** (17.12.2026): “KDV'yi, ÖTV'yi ya da herhangi bir vergiyi elle girmek istemiyorum; GTİP'i girince otomatik dolsun.” · “O GTİP'te ÖTV varsa oran oradan alınsın.”
   - GV ve İGV: cetveldeki bütün GTİP'ler için resmî tablolardan otomatik. ✅ (#41) Bileşik veya maktu GV (ör. “%4,5, en az 0,3 €/adet”) yüzdeyle hesaplanamadığı için otomatik gelmez.
   - ÖTV ve KDV: GİB'in ÖTV listeleri ve KDV oran listeleri gelince aynı yöntemle otomatik olacak (Maviş dosyaları getirecek, #36). O zamana kadar boş kalır; sıfır yazılmaz.
-- **Eşya adını yazınca GTİP gelsin** (17.12.2026): “Eşyanın adını yazınca GTİP otomatik gelsin.” Havuzdaki eşyada tam otomatik ✅ (#23); yeni eşyada resmî cetvel tanımlarından öneri listesi (sınıflandırma kararı değil). ⏳
+- **Eşya adını yazınca GTİP gelsin** (17.12.2026): “Eşyanın adını yazınca GTİP otomatik gelsin.” Havuzdaki eşyada tam otomatik ✅ (#23); yeni eşyada resmî cetvel tanımlarından en fazla 6 öneri; dokununca GTİP ve GV/İGV dolar. ✅ (#42) Tek bir kodu kendiliğinden seçmez, çünkü sınıflandırma tahmin edilmez.
 
 ## 3. Değişmez kurallar
 
