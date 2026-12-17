@@ -90,3 +90,11 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 - 3. 2027 cetveli yayımlanınca ilk gerçek yıllık güncelleme; 85.16 pilotu bu sürüm üzerinde.
 
 **Engel:** Bu oturum ticaret.gov.tr ve resmigazete.gov.tr dosyalarını indiremiyor. 0a, 0b ve 3 için resmî ZIP/PDF dosyalarının depoya veya Claude'a verilmesi ya da bu adımları dosyaya erişebilen tarafın yürütmesi gerekir.
+
+## 17 Aralık 2026 · Maviş — sawmua adı
+
+- PR: [#29 — Uygulama markasını sawmua yap](https://github.com/ridopasha21/Sawmua/pull/29).
+
+- Kapsam: ekran markası, sayfa başlıkları ve çıktı metinleri sawmua olarak güncellendi. Gümrük Muayene Asistanı açıklaması ve resmî belge uyarıları korundu.
+- Dosyalar: ana sayfa, alkol/tütün, eğitim, GTİP, KEMT, mevzuat ve genel vergi ekranları; KEMT çıktı stili, arşiv hata mesajı ve README. Arşiv biçimi, depolama anahtarları, hesap motoru ve vergi verisi değişmedi.
+- Açık kalan: GitHub depo adı Sawmua olarak doğrulandı. Marka PR’ı ayrı; birleştirilirse Pages ana sayfası ve KEMT yeni yoldan doğrulanmalı.
