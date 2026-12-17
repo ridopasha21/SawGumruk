@@ -188,3 +188,12 @@ Proje sahibinin isteği: eşyanın adı yazılınca GTİP gelsin.
 - GTİP araştırması sayfasına “Eşya adıyla ara” kutusu eklendi.
 - Test: `tests/gtip-ad-arama.test.js` ve `e2e/ad-gtip.spec.js` (ad → öneri → GTİP → GV/İGV otomatik; elle girilen GTİP korunur).
 
+## 17 Aralık 2026 · Claude — tarife çalışma bölümü
+
+Proje sahibinin isteği: genç muayene memurlarına tarifeyi bir tarife arama motoruyla öğretmek.
+- Yeni sayfa `tarife/`: arama motoru (eşya adı veya GTİP öneki), seçilen GTİP'i hane hane okuma (fasıl, pozisyon, HS alt pozisyonu, KN, 12 hane), birim, GV/İGV ve dipnotlar, bölüm ve fasıl notları, cetvelde bölüm → fasıl → pozisyon gezintisi, Genel Yorum Kuralları (resmî metin ve Claude'un kısa anlatımı), cetvelden otomatik üretilen 10 soruluk pozisyon alıştırması.
+- Veri: `scripts/import-tarife-ogretim.py`, 10781 sayılı Karar 2026 TGTC paketinden (SHA-256 073bef48…) `data/tarife/genel.json` ve `data/tarife/fasil/NN.json` üretir. 11507 değişikliği dahil değil; dosya gelince yeniden üretilecek.
+- `modules/tarife-calisma.js`: `kodOku`, `kodlaAra`, `pozisyonSorusu` (tohumlu), `KURAL_OZETI`. Test: `tests/tarife-calisma.test.js`.
+- `kemt/` dosyalarına dokunulmadı. Ana sayfaya 07 numaralı kart, eğitim sayfasına bağlantı eklendi.
+- **Maviş için:** 2027 TGTC yayımlanınca (beklenen 30.12.2026) betik yeni ZIP ile yeniden çalıştırılmalı; ÖTV/KDV listeleri gelince detay paneli de onları gösterecek.
+

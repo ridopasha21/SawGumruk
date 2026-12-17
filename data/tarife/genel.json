@@ -1,0 +1,909 @@
+{
+ "kaynak": {
+  "karar": "10781 sayılı Cumhurbaşkanı Kararı",
+  "rg": "30.12.2025 / 33123 (1. Mükerrer)",
+  "yururluk": "2026-01-01",
+  "url": "https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2026%20TGTC.zip",
+  "sha256": "073bef48ff2bcaf5f04bf2f48e17b26a4062b06ece30067249d635afb90a55f3",
+  "not": "Yıl içi değişiklikler (ör. 11507) dahil değildir."
+ },
+ "genelKurallar": [
+  "Tarifenin uygulanmasında aşağıdaki kurallara uyulacaktır:",
+  "1. Bölüm, fasıl ve tali fasıl başlıkları sadece gösterici niteliktedir; yasal amaçlar için eşyanın tarifedeki yerinin saptanması, pozisyon metinlerine, ilgili herhangi bir bölüm veya fasıl notuna ve bu pozisyonlar veya notlar hükümlerinde aksi belirtilmedikçe, aşağıdaki kurallara göre yapılır.",
+  "2. (a) Tarifenin belirli bir pozisyonunda herhangi bir eşyaya yapılan bir atıf, bu eşyanın imali bitirilmemiş veya aksamı tamamlanmamış olanlarını da kapsar. Şu kadar ki, bu gibi imali bitirilmemiş veya aksamı tamamlanmamış eşyanın gümrüğe sunulduğunda, imali bitirilmiş veya aksamı tamamlanmış eşyanın ayırdedici niteliğini içermesi gerekir. Böyle bir atıf, imali bitirilmiş veya aksamı tamamlanmış eşya ile, yukarıdaki hükme göre böyle sayılan eşyanın sökülerek veya monte edilmeden getirilmiş olanlarını da içine alır.",
+  "(b) Tarifenin belirli bir pozisyonunda herhangi bir maddeye yapılan atıf, bu maddenin karışımlarını, bileşimlerini ve diğer maddelerle birleştirilmiş veya karıştırılmış hallerini de içine alır. Aynı şekilde, belirli bir maddeden mamul bir eşyaya yapılan herhangi bir atıf, tamamen veya kısmen bu maddeden mamul eşyayı da içine alır. Birden fazla maddeden meydana gelen eşyanın tarifedeki yeri, aşağıda (3) numaralı kuralda belirtilen prensiplere göre saptanır.",
+  "3. (2-b) Numaralı kuralın uygulanması nedeniyle veya başka herhangi bir nedenle eşyanın ilk bakışta iki veya daha fazla pozisyonda sınıflandırılabilmesi halinde o eşyanın tarifedeki yerinin saptanması aşağıdaki şekilde yapılır:",
+  "(a) Eşyayı en özel şekilde tanımlayan pozisyon, daha genel şekilde tanımlayan pozisyona göre öncelik alır. Bununla beraber, iki veya daha fazla pozisyonun her birinin, birbirleriyle karıştırılmış veya birleştirilmiş eşyanın sadece birine ya da perakende satılacak hale getirilmiş takımın sadece bir parçasına atıfta bulunması halinde, bu pozisyonların, pozisyonların birisi eşyanın tam ve kesin tanımını verse bile, sözkonusu eşyayı eşit derecede özel şekilde tanımladığı mütaala edilir.",
+  "b) (3-a) Kuralının uygulanmasıyla, tarifedeki yeri tayin edilemeyen bileşik ürünlerin ve çeşitli maddelerden oluşan veya çeşitli eşyanın birleşmesiyle meydana gelen mamuller ile perakende satılacak hale getirilmiş takım halinde bulunan eşyanın tarifedeki yeri, bunlara esas niteliğini veren madde veya eşya saptanabildiği takdirde buna göre bulunur.",
+  "(c) (3-a) veya (3-b) kuralları uyarınca tarifedeki yeri saptanamayan eşya, her biri geçerli olabilecek pozisyonların numara sırasına göre sonuncusunda mütalaa edilecektir.",
+  "4. Yukarıdaki Kurallara uygun olarak sınıflandırılmayan eşya, bu eşyaya en çok benzeyen eşyanın bulunduğu pozisyonda sınıflandırılır.",
+  "5. Yukarıda belirtilen hükümlere ilaveten, aşağıdaki eşya konusunda şu kurallar uygulanır:",
+  "(a) Fotoğraf makinası mahfazası, müzik aleti mahfazası, silah mahfazası, çizim aleti kutuları, kolye kutuları ve benzeri kutular, özellikle belli bir eşyaya veya takım halindeki eşyaya göre şekil verilmiş veya bu eşyaya uygun olarak yapılmış olup uzun süre kullanılmaya uygun ve ait oldukları eşya ile birlikte ithal edilen kutular, normal olarak bu eşya ile birlikte satılan türde iseler, beraber satıldıkları eşya ile birlikte sınıflandırılırlar. Ancak bu Kural, bir bütün olarak esas niteliği mahfaza olan eşyaya uygulanmaz.",
+  "(b) Yukarıda 5 (a) kuralındaki hükümler saklı kalmak şartıyla, içindeki eşya ile birlikte sunulan ambalaj maddeleri ve ambalaj mahfazaları bu eşyanın ambalajında normal olarak kullanılan türden ambalaj maddeleri olmaları şartıyla bu eşya ile beraber sınıflandırılırlar. Bununla beraber, bu tür ambalaj maddeleri veya ambalaj mahfazalarının, sürekli kullanıma elverişli olduklarının açıkça belli olması halinde bu hüküm uygulanmaz.",
+  "6. Yasal amaçlar için, eşyanın bir pozisyonun alt pozisyonlarında sınıflandırılması, sadece aynı seviyedeki alt pozisyonların mukayese edilebilirliği dikkate alınarak, bu alt pozisyonlardaki şartlar ile bu pozisyonla ilgili alt pozisyon notlarına ve gerekli değişiklikler yapılmış olarak, yukarıdaki kurallara göre saptanacaktır. Metinde aksi belirtilmedikçe bu kuralın tatbikinde, ilgili Bölüm ve Fasıl Notları da, uygulanır."
+ ],
+ "bolumler": [
+  {
+   "bolum": "I",
+   "baslik": "CANLI HAYVANLAR VE HAYVANSAL ÜRÜNLER",
+   "fasillar": [
+    {
+     "no": "01",
+     "baslik": "Canlı hayvanlar",
+     "dosya": true
+    },
+    {
+     "no": "02",
+     "baslik": "Etler ve yenilen sakatat",
+     "dosya": true
+    },
+    {
+     "no": "03",
+     "baslik": "Balıklar, kabuklu hayvanlar, yumuşakçalar ve suda yaşayan diğer omurgasız hayvanlar",
+     "dosya": true
+    },
+    {
+     "no": "04",
+     "baslik": "Süt ürünleri; kuş ve kümes hayvanlarının yumurtaları; tabii bal; tarifenin başka yerinde belirtilmeyen veya yer almayan yenilebilir hayvansal menşeli ürünler",
+     "dosya": true
+    },
+    {
+     "no": "05",
+     "baslik": "Tarifenin başka yerinde belirtilmeyen veya yer almayan hayvansal menşeli ürünler",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. Bu bölümde adı geçen belirli bir hayvan cins veya türüne yapılan atıf, metinde aksi belirtilmedikçe, bu cins veya türün yavrusuna da yapılmış sayılır.",
+    "2. Metinde aksi belirtilmedikçe, tarifede \" kurutulmuş \" ürünlere yapılan atıf, suyu alınmış, buharlaştırılmış veya dondurulmak suretiyle kurutulmuş (liyofilize) ürünlere de yapılmış sayılır."
+   ]
+  },
+  {
+   "bolum": "II",
+   "baslik": "BİTKİSEL ÜRÜNLER",
+   "fasillar": [
+    {
+     "no": "06",
+     "baslik": "Canlı ağaçlar ve diğer bitkiler; yumrular, kökler ve benzerleri; kesme çiçekler ve süs yaprakları",
+     "dosya": true
+    },
+    {
+     "no": "07",
+     "baslik": "Yenilen sebzeler ve bazı kök ve yumrular",
+     "dosya": true
+    },
+    {
+     "no": "08",
+     "baslik": "Yenilen meyvalar ve yenilen sert kabuklu meyvalar; turunçgillerin ve kavunların ve karpuzların kabukları",
+     "dosya": true
+    },
+    {
+     "no": "09",
+     "baslik": "Kahve, çay, paraguay çayı ve baharat",
+     "dosya": true
+    },
+    {
+     "no": "10",
+     "baslik": "Hububat",
+     "dosya": true
+    },
+    {
+     "no": "11",
+     "baslik": "Değirmencilik ürünleri; malt; nişasta; inülin; buğday gluteni",
+     "dosya": true
+    },
+    {
+     "no": "12",
+     "baslik": "Yağlı tohum ve meyvalar; muhtelif tane, tohum ve meyvalar; sanayiide ve tıpta kullanılan bitkiler; saman ve kaba yem",
+     "dosya": true
+    },
+    {
+     "no": "13",
+     "baslik": "Lak; sakız, reçine ve diğer bitkisel özsu ve hülasalar",
+     "dosya": true
+    },
+    {
+     "no": "14",
+     "baslik": "Örülmeye elverişli bitkisel maddeler; tarifenin başka yerinde belirtilmeyen veya yer almayan bitkisel ürünler",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. Bu bölümde \" pellet \" tabirinden, doğrudan doğruya sıkıştırılmak suretiyle veya ağırlığının % 3'ünü geçmeyecek oranda bir bağlayıcı ilavesiyle küçük topaklar halinde bir araya getirilen ürünler anlaşılır."
+   ]
+  },
+  {
+   "bolum": "III",
+   "baslik": "HAYVANSAL, BİTKİSEL VEYA MİKROBİYAL KATI VE SIVI YAĞLAR VE BUNLARIN PARÇALANMA ÜRÜNLERİ; HAZIR YEMEKLİK KATI YAĞLAR; HAYVANSAL VE BİTKİSEL MUMLAR",
+   "fasillar": [
+    {
+     "no": "15",
+     "baslik": "Hayvansal, bitkisel veya mikrobiyal katı ve sıvı yağlar ve bunların parçalanma ürünleri; hazır yemeklik katı yağlar; hayvansal ve bitkisel mumlar",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "IV",
+   "baslik": "GIDA SANAYİİ MÜSTAHZARLARI; MEŞRUBAT, ALKOLLÜ İÇKİLER VE SİRKE; TÜTÜN VEYA TÜTÜN YERİNE GEÇEN İŞLENMİŞ MADDELER; NİKOTİN İÇERSİN İÇERMESİN YANMA OLMADAN SOLUNAN ÜRÜNLER; İNSAN VÜCUDUNA NİKOTİN ALMAK İÇİN KULLANILAN  NİKOTİN İÇEREN DİĞER ÜRÜNLER",
+   "fasillar": [
+    {
+     "no": "16",
+     "baslik": "Et, balık, kabuklu hayvanlar, yumuşakçalar veya diğer su omurgasızları veya böceklerin müstahzarları",
+     "dosya": true
+    },
+    {
+     "no": "17",
+     "baslik": "Şeker ve şeker mamulleri",
+     "dosya": true
+    },
+    {
+     "no": "18",
+     "baslik": "Kakao ve kakao müstahzarları",
+     "dosya": true
+    },
+    {
+     "no": "19",
+     "baslik": "Hububat, un, nişasta veya süt müstahzarları; pastacılık ürünleri",
+     "dosya": true
+    },
+    {
+     "no": "20",
+     "baslik": "Sebzeler, meyvalar, sert kabuklu meyvalar ve bitkilerin diğer kısımlarından elde edilen müstahzarlar",
+     "dosya": true
+    },
+    {
+     "no": "21",
+     "baslik": "Yenilen çeşitli gıda müstahzarları",
+     "dosya": true
+    },
+    {
+     "no": "22",
+     "baslik": "Meşrubat, alkollü içkiler ve sirke",
+     "dosya": true
+    },
+    {
+     "no": "23",
+     "baslik": "Gıda sanayiinin kalıntı ve döküntüleri; hayvanlar için hazırlanmış kaba yemler",
+     "dosya": true
+    },
+    {
+     "no": "24",
+     "baslik": "Tütün ve tütün yerine geçen işlenmiş maddeler; nikotin içersin içermesin yanma olmadan solunan ürünler; insan vücuduna nikotin almak için kullanılan nikotin içeren diğer ürünler",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. Bu bölümde \" pellet \" tabirinden, doğrudan doğruya sıkıştırma suretiyle veya ağırlığının % 3' ünü geçmeyecek oranda bir bağlayıcı ilavesiyle küçük topaklar halinde bir araya getirilen ürünler anlaşılır."
+   ]
+  },
+  {
+   "bolum": "V",
+   "baslik": "MİNERAL MADDELER",
+   "fasillar": [
+    {
+     "no": "25",
+     "baslik": "Tuz; kükürt; topraklar ve taşlar; alçılar, kireçler ve çimento",
+     "dosya": true
+    },
+    {
+     "no": "26",
+     "baslik": "Metal cevherleri, cüruf ve kül",
+     "dosya": true
+    },
+    {
+     "no": "27",
+     "baslik": "Mineral yakıtlar, mineral yağlar ve bunların damıtılmasından elde edilen ürünler; bitümenli maddeler; mineral mumlar",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "VI",
+   "baslik": "KİMYA SANAYİİ VE BUNA BAĞLI SANAYİİ ÜRÜNLERİ",
+   "fasillar": [
+    {
+     "no": "28",
+     "baslik": "Anorganik kimyasallar; kıymetli metallerin, radyoaktif elementlerin; nadir toprak metallerinin ve izotoplarının organik veya anorganik bileşikleri",
+     "dosya": true
+    },
+    {
+     "no": "29",
+     "baslik": "Organik kimyasal ürünler",
+     "dosya": true
+    },
+    {
+     "no": "30",
+     "baslik": "Eczacılık ürünleri",
+     "dosya": true
+    },
+    {
+     "no": "31",
+     "baslik": "Gübreler",
+     "dosya": true
+    },
+    {
+     "no": "32",
+     "baslik": "Debagatte ve boyacılıkta kullanılan hülasalar; tanenler ve türevleri; boyalar, pigmentler ve diğer boyayıcı maddeler; müstahzar boyalar ve vernikler; macunlar; mürekkepler",
+     "dosya": true
+    },
+    {
+     "no": "33",
+     "baslik": "Uçucu yağlar ve rezinoitler; parfümeri, kozmetik veya tuvalet müstahzarları",
+     "dosya": true
+    },
+    {
+     "no": "34",
+     "baslik": "Sabunlar, yüzey-aktif organik maddeler, yıkama müstahzarları, yağlama müstahzarları, suni mumlar, müstahzar mumlar, temizleme veya bakım müstahzarları, ışık temini için kullanılan her türlü mumlar ve benzerleri, model yapmaya mahsus her türlü patlar, \"dişçi mumları\" ve alçı esaslı dişçilik müstahzarları",
+     "dosya": true
+    },
+    {
+     "no": "35",
+     "baslik": "Albüminoid maddeler; değişikliğe uğramış nişasta esaslı ürünler; tutkallar; enzimler",
+     "dosya": true
+    },
+    {
+     "no": "36",
+     "baslik": "Barut ve patlayıcı maddeler; pirotekni mamulleri; kibritler; piroforik alaşımlar; ateş alıcı maddeler",
+     "dosya": true
+    },
+    {
+     "no": "37",
+     "baslik": "Fotoğrafçılıkta veya sinemacılıkta kullanılan eşya",
+     "dosya": true
+    },
+    {
+     "no": "38",
+     "baslik": "Muhtelif kimyasal maddeler",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. (A) 28.44 veya 28.45 pozisyonlarından birindeki tanıma uyan bütün ürünler (radyoaktif cevherler hariç) bu pozisyonlara dahil olup, tarifenin başka pozisyonlarına girmez;",
+    "(B) Yukarıda (A) bendindeki hükümler saklı kalmak şartıyla, 28.43, 28.46 veya 28.52 pozisyonlarından birindeki tanıma uyan bütün ürünler bu pozisyonlara dahil olup, bu bölümün başka bir pozisyonuna girmez.",
+    "2. Yukarıdaki 1 numaralı not hükümleri saklı kalmak şartıyla, ölçülü dozlarda paketlenmiş veya perakende satış için hazırlanmış olmalarına göre 30.04, 30.05, 30.06, 32.12, 33.03, 33.04, 33.05, 33.06, 33.07, 35.06, 37.07 veya 38.08 pozisyonlarından birinde yeralan ürünler bu pozisyonlara dahil olup, tarifenin başka bir pozisyonuna girmez.",
+    "3. Tamamı veya bir kısmı bu bölümde yer alan iki veya daha fazla ayrı maddeden oluşan ve VI. veya VII. Bölümlerde yer alan bir ürünü elde etmek için birbirleri ile karıştırılması tasarlanan set halindeki eşya, oluşturduğu maddelerin aşağıdaki şekillerde olmaları kaydıyla, bu ürüne uygun olan pozisyonda sınıflandırılır :",
+    "(a)Bulundukları durum göz önüne alınarak, tekrar bir araya getirilmeye gerek duyulmadan birlikte kullanılmaya mahsus olduğu açıkça belli olan;",
+    "(b) Birlikte sunulan; veya",
+    "(c) Sunuldukları durumda niteliği veya nispi miktarları itibariyle birbirinin tamamlayıcısı olduğu açık olan.",
+    "4. Bir eşya ismi veya işlevi itibarıyla VI. Bölümde yer alan bir veya daha fazla pozisyon tanımına uyuyorsa ve aynı zamanda 38.27 pozisyonuna uyuyorsa, eşya ismi veya işlevine uygun pozisyonunda sınıflandırılır ve 38.27 pozisyonunda sınıflandırılmaz."
+   ]
+  },
+  {
+   "bolum": "VII",
+   "baslik": "PLASTİKLER VE MAMULLERİ; KAUÇUK VE MAMULLERİ",
+   "fasillar": [
+    {
+     "no": "39",
+     "baslik": "Plastikler ve mamulleri",
+     "dosya": true
+    },
+    {
+     "no": "40",
+     "baslik": "Kauçuk ve mamulleri",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. Tamamen veya kısmen bu bölümde yer alan birbirinden farklı birkaç maddeden oluşan ve karıştırıldıktan sonra VI. veya VII. Bölüm'ün bir ürününü oluşturmak üzere tasarlanmış takım haline konulmuş eşya, bileşimlerinin aşağıdaki şekillerde olması kaydıyla söz konusu ürünün bulunduğu pozisyonda sınıflandırılır:",
+    "(a) Oluşturulduğu şekle göre, tekrar bir araya getirilmeye gerek duyulmadan bir arada kullanılmaya mahsus olduğu açıkça belirli olmalıdır;",
+    "(b) Birlikte sunulmalıdır ve",
+    "(c) Niteliği veya uygun miktarı itibariyle birbirinin tamamlayıcısı olarak kabul edilebilmelidir.",
+    "2. 39.18 veya 39.19 pozisyonlarındaki eşya hariç olmak üzere, eşyanın esas kullanımı açısından, üzerlerinde tali derecede olmayan motif, oyma veya resim baskılı olan plastik maddeler, kauçuk ve bunlardan mamul eşya 49. fasılda yer alır."
+   ]
+  },
+  {
+   "bolum": "VIII",
+   "baslik": "HAM POSTLAR VE DERİLER, KÖSELELER, POSTLAR, KÜRKLER VE BU MADDELERDEN MAMUL EŞYA; SARACİYE EŞYASI VE EYER VE KOŞUM TAKIMLARI; SEYAHAT EŞYASI, EL ÇANTALARI VE BENZERİ MAHFAZALAR; HAYVAN BAĞIRSAĞINDAN MAMUL EŞYA (İPEK BÖCEĞİ BAĞIRSAĞI HARİÇ)",
+   "fasillar": [
+    {
+     "no": "41",
+     "baslik": "Ham postlar, deriler (kürkler hariç) ve köseleler",
+     "dosya": true
+    },
+    {
+     "no": "42",
+     "baslik": "Deri eşya; saraciye eşyası ve eyer ve koşum takımları; seyahat eşyası, el çantaları ve benzeri mahfazalar; hayvan bağırsağından mamul eşya (ipek böceği bağırsağı hariç)",
+     "dosya": true
+    },
+    {
+     "no": "43",
+     "baslik": "Kürkler ve taklit kürkler; bunların mamulleri",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "IX",
+   "baslik": "AĞAÇ VE AHŞAP EŞYA; ODUN KÖMÜRÜ; MANTAR VE MANTARDAN MAMUL EŞYA; HASIRDAN, SAZDAN VEYA ÖRÜLMEYE ELVERİŞLİ DİĞER MADDELERDEN MAMULLER; SEPETÇİ VE HASIRCI EŞYASI",
+   "fasillar": [
+    {
+     "no": "44",
+     "baslik": "Ağaç ve ahşap eşya; odun kömürü",
+     "dosya": true
+    },
+    {
+     "no": "45",
+     "baslik": "Mantar ve mantardan eşya",
+     "dosya": true
+    },
+    {
+     "no": "46",
+     "baslik": "Hasırdan, sazdan veya örülmeye elverişli diğer maddelerden mamuller; sepetçi ve hasırcı eşyası",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "X",
+   "baslik": "ODUN VEYA DİĞER LİFLİ SELÜLOZİK MADDELERİN HAMURLARI VE GERİ KAZANILMIŞ KAĞIT VEYA KARTON (DÖKÜNTÜ, KIRPINTI VE HURDALAR); KAĞIT, KARTON VE MAMULLERİ",
+   "fasillar": [
+    {
+     "no": "47",
+     "baslik": "Odun veya diğer lifli selülozik maddelerin hamurları; geri kazanılmış kağıt veya karton (döküntü, kırpıntı ve hurdalar)",
+     "dosya": true
+    },
+    {
+     "no": "48",
+     "baslik": "Kağıt ve karton; kağıt hamurundan, kağıttan veya kartondan eşya",
+     "dosya": true
+    },
+    {
+     "no": "49",
+     "baslik": "Basılı kitaplar, gazeteler, resimler ve baskı sanayiinin diğer mamulleri; el ve makina yazısı metinler ve planlar",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "XI",
+   "baslik": "DOKUMAYA ELVERİŞLİ MADDELER VE BUNLARDAN MAMUL EŞYA",
+   "fasillar": [
+    {
+     "no": "50",
+     "baslik": "İpek",
+     "dosya": true
+    },
+    {
+     "no": "51",
+     "baslik": "Yapağı ve yün, ince veya kaba hayvan kılı; at kılından iplik ve dokunmuş mensucat",
+     "dosya": true
+    },
+    {
+     "no": "52",
+     "baslik": "Pamuk",
+     "dosya": true
+    },
+    {
+     "no": "53",
+     "baslik": "Dokumaya elverişli diğer bitkisel lifler; kağıt ipliği ve kağıt ipliğinden",
+     "dosya": true
+    },
+    {
+     "no": "54",
+     "baslik": "Sentetik ve suni filamentler, şeritler ve benzeri sentetik ve suni dokumaya elverişli maddeler",
+     "dosya": true
+    },
+    {
+     "no": "55",
+     "baslik": "Sentetik ve suni devamsız lifler",
+     "dosya": true
+    },
+    {
+     "no": "56",
+     "baslik": "Vatka, keçe ve dokunmamış mensucat; özel iplikler; sicim, kordon, ip, halat ve bunlardan mamul eşya",
+     "dosya": true
+    },
+    {
+     "no": "57",
+     "baslik": "Halılar ve diğer dokumaya elverişli maddelerden yer kaplamaları",
+     "dosya": true
+    },
+    {
+     "no": "58",
+     "baslik": "Özel dokunmuş mensucat; tufte edilmiş dokumaya elverişli mensucat; dantela; duvar halıları; şeritçi ve kaytancı eşyası; işlemeler",
+     "dosya": true
+    },
+    {
+     "no": "59",
+     "baslik": "Emdirilmiş, sıvanmış, kaplanmış veya lamine edilmiş dokumaya elverişli mensucat; dokumaya elverişli maddelerden teknik eşya",
+     "dosya": true
+    },
+    {
+     "no": "60",
+     "baslik": "Örme veya kroşe eşya",
+     "dosya": true
+    },
+    {
+     "no": "61",
+     "baslik": "Örme veya kroşe giyim eşyası ve aksesuarı",
+     "dosya": true
+    },
+    {
+     "no": "62",
+     "baslik": "Örülmemiş veya kroşe olmayan giyim eşyası ve aksesuarı",
+     "dosya": true
+    },
+    {
+     "no": "63",
+     "baslik": "Dokumaya elverişli maddelerden diğer hazır eşya; takımlar; kullanılmış giyim eşyası ve dokumaya elverişli maddelerden kullanılmış eşya; paçavralar",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. Aşağıda yazılı olanlar bu bölüme dahil değildir:",
+    "(a) Fırça imalinde kullanılan hayvan kılları (05.02 pozisyonu); at kılı ve döküntüleri (05.11 pozisyonu);",
+    "(b) İnsan saçı ve insan saçından eşya (05.01, 67.03 veya 67.04 pozisyonları) [genellikle yağ preslerinde veya benzeri teknik işlerde kullanılan insan saçından mamul filtre veya tasir torbaları ile kaba dokumalar hariç (59.11 pozisyonu)];",
+    "(c) 14. fasıldaki linter pamuğu veya diğer bitkisel maddeler;",
+    "(d) 25.24 pozisyonundaki amyant \" asbest \" ve 68.12 veya 68.13 pozisyonlarındaki amyanttan eşya ve diğer ürünler;",
+    "(e) 30.05 veya 30.06 pozisyonlarındaki eşya; 33.06 pozisyonundaki bireysel kullanım amacıyla perakende satışa hazırlanmış diş aralarını temizlemede kullanılan iplikler (diş iplikleri);",
+    "(f) 37.01 ila 37.04 pozisyonlarındaki hassas hale getirilmiş dokumaya elverişli maddeler;",
+    "(g) Enine kesitinin en geniş yeri 1 mm.yi geçen plastikten monofiller veya genişliği 5 mm.yi geçen plastikten şerit ve benzerleri (suni hasır gibi) (Fasıl 39) veya bu tür monofilden veya şeritten örgüler, mensucat, diğer hasırcı veya sepetçi eşyası (Fasıl 46);",
+    "(h) Plastik emdirilmiş veya sıvanmış, plastikle kaplanmış veya lamine edilmiş dokunmuş veya örülmüş kroşe mensucat, keçe veya dokunmamış mensucat ve bunlardan eşya (Fasıl 39);",
+    "(ij) Kauçuk emdirilmiş veya sıvanmış veya kauçukla kaplanmış veya lamine edilmiş dokunmuş veya örülmüş, kroşe mensucat, keçe veya dokunmamış mensucat ve bunlardan eşya (Fasıl 40);",
+    "(k) Kıllı veya yünü alınmamış deriler (Fasıl 41 veya 43) ve 43.03 veya 43.04 pozisyonlarındaki kürk eşya, taklit kürk veya taklit kürkten eşya;",
+    "(l) 42.01 veya 42.02 pozisyonlarındaki dokumaya elverişli maddelerden eşya;",
+    "(m) 48. fasıldaki ürünler veya eşya; (selüloz vatka gibi)",
+    "(n) 64. fasıldaki ayakkabılar ve aksamı, getrler, tozluklar ve benzeri eşya;",
+    "(o) 65. fasıldaki saç fileleri veya diğer başlıklar ve aksamı;",
+    "(p) 67. fasıldaki eşya;",
+    "(q) Aşındırıcı maddelerle kaplı dokumaya elverişli maddeler (68.05 pozisyonu) ve 68.15 pozisyonundaki karbon lifleri veya karbon liflerden eşya;",
+    "(r) Cam lifleri veya cam liflerden eşya (mensucatın görülen zemini üzerine cam iplikli işlemeler hariç) (Fasıl 70);",
+    "(s) 94. fasıldaki eşya (mobilya, yatak, lamba ve aydınlatma cihazları gibi);",
+    "(t) 95. fasıldaki eşya (oyuncaklar, oyun ve spor malzemeleri, ağ ve fileler gibi);",
+    "(u) 96. fasıldaki eşya (fırçalar, dikiş dikmekte kullanılan seyahat takımları, kayarak işleyen fermuarlar, yazı makineleri için mürekkepli şeritler, hijyenik havlular ve tamponlar, bebek bezleri ve benzeri hijyenik eşya gibi); veya",
+    "(v) 97. fasıldaki eşya.",
+    "2. (A) 50 ila 55. fasıllarda ve 58.09 veya 59.02 pozisyonlarında sınıflandırılabilen ve iki veya daha fazla dokumaya elverişli maddeden meydana gelen karışımlardan eşya, dokumaya elverişli maddelerin her birine ağırlık itibariyle üstün gelen dokumaya elverişli maddeden mamul olarak kabul edilip sınıflandırılırlar. Dokumaya elverişli maddelerin hiç birisinin ağırlık itibariyle üstün gelmemesi halinde bu eşya,tamamen dokumaya elverişli tek bir maddeden meydana gelmiş gibi, her biri geçerli olabilecek pozisyonların numara sırasına göre sonuncusunda sınıflandırılır.",
+    "(B) Yukarıdaki kuralın uygulanmasında:",
+    "(a) Gipe edilmiş at kılı ipliği (51.10 pozisyonu) ve metalize iplikler (56.05 pozisyonu) tek bir dokumaya elverişli madde olarak kabul edilir ve bu maddenin ağırlığı kendini meydana getiren unsurların toplam ağırlığıdır; dokunmuş mensucatın sınıflandırılmasında metal iplik, dokumaya elverişli madde olarak kabul edilir;",
+    "(b) Uygun pozisyonun seçimi, önce uygun fasılın ve sonra bu fasıldaki uygun pozisyonun seçimi ile mümkün olur; bu fasılda sınıflandırılmayan herhangi bir madde dikkate alınmaz;",
+    "(c) 54. ve 55. fasılların her ikisi de bir başka fasılla ilgili olduğunda 54. ve 55. fasıllar tek bir fasıl olarak kabul edilir;",
+    "(d) Bir fasıl veya pozisyonun, dokumaya elverişli farklı maddelerden meydana gelmiş eşyaya atıfta bulunması halinde bu maddeler dokumaya elverişli tek bir madde olarak kabul edilir.",
+    "(C) Yukarıdaki (A) ve (B) paragraflarındaki hükümler, aşağıdaki 3, 4, 5 ve 6 nolu notlarda belirtilen ipliklere de uygulanır.",
+    "3. (A) Bu bölüm anlamında aşağıdaki (B) paragrafındaki istisnalar saklı kalmak şartıyla, aşağıda yazılı olan tanımlara uyan iplikler [tek katlı, çok katlı bükülü (rötor) veya katlı bükülü (kable) ] \" sicim, ip ve halat \" sayılırlar:",
+    "(a) İpek veya ipek döküntülerinden olup 20000 desiteksten fazla olanlar;",
+    "(b) Suni veya sentetik liflerden (54. fasıldaki monofillerden iki veya daha fazlasından meydana gelen iplikler dahil) 10000 desiteksten fazla olanlar;",
+    "(c) Keten veya kendirden:",
+    "(i) Cilalanmış veya parlatılmış 1429 desiteks veya daha fazla olanlar ;veya (ii) Cilalanmamış veya parlatılmamış 20000 desiteksten fazla olanlar.",
+    "(d) Üç veya daha fazla katlı koko iplikleri;",
+    "(e) Diğer bitkisel liflerden 20000 desiteksten fazla olanlar; veya",
+    "(f) Metal iplikle takviye edilmiş olanlar.",
+    "(B) Yukarıdaki hükümler aşağıda yazılı olanlara uygulanmaz:",
+    "(a) Yünden veya diğer hayvan kılından iplikler ve kağıt iplikler (metal ipliklerle takviye edilmiş olan iplikler hariç);",
+    "(b) 55. fasıldaki suni ve sentetik lif demeti ve 54. fasıldaki bükülmemiş veya metrede 5 turdan az bükülmüş çok flamanlı iplikler;",
+    "(c) 50.06 pozisyonundaki ipek böceği guddesi ve 54. fasıldaki monofiller;",
+    "(d) 56.05 pozisyonundaki metalize iplikler; metal telle takviye edilmiş olan iplikler yukarıdaki A (f) paragrafı kapsamındadır; ve",
+    "(e) 56.06 pozisyonundaki tırtıl iplikler, gipe iplikler ve şenet (chainette) iplikler.",
+    "4. (A) 50,51,52,54 ve 55. fasıllar anlamında, ipliklerle ilgili olarak \" perakende satış için hazırlanmış \" tabiri aşağıda (B) paragrafındaki istisnalar saklı kalmak şartıyla, aşağıda yazılan şekillerde hazırlanmış iplikleri [tek katlı, çok katlı bükülü (rötor) veya katlı bükülü (kable)] ifade eder:",
+    "(a) Karton, makara, tüp veya benzeri mesnetlere sarılı olup, ağırlığı (mesnetler dahil):",
+    "(i) İpek, ipek döküntüsü veya suni ve sentetik liflerden iplikler için 85 gr.ı geçmeyenler; veya (ii) Diğer iplikler için 125 gr.ı geçmeyenler.",
+    "(b) Top, çile veya küçük çile halinde olup ağırlığı:",
+    "(i) İpek, ipek döküntüsü veya 3000 desiteksten az olan suni ve sentetik liflerden iplikler için 85 gr.ı geçmeyenler; (ii) 2000 desiteksten az diğer iplikler için 125 gr.ı geçmeyenler; veya (iii) Diğer iplikler için 500 gr.ı geçmeyenler.",
+    "(c) Birini diğerinden ayırmaya yarayan ayırıcı ipliklerle eşit ağırlıkta müstakil çile veya küçük çilelere bölünmüş çileler veya küçük çileler halinde olup, her bir birimin ağırlığı:",
+    "(i) İpek, ipek döküntüsü veya suni ve sentetik liflerden iplikler için 85 gr.ı geçmeyenler veya (ii) Diğer iplikler için 125 gr.ı geçmeyenler.",
+    "(B) Yukarıdaki hükümler aşağıda yazılı olanlara uygulanmaz:",
+    "(a) Dokunmaya elverişli maddelerden tek kat iplik, ancak aşağıda yazılı olanlar hariç:",
+    "(i) Yünden veya ince hayvan kılından ağartılmamış tek kat iplik; ve (ii) Yünden veya ince hayvan kılından ağartılmış boyanmış veya baskılı tek kat iplik (5000 desiteksten fazla olan).",
+    "(b) Ağartılmamış çok katlı bükülü (rötor) veya katlı bükülü (kable) iplikler:",
+    "(i) Her şekilde ipek veya ipek döküntüsünden veya (ii) Çile veya küçük çileler halindeki diğer dokumaya elverişli maddelerden (yün veya ince hayvan kılı hariç);",
+    "(c) İpek veya ipek döküntüsünden ağartılmış, boyanmış veya baskılı olup,133 desiteks veya daha az olan çok katlı bükülü (rötor) veya katlı bükülü (kable) iplikler;ve",
+    "(d) Dokumaya elverişli herhangi bir maddeden tek katlı, çok katlı bükülü (rötor) veya katlı bükülü (kable) iplikler:",
+    "(i) Çapraz sarılmış çileler veya küçük çileler halinde; veya (ii) Mesnet üzerinde olanlar veya mensucat sanayinde kullanımını gösteren diğer şekilde olanlar (büküm makinalarına ait tüplere, masuralara, bobinlere, konik bobinlere sarılı iplikler veya işleme yapan tezgahlarda kullanılmak üzere koza şeklinde sarılmış iplikler gibi).",
+    "5. 52.04, 54.01 ve 55.08 pozisyonları anlamında \" dikiş ipliği \" tabirinden, aşağıdaki şartlara uyan çok katlı bükülü (rötor) veya katlı bükülü (kable) iplik anlaşılır:",
+    "(a) Mesnet (makara, tüp gibi) üzerine sarılmış olup, ağırlığı (mesnetle beraber) 1000 gr.ı geçmeyenler;",
+    "(b) Dikiş ipliği olarak kullanılmak amacıyla aprelenmiş olanlar; ve",
+    "(c) \"Z\" bükülü olanlar.",
+    "6. Bu bölüm anlamında \" yüksek mukavemetli iplik \" tabirinden, cN/tex'teki centinewton olarak gösterilen, mukavemeti aşağıda yazılı olanlardan daha fazla olan iplik anlaşılır:",
+    "- Naylon veya diğer poliamidlerden veya poliesterlerden tek kat iplikler ------------------------ 60 cN/tex; - Naylon veya diğer poliamidlerden veya poliesterlerden çok katlı bükülü (rötor) veya katlı bükülü (kable) iplikler ------------------------------------------------------------------------- 53 cN/tex; - Suni viskoz ipeğinden tek katlı, çok katlı bükülü (rötor) veya katlı bükülü (kable) iplikler ------------------------ 27 cN/tex.",
+    "7. Bu bölüm anlamında, \" hazır eşya \" tabirinden aşağıda yazılı olanlar anlaşılır:",
+    "(a) Kare veya dikdörtgenden başka şekillerde kesilmiş olanlar;",
+    "(b) Dikilmeksizin veya başka bir işçilik olmaksızın (bazı temizlik bezleri, havlular, masa örtüleri, kare boyun atkıları, battaniyeler gibi) bitmiş durumda üretilen kullanıma hazır (veya sadece ayırıcı ipliklerin kesimine ihtiyaç duyulan) eşya;",
+    "(c) Belirli bir şekle göre kesilmiş ve en az bir kenarı ısıyla birleştirilmiş görülebilir konik veya sıkıştırılmış şekilde ve diğer kenarlara bu notun herhangi bir alt bendinde belirtilen işlemler uygulanmış eşya. Fakat sıcak kesim veya başka basit yöntemlerle sökülmeyi önleyici şekilde kenarları kesilmiş mensucat hariç.",
+    "(d) Kesilmiş kenarların dikilmesi suretiyle veya diğer basit yollarla ipliğin kaçmasını önlemek üzere kenarları bastırılmış, sarma yapılmış veya herhangi bir kenarında düğümlü saçakları olan eşya (mensucat hariç);",
+    "(e) Belli bir şekle göre kesilmiş ve aradan iplik çekme işlemine tabi tutulmuş eşya;",
+    "(f) Dikerek, yapıştırarak veya başka surette birleştirilmiş eşya [iki veya daha fazla aynı kumaş parçalarının daha uzun bir parça teşkil edecek şekilde uç uca birleştirilmiş olanları ve iki veya daha fazla mensucatın bütün satıhlarıyla birbirleri üzerine konulmak suretiyle birleştirilmiş olanları (vatkalı olsun olmasın) hariç];",
+    "(g) Örülerek veya kroşe edilerek şekil verilmiş eşya (ayrı birimler veya uzunlamasına bir kaç parçalardan biçimler halinde bulunan).",
+    "8. 50 ila 60. fasılların uygulanmasında:",
+    "(a) 50 ila 55. ve 60. fasıllar ve metinde aksi belirtilmedikçe, 56 ila 59. fasıllar yukarıdaki 7 no.lu not kapsamına giren hazır eşyaya uygulanmaz; ve",
+    "(b) 50 ila 55 ve 60. fasıllar 56 ila 59. fasıllardaki eşyaya uygulanmaz.",
+    "9. 50. ila 55. fasıllardaki dokunmuş mensucata, dokumaya elverişli paralel ipliklerin dar ve dik açı teşkil edecek şekilde birbirleri üzerine konularak meydana getirdiği tabakalardan oluşan mensucat dahildir. Bu tabakalar, ipliklerin kesişme noktalarında bir birleştirici ile veya sıcak yapıştırma usulü ile birbirleriyle birleştirilmişlerdir.",
+    "10. Dokumaya elverişli maddelerin kauçuk ipliklerle birleştirilmesiyle meydana gelen elastiki ürünler bu bölümde sınıflandırılır.",
+    "11. Bu bölüm anlamında, \" emdirilmiş \" tabirine, \" batırılmış \" dahildir.",
+    "12. Bu bölüm anlamında, \" poliamidler \" tabirine, \" aramitler \" dahildir.",
+    "13. Bu bölüm anlamında ve uygulanabilir olması halinde bütün tarifede, \" elastomerik iplik\" tabirinden, orijinal uzunluğunun üç katına kadar gerilmesiyle kopmayan (tekstüre iplik hariç) ve 5 dakika süreyle orijinal uzunluğunun iki katı uzunlukta gerilmesinden sonra orijinal uzunluğunun 1,5 katından fazla olmayan uzunluğa dönüşen dokumaya elverişli sentetik maddelerden filament iplikleri (monofilament dahil) anlaşılır.",
+    "14. Metinde aksi belirtilmedikçe, değişik pozisyonlardaki mensucattan giyim eşyası, perakende satışa hazır hale getirilmiş olsalar bile kendi pozisyonlarında sınıflandırılırlar.",
+    "Bu not anlamında '' dokumaya elverişli maddelerden giyim eşyası '' tabirinden, 61.01 ila 61.14 ve 62.01 ila 62.11 pozisyonlarındaki giyim eşyası anlaşılır.",
+    "15. XI. Bölümün 1 nolu notu saklı kalmak üzere, ilave bir işlevsellik için kimyasal, mekanik veya elektronik bileşenler ihitva eden (yerleşik bileşenler veya elyaf veya kumaş içine dahil edilmiş olsun olmasın) dokumaya elverişli maddeler, giyim eşyası ve diğer dokumaya elverişli maddeden eşyalar, bu bölümdeki eşyanın esas karakterini korumaları şartıyla XI. Bölümde kendilerine uygun pozisyonlarda sınıflandırılır.",
+    "Alt Pozisyon Notları",
+    "1. Bu bölümde ve uygulanabilir olması halinde bütün tarifede, aşağıdaki tanımlardan şunlar anlaşılır:",
+    "(a) Ağartılmamış iplik :",
+    "(i) Kendini meydana getiren liflerin doğal renginde olup, ağartılmamış, boyanmamış (kütle halinde olsun olmasın) veya baskı yapılmamış veya (ii) Renksiz olduğu açıkça belli (\" gri iplik \" denilen) olan ve ditme suretiyle elde edilen ipliktir. Bu tür iplikler, renksiz apreleme işlemi görmüş veya uçucu boya (sabunla yıkandığında uçan) ile boyanmış olabilirler ve suni ve sentetik lifler sözkonusu olduğunda matlaştırma maddeleri ( örneğin titanyum dioksit) ile kütle halinde işlem görmüş olabilirler.",
+    "(b) Ağartılmış iplik:",
+    "(i) Ağartma işlemine tabi tutulmuş, ağartılmış liflerden meydana gelmiş veya metinde aksi belirtilmedikçe, beyaza boyanmış (kütle halinde boyanmış olsun olmasın) veya beyaz apreleme işlemine tabi tutulmuş; (ii) Ağartılmış ve ağartılmamış lif karışımlarından meydana gelmiş; veya (iii) Çok katlı bükülü (rötor) veya katlı bükülü (kable) iplik olup, ağartılmış ve ağartılmamış ipliklerden meydana gelmiş ipliktir.",
+    "(c) Renklendirilmiş (boyanmış veya baskı yapılmış) iplik:",
+    "(i) Beyaz veya uçucu renkler dışındaki renklere boyanmış (kütle halinde olsun olmasın), veya baskı yapılmış veya boyalı veya baskılı liflerden meydana gelmiş; (ii) Değişik renklerde boyanmış lif karışımından veya ağartılmamış veya ağartılmış liflerin renkli liflerle karışımından (alacalı veya karışık iplikler) meydana gelmiş veya benek izlenimi vermesi için üzerlerine ara ara bir veya daha fazla renkle baskı yapılmış; (iii) Baskı yapılmış dokumaya elverişli maddelerden fitil veya şeritlerden elde edilmiş; veya (iv) Çok katlı bükülü (rötor) veya katlı bükülü (kable) olup, ağartılmamış veya ağartılmış iplik ve renklendirilmiş iplikten meydana gelen ipliktir.",
+    "Yukarıdaki tanımlar, gerekli değişiklikler yapılmak kaydıyla, 54. fasıldaki monofilamentlere ve şeritleri veya benzerlerini de kapsar.",
+    "(d) Ağartılmamış dokunmuş mensucat:",
+    "Ağartılmamış iplikle dokunmuş olup, ağartılmamış, boyanmamış veya baskı yapılmamış mensucattır. Bu mensucat renksiz apreleme işlemi görmüş veya uçucu boyayla boyanmış olabilir.",
+    "(e) Ağartılmış dokunmuş mensucat:",
+    "(i) Parça halinde ağartılmış veya metinde aksi belirtilmedikçe beyaza boyanmış veya beyaz apreleme işlemi görmüş; (ii) Ağartılmış iplikten meydana gelmiş;veya (iii) Ağartılmamış ve ağartılmış iplikten meydana gelen",
+    "mensucattır.",
+    "(f) Boyalı dokunmuş mensucat:",
+    "(i) Parça halinde, beyaz dışında tek bir renge boyanmış (metinde aksi belirtilmedikçe) veya beyaz dışında başka bir renkle apreleme işlemine tabi tutulmuş; veya (ii) Tek bir renkle boyanmış iplikten meydana gelen",
+    "mensucattır.",
+    "(g) Değişik renklerdeki ipliklerden dokunmuş mensucat (baskılı dokunmuş mensucat hariç):",
+    "(i) Değişik renklerdeki ipliklerden veya aynı rengin değişik tonlarındaki ipliklerden (ipliği meydana getiren elyafların doğal rengi hariç) meydana gelmiş; (ii) Ağartılmamış veya ağartılmış iplik ve renkli iplikten meydana gelmiş; veya (iii) Alacalı veya karışık ipliklerden meydana gelen",
+    "mensucattır.",
+    "(Her halükarda kumaş kenarında ve parça sonunda kullanılan iplik dikkate alınmaz.)",
+    "(h) Baskılı dokunmuş mensucat:",
+    "Değişik renklerdeki ipliklerden yapılmış olsun olmasın, parça halinde baskı yapılmış dokunmuş mensucattır.",
+    "(Aşağıda yazılı olanlar da baskılı dokunmuş mensucat olarak kabul edilirler: Örneğin; fırça veya püskürtme tabancasıyla çıkartma kağıdı, flokaj veya batik işlemiyle desenleri yapılan dokunmuş mensucat.)",
+    "Merserizasyon işlemi, yukarıdaki kategorilerde belirtilen ipliklerin ve mensucatın sınıflandırılmasını etkilemez.",
+    "Yukarıdaki (d) ila (h) bentlerinde yer alan tanımlar, gerekli değişiklikler yapılmak kaydıyla örme veya kroşe mensucata da uygulanır.",
+    "(ij) Bez ayağı (düz dokuma):",
+    "Her bir atkı ipliğinin art arda gelen çözgü ipliklerinin sırası ile bir altından bir üstünden geçmesiyle ve, her bir çözgü ipliğinin art arda gelen atkı ipliklerinin bir altından bir üstünden geçmesiyle meydana gelen mensucattır.",
+    "2. (A) 56. ila 63. fasıllardaki, iki veya daha fazla dokumaya elverişli madde içeren ürünler tamamen, bu bölümün 2. notuna (50. ila 55. fasıllar veya 58.09 pozisyonundaki dokumaya elverişli aynı maddelerden meydana gelen ürünün sınıflandırılmasına ilişkin) göre seçilecek olan dokumaya elverişli maddeden meydana gelmiş gibi kabul edilecektir.",
+    "(B) Bu kuralın uygulanması için:",
+    "(a) Uygun olduğu takdirde tarifenin yorumu ile ilgili 3 No.lu Genel Kural'ın sadece sınıflandırmayı belirleyen kısmı dikkate alınacaktır;",
+    "(b) Bir mensucat zeminden ve tüylü veya ilmekli bir satıhtan meydana gelmiş dokuma ürünleri sözkonusu olduğunda, zemin mensucat dikkate alınmaz;",
+    "(c) 58.10 pozisyonundaki işlemeler ve bunlardan eşya sözkonusu olduğunda yalnızca zemin kumaş dikkate alınacaktır. Ancak, zemini görünmeyen işlemeler ve bunlardan eşya yalnız işleme iplikleri dikkate alınarak sınıflandırılırlar."
+   ]
+  },
+  {
+   "bolum": "XII",
+   "baslik": "AYAKKABILAR, BAŞLIKLAR, ŞEMSİYELER, GÜNEŞ ŞEMSİYELERİ, BASTONLAR, İSKEMLE BASTONLAR, KEMERLER, KIRBAÇLAR VE BUNLARIN AKSAMI; HAZIRLANMIŞ TÜYLER VE BUNLARDAN MAMUL EŞYA; YAPMA ÇİÇEKLER; İNSAN SAÇINDAN MAMUL EŞYA",
+   "fasillar": [
+    {
+     "no": "64",
+     "baslik": "Ayakkabılar, getrler, tozluklar ve benzeri eşya; bunların aksamı",
+     "dosya": true
+    },
+    {
+     "no": "65",
+     "baslik": "Başlıklar ve aksamı",
+     "dosya": true
+    },
+    {
+     "no": "66",
+     "baslik": "Şemsiyeler, güneş şemsiyeleri, bastonlar, iskemle bastonlar, kamçılar, kırbaçlar ve bunların aksamı",
+     "dosya": true
+    },
+    {
+     "no": "67",
+     "baslik": "Hazırlanmış ince ve kalın kuş tüyleri ve bunlardan eşya; yapma çiçekler; insan saçından eşya",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "XIII",
+   "baslik": "TAŞ, ALÇI, ÇİMENTO, AMYANT, MİKA VEYA BENZERİ MADDELERDEN EŞYA; SERAMİK MAMULLERİ; CAM VE CAM EŞYA",
+   "fasillar": [
+    {
+     "no": "68",
+     "baslik": "Taş, alçı, çimento, amyant, mika veya benzeri maddelerden eşya",
+     "dosya": true
+    },
+    {
+     "no": "69",
+     "baslik": "Seramik mamulleri",
+     "dosya": true
+    },
+    {
+     "no": "70",
+     "baslik": "Cam ve cam eşya",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "XIV",
+   "baslik": "TABİİ VEYA KÜLTÜR İNCİLER, KIYMETLİ VEYA YARI KIYMETLİ TAŞLAR, KIYMETLİ METALLER, KIYMETLİ METALLERLE KAPLAMA METALLER VE BUNLARDAN MAMUL EŞYA; TAKLİT MÜCEVHERCİ EŞYASI; METAL PARALAR",
+   "fasillar": [
+    {
+     "no": "71",
+     "baslik": "Tabii veya kültür inciler, kıymetli veya yarı kıymetli taşlar, kıymetli metaller, kıymetli metallerle kaplama metaller ve bunlardan mamul eşya; taklit mücevherci eşyası; metal paralar",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "XV",
+   "baslik": "ADİ METALLER VE ADİ METALLERDEN EŞYA",
+   "fasillar": [
+    {
+     "no": "72",
+     "baslik": "Demir ve çelik",
+     "dosya": true
+    },
+    {
+     "no": "73",
+     "baslik": "Demir veya çelikten eşya",
+     "dosya": true
+    },
+    {
+     "no": "74",
+     "baslik": "Bakır ve bakırdan eşya",
+     "dosya": true
+    },
+    {
+     "no": "75",
+     "baslik": "Nikel ve nikelden eşya",
+     "dosya": true
+    },
+    {
+     "no": "76",
+     "baslik": "Aluminyum ve aluminyumdan eşya",
+     "dosya": true
+    },
+    {
+     "no": "77",
+     "baslik": "(Armonize Sistem Nomanklatürü'nde ileride kullanılmak amacıyla saklı tutulmuştur.)",
+     "dosya": true
+    },
+    {
+     "no": "78",
+     "baslik": "Kurşun ve kurşundan eşya",
+     "dosya": true
+    },
+    {
+     "no": "79",
+     "baslik": "Çinko ve çinkodan eşya",
+     "dosya": true
+    },
+    {
+     "no": "80",
+     "baslik": "Kalay ve kalaydan eşya",
+     "dosya": true
+    },
+    {
+     "no": "81",
+     "baslik": "Diğer adi metaller; sermetler; bunlardan eşya",
+     "dosya": true
+    },
+    {
+     "no": "82",
+     "baslik": "Adi metallerden aletler, bıçakcı eşyası ve sofra takımları; adi metallerden bunların aksam ve parçaları",
+     "dosya": true
+    },
+    {
+     "no": "83",
+     "baslik": "Adi metallerden çeşitli eşya",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. Aşağıda yazılı olanlar bu bölüme dahil değildir:",
+    "(a) Esası metalik toz veya pul olan müstahzar boyalar, mürekkepler ve diğer ürünler (32.07 ila 32.10, 32.12, 32.13 veya 32.15 pozisyonları);",
+    "(b) Ferro-seryum ve diğer piroforik alaşımlar (36.06 pozisyonu);",
+    "(c) 65.06 veya 65.07 pozisyonlarında yer alan başlıklar ve bunların aksamı;",
+    "(d) 66.03 pozisyonundaki şemsiye iskeletleri veya diğer eşya;",
+    "(e) 71. fasıla giren eşya (kıymetli metal alaşımları, kıymetli metallerle kaplama adi metaller, taklit mücevherci eşyası gibi);",
+    "(f) XVI. Bölüm'e giren eşya (makineler, mekanik cihazlar ve elektrik malzemeleri);",
+    "(g) Birleştirilmiş demiryolu veya tramvay hatları (86.08 pozisyonu) veya XVII. Bölüm'e giren diğer eşya (taşıtlar, gemiler ve botlar, hava taşıtları);",
+    "(h) XVIII. Bölüm'e giren alet ve cihazlar (saat zemberekleri dahil);",
+    "(ij) Mühimmat olarak hazırlanmış kurşun saçma (93.06 pozisyonu) ve XIX. Bölüm'e giren diğer eşya (silah ve mühimmat);",
+    "(k) 94. fasıla giren eşya (mobilyalar, somyalar, lambalar ve aydınlatma teçhizatı, ışıklı levhalar, prefabrik yapılar gibi);",
+    "(l) 95. fasıla giren eşya (oyuncaklar, oyun ve spor malzemeleri gibi);",
+    "(m) 96. fasıla giren el elekleri, düğmeler, kalemler, kalem sapları, kalem uçları, monopod, bipod, tripod ve benzeri eşya veya muhtelif mamul eşya; veya",
+    "(n) 97. fasıla giren eşya (sanat eserleri gibi).",
+    "2. Tarifenin neresinde geçerse geçsin \" genel kullanıma mahsus aksam ve parça \" deyiminden aşağıda yazılı olanlar anlaşılır:",
+    "(a) 73.07, 73.12, 73.15, 73.17 veya 73.18 pozisyonlarına giren eşya ile diğer adi metallerden benzeri eşya; [implantlarda kullanılmak üzere özel olarak dizayn edilmiş tıbbi, cerrahi, dişçilik veya veteriner bilimleri için ürünler hariç (90.21 pozisyonu)]",
+    "(b) Adi metallerden yaylar ve yay yaprakları, saat zemberekleri hariç (91.14 pozisyonu);",
+    "(c) 83.01, 83.02, 83.08, 83.10 pozisyonlarına giren eşya ile 83.06 pozisyonuna giren adi metalden çerçeve ve aynalar. Yukarıda tanımlanan genel kullanıma mahsus aksam ve parça deyimi, 73 (73.15 pozisyonu hariç) ila 76 ve 78 ila 82. fasıllarda yeralan eşyanın aksam ve parçalarını kapsamaz. Yukarıdaki paragraf ve 83. fasılın 1 no.lu not hükmü saklı kalmak kaydıyla, 82. veya 83. fasıllara giren eşya, 72 ila 76 ve 78 ila 81. fasılların dışında kalır.",
+    "3. Tarifenin neresinde geçerse geçsin \" adi metaller \" tabirinden; demir ve çelik, bakır, nikel, alüminyum, kurşun, çinko, kalay, tungsten (wolfram), molibden, tantal, magnezyum, kobalt, bizmut, kadmiyum, titan, zirkonyum, antimuan, manganez, berilyum, krom, germanyum, vanadyum, galyum, hafniyum (seltiyum), indiyum, niyobyum (kolombiyum), renyum ve talyum anlaşılır.",
+    "4. Tarifenin neresinde geçerse geçsin \" sermetler \" tabirinden; bir metal terkibinin ve seramik terkibinin mikroskobik heterojen bir bileşimini ihtiva eden ürün anlaşılır. Bu tabir, aynı zamanda, sinterlenmiş metal karbürleri (metal ile sinterlenmiş metal karbürler) de kapsar.",
+    "5. Alaşımların sınıflandırılmasına ilişkin kurallar (72 ve 74. fasıllarda tanımlanan ferro alyajlar ve ön alaşımlar (kupro alyajlar) hariç):",
+    "(a) Adi metallerin alaşımları, ağırlık itibariyle diğer metallere üstün gelen metalin alaşımı olarak sınıflandırılır;",
+    "(b) Bu bölüme giren adi metaller ile bu bölümün dışında kalan elementlerden meydana gelen alaşımlar, bünyesindeki adi metallerin toplam ağırlığı diğer elementlerin toplam ağırlığına eşit veya daha fazla olduğu takdirde, bu bölüme giren adi metallerin alaşımları olarak sınıflandırılır.",
+    "(c) Metal tozlarının sinterlenmesi suretiyle elde edilen karışımlarla, ergitme suretiyle elde edilen heterojen karışımlar ve metallerin birbirleriyle olan bileşimleri de bu bölümde geçen \"alaşım\" ifadesine dahildir (sermetler hariç).",
+    "6. Metinde aksi belirtilmedikçe, tarifenin herhangi bir yerinde bir adi metale yapılan atıf, bu bölümün 5 nolu not hükmü gereğince o metalin alaşımı olarak sınıflandırılacak olan alaşımlara da yapılmış sayılır.",
+    "7. Karma eşyanın sınıflandırılması:",
+    "Pozisyon metinlerinde aksine bir hüküm bulunmadıkça iki veya daha fazla adi metal içeren adi metallerden eşya (Genel Yorum Kuralları çerçevesinde adi metalden eşya gibi işlem gören karıştırılmış maddelerden eşya dahil) ağırlık itibariyle diğer metallerin her birinden üstün olan metalden mamul eşya sayılır.",
+    "Bu kuralın uygulanmasında aşağıdaki hususlar gözönünde bulundurulur:",
+    "(a) Demir ve çelik ile, demir ve çeliğin değişik türleri tek ve aynı metal sayılır;",
+    "(b) Alaşımlar, toplam ağırlıkları itibariyle 5 nolu not hükmü gereğince rejimine tabi oldukları metalden müteşekkil sayılırlar;",
+    "(c) 81.13 pozisyonunda yeralan bir sermet tek bir adi metal sayılır.",
+    "8. Bu bölümde geçen tabirler aşağıda tarif edilmiştir:",
+    "(a) Döküntü ve hurdalar:",
+    "(1) Tamamen metal döküntü ve hurdalar; (2) Kırılma, kesilme, eskime veya diğer nedenlerle kesinlikle kullanılmaz halde olan metal eşya.",
+    "(b) TozIar:",
+    "Göz açıklığı 1 mm. olan elekten, ağırlık itibariyle %90 veya daha fazlası geçen ürünlerdir.",
+    "9. 74 ila 76 ve 78 ila 81. fasılların uygulanmasındaki tabirler aşağıda tanımlanmıştır:",
+    "(a) Çubuklar:",
+    "Bunlar; enine kesitleri bütün uzunlukları boyunca daire, oval, dikdörtgen (kare dahil), ikizkenar üçgen veya düzgün konveks çokgen şeklinde ve aynı olan (karşılıklı iki kenarı konveks eğriler, diğer iki kenarı düz, eşit uzunlukta ve paralel olan \" yassılaştırılmış daireler \" ve \" şekli değiştirilmiş dikdörtgenler \" dahil) haddeleme, ekstrüzyon, çekme veya dövme suretiyle elde edilmiş rulo halinde olmayan içi dolu ürünlerdir. Enine kesiti dikdörtgen (kare dahil), üçgen veya çokgen şeklinde olan ürünlerin köşeleri bütün uzunlukları boyunca yuvarlatılmış olabilir. Enine kesiti dikdörtgen şeklinde (\" şekli değiştirilmiş dikdörtgen \" dahil) olan ürünlerin kalınlığı, genişliğinin onda birini geçer. Bu tanıma aynı boyut ve şekillerde olup, imalattan sonra basit bir yüzey temizleme ve kenar düzeltme işleminin dışında bir işleme tabi tutulmuş, döküm veya sinterleme ile imal edilmiş ürünler de dahildir. Ancak, bu işlem sonucunda elde edilen ürünler, diğer pozisyonlara giren eşya veya ürün niteliğini kazanmamış olmalıdır.",
+    "Filmaşin, ince boru vs. haline getirmeye mahsus, sadece makinalara girişlerini kolaylaştırmak için uçları sivriltilmiş veya başka şekilde işlenmiş 74. fasla ait tel çubuklar (wire -bars) ve kütükler, 74.03 pozisyonuna dahil işlenmemiş bakır sayılır. Bu hüküm 81. fasıldaki ürünlere gerekli değişiklikler yapılarak uygulanır",
+    "(b) Profiller:",
+    "Bunlar; çubuk, tel, sac, şerit, levha,yaprak, ince ve kalın boru tanımlarından herhangi birine uymayan, enine kesitleri bütün uzunlukları boyunca aynı olan, haddeleme, ekstrüzyon, çekme, dövme veya şekil verme suretiyle elde edilmiş rulo halinde veya rulo halinde olmayan ürünlerdir. Bu tanıma aynı şekillerde olup, imalattan sonra basit bir yüzey temizleme veya kenar düzeltme işleminin dışında bir işleme tabi tutulmuş döküm veya sinterleme ile imal edilmiş ürünler de dahildir. Ancak, bu işlem sonucunda elde edilen ürünler, diğer pozisyonlara giren eşya veya ürün niteliğini kazanmamış olmalıdır.",
+    "(c) Teller:",
+    "Enine kesitleri; bütün uzunlukları boyunca daire, oval, dikdörtgen (karedahil), ikizkenar üçgen veya düzgün konveks çokgen şeklinde ve aynı olan (karşılıklı iki kenarı konveks eğri, diğer iki kenarı düz, eşit uzunlukta ve paralel olan \" yassılaştırılmış daireler \" ve \" şekli değiştirilmiş dikdörtgenler \" dahil), haddeleme, ekstrüzyon veya çekme suretiyle elde edilmiş rulo halinde içi dolu ürünlerdir. Enine kesitleri; dikdörtgen (kare dahil), üçgen veya çokgen şeklinde olan ürünlerin köşeleri bütün uzunlukları boyunca yuvarlatılmış olabilir. Enine kesiti dikdörtgen şeklinde (\" şekli değiştirilmiş dikdörtgenler \" dahil) olan ürünlerin kalınlığı genişliğinin onda birini geçer.",
+    "(d) Levhalar, saclar, şeritler ve yapraklar:",
+    "Bunlar; enine kesitleri dikdörtgen (kare hariç), köşeleri yuvarlatılmış olsun olmasın (karşılıklı iki kenarı eğri ve diğer iki kenarı düz, eşit uzunlukta ve paralel olan \" şekli değiştirilmiş dikdörtgenler \" dahil) her yeri aynı kalınlıkta, rulo halinde olan veya rulo halinde olmayan yassı ürünlerdir (işlenmemiş ürünler hariç)",
+    "Bu ürünler:",
+    "- Kalınlıkları genişliklerinin onda birini geçmeyen, dikdörtgen (kare dahil) şeklinde; - Ebatları ne olursa olsun; diğer pozisyonlara giren eşya veya ürün niteliğini kazanmamış olmaları şartıyla, kare veya dikdörtgenden başka şekilde, bulunurlar.",
+    "Sac, levha, şerit, yaprak için olan pozisyonlar , diğerleri meyanında, üzerlerinde motifler bulunan (yiv, çentik, kare, damla,düğme ve baklava gibi) ve delinmiş, oluklanmış, parlatılmış veya kaplanmış sac, levha, şerit ve yapraklara, tarifenin başka pozisyonlarına giren eşya ve ürün niteliğini kazanmamış olmaları şartıyla uygulanır.",
+    "(e) İnce ve kalın borular:",
+    "Bunlar; bütün uzunlukları boyunca sadece bir adet kapalı boşluğu olan, enine kesitleri daire, oval, dikdörtgen (kare dahil), ikizkenar üçgen, düzgün konveks çokgen şeklinde, et kalınlıkları ve enine kesitleri bütün uzunlukları boyunca aynı olan, rulo halinde olan veya olmayan içi boş ürünlerdir. Enine kesitleri dikdörtgen (kare dahil), ikizkenar üçgen veya düzgün konveks çokgen şeklinde olup, bütün uzunlukları boyunca yuvarlatılmış köşeleri bulunabilen ürünler, iç ve dış enine kesitleri eş merkezli, aynı şekilde olmaları ve aynı kullanıma mahsus olmaları şartıyla ince ve kalın boru sayılırlar. Enine kesitleri yukarıda belirtilen şekillerde olan ince ve kalın borular; parlatılmış, bükülmüş, kaplanmış, diş açılmış,delinmiş,çekiçle dövülerek şekil verilmiş, genişletilmiş, konik şekilde olabileceği gibi, flanş, bilezik veya halka ile donatılmış olabilir."
+   ]
+  },
+  {
+   "bolum": "XVI",
+   "baslik": "MAKİNALAR VE MEKANİK CİHAZLAR; ELEKTRİK MALZEMELERİ; BUNLARIN AKSAM VE PARÇALARI; SES KAYDEDİCİLER VE KAYDEDİLEN SESİ TEKRAR VERMEYE MAHSUS CİHAZLAR, TELEVİZYON GÖRÜNTÜ VE SES KAYDEDİCİLERİ VE KAYDEDİLEN GÖRÜNTÜ VE SESİ TEKRAR VERMEYE MAHSUS CİHAZLAR; BUNLARIN AKSAM, PARÇA VE TEFERRUATI",
+   "fasillar": [
+    {
+     "no": "84",
+     "baslik": "Nükleer reaktörler, kazanlar, makinalar, mekanik cihazlar ve aletler; bunların aksam ve parçaları",
+     "dosya": true
+    },
+    {
+     "no": "85",
+     "baslik": "Elektrikli makina ve cihazlar ve bunların aksam ve parçaları; ses kaydetmeye ve kaydedilen sesi tekrar vermeye mahsus cihazlar; televizyon görüntü ve seslerinin kaydedilmesine ve kaydedilen görüntü ve sesin tekrar verilmesine mahsus cihazlar ve bunların aksam, parça ve aksesuarı",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. Aşağıda yazılı olanlar bu bölüme dahil değildir:",
+    "(a) 39. fasıldaki plastik maddelerden veya vulkanize kauçuktan taşıyıcı kolanlar ve transmisyon kolanları (40.10 pozisyonu); veya vulkanize kauçuktan (sertleştirilmiş kauçuk hariç) makine, mekanik veya elektrikli cihazlarda veya diğer teknik işlerde kullanılan diğer eşya (40.16 pozisyonu);",
+    "(b) Makine veya mekanik cihazlarda veya diğer teknik işlerde kullanılan tabii veya terkip yoluyla elde edilen deri ve deriden mamul eşya (42.05 pozisyonu) veya kürklerden eşya (43.03 pozisyonu);",
+    "(c) Herhangi bir maddeden masura, zıvana, makara,bobin ve konik bobin ve benzeri mesnetler (Fasıl 39, 40, 44, 48 veya Bölüm XV gibi);",
+    "(d) Jakar (jacquard) makineleri ve benzeri makineler için delikli kartlar (Fasıl 39 veya 48 veya Bölüm XV gibi);",
+    "(e) Dokumaya elverişli maddelerden taşıyıcı kolanlar ve transmisyon kolanları (59.10 pozisyonu) veya teknik işlerde kullanılan dokumaya elverişli maddelerden diğer eşya (59.11 pozisyonu);",
+    "(f) 71.02 ila 71.04 pozisyonlarındaki kıymetli veya yarı kıymetli taşlar (tabii, sentetik veya terkip yoluyla elde edilmiş), 71.16 pozisyonundaki tamamen bu taşlardan mamul eşya (85.22 pozisyonundaki pikap iğneleri için işlenmiş fakat monte edilmemiş safir veya elmaslar hariç);",
+    "(g) XV. Bölüm'ün 2 no.lu notunda tanımlandığı üzere, adi metallerden (Bölüm XV) genel kullanıma mahsus aksam parça ve teferruat veya plastik maddelerden benzeri eşya (Fasıl 39);",
+    "(h) Sondaj boruları (73.04 pozisyonu);",
+    "(ij) Metal tel veya şeritlerden sonsuz kayışlar (kolanlar) (Bölüm XV);",
+    "(k) 82 veya 83. fasıllardaki eşya;",
+    "(l) XVII. Bölüm'deki eşya;",
+    "(m) 90. fasıldaki eşya;",
+    "(n) 91. fasıldaki saatçi eşyası;",
+    "(o) 82.07 pozisyonundaki değişebilen aletler veya makinelerin aksam ve parçaları olarak kullanılan fırçalar (96.03 pozisyonu); iş gören kısımlarının yapıldığı maddeye göre sınıflandırılabilen benzeri değişebilen aletler (Fasıl 40, 42, 43, 45, 59 veya 68.04 veya 69.09 pozisyonları) ;",
+    "(p) 95. fasıldaki eşya ;veya",
+    "(q) makaralı veya kartuşlu olsun olmasın daktilo veya benzeri makinalar için şeritler (eğer mürekkepli veya baskı verecek şekilde başka şekilde hazırlanmışlarsa 96.12 pozisyonunda veya mamul oldukları maddeye göre sınıflandırılırlar), veya monopod, bipod, tripod ve benzeri (96.20 pozisyonu).",
+    "2. Bu Bölümün 1 no.lu not hükmü ile 84. ve 85. fasılların 1 no.lu not hükümleri saklı kalmak kaydıyla makinelere ait aksam ve parçaların (84.84, 85.44, 85.45, 85.46 veya 85.47 pozisyonlarındaki eşyanın aksam ve parçaları hariç) sınıflandırılması aşağıdaki kurallara göre yapılır:",
+    "(a) 84. veya 85. fasılların herhangi bir pozisyonuna giren aksam ve parçalar (84.09, 84.31, 84.48, 84.66, 84.73, 84.87, 85.03, 85.22, 85.29, 85.38 ve 85.48 hariç) hangi makineye ait olursa olsun kendi pozisyonlarında sınıflandırılırlar.",
+    "(b) Sadece ve esas itibariyle belli tipteki bir makinede veya aynı pozisyondaki birden fazla makinede (84.79 veya 85.43 pozisyonlarındaki makineler dahil) kullanılmaya elverişli diğer aksam ve parçalar ait oldukları makinelere uygun pozisyonlarda veya hale göre 84.09, 84.31, 84.48, 84.66, 84.73, 85.03, 85.22, 85.29 veya 85.38 pozisyonlarında sınıflandırılırlar. Bununla beraber, esas itibariyle 85.17 ve 85.25 ila 85.28 pozisyonlarındaki eşya ile aynı derecede kullanılmaya elverişli aksam ve parçalar 85.17 pozisyonuna verilir. Ayrıca sadece veya esas itibarıyla 85.24 pozisyonundaki eşya ile kullanılmaya uygun aksam-parça 85.29 pozisyonunda sınıflandırılır.",
+    "(c) Diğer tüm aksam ve parçalar hale göre 84.09, 84.31, 84.48, 84.66, 84.73, 85.03, 85.22, 85.29, veya 85.38 pozisyonlarında, bu mümkün olmadığı takdirde 84.87 veya 85.48 pozisyonlarında sınıflandırılırlar.",
+    "3. Metinde aksi belirtilmedikçe, bir bütün oluşturmak üzere bir arada monte edilmiş iki veya daha fazla makineden oluşan karma makineler ve birbirini tamamlayıcı veya değişik iki veya daha fazla işlem yapmak üzere tasarlanmış diğer makineler, tek makineden meydana gelen makine olarak esas fonksiyonuna göre sınıflandırılırlar.",
+    "4. Eğer makine (kombine makineler dahil), 84. veya 85. fasılların herhangi bir pozisyonunda açıkça belirlenmiş bir fonksiyonu aynı anda yapmak üzere farklı elemanlardan (ayrı ayrı veya boru, transmisyon tertibatı, elektrik kablosu yada diğer bir tertibat ile irtibatlandırılmış olsun olmasın) meydana gelmiş ise, bir bütün olarak gördüğü işleve uygun pozisyonda sınıflandırılır.",
+    "5. Yukarıdaki notlar anlamında \" makine \" tabirinden, 84. veya 85. fasıllara giren çeşitli makine, makineler, techizat, ekipman, alet ve cihaz anlaşılır.",
+    "6. (A) Tarifenin neresinde geçerse geçsin \"elektrikli ve elektronik hurda ve atık\" elektrikli ve elektronik montajları, baskılı devre kartlarını ve aşağıdaki elektrikli veya elektronik eşyayı ifade eder:",
+    "(a) Kırılma, kesilme veya diğer işlemlerle orijinal amaçları için kullanılamaz hale getirilmiş veya orijinal amaçlarında kullanılmak için gerekli tamir, yenileme işlemleri için ekonomik olarak uygun olmayan eşya; ve (b) Taşınmaları, yüklenmeleri, boşaltılmaları sırasında bağımsız eşyaları korumak amaçlı paketlenmemiş veya sevk edilmemiş eşya",
+    "(B) Karışık şekilde sevk edilen elektrikli ve elektronik hurda ve atık ve diğer hurda ve atıklar 85.49 pozisyonunda sınıflandırılır.",
+    "(C) Bu bölüm 38. faslın 4 nolu notunda tanımlanan şehir atıklarını kapsamaz.",
+    "Ek Notlar",
+    "1. Makinelerin montaj veya bakımı için gerekli olan aletler, makinelerle birlikte ithal edilirlerse makinelerin ait olduğu pozisyonda sınıflandırılırlar.",
+    "Makinelerle birlikte ithal edilen uçları değiştirilebilir aletler de, eğer makinenin normal teçhizatının bir parçasını teşkil ediyor ve normalde onunla birlikte satılıyorlar ise, makinelerle aynı pozisyonda sınıflandırılırlar.",
+    "2. Gümrüğün talebi üzerine, beyan sahibi, beyanını desteklemek için makinenin tanımını, kullanımını ve önemli özelliklerini gösteren resimli bir doküman (kullanma kılavuzu, prospektüs, katalogdan alınmış bir sayfa, bir fotoğraf) vermekle yükümlüdür. Tamamlanmamış veya birleştirilmemiş bir makine sözkonusu olduğunda bir birleştirme planı ve farklı paketlerdeki elemanların listesini vermelidir.",
+    "3. Beyan sahibinin talebi ve yetkili makamlarca belirtilen şartlara uygun olarak tarifenin yorumu ile ilgili 2(a) genel kuralı, bölünerek getirilen makinelere de uygulanır."
+   ]
+  },
+  {
+   "bolum": "XVII",
+   "baslik": "NAKİL VASITALARI",
+   "fasillar": [
+    {
+     "no": "86",
+     "baslik": "Demiryolu ve benzeri hatlara ait taşıtlar ve malzemeler ve bunların aksam ve parçaları; her türlü mekanik (elektro mekanik olanlar dahil) trafik sinyalizasyon cihazları",
+     "dosya": true
+    },
+    {
+     "no": "87",
+     "baslik": "Motorlu kara taşıtları, traktörler, bisikletler, motosikletler ve diğer kara taşıtları; bunların aksam, parça ve aksesuarı",
+     "dosya": true
+    },
+    {
+     "no": "88",
+     "baslik": "Hava taşıtları, uzay taşıtları ve bunların aksam ve parçaları",
+     "dosya": true
+    },
+    {
+     "no": "89",
+     "baslik": "Gemiler ve suda yüzen taşıt ve araçlar",
+     "dosya": true
+    }
+   ],
+   "notlar": [
+    "1. 95.03 veya 95.08 pozisyonlarına yer alan eşya ile 95.06 pozisyonunda yer alan kızaklar, yarış kızakları ve benzerleri bu bölüme dahil değildir.",
+    "2. \" Aksam ve parça \" ve \" aksam, parça ve aksesuar \" tabirleri bu bölümdeki nakil vasıtalarına mahsus oldukları anlaşılsa bile aşağıda yazılı olan eşyaya uygulanmaz:",
+    "(a) Yapıldığı madde ne olursa olsun contalar, rondelalar ve benzerleri (imal edildiği maddelere göre veya 84.84 pozisyonunda sınıflandırılır) veya sertleştirilmiş kauçuk hariç vulkanize kauçuktan diğer eşya (40.16 pozisyonu);",
+    "(b) XV. Bölüm'ün 2 no.lu notunda tanımlandığı üzere, adi metallerden genel kullanıma mahsus aksam ve parça (Bölüm XV) ve plastikten mamul benzeri eşya (Fasıl 39);",
+    "(c) 82. fasılda yer alan eşya (aletler);",
+    "(d) 83.06 pozisyonunda yer alan eşya;",
+    "(e) 84.01 ila 84.79 pozisyonlarında yer alan makine ve cihazlar ile bunların aksam ve parçaları (bu bölümde yer alan eşyalara ait radyatörler hariç); 84.81 veya 84.82 pozisyonlarına yer alan eşya ile motor ve makinelerin bünyesine giren aksam ve parçalar olmak şartıyla 84.83 pozisyonunda yer alan eşya;",
+    "(f) Elektrik makine ve cihazları ile elektrik teçhizatı (Fasıl 85);",
+    "(g) 90. fasılda yer alan eşya;",
+    "(h) 91. fasılda yer alan eşya;",
+    "(ij) Silahlar (Fasıl 93);",
+    "(k) 94.05 pozisyonunda yer alan lambalar ve aydınlatma cihazları ve bunların aksam ve parçaları;",
+    "(I) Nakil vasıtalarında aksam olarak kullanılan fırçalar (96.03 pozisyonu).",
+    "3. 86 ila 88. fasıllardaki \" aksam ve parça \" veya \" aksesuar \"a yapılan atıf, sadece veya esas itibariyle bu fasıllardaki eşya ve nakil vasıtalarında kullanılmaya uygun olmayan aksam, parça ve aksesuarı kapsamaz. Bu fasılların iki veya daha fazla pozisyonuna girebilecek mahiyette olan aksam, parça ve aksesuarı, asıl kullanımlarına tekabül eden pozisyonda sınıflandırılırlar.",
+    "4. Bu bölüm anlamında;",
+    "a) Hem karayolunda, hem de raylar üzerinde kullanılabilecek şekilde özel olarak imal edilmiş taşıtlar, 87. fasılın uygun düşen pozisyonunda sınıflandırılır.",
+    "b) Hem denizde hem de karada kullanılabilen taşıtlar, 87. fasılın uygun düşen pozisyonunda sınıflandırılır.",
+    "c) Aynı zamanda kara taşıtı olarak da kullanılabilecek şekilde özel olarak imal edilmiş hava taşıtları, 88. fasılın uygun düşen pozisyonunda sınıflandırılırlar.",
+    "5. Hava yastıklı taşıtlar, bu bölümde en çok benzedikleri taşıtlar ile birlikte sınıflandırılır. Şöyle ki:",
+    "(a) Kılavuz bir hat üzerinde işletilmek üzere imal olunanlar (hava treni) 86. fasılda yer alır;",
+    "(b) Karada veya hem karada hem suda işletilmek üzere imal olunanlar 87. fasılda yer alır;",
+    "(c) Suda işletilmek üzere imal olunanlar (sahile veya iskeleye çıkabilecek şekilde veya buz üzerinde işletilebilecek yapıda olsun olmasın) 89. fasılda yer alır.",
+    "Hava yastıklı taşıtlara ait aksam, parça ve aksesuar, yukarıdaki hükümlere göre sınıflandırılan hava yastıklı taşıtların sınıflandırıldığı pozisyonda sınıflandırılırlar.",
+    "Hava tren hatlarına ait sabit malzeme ve donanımları, demir yollarında kullanılan sabit malzeme ve donanım gibi ve hava trenlerine ait sinyal, emniyet, trafik kontrol veya kumanda cihazları da demiryollarına ait sinyal, emniyet, trafik kontrol veya kumanda cihazları olarak sınıflandırılır.",
+    "Ek Notlar:",
+    "1. 89. Fasıl 3 no.lu Ek Notu'ndaki şartlar saklı kalmak kaydıyla, nakil vasıtalarının bakım ve tamiri için gerekli olan aletler ve eşyalar, nakil vasıtalarıyla birlikte bulundukları zaman, bu nakil vasıtalarıyla birlikte sınıflandırılırlar. Nakil vasıtalarıyla birlikte bulunan diğer aksesuarlar da, bu nakil vasıtalarının normal donanımlarının bir parçasını oluşturuyor ve normal olarak onlarla birlikte satılıyorlarsa, bu vasıtalarla birlikte sınıflandırılırlar.",
+    "2. 86.08, 88.05, 89.05 ve 89.07 pozisyonlarında yer alan eşya ayrı ayrı sevk şeklinde ithal edildiklerinde, beyan sahibinin isteği ve yetkili mercilerce belirlenen şartlara bağlı olarak, Genel Yorum Kuralı 2(a) da uygulanabilir."
+   ]
+  },
+  {
+   "bolum": "XVIII",
+   "baslik": "OPTİK ALET VE CİHAZLAR, FOTOĞRAF, SİNEMA, ÖLÇÜ, KONTROL, AYAR ALET VE CİHAZLARI, TIBBİ VEYA CERRAHİ ALET VE CİHAZLAR; SAATÇİ EŞYASI; MÜZİK ALETLERİ; BUNLARIN AKSAM, PARÇA VE AKSESUARI",
+   "fasillar": [
+    {
+     "no": "90",
+     "baslik": "Optik alet ve cihazlar, fotoğraf, sinema, ölçü, kontrol, ayar alet ve cihazları, tıbbi veya cerrahi alet ve cihazlar; bunların aksam, parça ve aksesuarı",
+     "dosya": true
+    },
+    {
+     "no": "91",
+     "baslik": "Saatler ve bunların aksam ve parçaları",
+     "dosya": true
+    },
+    {
+     "no": "92",
+     "baslik": "Müzik aletleri; bunların aksam, parça ve aksesuarı",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "XIX",
+   "baslik": "SİLAHLAR VE MÜHİMMAT; BUNLARIN AKSAM, PARÇA VE AKSESUARI",
+   "fasillar": [
+    {
+     "no": "93",
+     "baslik": "Silahlar ve mühimmat; bunların aksam, parça ve aksesuarı",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "XX",
+   "baslik": "MUHTELİF MAMUL EŞYA",
+   "fasillar": [
+    {
+     "no": "94",
+     "baslik": "Mobilyalar, tıpta veya cerrahide kullanılan mobilyalar, yatak takımları ve benzeri doldurulmuş eşya; tarifenin başka yerinde belirtilmeyen veya yer almayan aydınlatma cihazları; reklam lambaları, ışıklı tabelalar, ışıklı isim plakaları ve benzerleri; prefabrik yapılar",
+     "dosya": true
+    },
+    {
+     "no": "95",
+     "baslik": "Oyuncaklar, oyun ve spor malzemeleri; bunların aksam, parça ve aksesuarı",
+     "dosya": true
+    },
+    {
+     "no": "96",
+     "baslik": "Çeşitli mamul eşya",
+     "dosya": true
+    }
+   ]
+  },
+  {
+   "bolum": "XXI",
+   "baslik": "SANAT ESERLERİ, KOLLEKSİYON EŞYASI VE ANTİKALAR",
+   "fasillar": [
+    {
+     "no": "97",
+     "baslik": "Sanat eserleri, kolleksiyon eşyası ve antikalar",
+     "dosya": true
+    },
+    {
+     "no": "98",
+     "baslik": "Akit taraflarca, özel amaçlarda kullanılmak üzere saklı tutulmuştur"
+    },
+    {
+     "no": "99",
+     "baslik": "Özel amaçlı gümrük tarife istatistik pozisyonları",
+     "dosya": true
+    }
+   ]
+  }
+ ]
+}

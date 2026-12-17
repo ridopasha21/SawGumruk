@@ -1,0 +1,28 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarife çalışma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="../mevzuat/style.css"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=tarife-1"></script></head>
+<body><main id="workspace" class="workspace mevzuat-page tarife-page">
+<div class="topbar"><p><a href="../">← Ana sayfa</a> · <a href="../egitim/">Temel eğitim</a></p><button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button></div>
+<header class="hero"><p class="eyebrow">sawmua / Tarife çalışma</p><h1>Tarife çalışma</h1>
+<p class="muted">Genç muayene memurları için: resmî 2026 Türk Gümrük Tarife Cetveli'nde ara, GTİP'i hane hane oku, bölüm ve fasıl notlarını incele, alıştırma yap.</p>
+<p class="draft-banner" role="note"><strong>Taslak.</strong> Cetvel metinleri, notlar ve Genel Yorum Kuralları resmî pakettendir (10781 sayılı Karar, yürürlük 01.01.2026; yıl içi değişiklikler dahil değildir). Kısa özetler bu uygulamanın kendi anlatımıdır. Öneriler sınıflandırma kararı değildir; güncel kod için TARA'yı, tereddütte Bağlayıcı Tarife Bilgisi'ni kullan.</p></header>
+<nav class="panel topic-nav" aria-label="Bölümler"><ol><li><a href="#ara">Tarife arama motoru</a></li><li><a href="#gezin">Cetvelde gezin</a></li><li><a href="#kurallar">Genel Yorum Kuralları</a></li><li><a href="#alistirma">Alıştırma</a></li></ol></nav>
+
+<section class="panel" id="ara"><h2>Tarife arama motoru</h2>
+<div class="tarife-arama"><label>Eşya adı veya GTİP<input id="q" type="search" autocomplete="off" placeholder="Örn. parfüm, saç kurutma, 8516.32"></label>
+<label>Vergiye esas tarih<input id="tarih" type="date"></label></div>
+<p id="durum" class="muted" role="status">Cetvel ilk aramada yüklenir.</p>
+<article id="detay" class="tarife-detay" hidden tabindex="-1"></article>
+<ol id="sonuclar" class="results"></ol></section>
+
+<section class="panel" id="gezin"><h2>Cetvelde gezin</h2><p class="muted">Bölüm → fasıl → pozisyon → alt pozisyon. Fasıl başlıkları yalnız yol gösterir (Genel Kural 1).</p><div id="bolumler"></div></section>
+
+<section class="panel" id="kurallar"><h2>Genel Yorum Kuralları</h2>
+<p class="muted">Sınıflandırma bu kurallarla yapılır. Önce kısa anlatım, ardından resmî metin.</p><ol id="kural-ozet" class="kural-ozet"></ol>
+<details><summary>Resmî metin (10781 sayılı Karar eki)</summary><div id="kural-metin" class="resmi-metin"></div></details></section>
+
+<section class="panel" id="alistirma"><h2>Alıştırma: bu eşya hangi pozisyonda?</h2>
+<p class="muted">Sorular resmî cetvelden rastgele üretilir. Eşyanın tanımını oku, doğru 4 haneli pozisyonu seç. Cevap cetvelin kendisidir.</p>
+<div class="buttons"><button id="yeni-alistirma" class="primary" type="button">10 soruluk alıştırma başlat</button></div>
+<div id="soru" aria-live="polite"></div></section>
+<footer class="footer">Bağımsız test uygulaması. Resmî tarife metinleri 5846 sayılı Kanun m.31 kapsamında kullanılır; ticari program içeriği kullanılmaz.</footer>
+</main></body></html>
