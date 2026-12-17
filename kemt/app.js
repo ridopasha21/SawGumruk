@@ -1,7 +1,7 @@
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { fromKemt, storeRecipe } from '../modules/tax-bank.js';
+import { autoPool } from '../modules/tax-bank.js';
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
@@ -317,7 +317,7 @@ function openCalculator(row, number, dialogFields=null) {
     taxBody.append(tr);
   }
   resetCalculation();
-  $('calc-pool').open=false;$('pool-status').textContent='';
+  $('calc-pool').open=false;
   $('pool-name').placeholder='Boş bırakırsan eşya cinsi ve model kullanılır';
   if(!$('row-dialog').open)$('row-dialog').showModal();
   $('row-dialog').scrollTop=0;
@@ -498,19 +498,6 @@ $('calc-optional-resolve').addEventListener('click',()=>{
   updateCalcPreview();
   form.requestSubmit($('calculate-item'));
 });
-$('pool-save').addEventListener('click',()=>{
-  const out=$('pool-status');
-  try {
-    const draft=readCalcRow(), request=calcInputs(), direction=$('direction').value;
-    const itemKeys=Object.fromEntries(['description','model','gtip','quantity','unit','fob'].map(key=>[key,draft[key]]));
-    if(!checkedCalculation||checkedCalculation.signature!==JSON.stringify([itemKeys,request,direction]))
-      throw new Error('Havuza kaydetmeden önce Hesapla’ya bas ve eksik kalemleri tamamla.');
-    const name=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
-    storeRecipe(fromKemt(name,draft,request,checkedCalculation.result));
-    cartDraft.refresh();
-    out.textContent='“'+name+'” havuza kaydedildi ('+request.taxDate.split('-').reverse().join('.')+'). Kalemi belgeye almak için ayrıca Kaydet’e bas.';
-  } catch(err){out.textContent=err.message;}
-});
 $('row-calc').addEventListener('submit',event=>{
   event.preventDefault();
   if(!activeRow) return;
@@ -539,11 +526,15 @@ $('row-calc').addEventListener('submit',event=>{
     delete activeRow.otvFixed;delete activeRow.otvApplied;
     Object.assign(activeRow,itemKeys,result.fields,
       {_savedCalc:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null});
+    const poolName=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
+    const pool=autoPool(poolName,draft,request,result);
+    if(pool.saved)cartDraft.refresh();
     const at=rows.indexOf(activeRow),next=at+1;
     editor();
     if(show() && !result?.complete) status(result?.provisionalBasis
       ? result.provisionalBasis==='Kıymet'?'Kıymet üzerinden vergi ön hesabı kaydedildi. Resmî gümrüklenmiş değer hesaplanmadı.':result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
       : 'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.');
+    status([$('status').textContent,pool.message].filter(Boolean).join(' '));
     if(event.submitter?.id==='save-next-item'&&next<LIMIT)openCalculator(rows[next]??{},next+1);
     else $('row-dialog').close();
   } catch(err) {
