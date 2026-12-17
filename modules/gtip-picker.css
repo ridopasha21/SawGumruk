@@ -1,0 +1,9 @@
+.gtip-popup{position:fixed;z-index:100;width:min(32rem, calc(100vw - 16px));box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:var(--panel,#fff);color:var(--fg,#162640);border:1px solid var(--line,#b7c1cf);border-radius:12px;box-shadow:0 14px 35px #0004;text-align:left;font:inherit}
+.gtip-popup[hidden]{display:none!important}
+.gtip-option{display:grid;gap:3px;padding:.65rem .85rem;border-bottom:1px solid var(--line,#ced5df);cursor:pointer;line-height:1.3;overflow-wrap:anywhere}
+.gtip-option strong{font-family:ui-monospace,monospace;color:var(--link,#184b83)}
+.gtip-option small,.gtip-footer{color:var(--muted,#43556f)}
+.gtip-option[aria-selected="true"],.gtip-option:hover{background:var(--sub,#eaf0f7);outline:2px solid var(--link,#184b83);outline-offset:-2px}
+.gtip-footer{padding:.5rem .85rem;font-size:.77rem;line-height:1.4}
+.gtip-footer p{margin:.1rem 0 .35rem}
+.gtip-footer a{display:inline-block;margin-right:.75rem;color:var(--link,#184b83)}
