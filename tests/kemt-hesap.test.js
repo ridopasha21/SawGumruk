@@ -54,7 +54,7 @@ test('bandrol önce, ÖTV sonra, KDV en son; gider matraha girer ama vergi deği
   assert.deepEqual(x.audit.filter(t=>t.automatic).map(a=>a.basis),['1000,00','1200,00','1320,00','1452,00']);
 });
 test('tütünde ve ihracatta otomatik nispi zincir kapalı; mevcut manuel matrah korunur',()=>{
-  assert.throws(()=>calculateItem({...item,gtip:'2402.20.90.00.18'},{cif:'1000',standardImport:true,taxes:{otvTotal:{rate:'10'}}},'İthalat'),/Tütün/);
+  assert.throws(()=>calculateItem({...item,gtip:'2402.20.90.00.18'},{cif:'1000',standardImport:true,taxes:{otvTotal:{rate:'10'}}},'İthalat'),/tütün/i);
   assert.throws(()=>calculateItem({...item,fob:'1000'},{standardImport:true},'İhracat'),/yalnız ithalat/);
   const x=calculateItem(item,{cif:'1000',standardImport:true,taxes:{otvTotal:{rate:'10',base:'1100'},kdv:{rate:'20'}}},'İthalat');
   assert.deepEqual([x.fields.otvTotal,x.fields.kdv],['110,00','222,00']);

@@ -26,9 +26,9 @@ test('kuru siyah çayda 7 yüzde GV ve kg başına dövizli EMY ayrı görünür
 });
 test('manuel şarap hacimle, damıtılmış içki saf alkolle, sarmalık tütün gramla hesaplanır',()=>{
  const a={date:'2026-12-15',quantity:'2',value:'1000',useSpecialOtv:'yes',specialPct:'0',specialMin:'100',specialSince:'2026-10-01',specialSource:'Kurgusal test oranı',ml:'500',abv:'40'};
- assert.equal(calculate({...a,profile:'sarap',specialGtip:'2204.21.00.00.00'}).rows.find(x=>x.key==='ÖTV').amount,'100.00');
- assert.equal(calculate({...a,profile:'viski',specialGtip:'2208.30.31.00.00'}).rows.find(x=>x.key==='ÖTV').amount,'40.00');
- const tobacco=calculate({...a,profile:'sarmalik',specialGtip:'2403.19.10.00.00',quantity:'50',specialPct:'10',specialMin:'0.5',specialFixed:'3',retail:'100'});
+ assert.equal(calculate({...a,profile:'sarap',specialUnit:'litre',specialGtip:'2204.21.00.00.00'}).rows.find(x=>x.key==='ÖTV').amount,'100.00');
+ assert.equal(calculate({...a,profile:'viski',specialUnit:'saf-litre',specialGtip:'2208.30.31.00.00'}).rows.find(x=>x.key==='ÖTV').amount,'40.00');
+ const tobacco=calculate({...a,profile:'sarmalik',specialUnit:'gram',specialGtip:'2403.19.10.00.00',quantity:'50',specialPct:'10',specialMin:'0.5',specialFixed:'3',retail:'100'});
  assert.equal(tobacco.rows.find(x=>x.key==='ÖTV').amount,'28.00');
 });
 

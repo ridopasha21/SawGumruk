@@ -76,11 +76,33 @@
 </div>
 <p class="muted">CIF varsa doğrudan gir. Yoksa FOB, navlun ve sigortadan hesaplanır. Toplam FOB veya birim FOB’dan birini gir; birim FOB girilirse miktarla çarpılır. GV ve İGV’de matrahı boş bırakırsan eldeki kıymet kullanılır. İthalatta CIF, ihracatta FOB eksikse bu yalnız ön hesaptır. Diğer vergiler için geçerli matrah veya tutar gerekir.</p>
 </details>
+<fieldset id="calc-tariff"><legend>Tarifeden vergi getir</legend>
+<label class="check-label"><input type="checkbox" name="useTariff"> Doğrulanan kayıtları kullan (GV/İGV: Diğer Ülkeler)</label>
+<label>Vergiye esas tarih<input type="date" name="taxDate"></label>
+<p id="calc-tariff-note" class="muted" aria-live="polite"></p>
+<div class="fields" id="calc-cig-fields" hidden>
+<label>Toplam sigara adedi<input type="number" name="exciseCount" min="1" step="1"></label>
+<label>Toplam perakende satış fiyatı (TL)<input type="number" name="exciseRetail" min="0" step="0.01"></label>
+</div>
+<div class="fields" id="calc-beer-fields" hidden>
+<label>Toplam bira hacmi (L)<input type="number" name="exciseLitres" min="0" step="any"></label>
+<label>Alkol derecesi (%)<input type="number" name="exciseAbv" min="0" max="100" step="any"></label>
+<label>ÖTV hariç ithalat KDV matrahı (TL)<input type="number" name="exciseImportBase" min="0" step="0.01"></label>
+</div>
+<label class="check-label"><input type="checkbox" name="pureSpecific"> Sadece maktu ÖTV: doğruladığım birim tutarı kullan</label>
+<div class="fields" id="calc-specific-fields" hidden>
+<label>Toplam vergi birimi miktarı<input type="number" name="specificQuantity" min="0" step="any"></label>
+<label>Hesap birimi (ör. litre)<input name="specificUnit" maxlength="40"></label>
+<label>Maktu ÖTV (TL/birim)<input type="number" name="specificRate" min="0" step="any"></label>
+<label>Yürürlük tarihi<input type="date" name="specificSince"></label>
+<label>Resmî kaynak<input name="specificSource" maxlength="170"></label>
+<small>Yalnız salt maktu vergi için. Nispi/asgari maktu karşılaştırması veya maktu eklenen birleşik hesaplar için bu seçeneği kullanma.</small>
+</div></fieldset>
 <fieldset id="standard-import-fields"><legend>ÖTV ve KDV matrahı</legend>
 <label class="check-label"><input type="checkbox" name="standardImport" id="standard-import"> Standart ithalat: ÖTV ve KDV matrahlarını otomatik hesapla</label>
 <div id="standard-import-more" hidden><p class="muted">Nispi ÖTV için uygundur; tütün, asgari/maktu ÖTV, özel KDV matrahı veya istisna hesabı değildir. Uygulanabilir kalemleri gir; matraha dahil edilmemesi gereken tutarlar varsa bu modu kullanma. Matrahı elle yazarsan o satıra elle yazdığın değer uygulanır.</p>
 <label>Matraha eklenecek diğer gider ve ödemeler (TL, varsa)<input type="number" step="0.01" min="0" name="vatExtras"></label>
-<p class="muted"><a href="https://gib.gov.tr/mevzuat/kanun/436/ozelge/39032">3065 m.21</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8010">4760 m.11</a> · <a href="https://ticaret.gov.tr/data/5d483f6c13b8762b40ceaeec/b236eb641bd35273c091b4e13e04bba7.pdf">TRT bandrolü: Genelge 2015/13</a></p></div>
+<p class="muted"><a href="https://gib.gov.tr/mevzuat/kanun/436/ozelge/39032">3065 m.21</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8010">4760 m.11</a> · <a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8016">4760 m.12</a> · <a href="https://ticaret.gov.tr/data/5d483f6c13b8762b40ceaeec/b236eb641bd35273c091b4e13e04bba7.pdf">TRT bandrolü: Genelge 2015/13</a></p></div>
 </fieldset>
 <div class="scroll calc-table-wrap" tabindex="0" aria-label="Vergi matrahı, oranı ve tutarı">
 <table class="calc-table"><thead><tr><th scope="col">Vergi</th><th scope="col">Matrah (TL)</th><th scope="col">Oran (%)</th><th scope="col">Doğrudan tutar (TL)</th></tr></thead><tbody id="calc-taxes"></tbody></table>

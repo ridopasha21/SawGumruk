@@ -1,4 +1,5 @@
-import { add, decimal as d, divideBy, fixed, max, mul } from './decimal.js';
+import { exciseAmounts, amountNotes, exciseMeasure, measureLabels } from './excise.js';
+import { decimal as d, divideBy, fixed, mul } from './decimal.js';
 
 export const TEA_SOURCE='https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip';
 export const TEA_WINDOW=Object.freeze({start:'2026-12-15',checkedThrough:'2026-12-16'});
@@ -37,26 +38,29 @@ export function confirmedExcise(input,{profile,quantity,litres,pure,degrees,cust
  if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||start>input.date||new Date(start).toISOString().slice(0,10)!==start)
   throw new Error('Girilen ÖTV yürürlük tarihi vergiye esas tarihten sonra olamaz.');
  const pct=d(input.specialPct,'ÖTV nispi oranı'), min=d(input.specialMin,'Asgari maktu ÖTV');
- let units=quantity,unit=profile==='sigara'||profile==='makaron'?'adet':'gram', specific=d('0');
- if(alcohol){
-   if(gtip.startsWith('2203.')){units=mul(litres,degrees);unit='L × derece';}
-   else if(/^(2204|2205|2206)\./.test(gtip)&&gtip!=='2205.10.90.00.12'){units=litres;unit='L';}
-   else{units=pure;unit='L saf alkol';}
- } else {
+ const unit=input.specialUnit;
+ if(!(alcohol?['litre','saf-litre','litre-derece']:profile==='sigara'||profile==='makaron'?['adet']:['gram']).includes(unit))
+   throw new Error('Asgari maktu ÖTV için resmî listedeki ölçü birimini seçin.');
+ const units=exciseMeasure(unit,{quantity,litres,pure,degrees});
+ let specific='0',packs='0';
+ if(!alcohol){
    if(!present(input.specialFixed))throw new Error('Tütün için maktu tutarı girin (yoksa 0).');
-   specific=mul(divideBy(quantity,profile==='sigara'?20:50),d(input.specialFixed,'Maktu ÖTV'));
+   specific=input.specialFixed;
+   if(d(specific,'Maktu ÖTV')[0]>0n){
+     packs=divideBy(quantity,profile==='sigara'?20:50);
+   }
  }
  const zeroPct=pct[0]===0n;
  const base=zeroPct?d('0'):d(alcohol?input.specialBase:input.retail,alcohol?'ÖTV hariç ithalat KDV matrahı':'Toplam perakende satış fiyatı',{positive:true});
  if(alcohol&&!zeroPct&&base[0]*customsValue[1]<customsValue[0]*base[1])
    throw new Error('Bu pilotta ÖTV matrahı gümrük kıymetinden küçük olamaz.');
- const proportion=divideBy(mul(base,pct),100), lower=mul(units,min);
- return {key:'ÖTV',label:'ÖTV (kullanıcı doğrulamasıyla)',amount:fixed(add(max(lower,proportion),specific)),
-  basis:(zeroPct?'':fixed(base)+' TL '+(alcohol?'ÖTV hariç KDV matrahı':'toplam PSF')+' · ')+fixed(units,4)+' '+unit,
-  rate:'%'+input.specialPct+' · '+input.specialMin+' TL/'+unit,
+ const amounts=exciseAmounts({base,percent:input.specialPct,units,minimum:input.specialMin,packages:packs,specific});
+ return {key:'ÖTV',label:'ÖTV (kullanıcı doğrulamasıyla)',amount:fixed(amounts.total),
+  basis:(zeroPct?'':fixed(base)+' TL '+(alcohol?'ÖTV hariç KDV matrahı':'toplam PSF')+' · ')+fixed(units,4)+' '+measureLabels[unit],
+  rate:'%'+input.specialPct+' · '+input.specialMin+' TL/'+measureLabels[unit]+(specific!=='0'?' · '+specific+' TL/ambalaj':''),
   manual:true,manualDate:input.date,start,authority:'4760 sayılı Kanun m.11–12',legalSource:OTV_UNITS,
-  notes:'Oran kaynağı (kullanıcı girişi): '+String(input.specialSource).slice(0,170)+' · yürürlük: '+start+
-  ' · Nispi '+fixed(proportion)+' TL · Asgari '+fixed(lower)+' TL'+(alcohol?'':' · Maktu '+fixed(specific)+' TL')};
+  notes:'Oran kaynağı (kullanıcı girişi): '+String(input.specialSource).slice(0,170)+' · yürürlük: '+start+' · '+amountNotes(amounts)};
+
 }
 export function passengerInfo(profile,{quantity,litres,degrees}){
  if(profile==='cay'||profile==='sigara'||profile==='sarmalik'||profile==='pipo'){

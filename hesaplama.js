@@ -1,4 +1,5 @@
-import { CUSTOMS_RATES, EXCISE_RATES, OTHER_COUNTRIES } from './data/rates.js';
+import { exciseAmounts, amountNotes } from './modules/excise.js';
+import { CUSTOMS_RATES, EXCISE_RATES, OTHER_COUNTRIES, AIRWRAP_RULE, AIRWRAP_VAT } from './data/rates.js';
 import { TEA_ROWS, teaLevy, confirmedExcise, passengerInfo, specialQuantity } from './modules/special.js';
 import { add, decimal as d, divideBy, fixed, max, mul } from './modules/decimal.js';
 
@@ -83,12 +84,10 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
   }
   else if (profile === 'sigara') {
     const retail = d(input.retail, 'Toplam perakende satış fiyatı', {positive:true});
-    const minimum = mul(quantity, d(rule.minimum));
-    const proportional = divideBy(mul(retail, d(rule.percent)), 100);
-    const specific = mul(divideBy(quantity, rule.packageSize), d(rule.specific));
-    rows.push({key:'ÖTV',label:'ÖTV (pilot)', amount:fixed(add(max(minimum, proportional), specific)),
-      basis:fixed(retail) + ' TL toplam PSF', rate:rateLabel(rule),
-      notes:'Nispi: ' + fixed(proportional) + ' TL · Asgari: ' + fixed(minimum) + ' TL · Maktu: ' + fixed(specific) + ' TL',
+    const amounts = exciseAmounts({base:retail,percent:rule.percent,units:quantity,minimum:rule.minimum,
+      packages:divideBy(quantity,rule.packageSize),specific:rule.specific});
+    rows.push({key:'ÖTV',label:'ÖTV (pilot)', amount:fixed(amounts.total),
+      basis:fixed(retail) + ' TL toplam PSF', rate:rateLabel(rule), notes:amountNotes(amounts),
       ...sourceInfo(rule)});
   } else if (profile === 'bira') {
     const minimum = mul(mul(litres, degrees), d(rule.minimum));
@@ -101,10 +100,10 @@ export function calculate(input, customsRules = CUSTOMS_RATES) {
       const basis = d(input.exciseBase, 'ÖTV hariç yasal ithalat KDV matrahı', {positive:true});
       if (basis[0] * customsValue[1] < customsValue[0] * basis[1])
         throw new Error('Bu pilotta girilen matrah gümrük kıymetinden küçük olamaz.');
-      const proportional = divideBy(mul(basis, d(rule.percent)), 100);
-      rows.push({key:'ÖTV',label:'ÖTV (beyan edilen matrahla koşullu)', amount:fixed(max(minimum, proportional)),
+      const amounts=exciseAmounts({base:basis,percent:rule.percent,units:mul(litres,degrees),minimum:rule.minimum});
+      rows.push({key:'ÖTV',label:'ÖTV (beyan edilen matrahla koşullu)', amount:fixed(amounts.total),
         basis:fixed(basis) + ' TL (kullanıcı girişi)', rate:rateLabel(rule),
-        notes:'Nispi: ' + fixed(proportional) + ' TL · Asgari: ' + fixed(minimum) + ' TL', ...sourceInfo(rule)});
+        notes:amountNotes(amounts), ...sourceInfo(rule)});
     }
   }
   let taxInput=input;
@@ -169,13 +168,30 @@ export function normalizeTariff(input) {
   return digits ? digits.slice(0,4)+'.'+digits.slice(4).match(/.{2}/g).join('.') : null;
 }
 
+export function getNispiExcise(gtip,date){
+  return validDate(date)&&/^8516\.32\.00\.00\.(11|12|19)$/.test(gtip??'')&&inEffect(AIRWRAP_RULE,date)?AIRWRAP_RULE:null;
+}
+export function getStandardVat(gtip,date){
+  return getNispiExcise(gtip,date)?AIRWRAP_VAT:null;
+}
 export function calculateCustomsOnly(input, customsRules = CUSTOMS_RATES) {
   const { date } = input;
   if (!validDate(date)) throw new Error('Geçerli bir vergiye esas tarih girin.');
   const tariffKey = normalizeTariff(input.gtip);
   const value = d(input.value, 'Gümrük kıymeti', {positive:true});
   const {rows,unresolved}=customsLines(input, tariffKey, date, value, customsRules);
-  const totals=finishTaxes(input,value,rows,unresolved,null,date,{nispi:!tariffKey?.startsWith('24')});
+  const sourced=[];
+  const prepared={...input};
+  for(const [key,prefix,official] of [['ÖTV','manualOtv',getNispiExcise(tariffKey,date)],['KDV','manualKdv',getStandardVat(tariffKey,date)]]){
+    if(!official||input.autoTaxBase!=='yes'||['Rate','Amount','Base'].some(f=>hasValue(input[prefix+f])))continue;
+    prepared[prefix+'Rate']=official.percent;
+    sourced.push([key,official]);
+  }
+  const totals=finishTaxes(prepared,value,rows,unresolved,null,date,{nispi:!/^2[24]/.test(tariffKey??'')});
+  for(const [key,official] of sourced){
+    const line=rows.find(r=>r.key===key);
+    if(line)Object.assign(line,sourceInfo(official),{label:key+' (tarifeden, nispi)',manual:false});
+  }
   return { customsValue:fixed(value), tariff:tariffKey, rows, unresolved, totals };
 }
 
