@@ -14,8 +14,8 @@ let documentDirection="İthalat";
 const preferredKeys=kemtTaxColumns.map(([key])=>key);
 const extraTaxFields=taxColumns.filter(([key])=>!preferredKeys.includes(key));
 const directColumn=['directValue','Kıymet (TL)'];
-const documentColumns=direct=>[...columns.slice(0,7),...(direct?[directColumn]:[]),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],['trt','TRT bandrolü'],['culture','Kültür kesintisi'],
-  ['tax','Vergi toplamı'],...columns.slice(8).filter(([key])=>key!=='source')];
+const documentColumns=(direct,knownOnly=false)=>[...columns.slice(0,7),...(direct?[directColumn]:[]),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],['trt','TRT bandrolü'],['culture','Kültür kesintisi'],
+  ['tax',knownOnly?'Hesaplanan vergiler':'Vergi toplamı'],...columns.slice(8).filter(([key])=>key!=='source')];
 const editorColumns=()=>[...columns.slice(0,7),directColumn,...kemtTaxColumns,...columns.slice(7).filter(([key])=>key!=='source')];
 const widths=[3,10,7,8,4,4,7,7,5,5,5,5,6,7,8,9];
 const status=text=>$('status').textContent=text;
@@ -39,8 +39,8 @@ function invalidate() {
   resetSummary();
   status('Kalemler değişti. Yazdırmadan önce önizlemeyi güncelleyin.');
 }
-function makeHeader(table, editor=false, direct=false) {
-  const schema=editor ? editorColumns() : documentColumns(direct);
+function makeHeader(table, editor=false, direct=false, knownOnly=false) {
+  const schema=editor ? editorColumns() : documentColumns(direct,knownOnly);
   const tr=tag('tr');tr.className='column-head';
   tr.append(tag('th','No'));
   for(const [,title] of schema)tr.append(tag('th',title));
@@ -149,7 +149,7 @@ function show({printing=false}={}) {
     const direct=items.some(row=>row.directValue!==null);
     const docWidths=direct?[3,9,6,8,4,4,6,6,6,4,4,4,4,6,7,8,11]:widths;
     colgroup.replaceChildren(...docWidths.map(width=>{const el=tag('col');el.style.width=width+'%';return el;}));
-    head.replaceChildren();makeHeader(head,false,direct);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
+    head.replaceChildren();makeHeader(head,false,direct,sums.tax.missing>0);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
     let anyPartial=false;
     items.forEach((row,i)=>{
       const tr=tag('tr');tr.append(tag('td',i+1));
@@ -191,7 +191,7 @@ function show({printing=false}={}) {
     }
     const describe=({amount,entered})=> !entered ? '-' : asTl(amount)+' TL';
     for(const [key,title] of columns.filter(([key])=>moneyKeys.includes(key))) {
-      summary.append(tag('dt',key==='value'?'Toplam gümrüklenmiş değer (TL)':title),tag('dd',describe(sums[key])));
+      summary.append(tag('dt',key==='value'?'Toplam gümrüklenmiş değer (TL)':key==='tax'&&sums.tax.missing?'Hesaplanan vergiler (TL)':title),tag('dd',describe(sums[key])));
     }
     if(provisional.entered||provisional.missing)summary.append(tag('dt','Kıymet + hesaplanan vergi (ön hesap)'),tag('dd',describe(provisional)));
     for(const [key,title] of [...kemtTaxColumns,...extraKeys]) {

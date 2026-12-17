@@ -154,3 +154,8 @@ Proje sahibinin kararı: “Takip görevini kur; senin yapamadığın işleri Ma
 - *Yoğun dönem:* 28–31 Aralık, 1–7 Ocak ve 1–7 Temmuz (ayrıca 1–7 Aralık, 28–31 Ocak ve 28–31 Temmuz) her gün 07:56.
 - Bulgu olursa depoda “[Resmî Gazete] …” başlıklı bir issue açar; kod ve veriye dokunmaz. Dosya indirme işi issue'da Maviş'e yazılır.
 
+## 17 Aralık 2026 · Maviş — KEMT toplam ve tarih kontrolü
+
+- `kemt/app.js`, `kemt/index.html`: Eksik vergi varsa taslakta «Hesaplanan vergiler» başlığı; 3065 bağlantısı kanun sayfasına yönelir. Hesap motoru, tarife ve imzalı çıktı kontrolü değişmez.
+- `e2e/kemt-akisi.spec.js`, `e2e/kemt-toplam-imza.spec.js`: tarih değişiminde eski otomatik oran temizlenir, manuel oran korunur, farklı tarihli kayıt sepete eklenmez. 96 birim ve 5 Chromium testi başarılı. Yayın onayı bekliyor.
+- [PR #39](https://github.com/ridopasha21/Sawmua/pull/39). Yayındaki ana sayfa, KEMT, mevzuat ve eğitim adresleri HTTP 200 döndü; eski SawGumruk yolu HTTP 404.

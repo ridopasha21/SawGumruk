@@ -77,3 +77,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: Proje sahibinin isteğiyle alıntılar düzgün Türkçeye çevrildi ve “sözler olduğu gibi kopyalanmaz” kuralı eklendi. İstek: “Sözlerimi olduğu gibi yapıştırma; bir Türkçe editörü gibi düzeltip öyle yaz.”
 - 17.12.2026 · Claude: Claude'a `main` için onaysız güncelleme yetkisi kaydedildi.
 - 17.12.2026 · Claude: Resmî Gazete takip görevleri kuruldu; resmî dosya indirme ve KEMT düzeltmeleri Maviş'e verildi (ortak not, #36).
+- 17.12.2026 · Maviş: Eksik verilerle oluşturulan KEMT taslağında tutar “Hesaplanan vergiler” başlığıyla gösterilir. Satırlara “koşullu” veya eksik kalem sayısı eklenmez. Eksik tutar sıfır sayılmaz.
