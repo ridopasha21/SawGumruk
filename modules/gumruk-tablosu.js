@@ -11,8 +11,8 @@ function parse(packed) {
   const map = new Map();
   for (const line of packed.split(';')) {
     if (!line) continue;
-    const [gtip, oran, kaynak, satir, dipnot] = line.split('|');
-    map.set(gtip, { oran, kaynak: +kaynak, satir: +satir, dipnot: dipnot ? dipnot.split('.') : [] });
+    const [gtip, oran, kaynak, satir, dipnot, emy] = line.split('|');
+    map.set(gtip, { oran, kaynak: +kaynak, satir: +satir, dipnot: dipnot ? dipnot.split('.') : [], emy: emy || null });
   }
   return map;
 }
@@ -28,7 +28,9 @@ function record(kind, d, row) {
   const notes = row.dipnot.map(n => ({ no: n, metin: m.dipnotlar[row.kaynak]?.[n] ?? '' }));
   return Object.freeze({
     kind, gtip: dotted(d), percent: row.oran, source: m.url, column: DIGER_ULKELER,
-    authority: m.karar + ', ' + src.liste + ' · ' + src.sayfa + ' · satır ' + row.satir + (notes.length ? ' · dipnot ' + row.dipnot.join(', ') : ''),
+    authority: m.karar + ', ' + src.liste + ' · ' + src.sayfa + ' · satır ' + row.satir + (notes.length ? ' · dipnot ' + row.dipnot.join(', ') : '') +
+      (row.emy ? ' · ayrıca Ek Mali Yükümlülük %' + row.emy.replace('.', ',') + ' (Diğer Ülkeler)' : ''),
+    ...(row.emy ? { emy: row.emy } : {}),
     start: m.baslangic, checkedThrough: m.bitis, verifiedOn: m.kontrol, verificationOnly: true,
     table: true, sha256: m.sha256, footnotes: Object.freeze(notes),
   });

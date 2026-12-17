@@ -204,3 +204,5 @@ dialog::backdrop{background:#08101dc8}
 #document-people{flex:1 0 100%;margin:0;padding-inline-start:22px;overflow-wrap:anywhere}
 #document-people li{break-inside:avoid}
 @media(max-width:620px){.case-person-entry{grid-template-columns:1fr}}
+.kemt-page label.mense-label{display:grid;gap:4px;margin-block:8px;max-width:30rem;font-weight:600}
+.kemt-page label.mense-label select{width:100%;max-width:100%;min-width:0}

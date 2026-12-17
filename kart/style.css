@@ -1,6 +1,6 @@
 /* GTİP kartı: tek vurgu kod şerididir; geri kalan yüzeyler sakin ve düz tutulur. */
 .kart-sayfa{max-width:1200px;margin:0 auto}
-.kart-arama{position:relative;display:grid;grid-template-columns:1fr minmax(150px,200px);gap:12px;margin:8px 0 18px}
+.kart-arama{position:relative;display:grid;grid-template-columns:1fr minmax(150px,190px) minmax(170px,230px);gap:12px;margin:8px 0 18px}
 .kart-arama label{display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem}
 .kart-arama input{font-size:1rem;color:var(--fg)}
 .kart-oneriler{position:absolute;z-index:20;top:100%;left:0;right:0;margin:6px 0 0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #1e2b261f;max-height:60vh;overflow:auto}
@@ -83,3 +83,9 @@
   .komsu .action{flex:1;font-size:.85rem;padding:8px}
   .okunus th:nth-child(2),.okunus td:nth-child(2){display:none}
 }
+.mense-blok{margin:6px 0 2px;padding:8px 10px;border-radius:9px;background:color-mix(in srgb,var(--gold-fill) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--gold-fill) 30%,var(--line))}
+.mense-blok p{margin:3px 0}
+.kosullu{margin-top:8px}
+.kosullu summary{cursor:pointer;color:var(--warning);font-weight:600}
+.kosullu li{margin:6px 0;max-width:72ch}
+

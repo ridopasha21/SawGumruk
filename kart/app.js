@@ -1,6 +1,7 @@
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
+import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar } from '../modules/mense.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -10,6 +11,9 @@ const tr = s => s.split('-').reverse().join('.');
 const tarifeVeri = new URL('../data/tarife/', import.meta.url);
 
 let genel = null, idx = null, satirlar = null, kodlar = null, aktif = null;
+const gumrukVeri = new URL('../data/gumruk/', import.meta.url);
+let menseVeri = null, kosulluVeri = null;
+const yukle = ad => fetch(new URL(ad, gumrukVeri)).then(r => { if (!r.ok) throw new Error(ad); return r.json(); });
 const fasillar = new Map();
 const genelYukle = async () => genel ??= await fetch(new URL('genel.json', tarifeVeri)).then(r => r.json());
 const fasilYukle = no => fasillar.get(no) ?? fasillar.set(no, fetch(new URL('fasil/' + no + '.json', tarifeVeri)).then(r => r.ok ? r.json() : null).catch(() => null)).get(no);
@@ -78,6 +82,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const ozet = vergiOzeti(d, tarih);
   $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
   $('vergiler').replaceChildren(...Object.entries(ozet).flatMap(([t, v]) => vergiSatiri(t, v)));
+  ekBilgiler(d, tarih, ozet);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
   $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
@@ -97,8 +102,51 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   );
 
   takipDugmesi(); await agacCiz(d, fas);
-  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : ''));
+  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : ''));
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
+}
+// Menşe ülke, Ek Mali Yükümlülük ve V/VI/VII sayılı liste uyarıları (veriler ilk ihtiyaçta yüklenir).
+async function ekBilgiler(d, tarih, ozet) {
+  const ulke = ulkeBul($('mense').value), gvDd = $('vergiler').querySelector('dd');
+  if (ulke && !menseVeri) { try { menseVeri = await yukle('ulkeler.json'); } catch { gvDd?.append(el('p', 'Ülke oranları yüklenemedi.', 'muted')); } }
+  if (aktif !== d) return;
+  const m = ulke && menseVeri ? menseOrani(menseVeri, d, ulke) : null;
+  if (ulke && gvDd) {
+    const blok = el('div', '', 'mense-blok');
+    if (!m?.GV || m.GV.oran === null) blok.append(el('p', ulke.ad + ': bu GTİP için tabloda sayısal oran yok; Diğer Ülkeler oranını ve anlaşmayı kontrol et.'));
+    else {
+      const grup = m.GV.gruplar.map(g => GRUP_ADLARI[g] ?? g).join(', ');
+      blok.append(el('p', 'Menşe ' + ulke.ad + ': GV %' + m.GV.oran.replace('.', ',') + ' · ' + grup + ' sütunu' + (m.GV.digerUlkeler !== null ? ' · Diğer Ülkeler %' + m.GV.digerUlkeler.replace('.', ',') : '')));
+      blok.append(el('p', m.GV.tercihli ? 'Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi).' : 'Bu GTİP’te bu ülke için GV indirimi yok.', 'muted'));
+      if (m.gtsHaric) blok.append(el('p', 'GTS hariç sektörleri: ' + m.gtsHaric + '. Eşya bu sektördeyse tercih uygulanmaz.', 'degisim'));
+      if (m.tarimdaSutunYok) blok.append(el('p', 'Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.', 'muted'));
+      const k = el('p', '', 'kaynak'); k.append(dis(m.karar + ', ' + m.liste + ' · ' + m.sayfa + ' · satır ' + m.satir, m.kaynak)); blok.append(k);
+    }
+    gvDd.append(blok);
+  }
+  // Ek Mali Yükümlülük satırı: ülke seçiliyse o ülkenin, değilse Diğer Ülkeler EMY'si
+  const emy = m?.EMY?.oran ?? (await duEmy(d));
+  if (emy && Number(emy) > 0 && aktif === d) {
+    const [dt, dd] = vergiSatiri('EMY', { durum: 'oran', metin: '%' + emy.replace('.', ','), aciklama: 'Ek Mali Yükümlülük gümrük vergisine ek olarak alınır' + (ulke ? ' (' + ulke.ad + ')' : ' (Diğer Ülkeler)') + '.',
+      dayanak: '3350 sayılı Karar, IV sayılı Liste', kaynak: menseVeri?.meta.url ?? null });
+    $('vergiler').insertBefore(dd, $('vergiler').children[2] ?? null); $('vergiler').insertBefore(dt, dd);
+  }
+  // V, VI, VII sayılı listeler
+  if (!kosulluVeri) { try { kosulluVeri = await yukle('kosullu.json'); } catch { return; } }
+  if (aktif !== d) return;
+  const uy = kosulluUyarilar(kosulluVeri, d);
+  if (uy.length && gvDd) {
+    const det = el('details', '', 'kosullu'), ul = el('ul');
+    det.append(el('summary', 'Eşya tanımına veya kullanıma bağlı indirim olabilir (' + uy.length + ')'));
+    for (const u of uy.slice(0, 12)) ul.append(el('li', u.liste + (u.kayit ? ' · kayıt ' + u.kayit : '') + ' · GV %' + u.oran.replace('.', ',') + ': ' + u.tanim + (u.gozden ? ' · gözden geçirme ' + tr(u.gozden) : '')));
+    if (uy.length > 12) ul.append(el('li', '… ve ' + (uy.length - 12) + ' kayıt daha.', 'muted'));
+    det.append(ul, el('p', 'Bu oranlar yalnız eşya tanımı tutarsa (V) veya nihai kullanım izniyle (VI, VII) uygulanır; otomatik kullanılmaz.', 'muted'));
+    gvDd.append(det);
+  }
+}
+async function duEmy(d) {
+  const { gtipTaxes } = await import('../modules/gtip-tax.js');
+  return gtipTaxes(noktali(d), $('tarih').value || bugun).find(r => r.kind === 'GV')?.emy ?? null;
 }
 const noktaliGuvenli = d => d.length === 12 ? noktali(d) : d;
 
@@ -191,9 +239,12 @@ $('arama').addEventListener('submit', e => {
   if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
 });
 $('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); });
+for (const u of ULKELER) { const o = el('option', u.ad); o.value = u.ad; $('mense').append(o); }
+$('mense').addEventListener('change', () => { if (aktif) kartGoster(aktif); });
 
 const params = new URLSearchParams(location.search);
 $('tarih').value = /^\d{4}-\d{2}-\d{2}$/.test(params.get('tarih') ?? '') ? params.get('tarih') : bugun;
+$('mense').value = ulkeBul(params.get('mense') ?? '')?.ad ?? '';
 genelYukle().then(g => $('guncellik').replaceChildren(...guncellik(g.kaynak).map(s => { const li = el('li'); li.append(el('strong', s.ad + ': ')); li.append(s.url ? dis(s.metin, s.url) : s.metin); return li; })));
 takipCiz();
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
