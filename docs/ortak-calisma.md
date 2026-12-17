@@ -211,3 +211,16 @@ Proje sahibinin isteği: genç muayene memurlarına tarifeyi bir tarife arama mo
 - BTB sorgusu [Ticaret Bakanlığının geçerli kayıtlar aramasında](https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama) yürütülür. GTİP ve eşya adı ayrı ayrı kopyalanabilir. Resmî form durum bilgisiyle POST yaptığı için uygulama sorgu göndermiyor veya sonuçları gösteriyormuş gibi davranmıyor.
 - Dosyalar: `index.html`, `gtip/index.html`, `gtip/research.js`, `vergi/index.html`, `vergi/app.js`, `modules/research-handoff.js`, birim ve Chromium testleri. Vergi motoru, vergi verisi ve KEMT değişmedi.
 - Açık kalanlar: Resmî BTB için uygulama içi sonuç entegrasyonu yok. Birleştirme ve Pages yayını proje sahibinin onayına bağlı.
+
+## 17 Aralık 2026 · Claude — #44 ve #45 incelemesi, Maviş'e iş
+
+Proje sahibi: “Maviş istediklerimi tam anlamıyor; onun yaptıklarına bakıp istediğim gibi yap.”
+
+- **#44 (GTİP ve BTB):** Doğru. BTB'nin Bakanlık sayfasına yönlendirilmesi dürüst bir çözüm; Bakanlık verisi indirilebilir olmadığından uygulama içinde sonuç gösterilemez.
+- **#45 (ÖTV/KDV):** Seçilen satırlar özenli (ör. şampuan 3305.10'u IV listesinin dışında tutmak doğru). Ancak proje sahibinin isteği **bütün GTİP'ler**. Bugün ÖTV 101, KDV 1.518 GTİP'te otomatik. Ruj ve makyajda ÖTV geliyor ama KDV gelmiyor; buzdolabı, kahve makinesi, saat ve çanta gibi sık eşyada ikisi de boş. KDV %20'nin düğmeye bağlanması isteğin tersine; listeler tamamlanınca otomatik olacak.
+- **Maviş için tek iş (kod değiştirme yok):** Aşağıdaki resmî dosyaları indirip `kaynak/2026/` altına ekle, `KAYNAKLAR.md`'ye adres, indirme tarihi ve SHA-256 yaz, PR aç. Birleştirmeyi ve içeri almayı Claude yapar. Bu ortamdan GİB, Mevzuat ve Resmî Gazete'ye bağlanılamıyor.
+  1. GİB “Güncel KDV oranları” PDF'i: https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf
+  2. GİB ÖTV (IV) sayılı liste PDF'i (`data/ithalat-otv-kdv.js` içindeki `IV_SOURCE`).
+  3. GİB'de varsa ÖTV (I), (II), (III) sayılı listelerin güncel PDF'leri.
+  4. Yalnız metin katmanlı (aranabilir) PDF olsun; taranmış görüntü olursa not düş.
+
