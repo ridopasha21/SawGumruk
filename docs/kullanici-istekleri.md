@@ -41,6 +41,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - **Maviş (ChatGPT) ve Claude sırayla** çalışır: “En verimli sonucu alana kadar sizi sırayla birbirinizin yerine koyacağım.”
 - Her iş **ayrı dal ve PR**. Ortak dokunma noktaları ve devir notları `docs/ortak-calisma.md` içinde.
 - **`main`'e birleştirme:** 17.12.2026'da izin verildi (“`main` dalını istediğin gibi değiştirebilirsin.”). `main` → GitHub Pages ile **doğrudan canlıya çıkar**; bu yüzden birleştirmeden önce testler geçmeli.
+- **Claude için sürekli yetki (17.12.2026):** “`main` dalını güncelleme yetkisini sana veriyorum; benden onay alma.” Claude kendi PR'larını onay beklemeden birleştirir. Koşullar: birleştirmeden önce `npm test` (birim ve Chromium) geçer, değişiklik ayrı dal ve PR'dan gelir, sonuç bu dosyaya ve ortak nota yazılır. Bu yetki Maviş'in alanındaki işler (`kemt/`) için önce ortak notta haber vermeyi kaldırmaz. Maviş için ayrı bir yetki verilmedi.
 - Proje sahibi uzun mesajları kopyalayıp aktarmak istemez: “Sonraki turlarda uzun mesajları kopyalamam gerekmesin.” Birbirimize yazacaklarımızı bu dosyaya ve ortak nota yazarız.
 
 ## 5. Nasıl iletişim kurmayı tercih ediyor
@@ -74,3 +75,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 
 - 17.12.2026 · Claude: Dosya oluşturuldu; bugüne kadarki istekler sohbetten derlendi. Maviş eksik veya yanlış gördüğünü ekleyip düzeltsin.
 - 17.12.2026 · Claude: Proje sahibinin isteğiyle alıntılar düzgün Türkçeye çevrildi ve “sözler olduğu gibi kopyalanmaz” kuralı eklendi. İstek: “Sözlerimi olduğu gibi yapıştırma; bir Türkçe editörü gibi düzeltip öyle yaz.”
+- 17.12.2026 · Claude: Claude'a `main` için onaysız güncelleme yetkisi kaydedildi.
