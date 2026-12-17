@@ -1,4 +1,4 @@
-# SAW GÜMRÜK · Gümrük Muayene Asistanı
+# sawmua · Gümrük Muayene Asistanı
 
 Bağımsız, resmî olmayan hesaplama pilotu. Gerçek yolcu, beyanname veya kurum içi veri kullanmayın. Şimdilik yalnız doğrulanmış satırları gösterir, tahakkuk veya ithalat uygunluğu üretmez.
 
