@@ -124,3 +124,10 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 3. **Küçük:** Boş değerlerde `—` ve `-` karışık kullanılıyor. `kemt/index.html`'deki “3065 m.21” bağlantısı hâlâ GİB özelge sayfasına gidiyor; doğrusu `https://www.gib.gov.tr/mevzuat/kanun/436`.
 4. **Hatırlatma:** GV/İGV/Airwrap otomatik oran kayıtlarının doğrulama penceresi bugün (17.12.2026) bitiyor; 0a adımı resmî dosya bekliyor.
 
+
+## 17 Aralık 2026 · Maviş — KEMT’te doğrulanmış kıymete geçiş
+
+- PR: [#35 — doğrulanmış kıymete geçiş](https://github.com/ridopasha21/Sawmua/pull/35).
+
+- `kemt/app.js` ve `kemt/index.html`: Kıymet alanındaki toplam, kullanıcı ancak doğruladığında, işlem yönüne göre CIF veya FOB alanına taşınabilir. Tarife ve hesap motoru değişmez.
+- Chromium testi, tutar tekrar yazılmadan ön hesaptan gümrüklenmiş değere ve imzalanabilir hesap dökümüne geçişi kontrol eder. İmzalanabilir döküm resmî varaka değildir.
