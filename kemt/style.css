@@ -191,3 +191,11 @@ dialog::backdrop{background:#08101dc8}
 #calc-results td:last-child{white-space:nowrap}
 #calc-taxes .tax-not-applicable{display:block;margin-top:4px;min-height:26px;padding:2px 5px;font-size:.66rem}
 #row-calc button:disabled{opacity:.48;cursor:not-allowed}
+
+.output-modes{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:.65rem 0 .25rem}
+.output-modes legend{padding:0;margin-bottom:.3rem}
+.output-modes label{position:relative;cursor:pointer}
+.output-modes input{position:absolute;opacity:0;width:1px;height:1px}
+.output-modes span{display:block;padding:.45rem .7rem;border:1px solid currentColor;border-radius:.5rem}
+.output-modes input:checked + span{background:#b89a5e;color:#101b2b;font-weight:700}
+.output-modes input:focus-visible + span{outline:2px solid currentColor;outline-offset:2px}

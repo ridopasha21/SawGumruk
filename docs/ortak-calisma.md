@@ -98,3 +98,10 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 - Kapsam: ekran markası, sayfa başlıkları ve çıktı metinleri sawmua olarak güncellendi. Gümrük Muayene Asistanı açıklaması ve resmî belge uyarıları korundu.
 - Dosyalar: ana sayfa, alkol/tütün, eğitim, GTİP, KEMT, mevzuat ve genel vergi ekranları; KEMT çıktı stili, arşiv hata mesajı ve README. Arşiv biçimi, depolama anahtarları, hesap motoru ve vergi verisi değişmedi.
 - Açık kalan: GitHub depo adı Sawmua olarak doğrulandı. Marka PR’ı ayrı; birleştirilirse Pages ana sayfası ve KEMT yeni yoldan doğrulanmalı.
+
+## 17 Aralık 2026 · Maviş — KEMT toplamı ve imza çıktısı
+
+- PR: [#30 — KEMT toplamı ve çıktı türleri](https://github.com/ridopasha21/Sawmua/pull/30).
+
+- Kapsam: Hesapla penceresinde kalem ve belge toplamı önizlemesi, çıktı türünde iki görünür seçenek. Değişiklik `kemt/app.js`, `kemt/index.html` ve `kemt/style.css` ile Chromium testine dokunur; hesap motoru, mevzuat verisi, arşiv ve Claude'un dalları değişmez.
+- İmzaya hazır çıktı bağımsız hesap ekidir; resmî şablon doğrulanmadı. Eksik veya ön hesap kalemleriyle imzaya hazır çıktı yazdırılmaz.
