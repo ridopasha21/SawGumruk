@@ -61,7 +61,8 @@ test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri tasla
   await page.goto('/kemt/');
   await page.locator('#paste').fill(['Örnek eşya','','','1','adet','','1000','','','100','0','','','',''].join('\t'));
   await page.locator('#append').click();
-  await expect(page.locator('#summary dt').filter({hasText:'Vergi toplamı'}).locator('+ dd')).toHaveText('100,00 TL');
+  await expect(page.locator('#summary dt').filter({hasText:'Hesaplanan vergiler'}).locator('+ dd')).toHaveText('100,00 TL');
+  await expect(page.locator('#lines thead').getByRole('columnheader',{name:'Hesaplanan vergiler',exact:true})).toBeVisible();
   await expect(page.locator('#lines tbody tr').first().locator('td').nth(9)).toHaveText('0,00');
   await expect(page.locator('#tax-summary dt').filter({hasText:'TRT bandrolü'}).locator('+ dd')).toHaveText('-');
   await expect(page.locator('#document')).not.toContainText(/koşullu|kısmi|kalem eksik/i);

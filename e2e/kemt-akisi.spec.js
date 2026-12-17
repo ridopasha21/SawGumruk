@@ -88,10 +88,30 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await expect(docRows).toHaveCount(2);
   });
 
+  await test.step('Başka tarihte önceki oran taşınmaz; elle girilen oran korunur', async () => {
+    await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+    await field('taxDate').fill(taxDate);
+    await field('description').fill(item);
+    await expectRates();
+    await field('taxDate').fill('2026-12-18');
+    await expect(field('gtip')).toHaveValue(code);
+    await expect(field('directValue')).toHaveValue('11000.00');
+    for (const key of ['gv', 'igv', 'otvTotal']) await expect(field(key + '-rate')).toHaveValue('');
+    await field('gv-rate').fill('4.5');
+    await field('taxDate').fill(taxDate);
+    await expect(field('gv-rate')).toHaveValue('4.5');
+    await expect(field('igv-rate')).toHaveValue('30');
+    await dialog.press('Escape');
+    await expect(dialog).not.toBeVisible();
+  });
+
   await test.step('Havuzdan üç adet sepete ekle ve tek belgeye aktar', async () => {
     await page.locator('#tax-bank > summary').click();
-    await page.locator('#bank-date').fill(taxDate);
     const products = page.locator('#bank-products');
+    await page.locator('#bank-date').fill('2026-12-18');
+    await expect(products.getByRole('button', { name: item + ' sepete ekle' })).toBeDisabled();
+    await expect(page.locator('#bank-badge')).toHaveText('Sepet: 0');
+    await page.locator('#bank-date').fill(taxDate);
     await expect(products.locator('article')).toHaveCount(1);
     await products.getByRole('spinbutton', { name: item + ' adedi' }).fill('3');
     await products.getByRole('button', { name: item + ' sepete ekle' }).click();
