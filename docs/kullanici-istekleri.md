@@ -40,6 +40,16 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - ÖTV için de aynı: (IV) sayılı listenin tamamı alınınca listedeki GTİP'te oran otomatik gelir, listede olmayanda ÖTV “uygulanmaz” yazar. Kullanıcıdan seçim yalnız GTİP'in tek başına yetmediği satırlarda istenir (ör. 33.07, cep telefonu matrah dilimleri).
   - Durum (17.12.2026): Cetveldeki 15.717 GTİP'ten GV 14.811'inde otomatik; ÖTV yalnız 101'inde, KDV 1.518'inde. Eksik olan, GİB'in KDV oranları ve ÖTV (IV) sayılı liste dosyalarıdır.
 
+- **GTİP kartı, abonelik programlarının işleyişi gibi** (17.12.2026): “mevzuat.net hesabımı açtım; yapmak istediğim sitenin mantığı için oradan esinlenebilirsin.”
+  - Yorum: Bir GTİP'e girince tek ekranda o koda ait her şeyin görünmesi isteniyor. Bu ekranda şunlar bulunacak:
+    - sol tarafta tarife ağacı ve önceki/sonraki koda geçiş;
+    - tarihe ve menşe ülkeye göre vergiler;
+    - ithalatta gereken belgeler ve denetimler;
+    - ilgili mevzuat bağlantıları;
+    - yıllar arası korelasyon;
+    - takip listesi ve güncellik tarihi.
+  - Sınır: Telif kuralı gereği yalnız işleyişten esinlenilir; içerik, açıklama, düzen ve veri kopyalanmaz. Veriler resmî kaynaklardan (Resmî Gazete, Ticaret Bakanlığı, GİB) kurulur.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).
@@ -94,3 +104,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: Tarife çalışma isteği eklendi (§1).
 - 17.12.2026 · Claude: KDV/ÖTV isteğinin doğru anlamı yazıldı: bütün GTİP'lerde otomatik; düğme geçici.
 - 17.12.2026 · Claude: ÖTV ve KDV bütün GTİP'lerde otomatik hâle getirildi (GİB'in güncel listeleri).
+- 17.12.2026 · Claude: mevzuat.net işleyişinden esinlenme isteği ve sınırı kaydedildi.
