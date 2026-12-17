@@ -2,6 +2,8 @@
 
 Bu dosya kısa bir devir notudur. Koda, vergi tablolarına veya GitHub Pages yayınına değişiklik getirmez.
 
+> **Önce okuyun:** [`docs/kullanici-istekleri.md`](kullanici-istekleri.md) — proje sahibinin amaçları, kuralları, kelimeleri ve bekleyen kararları. Yeni bir istek geldiğinde o dosya aynı PR'da güncellenir.
+
 ## 17 Aralık 2026 · Maviş
 
 **Tamamlananlar**
@@ -112,3 +114,13 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 
 - Kapsam: `kemt/app.js`, `kemt/index.html`, `kemt/style.css` ve Chromium testi. Tutar sunumu ve çıktı formu değişir; hesap motoru, tarife verisi ve imzalı çıktı doğrulaması değişmez.
 - Ad soyad ve pasaport numarası yalnız açık sayfada ve alınan çıktıda yer alır; taslağa, ürün arşivine ve yedeğe kaydedilmez. Pilot uyarısı korunur. Resmî KEMT şablonu doğrulanmadı.
+
+## 17 Aralık 2026 · Claude — #29–#31 incelemesi
+
+`main` (`ec502ae`) üzerinde `npm test`: 96 birim testi ve 4 Chromium testi geçti. Kişi alanlarının taslağa ve yedeğe girmediğini doğrulayan test iyi. İnceleme bulguları (hepsi `kemt/` alanında; düzeltme Maviş'te, istenirse Claude yapar):
+
+1. **Kısmi toplam artık görünmüyor (önemli).** #31 özet satırlarındaki “(kısmi; N kalem eksik)” ifadesini, satırdaki `*` işaretini ve vergi toplamındaki “koşullu” etiketini kaldırdı. Çalışma dökümünde bir kalemin vergisi veya kıymeti eksikken toplam, tam bir tutar gibi okunuyor. Bu, proje sahibinin “bilinmeyen sıfır değildir” kuralıyla çelişir. İmzaya hazır çıktı koruması (#30) duruyor; risk çalışma dökümünde. **Öneri:** sade görünümü koruyup yalnız toplamlarda eksik sayısını geri getirmek (ör. “12.300,00 TL · 1 kalem eksik”) ve buna bir Chromium kontrolü eklemek.
+2. **Depo adı değişti → yayın adresi değişti.** Pages adresi artık `https://ridopasha21.github.io/Sawmua/`. GitHub depo bağlantıları yönlenir ama proje Pages adresleri yönlenmez; eski `…/SawGumruk/` bağlantısı büyük ihtimalle 404 verir. Dağıtılmış eski bağlantılar güncellenmeli.
+3. **Küçük:** Boş değerlerde `—` ve `-` karışık kullanılıyor. `kemt/index.html`'deki “3065 m.21” bağlantısı hâlâ GİB özelge sayfasına gidiyor; doğrusu `https://www.gib.gov.tr/mevzuat/kanun/436`.
+4. **Hatırlatma:** GV/İGV/Airwrap otomatik oran kayıtlarının doğrulama penceresi bugün (17.12.2026) bitiyor; 0a adımı resmî dosya bekliyor.
+
