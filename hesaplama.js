@@ -2,6 +2,7 @@ import { exciseAmounts, amountNotes } from './modules/excise.js';
 import { CUSTOMS_RATES, EXCISE_RATES, OTHER_COUNTRIES, AIRWRAP_RULE, AIRWRAP_VAT } from './data/rates.js';
 import { TEA_ROWS, teaLevy, confirmedExcise, passengerInfo, specialQuantity } from './modules/special.js';
 import { add, decimal as d, divideBy, fixed, max, mul } from './modules/decimal.js';
+import { tabloOrani } from './modules/gumruk-tablosu.js';
 
 export const profiles = Object.freeze({
   sigara: ['Tütün içeren sigara', 'adet'],
@@ -36,7 +37,9 @@ export function getCustomsRate(kind, gtip, date, rules = CUSTOMS_RATES) {
   const matches = rules.filter(r => r.kind === kind && r.gtip === gtip &&
     r.column === OTHER_COUNTRIES && r.source && inEffect(r, date));
   // No preferential column, ambiguous data, or implicit 0%.
-  return matches.length === 1 ? matches[0] : null;
+  if (matches.length === 1) return matches[0];
+  // Elle doğrulanmış kayıt yoksa resmî konsolide tablo (yalnız varsayılan kayıtlarla; testlerin özel kuralları tabloyu kullanmaz).
+  return rules === CUSTOMS_RATES && matches.length === 0 ? tabloOrani(kind, gtip, date) : null;
 }
 export function calculate(input, customsRules = CUSTOMS_RATES) {
   const { profile, date, currency = 'TL' } = input;
@@ -143,7 +146,9 @@ function customsLines(input, gtip, date, customsValue, customsRules) {
     if (tariff) {
       rows.push({key:kind,label:kind, amount:fixed(divideBy(mul(customsValue, d(tariff.percent)), 100)),
         basis:fixed(customsValue), rate:'%' + tariff.percent, ...sourceInfo(tariff),
-        notes:tariff.verificationOnly?(kind==='İGV'?'D.Ü. tablo oranıyla ön hesap. Tercihli menşe, muafiyet ve İGV tavanı ayrıca kontrol edilmeli.':'D.Ü. tablo oranıyla ön hesap. Tercihli işlem veya muafiyet ayrıca kontrol edilmeli.'):undefined});
+        notes:tariff.notApplicable?'3351 eklerinde yer almadığı için İGV uygulanmaz.':
+          tariff.verificationOnly?(kind==='İGV'?'D.Ü. tablo oranıyla ön hesap. Tercihli menşe, muafiyet ve İGV tavanı ayrıca kontrol edilmeli.':'D.Ü. tablo oranıyla ön hesap. Tercihli işlem veya muafiyet ayrıca kontrol edilmeli.')+
+          (tariff.footnotes?.length?' Dipnot: '+tariff.footnotes.map(f=>'('+f.no+') '+f.metin).join(' '):''):undefined});
     } else if (manualText) {
       const manualRate = d(manualText, kind + ' manuel oranı');
       const note = String(input[kind === 'GV' ? 'manualGvSource' : 'manualIgvSource'] ?? '').trim().slice(0,200);

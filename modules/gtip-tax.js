@@ -29,6 +29,7 @@ export function tariffRateFill(matches,{standardImport=false,pureSpecific=false,
   }));
 }
 export function taxRateText(rule){
+  if(rule.notApplicable)return 'uygulanmaz (eklerde yok)';
   const n=s=>String(s).replace('.',',');
   return '%'+n(rule.percent)+(rule.minimum?' · asgari maktu '+n(rule.minimum)+' '+rule.unit:'')+
     (rule.specific?' · maktu '+n(rule.specific)+' '+rule.specificUnit:'');
