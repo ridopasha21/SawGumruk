@@ -2,6 +2,8 @@ import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar } from '../modules/mense.js';
+import { gozetimYukle } from '../modules/gozetim.js';
+import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -83,6 +85,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
   $('vergiler').replaceChildren(...Object.entries(ozet).flatMap(([t, v]) => vergiSatiri(t, v)));
   ekBilgiler(d, tarih, ozet);
+  gozetimGoster(d, tarih);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
   $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
@@ -142,6 +145,16 @@ async function ekBilgiler(d, tarih, ozet) {
     if (uy.length > 12) ul.append(el('li', '… ve ' + (uy.length - 12) + ' kayıt daha.', 'muted'));
     det.append(ul, el('p', 'Bu oranlar yalnız eşya tanımı tutarsa (V) veya nihai kullanım izniyle (VI, VII) uygulanır; otomatik kullanılmaz.', 'muted'));
     gvDd.append(det);
+  }
+}
+// Gözetim: kıymet eşikli gözetim, gözetim belgesi ve kayda alma (veri ilk ihtiyaçta yüklenir).
+async function gozetimGoster(d, tarih) {
+  const kap = $('gozetim');
+  try {
+    const veri = await gozetimYukle();
+    if (aktif === d) gozetimCiz(kap, veri, d, { tarih });
+  } catch {
+    if (aktif === d) kap.replaceChildren(el('p', 'Gözetim verisi yüklenemedi. Önlemleri TARA’dan kontrol et.', 'muted'));
   }
 }
 async function duEmy(d) {

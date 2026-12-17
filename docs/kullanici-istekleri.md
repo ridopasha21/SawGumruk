@@ -60,6 +60,11 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Uygulama: KEMT kalem penceresinde “Menşe ülke” seçimi var; varsayılan “Diğer Ülkeler”. Ülke seçilince GV, 3350 sayılı Kararın o ülkeye ait sütunundan dolar ve hesap bu oranı kullanır. Tercihli oranın yalnız geçerli dolaşım veya menşe belgesiyle uygulanacağı yazılır. GTS hariç sektörü olan ülkede GV otomatik dolmaz, uyarı çıkar.
   - Aynı seçim GTİP kartında da var. Balıkçılık ürünlerinde Ek Mali Yükümlülük gösterilir. V sayılı (askıya alınan) ve VI–VII sayılı (nihai kullanım) listelerdeki indirimler yalnız uyarı olarak çıkar.
 
+- **Gözetim kıymetleri** (17.12.2026): “Gözetim kıymetlerini de genel arama motorumuza ekleyelim.” ✅
+  - Uygulama: GTİP araştırmasında kod girilince vergi satırlarının altında gözetim satırı çıkar; GTİP kartında ayrıntılı “Gözetim” bölümü var. Eşik, birim (kg brüt, ton brüt, adet…), kıymet türü (birim gümrük kıymeti veya CIF), koşul, muafiyet, yürürlük ve tebliğ bağlantısı gösterilir. Memur beyan edilen birim kıymeti yazınca eşiğin altında olup olmadığı görünür (tebliğler “altında olanlar” dediği için eşit değer gözetime girmez).
+  - Kaynak: Mevzuat Bilgi Sistemi'ndeki konsolide tebliğler; açıkça yürürlükten kaldırılanlar alınmadı. Listede olmamak önlem olmadığı anlamına gelmez; TARA'dan teyit uyarısı her zaman görünür.
+  - Açık: 2004/8 sayılı tebliğin metni okunamadı. 50 eski kod 2026 cetvelinde yok (çoğu oyuncak 2019/6, debriyaj 2018/8, mutfak eşyası 2007/4); resmî korelasyonla eşleştirilmesi gerekiyor.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).

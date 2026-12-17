@@ -1,8 +1,24 @@
 import { gtipTaxes,taxGuidance,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
+import { gozetimYukle } from '../modules/gozetim.js';
+import { gozetimSatirlari } from '../modules/gozetim-gorunum.js';
 const gtip=document.getElementById('tariff-search'), date=document.getElementById('tariff-date');
-const results=document.getElementById('tariff-tax-results');
+const results=document.getElementById('tariff-tax-results'), gozetimKap=document.getElementById('tariff-gozetim');
+let gozetimIstek=0;
+// Gözetim satırları: kod 12 haneliyse resmî tebliğ verisinden (ilk ihtiyaçta yüklenir).
+async function gozetim(){
+  const no=++gozetimIstek, kod=gtip.value.replace(/\D/g,'');
+  gozetimKap.replaceChildren();
+  if(kod.length!==12)return;
+  try{
+    const veri=await gozetimYukle();
+    if(no===gozetimIstek)gozetimKap.replaceChildren(...gozetimSatirlari(veri,kod,{tarih:date.value}));
+  }catch{
+    if(no===gozetimIstek)gozetimKap.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Gözetim verisi yüklenemedi. Önlemleri TARA’dan kontrol et.'}));
+  }
+}
 function render(){
   results.replaceChildren();
+  gozetim();
   const data=gtipTaxes(gtip.value,date.value);
   if(!data.length){
     results.textContent='Doğrulanmış kayıt bulunamadı. 12 haneli GTİP ve vergiye esas tarihi kontrol et. Kayıt yoksa vergi sıfır sayılmaz; TARA’dan doğrula.';
