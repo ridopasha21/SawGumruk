@@ -31,7 +31,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - Havuzdan **sepete ekle → belgeye aktar**, online alışveriş gibi. ✅ (#21)
 - **Hiçbir vergi elle girilmesin** (17.12.2026): “KDV'yi, ÖTV'yi ya da herhangi bir vergiyi elle girmek istemiyorum; GTİP'i girince otomatik dolsun.” · “O GTİP'te ÖTV varsa oran oradan alınsın.”
   - GV ve İGV: cetveldeki bütün GTİP'ler için resmî tablolardan otomatik. ✅ (#41) Bileşik veya maktu GV (ör. “%4,5, en az 0,3 €/adet”) yüzdeyle hesaplanamadığı için otomatik gelmez.
-  - ÖTV ve KDV: GİB'in ÖTV listeleri ve KDV oran listeleri gelince aynı yöntemle otomatik olacak (Maviş dosyaları getirecek, #36). O zamana kadar boş kalır; sıfır yazılmaz.
+  - ÖTV ve KDV: GİB'in güncel ÖTV (I)–(IV) listeleri ve KDV (I)–(II) listeleri cetveldeki bütün GTİP'ler için işlendi. ✅ (17.12.2026) KDV 15.717 koddan 14.472'sinde, ÖTV 14.821'inde kendiliğinden gelir; listede olmayan eşyada KDV %20 ve “ÖTV uygulanmaz” otomatiktir. GTİP'in tek başına yetmediği satırlarda (tıbbi cihaz, kitap, ambalajlı meyve suyu vb.) gerekçesiyle seçenek düğmesi çıkar. Maktu, dilimli veya istisnalı ailelerde (akaryakıt, alkol, tütün, taşıt, cep telefonu, altın, yem) özel hesap veya elle tutar gerekir.
 - **Eşya adını yazınca GTİP gelsin** (17.12.2026): “Eşyanın adını yazınca GTİP otomatik gelsin.” Havuzdaki eşyada tam otomatik ✅ (#23); yeni eşyada resmî cetvel tanımlarından en fazla 6 öneri; dokununca GTİP ve GV/İGV dolar. ✅ (#42) Tek bir kodu kendiliğinden seçmez, çünkü sınıflandırma tahmin edilmez.
 
 - **KDV ve ÖTV** (17.12.2026): “İndirimli KDV listelerinde yer almayan vergiye tabi eşyaya genel %20 oranı uygulansın. ÖTV oranı otomatik belirlenemiyorsa, yürürlükteki seçenekler ve uygulama koşulları gösterilsin, oranı kullanıcı seçsin. ÖTV hesabı ayrıca kontrol edilsin.”
@@ -93,3 +93,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Maviş: Eksik verilerle oluşturulan KEMT taslağında tutar “Hesaplanan vergiler” başlığıyla gösterilir. Satırlara “koşullu” veya eksik kalem sayısı eklenmez. Eksik tutar sıfır sayılmaz.
 - 17.12.2026 · Claude: Tarife çalışma isteği eklendi (§1).
 - 17.12.2026 · Claude: KDV/ÖTV isteğinin doğru anlamı yazıldı: bütün GTİP'lerde otomatik; düğme geçici.
+- 17.12.2026 · Claude: ÖTV ve KDV bütün GTİP'lerde otomatik hâle getirildi (GİB'in güncel listeleri).

@@ -131,6 +131,12 @@ export function calculateItem(row, input, direction) {
     if(hasRate&&useValue&&hasBase)throw new Error(label+': Bir matrah seçin; kıymet ve elle matrah birlikte kullanılamaz.');
     if(hasRate&&useValue&&!['gv','igv'].includes(key))throw new Error(label+' için matrahı açıkça girin.');
     const defaultValue=hasRate&&!hasBase&&['gv','igv'].includes(key);
+    // %0 oran (ör. resmî listeye göre “ÖTV uygulanmaz”) matrahtan bağımsız olarak 0 TL'dir; matrah beklenmez.
+    if(hasRate&&!hasBase&&!useValue&&parsePercent(calc.rate,label+' oranı')[0]===0n){
+      taxAmounts[key]=0n;
+      audit.push({key,short,manual:false,rate:String(calc.rate).trim(),basis:'',amount:plain(0n),automatic:false,rule:automaticRates.get(key)});
+      continue;
+    }
     const automatic=usingAuto(key);
     let basis;
     if(automatic){

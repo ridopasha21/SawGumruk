@@ -224,3 +224,16 @@ Proje sahibi: “Maviş istediklerimi tam anlamıyor; onun yaptıklarına bakıp
   3. GİB'de varsa ÖTV (I), (II), (III) sayılı listelerin güncel PDF'leri.
   4. Yalnız metin katmanlı (aranabilir) PDF olsun; taranmış görüntü olursa not düş.
 
+## 17 Aralık 2026 · Claude — ÖTV ve KDV bütün GTİP'lerde otomatik
+
+Proje sahibinin isteği: GTİP girilince ÖTV ve KDV de kendiliğinden dolsun; listede olmayan eşyada KDV %20 otomatik gelsin.
+- **Kaynaklar:** GİB'in güncel listeleri proje sahibinin Chrome'u üzerinden okundu (17.12.2026). Adres, boyut ve SHA-256 değerleri `data/ithalat-otv-kdv.js` içindeki `KAYNAKLAR`'da.
+  - KDV: 2007/13033 sayılı Karar, son değişiklik 9126 sayılı CK.
+  - ÖTV: (I) 16.12.2026, (II) 31.07.2026, (III) 13.12.2026 (12129 sayılı CK), (IV) 24.10.2025 (10521 sayılı CK).
+- **Maviş'in #45 alt kümesi** tam listeyle değiştirildi. `reviewedImportRate`, `exciseGuidance`, `requiresSpecialExcise` adları ve çağrıları korunuyor; `vatGuidance`, `kdvKarari`, `otvKarari`, `kapsam` yeni. Eski `data/ithalat-otv-kdv-kodlari.js` yerine bütün kodların listesi `data/tgtc-kodlari.js`'de (cetvelde olmayan koda oran verilmez).
+- **Düzeltme:** #45'te 20. fasılın tamamı %1 KDV'deydi. Ambalajlı meyve suları ÖTV (III) A cetvelinde olduğu için m.1/3 gereği KDV %10'dur; artık seçenek olarak gösteriliyor. Kolalı gazoz ÖTV'si %35.
+- **Kod eşleşmesi:** Listelerdeki eski kodlar 2026 cetveline bağlandı (ör. 8517.12 → 8517.13/14, 8525.80.30 → 8525.89, 9405.10.50 → 9405.11/19.50, 9401.30 → 9401.31/39, traktörler 8701.91–95). Birleşen kodlar kesin oran yerine seçenekli.
+- **`kemt/` dokunuşu (Maviş'in alanı):** `kemt/calculate.js`'de %0 oran (ör. “ÖTV uygulanmaz”) matrah beklemeden 0 TL hesaplanıyor. Başka KEMT davranışı değişmedi.
+- **Testler:** `tests/otv-kdv.test.js` yeni. `tests/gtip-tax.test.js`, `tests/tariff-fill.test.js` ve `e2e/ad-gtip.spec.js` yeni kurala göre güncellendi: 3307.10.00.10.00 losyonlar artık kesin %20, test seçenekli 3307.10.00.90.19 ile yapılıyor; e2e'deki 9608.10.10.00.00 cetvelde olmadığı için 9608.10.10.10.00 kullanılıyor. `npm test`: 124 birim + 9 tarayıcı testi.
+- **Maviş için:** Kaynak dosya görevi (#46) artık gerekmiyor. Önerilen sonraki iş: cep telefonunda ÖTV diliminin (4.500 / 9.000 TL) KEMT zincirindeki ÖTV matrahından otomatik seçilmesi. Seçenekli satırların listesini (`kapsam()`) bir muayene memuruyla gözden geçirmek de faydalı olur.
+

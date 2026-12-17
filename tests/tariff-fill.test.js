@@ -67,11 +67,17 @@ test('kayıt yoksa oran boş kalır; kaynaklı gerçek %0 ise yazılır; bilinme
     assert.equal(none[key].rate,null,key);
     assert.equal(none[key].reason,'kayıt yok');
   }
-  // 9504.50: resmî D.Ü. GV oranı %0'dır (kaynaklı). ÖTV ve KDV için kayıt yoktur.
+  // 9504.50: resmî D.Ü. GV oranı %0'dır (kaynaklı). ÖTV (IV sayılı liste 95.04) ve KDV (genel oran) GİB listelerinden %20.
   const sourcedZero=tariffRateFill(rates('950450000000'),{standardImport:true,taxes:{}});
   assert.equal(sourcedZero.gv.rate,'0');
   assert.equal(sourcedZero.igv.rate,'20');
-  assert.equal(sourcedZero.otvTotal.rate,null);
-  assert.equal(sourcedZero.kdv.rate,null);
+  assert.equal(sourcedZero.otvTotal.rate,'20');
+  assert.equal(sourcedZero.kdv.rate,'20');
+  // Dizüstü bilgisayar: ÖTV listelerde yok → kaynaklı %0 (“uygulanmaz”), standart matrah kapalıyken de yazılır.
+  const laptop=tariffRateFill(rates('847130000000'),{standardImport:false,taxes:{}});
+  assert.equal(laptop.otvTotal.rate,'0');
+  assert.equal(laptop.otvTotal.rule.notApplicable,true);
+  assert.equal(laptop.kdv.rate,null);
+  assert.equal(laptop.kdv.reason,'standart ithalat matrahı kapalı');
   assert.deepEqual(tariffRateFill([],{taxes:{}}).gv,{rate:null,reason:'kayıt yok',rule:null});
 });

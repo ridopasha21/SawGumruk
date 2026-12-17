@@ -1,6 +1,6 @@
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { KURAL_OZETI, dotted, kodOku, kodlaAra, pozisyonSorusu, rastgele } from '../modules/tarife-calisma.js';
-import { gtipTaxes, taxRateText } from '../modules/gtip-tax.js';
+import { gtipTaxes, taxGuidance, taxRateText } from '../modules/gtip-tax.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -40,14 +40,17 @@ async function detayGoster(gtip) {
   const rates=gtipTaxes(dotted(d),tarih);
   for (const kind of ['GV', 'İGV', 'ÖTV', 'KDV']) {
     const v = rates.find(r=>r.kind===kind), p = el('p', '', 'vergi-satir');
-    if (!v) p.textContent = kind + ': bu tarih için otomatik kayıt yok (bileşik/maktu oran ya da kapsam dışı). Sıfır sayılmaz; TARA’dan kontrol et.';
-    else {
+    const g = !v && taxGuidance(dotted(d), tarih).find(x => x.kind === kind);
+    if (g) {
+      p.append(el('strong', kind + ': ' + (g.choices ? 'eşyanın niteliğine bağlı (' + g.choices.map(c => '%' + c.percent.replace('.', ',')).join(' / ') + ')' : 'özel hesap')), ' · ' + g.message + ' ', link(g.authority, g.source));
+    } else if (!v) p.textContent = kind + ': bu tarih için otomatik kayıt yok (bileşik veya maktu oran ya da kapsam dışı). Sıfır sayılmaz; TARA’dan kontrol et.';
+    if (v) {
       p.append(el('strong', kind + ': ' + taxRateText(v)), ' · ', link(v.authority, v.source));
       for (const f of v.footnotes ?? []) p.append(el('small', ' Dipnot (' + f.no + '): ' + f.metin));
     }
     vb.append(p);
   }
-  vb.append(el('p', 'KDV oranı standart, vergiye tabi ithalat içindir. Kapsam dışı oranlar, istisnalar ve özel matrahlar ayrıca kontrol edilir.', 'muted'));
+  vb.append(el('p', 'ÖTV ve KDV GİB’in güncel listelerinden gelir; KDV oranı standart, vergiye tabi ithalat içindir. Muafiyet, istisna ve özel matrahlar ayrıca kontrol edilir.', 'muted'));
   host.append(vb);
   const bolum = genel.bolumler.find(b => b.no === k.bolum?.no || b.bolum === k.bolum?.no);
   if (bolum?.notlar?.length) { const de = el('details'); de.append(el('summary', 'Bölüm ' + bolum.bolum + ' notları'), notParagraflari(bolum.notlar)); host.append(de); }
