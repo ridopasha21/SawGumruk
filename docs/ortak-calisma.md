@@ -90,3 +90,8 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 - 3. 2027 cetveli yayımlanınca ilk gerçek yıllık güncelleme; 85.16 pilotu bu sürüm üzerinde.
 
 **Engel:** Bu oturum ticaret.gov.tr ve resmigazete.gov.tr dosyalarını indiremiyor. 0a, 0b ve 3 için resmî ZIP/PDF dosyalarının depoya veya Claude'a verilmesi ya da bu adımları dosyaya erişebilen tarafın yürütmesi gerekir.
+
+## 17 Aralık 2026 · Maviş — KEMT toplamı ve imza çıktısı
+
+- Kapsam: Hesapla penceresinde kalem ve belge toplamı önizlemesi, çıktı türünde iki görünür seçenek. Değişiklik `kemt/app.js`, `kemt/index.html` ve `kemt/style.css` ile Chromium testine dokunur; hesap motoru, mevzuat verisi, arşiv ve Claude'un dalları değişmez.
+- İmzaya hazır çıktı bağımsız hesap ekidir; resmî şablon doğrulanmadı. Eksik veya ön hesap kalemleriyle imzaya hazır çıktı yazdırılmaz.

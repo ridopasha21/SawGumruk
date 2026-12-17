@@ -96,7 +96,7 @@ function show({printing=false}={}) {
     if(stale>=0)throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
     const {items,sums,byTax,unallocated}=validate(rows);
     const {provisional,firstUnchecked,basisKey}=reportTotals(items,direction);
-    const requested=$('print-mode').value==='worksheet';
+    const requested=$('print-mode-worksheet').checked;
     const worksheet=requested&&firstUnchecked<0;
     const block=requested&&!worksheet
       ? (firstUnchecked+1)+'. kalemi kontrol edin: '+basisKey.toUpperCase()+' ve vergi dökümü tam olmalı, gümrüklenmiş değer bunlarla uyuşmalı. Bu verilerle yalnız taslak yazdırılabilir.'
@@ -436,7 +436,23 @@ function updateCalcPreview() {
     putAutoBases(preview.result,preview.pending.length>0);
   } catch {}
 }
-function showCalculation(result,pending=[]){
+function documentValuePreview(result,draft){
+  if(!result.fields.value)return '—';
+  const activeIndex=rows.indexOf(activeRow), proposed=[...rows];
+  const calculated={...draft,...result.fields,_savedCalc:true,_calcDirection:result.direction,_calcStale:false};
+  if(activeIndex===-1)proposed.push(calculated);
+  else proposed[activeIndex]=calculated;
+  if(proposed.some(row=>row._savedCalc && (row._calcStale||row._calcDirection!==result.direction)))return '— (diğer kalemleri yeniden hesapla)';
+  try {
+    const {items,sums}=validate(proposed);
+    return reportTotals(items,result.direction).firstUnchecked<0
+      ? asTl(sums.value.amount)+' TL'
+      : '— (diğer kalemlerde doğrulama eksik)';
+  } catch {
+    return '— (diğer kalemleri kontrol et)';
+  }
+}
+function showCalculation(result,pending=[],draft){
   const f=result.fields;
   const lines=$('calc-result-lines');lines.replaceChildren();
   for(const t of result.audit){
@@ -449,13 +465,14 @@ function showCalculation(result,pending=[]){
   putAutoBases(result,pending.length>0);
   const provisional=!result.complete?' (ön hesap)':'';
   $('calc-preview').textContent=(pending.length?'Koşullu: '+pendingLabel(pending)+' uygulanmıyorsa. ':'')+'Vergi toplamı'+provisional+': '+result.knownTax+' TL'
-    +(f.directValue?' · Kıymet + hesaplanan vergi: '+result.directTotal+' TL'
-      :f.value?' · Gümrüklenmiş değer: '+f.value+' TL':' · Gümrüklenmiş değer hesaplanmadı.');
+    +' · Kalemin gümrüklenmiş değeri: '+(f.value?asTl(cents(f.value))+' TL':'—')
+    +' · Belge toplam gümrüklenmiş değeri (önizleme): '+documentValuePreview(result,draft)
+    +(result.directTotal?' · Kıymet + hesaplanan vergi (ön hesap): '+asTl(cents(result.directTotal))+' TL':'');
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
-    ...(result.provisionalBasis?['Kullanılan kıymet: '+result.provisionalBasis+'.']:[])
+    ...(result.provisionalBasis?['Gümrüklenmiş değer için '+(result.direction==='İthalat'?'CIF':'FOB')+' gerekli. Kullanılan kıymet: '+result.provisionalBasis+'.']:!f.value?['Vergi dökümü tamamlanmadan gümrüklenmiş değer hesaplanmaz.']:[])
   ].join(' · ');
   $('calc-results').hidden=false;
   $('save-item').disabled=pending.length>0;
@@ -557,7 +574,7 @@ $('row-calc').addEventListener('submit',event=>{
       updateCalcPreview();
       if(!result.audit.some(t=>!pending.includes(t.key)))throw new Error('En az bir vergi hesapla. Yalnız uygulanmadığını doğruladığın vergiye 0 gir.');
       if(!pending.length)checkedCalculation={signature,result};
-      showCalculation(result,pending);
+      showCalculation(result,pending,draft);
       return;
     }
     if(!checkedCalculation||checkedCalculation.signature!==signature){
