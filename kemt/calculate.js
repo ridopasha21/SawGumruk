@@ -126,8 +126,10 @@ export function calculateItem(row, input, direction) {
     const automatic=usingAuto(key);
     let basis;
     if(automatic){
-      if(input.useTariff&&(taxAmounts.gv===null||taxAmounts.igv===null||(key!=='trt'&&taxAmounts.trt===null)))
-        throw new Error(label+': Otomatik matrah için önce GV, İGV ve varsa bandrolü belirleyin. Uygulanmayan vergi için 0 yazın.');
+      const waiting=[['gv','GV'],['igv','İGV'],...(key!=='trt'?[['trt','TRT bandrolü']]:[])]
+        .filter(([k])=>taxAmounts[k]===null).map(([,name])=>name);
+      if(input.useTariff&&waiting.length)
+        throw new Error(label+': Otomatik matrah için eksik: '+waiting.join(', ')+'. Uygulanmayan vergi için 0 yazın.');
       if((taxAmounts.culture??0n)>0n) throw new Error(label+': Kültür kesintisi girildiğinde doğrulanmış matrahı veya tutarı elle girin.');
       basis=starting;
       if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
