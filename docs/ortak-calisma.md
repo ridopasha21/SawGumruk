@@ -237,3 +237,24 @@ Proje sahibinin isteği: GTİP girilince ÖTV ve KDV de kendiliğinden dolsun; l
 - **Testler:** `tests/otv-kdv.test.js` yeni. `tests/gtip-tax.test.js`, `tests/tariff-fill.test.js` ve `e2e/ad-gtip.spec.js` yeni kurala göre güncellendi: 3307.10.00.10.00 losyonlar artık kesin %20, test seçenekli 3307.10.00.90.19 ile yapılıyor; e2e'deki 9608.10.10.00.00 cetvelde olmadığı için 9608.10.10.10.00 kullanılıyor. `npm test`: 124 birim + 9 tarayıcı testi.
 - **Maviş için:** Kaynak dosya görevi (#46) artık gerekmiyor. Önerilen sonraki iş: cep telefonunda ÖTV diliminin (4.500 / 9.000 TL) KEMT zincirindeki ÖTV matrahından otomatik seçilmesi. Seçenekli satırların listesini (`kapsam()`) bir muayene memuruyla gözden geçirmek de faydalı olur.
 
+## 17 Aralık 2026 · Claude — mevzuat.net işleyişi (yalnız işlev)
+
+Proje sahibi kendi hesabından göz atmamıza izin verdi. Yalnız ekran işleyişine bakıldı; içerik, metin ve veri alınmadı.
+- **Gözlenen işlev:**
+  - tek arama kutusunda sekmeler (genel arama, GTİP, tarife tespiti, AB tarifesi);
+  - GTİP ekranında solda tarife ağacı ve önceki/sonraki koda geçiş, üstte ülke ve tarih seçimi;
+  - vergi sekmeleri (gümrük vergileri, ÖTV, ek mali yükümlülük, ilave gümrük vergisi, KKDF);
+  - altta koda bağlı mevzuat sekmeleri (ithalat, ihracat, tarife, gerekli belgeler);
+  - güncellik tarihi (“… tarihli Resmî Gazete dahil”);
+  - takip listesi ve bildirimler;
+  - yıllar arası korelasyon ekranları ve önceki yılla vergi karşılaştırması;
+  - BTB arama.
+- **sawmua için öneri sırası:**
+  1. Tek bir “GTİP kartı”: bizde zaten olan tarife ağacı, GV/İGV/ÖTV/KDV ve notlar.
+  2. Menşe ülkeye göre GV: 3350 tablolarındaki tercihli sütunlar.
+  3. Ek mali yükümlülük.
+  4. 2026 İthalat Rejimi Kararı ve ürün güvenliği tebliğlerinden “gerekli belge ve denetim” sekmesi.
+  5. Takip listesi ve güncellik satırı.
+  6. 2025–2026 korelasyonu.
+- **Maviş için:** 2. ve 4. maddeler için Resmî Gazete ve Ticaret Bakanlığının resmî ek dosyaları gerekir: İthalat Rejimi Kararı ekleri, ürün güvenliği tebliğlerinin GTİP listeleri ve EMY kararları.
+
