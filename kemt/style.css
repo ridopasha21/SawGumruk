@@ -185,3 +185,9 @@ dialog::backdrop{background:#08101dc8}
 @media(max-width:720px){.catalog-layout{grid-template-columns:minmax(0,1fr)}}
 .archive-backup{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-block:10px;background:var(--sub)}
 #bank-backup-status{font-size:.8rem;color:var(--muted);margin-bottom:0}#bank-backup-status:empty{display:none}
+
+#calc-results:not([hidden]){max-height:240px;border:1px solid var(--line);border-radius:8px}
+#calc-results table{min-width:330px}
+#calc-results td:last-child{white-space:nowrap}
+#calc-taxes .tax-not-applicable{display:block;margin-top:4px;min-height:26px;padding:2px 5px;font-size:.66rem}
+#row-calc button:disabled{opacity:.48;cursor:not-allowed}
