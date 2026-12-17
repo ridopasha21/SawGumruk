@@ -1,4 +1,4 @@
-import { exciseGuidance } from './ithalat-otv-kdv.js';
+import { exciseGuidance, vatGuidance } from './ithalat-otv-kdv.js';
 
 const selected = new WeakMap();
 const format = n => n.replace('.',',');
@@ -44,22 +44,26 @@ export function renderExciseGuide(host, { code, date, rate, amount, disabled, on
   if(selected.has(rate))host.append('Seçilen oran kullanıcı girişi olarak uygulanır.');
 }
 
-// Lack of an app record is not evidence of exclusion from the lists. The
-// button is the user's affirmative classification, and writes a manual rate.
-export function renderGeneralVatChoice(host,{code,date,record,standard,rate,base,amount,onChoice}) {
-  const digits=String(code??'').replaceAll('.','');
-  const key=digits+':'+date;
+// KDV: kesin kayıt yoksa resmî listeye göre seçenekler (ör. tıbbi cihaz %10 / değilse %20) veya özel durum açıklaması.
+// Seçim kullanıcının sınıflandırma kararıdır ve elle girilmiş oran gibi yazılır.
+export function renderGeneralVatChoice(host,{code,date,record,rate,base,amount,onChoice}) {
+  const key=String(code??'').replaceAll('.','')+':'+date;
   clearStaleSelection(rate,key);
   host.replaceChildren();
-  if(!standard||record||!/^\d{12}$/.test(digits)||!date||amount.value||base.value||(rate.value && rate.dataset.tariffRate!=='true'))return;
-  const button=document.createElement('button');
-  button.type='button';
-  button.textContent='İndirimli listeler dışında ve istisnasız: KDV %20';
-  button.title='Yalnız Liste I ve II kapsamı dışında kalan vergiye tabi standart ithalatta kullan.';
-  button.addEventListener('click',()=>{
-    chooseRate(rate,'20',key);
-    onChoice();
-    rate.focus();
-  });
-  host.append(button);
+  if(record)return;
+  const guidance=vatGuidance(code,date);
+  if(!guidance)return;
+  const p=document.createElement('p'), a=document.createElement('a');
+  a.textContent=guidance.authority; a.href=guidance.source; a.target='_blank'; a.rel='noopener noreferrer';
+  p.append(guidance.message+' ',a);
+  host.append(p);
+  for(const {percent,label} of guidance.choices ?? []) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label+' · KDV %'+format(percent);
+    button.disabled=Boolean(amount.value||base.value||(rate.value && rate.dataset.tariffRate!=='true' && !selected.has(rate)));
+    button.addEventListener('click',()=>{ chooseRate(rate,percent,key); onChoice(); rate.focus(); });
+    host.append(button,' ');
+  }
+  if(selected.has(rate))host.append('Seçilen oran kullanıcı girişi olarak uygulanır.');
 }

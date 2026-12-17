@@ -75,11 +75,17 @@ test('KDV is independent of ÖTV and uses indirimli listeler before the general 
   assert.equal(gtipTaxes('330799999999',date).find(r=>r.kind==='KDV'),undefined);
   assert.equal(gtipTaxes('711319000011',date).find(r=>r.kind==='KDV'),undefined); // altın/özel matrah
 });
-test('IV liste istisnası ve nitelik koşulu korunur',()=>{
-  for(const code of ['330300900011','851640000000','330710001000','851713000019','850760000019'])
-    assert.equal(gtipTaxes(code,date).find(r=>r.kind==='ÖTV'),undefined,code);
-  for(const [code,rate] of [['330300100000','20'],['950450000000','20'],['851631000019','6.7']])
-    assert.equal(gtipTaxes(code,date).find(r=>r.kind==='ÖTV')?.percent,rate,code);
+test('IV liste istisnası, nitelik koşulu ve “ÖTV uygulanmaz” ayrımı',()=>{
+  const otv=code=>gtipTaxes(code,date).find(r=>r.kind==='ÖTV');
+  // Listede istisna edilenler ve hiçbir listede olmayanlar: kaynaklı “uygulanmaz” (%0)
+  for(const code of ['330300900011','851640000011','847130000000','330510000000']){
+    assert.equal(otv(code)?.notApplicable,true,code); assert.equal(otv(code).percent,'0');
+  }
+  // GTİP tek başına yetmez (seçim) veya dilimli/maktu (özel): otomatik kayıt yok
+  for(const code of ['330710009019','851713000019','850760000021','200911110000'])
+    assert.equal(otv(code),undefined,code);
+  for(const [code,rate] of [['330300100000','20'],['950450000000','20'],['851631000019','6.7'],['330710009011','6.7'],['220210000013','35'],['871160100000','3']])
+    assert.equal(otv(code)?.percent,rate,code);
 });
 test('Özel matrah veya asgari sınır gereken akıllı telefona basit ÖTV zinciri uygulanmaz',()=>{
   const phone={...row,gtip:'851713000019'}, input={...req,taxes:{...req.taxes,otvTotal:{rate:'50'}}};

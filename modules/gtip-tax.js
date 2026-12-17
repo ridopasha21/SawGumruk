@@ -1,4 +1,5 @@
 import { getCustomsRate, getExciseRate, getNispiExcise, getStandardVat, normalizeTariff, validDate } from '../hesaplama.js';
+import { exciseGuidance, vatGuidance } from './ithalat-otv-kdv.js';
 
 export function gtipTaxes(code,date){
   let gtip;
@@ -10,6 +11,14 @@ export function gtipTaxes(code,date){
   const nispi=getNispiExcise(gtip,date);
   const vat=getStandardVat(gtip,date);
   return [...customs,rule?{...rule,kind:'ÖTV',method:profile}:nispi,vat].filter(Boolean);
+}
+// Otomatik oran verilemeyen ÖTV/KDV için resmî listeye dayalı açıklama ve (varsa) seçenekler.
+export function taxGuidance(code,date){
+  let gtip;
+  try{gtip=normalizeTariff(code);}catch{return [];}
+  if(gtip?.replaceAll('.','').length!==12||!validDate(date))return [];
+  const have=new Set(gtipTaxes(gtip,date).map(r=>r.kind));
+  return [['ÖTV',exciseGuidance(gtip,date)],['KDV',vatGuidance(gtip,date)]].filter(([k,g])=>g&&!have.has(k)).map(([kind,g])=>({kind,...g}));
 }
 const FILL_KEYS=[['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']];
 const typedValue=value=>String(value??'').trim()!=='';
@@ -25,12 +34,13 @@ export function tariffRateFill(matches,{standardImport=false,pureSpecific=false,
     else if(key==='otvTotal'&&pureSpecific)reason='salt maktu';
     // Sigara/bira ÖTV'si nispi + asgari maktu + maktu bileşiktir; tek "Oran" kutusu yalnız nispi kısmı gösterirdi.
     else if(key==='otvTotal'&&rule.method!=='nispi')reason='bileşik ÖTV';
-    else if(['otvTotal','kdv'].includes(key)&&rule.method==='nispi'&&!standardImport)reason='standart ithalat matrahı kapalı';
+    // “ÖTV uygulanmaz” (%0) matrahtan bağımsızdır; standart matrah kapalıyken de yazılır.
+    else if(['otvTotal','kdv'].includes(key)&&rule.method==='nispi'&&!standardImport&&!rule.notApplicable)reason='standart ithalat matrahı kapalı';
     return [key,{rate:reason?null:rule.percent,reason,rule:rule??null}];
   }));
 }
 export function taxRateText(rule){
-  if(rule.notApplicable)return 'uygulanmaz (eklerde yok)';
+  if(rule.notApplicable)return rule.kind==='ÖTV'?'uygulanmaz (ÖTV listelerinde yok)':'uygulanmaz (eklerde yok)';
   const n=s=>String(s).replace('.',',');
   return '%'+n(rule.percent)+(rule.minimum?' · asgari maktu '+n(rule.minimum)+' '+rule.unit:'')+
     (rule.specific?' · maktu '+n(rule.specific)+' '+rule.specificUnit:'');

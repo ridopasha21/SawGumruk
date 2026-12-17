@@ -1,4 +1,4 @@
-import { gtipTaxes,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
+import { gtipTaxes,taxGuidance,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 const gtip=document.getElementById('tariff-search'), date=document.getElementById('tariff-date');
 const results=document.getElementById('tariff-tax-results');
 function render(){
@@ -13,6 +13,11 @@ function render(){
     const a=document.createElement('a');a.href=rule.source;a.textContent=rule.authority;
     p.append(rule.kind+' · '+taxRateText(rule)+' · ',a,' · '+taxPeriodText(rule));
     for(const f of rule.footnotes??[]){const n=document.createElement('small');n.style.display='block';n.textContent='Dipnot ('+f.no+'): '+f.metin;p.append(n);}
+    results.append(p);
+  }
+  for(const g of taxGuidance(gtip.value,date.value)){
+    const p=document.createElement('p'), a=document.createElement('a');a.href=g.source;a.textContent=g.authority;
+    p.append(g.kind+' · '+(g.choices?'seçim gerekir: '+g.choices.map(c=>c.label+' %'+c.percent.replace('.',',')).join(' / ')+'. ':'özel hesap: ')+g.message+' ',a);
     results.append(p);
   }
   const missing=['GV','İGV','ÖTV','KDV','TRT bandrolü','Kültür kesintisi'].filter(k=>!data.some(r=>r.kind===k));
