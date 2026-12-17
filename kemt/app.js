@@ -1,22 +1,20 @@
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { mountCart } from './cart.js';
-import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, taxColumns, validate } from './model.js';
+import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate } from './model.js';
 import { calculateItem } from './calculate.js';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
 let rows=[];
-let showTaxes=false;
 let activeRow=null;
 let documentDirection="İthalat";
-const preferredKeys=['gv','igv','otvTotal','kdv'];
-const coreTaxFields=preferredKeys.map(key=>taxColumns.find(([k])=>k===key));
+const preferredKeys=kemtTaxColumns.map(([key])=>key);
 const extraTaxFields=taxColumns.filter(([key])=>!preferredKeys.includes(key));
 const directColumn=['directValue','Kıymet (TL)'];
-const documentColumns=direct=>[...columns.slice(0,7),...(direct?[directColumn]:[]),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],
+const documentColumns=direct=>[...columns.slice(0,7),...(direct?[directColumn]:[]),['gv','GV'],['igv','İGV'],['otv','ÖTV'],['kdv','KDV'],['trt','TRT bandrolü'],['culture','Kültür kesintisi'],
   ['tax','Vergi toplamı'],...columns.slice(8).filter(([key])=>key!=='source')];
-const editorColumns=()=>[...columns.slice(0,7),directColumn,...coreTaxFields,...(showTaxes?extraTaxFields:[]),...columns.slice(7).filter(([key])=>key!=='source')];
-const widths=[3,12,8,8,5,4,8,8,6,6,6,6,9,11];
+const editorColumns=()=>[...columns.slice(0,7),directColumn,...kemtTaxColumns,...columns.slice(7).filter(([key])=>key!=='source')];
+const widths=[3,10,7,8,4,4,7,7,5,5,5,5,6,7,8,9];
 const status=text=>$('status').textContent=text;
 function resetSummary() {
   $('screen-summary').replaceChildren(tag('p','Önizlemeyi güncelleyerek tüm kalemlerin toplamını görün.'));
@@ -47,7 +45,7 @@ function makeHeader(table, editor=false, direct=false) {
   for(const th of tr.children) th.scope='col';
   const groups=tag('tr');groups.className='doc-groups';
   const partitions=[['Eşya kimliği',4],['Miktar',2],['Kıymet (TL)',editor||direct?3:2],
-    ['Vergiler (TL)',editor?5+(showTaxes?extraTaxFields.length:0):5],['Sonuç',editor?2:1]];
+    ['Vergiler (TL)',kemtTaxColumns.length+1],['Sonuç',editor?2:1]];
   for(const [label,count] of partitions) {
     const cell=tag('th',label);cell.colSpan=count;cell.scope='colgroup';groups.append(cell);
   }
@@ -82,7 +80,6 @@ function editor() {
     button.addEventListener('click',()=>{rows.splice(i,1);editor();invalidate();});
     td.append(calc,button);tr.append(td);body.append(tr);
   });
-  table.classList.toggle('tax-expanded',showTaxes);
   table.append(head,body);$('editor').replaceChildren(table);applyFilter();
 }
 function show() {
@@ -102,7 +99,7 @@ function show() {
     $('doc-notes').hidden=!$('notes-text').textContent;
     const colgroup=$('lines').querySelector('colgroup');
     const direct=items.some(row=>row.directValue!==null);
-    const docWidths=direct?[3,10,7,8,5,4,7,7,8,5,5,5,5,9,12]:widths;
+    const docWidths=direct?[3,9,6,8,4,4,6,6,6,4,4,4,4,6,7,8,11]:widths;
     colgroup.replaceChildren(...docWidths.map(width=>{const el=tag('col');el.style.width=width+'%';return el;}));
     head.replaceChildren();makeHeader(head,false,direct);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
     let anyPartial=false;
@@ -126,8 +123,7 @@ function show() {
     $('partial-legend').hidden=!anyPartial;
     $('direct-value-legend').hidden=!direct;
     $('short-code-legend').hidden=!items.some(row=>row.shortGtip);
-    const extraKeys=taxColumns.filter(([key])=>!['gv','igv','kdv','otvTotal'].includes(key) &&
-      items.some(row=>row.taxes[key]!==null&&row.taxes[key]!==0n));
+    const extraKeys=extraTaxFields.filter(([key])=>items.some(row=>row.taxes[key]!==null&&row.taxes[key]!==0n));
     const showUnallocated=unallocated>0n;
     $('tax-appendix').hidden=extraKeys.length===0&&!showUnallocated;
     if(!$('tax-appendix').hidden) {
@@ -151,7 +147,7 @@ function show() {
     for(const [key,title] of columns.filter(([key])=>moneyKeys.includes(key))) {
       summary.append(tag('dt',title),tag('dd',describe(sums[key])));
     }
-    for(const [key,title] of taxColumns) {
+    for(const [key,title] of [...kemtTaxColumns,...extraKeys]) {
       taxSummary.append(tag('dt',title),tag('dd',describe(byTax[key])));
     }
     if(unallocated>0n) taxSummary.append(tag('dt','Türlere ayrılamayan vergi'),
@@ -187,12 +183,6 @@ $('add').addEventListener('click',()=>{
 });
 $('filter').addEventListener('input',applyFilter);
 $('notes').addEventListener('input',invalidate);
-$('tax-columns').addEventListener('click',()=>{
-  showTaxes=!showTaxes;
-  $('tax-columns').setAttribute('aria-pressed',String(showTaxes));
-  $('tax-columns').textContent=showTaxes?'Ek vergi sütunlarını gizle':'Ek vergi sütunlarını aç';
-  editor();
-});
 $('wide-table').addEventListener('click',()=>{
   const wide=document.body.classList.toggle('wide-sheet');
   $('wide-table').setAttribute('aria-pressed',String(wide));
@@ -213,7 +203,7 @@ for (const id of ['office','event-date','detection-date']) $(id).addEventListene
 editor();
 
 
-function openCalculator(row, number) {
+function openCalculator(row, number, dialogFields={}) {
   activeRow=row;
   const prior=row._savedCalc;
   const direction=documentDirection;
@@ -245,7 +235,9 @@ function openCalculator(row, number) {
   updateStandardFields();
   $('all-taxes').checked=prior?.complete===true && !row._calcStale && row._calcDirection===direction;
   const taxBody=$('calc-taxes');taxBody.replaceChildren();
-  for(const [key,label] of taxColumns) {
+  const hasLegacy=([key])=>[row[key],prior?.taxes[key]?.amount,prior?.taxes[key]?.rate,...['amount','rate','base'].map(field=>dialogFields[key+'-'+field])]
+    .some(value=>String(value??'').trim()!=='' && !/^0+(?:[.,]0+)?$/.test(String(value).trim()));
+  for(const [key,label] of [...kemtTaxColumns,...extraTaxFields.filter(hasLegacy)]) {
     const tr=tag('tr'), head=tag('th',key==='otvTotal'?'ÖTV':label);head.scope='row';tr.append(head);
     let existing=row[key];
     if(key==='otvTotal'&&existing==null){
@@ -406,7 +398,7 @@ function persistDraft(){
       clearDraft();$('draft-status').textContent='Taslak aynı sekmede otomatik saklanır.';return;
     }
     saveDraft({
-      rows,direction:documentDirection,showTaxes,bankOpen:$('tax-bank').open,
+      rows,direction:documentDirection,bankOpen:$('tax-bank').open,
       noteOpen:$('notes').closest('details').open,
       fields,dialog,cart
     });
@@ -428,16 +420,13 @@ function restoreDraft(){
     for(const id of draftFields)if(typeof draft.fields[id]==='string')$(id).value=draft.fields[id];
     $('tax-bank').open=Boolean(draft.bankOpen);
     $('notes').closest('details').open=Boolean(draft.noteOpen);
-    showTaxes=Boolean(draft.showTaxes);
-    $('tax-columns').setAttribute('aria-pressed',String(showTaxes));
-    $('tax-columns').textContent=showTaxes?'Ek vergi sütunlarını gizle':'Ek vergi sütunlarını aç';
     cartDraft.restore(draft.cart);
     editor();
     if(rows.length)show();
     if(draft.dialog){
       const i=draft.dialog.row, form=$('row-calc');
       if(i===-1||Number.isInteger(i)&&rows[i]){
-        openCalculator(i===-1?{}:rows[i],i===-1?rows.length+1:i+1);
+        openCalculator(i===-1?{}:rows[i],i===-1?rows.length+1:i+1,draft.dialog.fields);
         for(const el of form.querySelectorAll('input[name],select[name]')){
           const value=draft.dialog.fields?.[el.name];
           if(el.type==='checkbox'){if(typeof value==='boolean')el.checked=value;}

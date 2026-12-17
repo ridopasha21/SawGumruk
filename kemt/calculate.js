@@ -52,7 +52,7 @@ export function calculateItem(row, input, direction) {
   if(standard&&applicable('otvTotal')&&/^24/.test(String(row.gtip??'').replace(/\D/g,'')))
     throw new Error('Tütün için otomatik nispi ÖTV matrahı kullanılmaz. Uygulanacak ÖTV tutarını özel hesaptan girin.');
   const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
-  const chainOrder=[...units,'trt','otvTotal','kdv'];
+  const chainOrder=[...units,'culture','trt','otvTotal','kdv'];
   const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
   const autoBasis=k=>usingAuto(k)||(['gv','igv'].includes(k)&&applicable(k));
   let starting=null;
@@ -72,6 +72,7 @@ export function calculateItem(row, input, direction) {
     const automatic=usingAuto(key);
     let basis;
     if(automatic){
+      if((taxAmounts.culture??0n)>0n) throw new Error(label+': Kültür kesintisi girildiğinde doğrulanmış matrahı veya tutarı elle girin.');
       basis=starting;
       if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
       if(basis!==null&&key==='kdv')basis+=taxAmounts.otvTotal??0n;

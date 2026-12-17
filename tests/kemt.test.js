@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {asTl,cents,columns,extendedColumns,parseTsv,taxColumns,templateColumns,validate} from '../kemt/model.js';
+import {asTl,cents,columns,extendedColumns,kemtTaxColumns,legacyTaxColumns,parseTsv,taxColumns,templateColumns,validate} from '../kemt/model.js';
 
 test('100 satır Excel girişinden tek liste, kesin TL toplamı ve sıfır kaybı',()=>{
   const header=columns.map(x=>x[1]).join('\t');
@@ -22,7 +22,7 @@ test('binlik, virgül ve nokta tutarları',()=>{
   assert.throws(()=>cents('-30'),/kontrol/);
 });
 test('bozuk sütun, geçersiz satır ve tırnaklı Excel hücresi',()=>{
-  assert.throws(()=>parseTsv('a\tb'),/9, 10, 19, 20 veya 21/);
+  assert.throws(()=>parseTsv('a\tb'),/9, 10, 15, 19, 20 veya 21/);
   assert.throws(()=>parseTsv('"a'),/tırnak/);
   const [r]=parseTsv('"a\tb"\t"Marka\nModel"\t\t1\tadet\t0\t\t\t\t');
   assert.equal(r.description,'a\tb');assert.equal(r.model,'Marka\nModel');
@@ -68,7 +68,7 @@ test('yazdırma için GV, İGV, ÖTV, KDV ayrı; ÖTV alt türleri tek toplama d
   const {primaryTaxes}=await import('../kemt/model.js');
   const [item]=validate([{description:'Sentetik test',quantity:'1',unit:'adet',gv:'12',igv:'0',otvFixed:'2',otvApplied:'3',kdv:'14'}]).items;
   const c=primaryTaxes(item);
-  assert.deepEqual(Object.keys(c),['gv','igv','otv','kdv','tax']);
+  assert.deepEqual(Object.keys(c),['gv','igv','otv','kdv','trt','culture','tax']);
   assert.equal(c.gv.amount,1200n);assert.equal(c.igv.amount,0n);
   assert.equal(c.kdv.amount,1400n);assert.equal(c.otv.amount,500n);assert.equal(c.otv.partial,false);
   const partial=primaryTaxes(validate([{description:'Sentetik test',quantity:'1',unit:'adet',otvFixed:'2'}]).items[0]);
@@ -85,13 +85,31 @@ test('yeni tek ÖTV sütunu eski maktu/nispi girdilerini çift saymaz',()=>{
   assert.equal(prev.items[0].otvPartial,false);
 });
 
-test('Kıymet kaynağı çıkarılan 9 ve 19 sütunlu şablonlar doğru içe aktarılır',()=>{
+test('9 ve 15 sütunlu KEMT şablonları ve eski 19 sütunlu şablon korunur',()=>{
   const base=['Örnek','Model','','1','adet','10,00','12,00','0,00','12,00'];
   const [basic]=parseTsv(base.join('\t'));
   assert.equal(basic.source,undefined);
   const values=Object.fromEntries(taxColumns.map(([key])=>[key,'0']));
-  const [row]=parseTsv(templateColumns.map(x=>x[1]).join('\t')+'\n'+[...base,...taxColumns.map(([key])=>values[key])].join('\t'));
+  const [row]=parseTsv(templateColumns.map(x=>x[1]).join('\t')+'\n'+[...base,...kemtTaxColumns.map(([key])=>values[key])].join('\t'));
   assert.equal(row.source,undefined);
   assert.equal(row.kdv,'0');
+  assert.deepEqual(kemtTaxColumns.map(([key])=>key),['gv','igv','otvTotal','kdv','trt','culture']);
   assert.equal(validate([row]).items[0].value,1200n);
+  const [legacy]=parseTsv([...base,...legacyTaxColumns.map(([key])=>key==='emy'?'2':'0')].join('\t'));
+  assert.equal(legacy.emy,'2');
+  assert.equal(legacy.culture,undefined);
+});
+
+test('Kültür kesintisi toplamda bir kez yer alır, ÖTV ve KDV matrahı varsayılmaz',async()=>{
+  const {calculateItem}=await import('../kemt/calculate.js');
+  const {primaryTaxes}=await import('../kemt/model.js');
+  const input={cif:'1000',standardImport:true,complete:true,taxes:{gv:{rate:'5'},culture:{base:'1000',rate:'1,2'},trt:{amount:'10'},otvTotal:{amount:'20'},kdv:{base:'1092',rate:'20'}}};
+  const result=calculateItem(line,input,'İthalat');
+  assert.equal(result.fields.culture,'12,00');
+  assert.equal(result.fields.tax,'310,40');
+  assert.equal(result.fields.value,'1310,40');
+  const {items,byTax}=validate([{...line,...result.fields}]);
+  assert.equal(byTax.culture.amount,1200n);
+  assert.equal(primaryTaxes(items[0]).trt.amount,1000n);
+  assert.throws(()=>calculateItem(line,{...input,taxes:{...input.taxes,kdv:{rate:'20'}}},'İthalat'),/Kültür kesintisi.*elle/);
 });
