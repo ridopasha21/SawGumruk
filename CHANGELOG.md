@@ -1,6 +1,7 @@
 # Değişiklik geçmişi
 
 ## 17.12.2026
+- KEMT hesap penceresinde eşya adı havuzdaki bir kayıtla eşleşince GTİP, birim, adet × birim kıymet ve standart ithalat dolar; oranlar yalnız aynı vergiye esas tarihte doldurulur. Elle doldurulmuş GTİP veya kıymet ezilmez; TRT bandrolü ve kültür kesintisi otomatik 0 yapılmaz.
 - KEMT’te Kaydet’e basınca uygun kalem ürün havuzuna otomatik eklenir; ayrı “Havuza kaydet” düğmesi kaldırıldı. Aynı ad ve tarihli kayıt çoğaltılmaz veya ezilmez. Uygun olmayan kalem belgeye yine kaydedilir; nedeni durum satırında görünür.
 - KEMTV hesap penceresinden “Ürün havuzuna kaydet”: standart ithalat, adet birimi ve oranla hesaplanan GV/İGV/ÖTV/KDV olan kalem, birim kıymeti ve oran kaynaklarıyla havuza alınır. Kayıt, havuzdan yeniden üretildiğinde aynı vergi tutarlarını vermiyorsa saklanmaz. Sepete ekleme kuralı (yalnız aynı vergiye esas tarih) değişmedi.
 - GTİP aramasında tarihli, kaynaklı pilot oranlar; KEMT’te aynı kayıtlarla hesap ve manuel giriş.

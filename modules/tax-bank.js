@@ -85,6 +85,32 @@ export function autoPool(name, row, request, result, storage=localStorage) {
   } catch(e){return {saved:false,message:'Havuza eklenmedi: '+e.message};}
   return {saved:true,recipe,message:'“'+recipe.name+'” havuza eklendi.'};
 }
+// Arama için: Türkçe küçük harf + ı/i farkı yok sayılır (AIRWRAP ↔ Airwrap, İPEK ↔ ipek).
+const fold=v=>text(v).normalize('NFC').toLocaleLowerCase('tr-TR').replaceAll('ı','i').replace(/\s+/g,' ');
+const plainTl=v=>(v/100n).toString()+'.'+(v%100n).toString().padStart(2,'0');
+const trDate=d=>d.split('-').reverse().join('.');
+// Eşya adı tam eşleşirse havuz kaydını seçer. Aynı adda birden çok tarih varsa vergiye esas tarihe
+// ait kayıt, yoksa en yeni kayıt seçilir.
+export function findRecipe(entries, name, taxDate='') {
+  const key=fold(name);
+  if(!key)return null;
+  const same=entries.filter(r=>fold(r.name)===key);
+  return same.find(r=>r.date===taxDate)??same.sort((a,b)=>b.date.localeCompare(a.date))[0]??null;
+}
+// Hesap formuna yazılacak değerler. Oranlar yalnız kayıtla aynı vergiye esas tarihte verilir;
+// başka tarihte null döner (bilinmeyen oran sıfır sayılmaz). Bandrol ve kesinti doldurulmaz.
+export function recipeFill(recipe, {quantity='', taxDate=''}={}) {
+  const unit=cents(recipe?.unitValue);
+  if(!recipe||unit===null||unit<=0n)throw new Error('Havuz kaydı okunamadı.');
+  const qty=/^\d{1,8}$/.test(text(quantity))&&Number(quantity)>=1?text(quantity):'1';
+  const date=validDate(taxDate)?taxDate:recipe.date;
+  const sameDate=date===recipe.date;
+  const rates=sameDate?Object.fromEntries(applicable.map(([,key])=>[key,text(recipe.rates?.[key]?.rate)])):null;
+  return {gtip:recipe.gtip,unit:'adet',quantity:qty,unitValue:plainTl(unit),directValue:plainTl(unit*BigInt(qty)),taxDate:date,rates,
+    note:sameDate
+      ?'Havuzdan dolduruldu: “'+recipe.name+'” ('+trDate(recipe.date)+'). TRT bandrolü ve kültür kesintisini ayrıca belirt, sonra Hesapla’ya bas.'
+      :'Havuz kaydı '+trDate(recipe.date)+' tarihli. Oranlar '+trDate(date)+' için doldurulmadı: doğrulanmış kayıt varsa otomatik gelir, yoksa elle gir.'};
+}
 export function readBank(storage=localStorage) {
   const raw=storage.getItem(KEY);
   const entries=raw?JSON.parse(raw):[];

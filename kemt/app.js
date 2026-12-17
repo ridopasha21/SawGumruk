@@ -1,7 +1,7 @@
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
-import { autoPool } from '../modules/tax-bank.js';
+import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js';
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
@@ -318,6 +318,12 @@ function openCalculator(row, number, dialogFields=null) {
   }
   resetCalculation();
   $('calc-pool').open=false;
+  delete form.dataset.poolUnit;delete form.dataset.poolValue;delete form.dataset.poolFill;
+  $('pool-fill-note').textContent='';
+  try {
+    const names=[...new Set(readBank().map(r=>r.name))].sort((a,b)=>a.localeCompare(b,'tr'));
+    $('pool-names').replaceChildren(...names.map(name=>Object.assign(document.createElement('option'),{value:name})));
+  } catch {$('pool-names').replaceChildren();}
   $('pool-name').placeholder='Boş bırakırsan eşya cinsi ve model kullanılır';
   if(!$('row-dialog').open)$('row-dialog').showModal();
   $('row-dialog').scrollTop=0;
@@ -483,6 +489,44 @@ $('row-calc').elements.directValue.addEventListener('input',()=>{
     $('standard-import').checked=true;
 });
 $('direction').addEventListener('change',()=>{resetCalculation();updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
+// Havuzdan doldurma: eşya adı havuzdaki bir kayıtla tam eşleşince GTİP, birim, kıymet ve
+// (yalnız aynı vergiye esas tarihte) oranlar yazılır. Elle doldurulmuş GTİP/kıymet ezilmez.
+function poolFillAllowed(form){
+  const f=form.elements;
+  return form.dataset.poolFill===JSON.stringify([f.gtip.value,f.directValue.value])||(!f.gtip.value.trim()&&!f.directValue.value.trim());
+}
+function fillFromPool(){
+  const form=$('row-calc'), f=form.elements;
+  if(!activeRow||$('direction').value!=='İthalat'||!poolFillAllowed(form))return;
+  let recipe;
+  try {recipe=findRecipe(readBank(),f.description.value,f.taxDate.value);} catch {return;}
+  if(!recipe)return;
+  const fill=recipeFill(recipe,{quantity:f.quantity.value,taxDate:f.taxDate.value});
+  f.gtip.value=fill.gtip;f.unit.value=fill.unit;f.quantity.value=fill.quantity;f.taxDate.value=fill.taxDate;
+  f.directValue.value=fill.directValue;f.directValue.dataset.entered='true';
+  $('standard-import').checked=true;
+  form.dataset.poolUnit=fill.unitValue;form.dataset.poolValue=fill.directValue;
+  resetCalculation();updateDirectionFields();updateCalcPreview();
+  if(fill.rates)for(const [key,rate] of Object.entries(fill.rates)){
+    const field=f[key+'-rate'];
+    if(field&&field.dataset.tariffRate!=='true'&&!field.value.trim()&&!f[key+'-amount'].value.trim()&&!f[key+'-base'].value.trim())field.value=rate;
+  }
+  form.dataset.poolFill=JSON.stringify([f.gtip.value,f.directValue.value]);
+  updateCalcPreview();
+  $('pool-fill-note').textContent=fill.note;
+}
+function followPoolQuantity(){
+  const form=$('row-calc'), f=form.elements;
+  if(!form.dataset.poolUnit||f.directValue.value!==form.dataset.poolValue||!/^\d{1,8}$/.test(f.quantity.value)||+f.quantity.value<1)return;
+  const [lira,kurus]=form.dataset.poolUnit.split('.');
+  const total=(BigInt(lira)*100n+BigInt(kurus))*BigInt(f.quantity.value);
+  f.directValue.value=(total/100n)+'.'+String(total%100n).padStart(2,'0');
+  form.dataset.poolValue=f.directValue.value;
+  form.dataset.poolFill=JSON.stringify([f.gtip.value,f.directValue.value]);
+}
+$('calc-description').addEventListener('change',fillFromPool);
+$('calc-description').addEventListener('input',fillFromPool);
+$('row-calc').elements.quantity.addEventListener('input',followPoolQuantity);
 $('row-calc').addEventListener('input',event=>{
   if(event.target.closest('#calc-pool'))return; // Havuz adı hesabı değiştirmez.
   if(['gtip','taxDate','manualTariff'].includes(event.target.name))$('all-taxes').checked=false;
