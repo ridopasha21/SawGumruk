@@ -1,3 +1,4 @@
+import { renderExciseGuide, renderGeneralVatChoice } from '../modules/otv-guide-controls.js';
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
@@ -401,9 +402,22 @@ function putAutoBases(result,conditional){
 function updateCalcPreview() {
   if(!activeRow)return;
   $('calc-bases').textContent='';
-  const form=$('row-calc'), context=calcInputs(), importing=$('direction').value==='İthalat';
+  const form=$('row-calc'), importing=$('direction').value==='İthalat';
+  renderExciseGuide($('calc-otv-guide'),{
+    code:importing?form.elements.gtip.value:'', date:form.elements.taxDate.value,
+    rate:form.elements['otvTotal-rate'], amount:form.elements['otvTotal-amount'],
+    disabled:form.elements.pureSpecific.checked,
+    onChoice:()=>form.elements['otvTotal-rate'].dispatchEvent(new Event('input',{bubbles:true}))
+  });
+  const code=importing?form.elements.gtip.value:'',date=form.elements.taxDate.value;
+  const matches=importing&&!form.elements.manualTariff.checked?gtipTaxes(code,date):[];
+  renderGeneralVatChoice($('calc-kdv-guide'),{
+    code,date,record:matches.find(r=>r.kind==='KDV'),standard:form.elements.standardImport.checked,
+    rate:form.elements['kdv-rate'],base:form.elements['kdv-base'],amount:form.elements['kdv-amount'],
+    onChoice:()=>form.elements['kdv-rate'].dispatchEvent(new Event('input',{bubbles:true}))
+  });
+  const context=calcInputs();
   $('calc-tariff').hidden=!importing;
-  const matches=importing&&context.useTariff?gtipTaxes(form.elements.gtip.value,context.taxDate):[];
   const fills=tariffRateFill(matches,context);
   for(const key of ['gv','igv','otvTotal','kdv']){
     const field=form.elements[key+'-rate'];

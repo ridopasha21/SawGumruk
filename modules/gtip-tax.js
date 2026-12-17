@@ -8,7 +8,8 @@ export function gtipTaxes(code,date){
   const profile=/^2402\.20\.(10\.00\.00|90\.00\.(12|18))$/.test(gtip)?'sigara':/^2203\.00\.(01|09|10)\.00\.00$/.test(gtip)?'bira':null;
   const rule=profile?getExciseRate(profile,date):null;
   const nispi=getNispiExcise(gtip,date);
-  return [...customs,...(rule?[{...rule,kind:'ÖTV',method:profile}]:nispi?[nispi,getStandardVat(gtip,date)]:[])];
+  const vat=getStandardVat(gtip,date);
+  return [...customs,rule?{...rule,kind:'ÖTV',method:profile}:nispi,vat].filter(Boolean);
 }
 const FILL_KEYS=[['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']];
 const typedValue=value=>String(value??'').trim()!=='';

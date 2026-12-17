@@ -38,12 +38,13 @@
 <div id="bandrol-base-group"><label for="bandrol-base">Başlangıç matrahı (TL)</label><input id="bandrol-base" name="bandrolBase" type="number" min="0" step="any" disabled></div>
 <div id="bandrol-rate-group"><label for="bandrol-rate">Bandrol oranı (%)</label><input id="bandrol-rate" name="bandrolRate" type="number" min="0" max="100" step="any" disabled></div>
 </div>
-<small>Başlangıç: ÖTV ve TRT bandrolü dahil edilmemiş, doğruladığın KDV matrahı. Yolcu eşyasındaki maktu bandrol kapsam dışıdır.</small></fieldset><fieldset id="finish-otv"><legend>ÖTV</legend><p id="general-otv-hint" class="muted" aria-live="polite"></p><div class="field-grid">
+<small>Başlangıç: ÖTV ve TRT bandrolü dahil edilmemiş, doğruladığın KDV matrahı. Yolcu eşyasındaki maktu bandrol kapsam dışıdır.</small></fieldset><fieldset id="finish-otv"><legend>ÖTV</legend><p id="general-otv-hint" class="muted" aria-live="polite"></p>
+<div id="general-otv-guide" class="muted"></div><div class="field-grid">
 <div><label for="extra-otv-amount">ÖTV Doğrudan tutar (TL)</label><input id="extra-otv-amount" name="manualOtvAmount" type="number" min="0" step="any"></div>
 <div><label for="extra-otv-rate">ÖTV Oran (%)</label><input id="extra-otv-rate" name="manualOtvRate" type="number" min="0" step="any"></div>
 <div><label for="extra-otv-base">ÖTV Matrah (TL)</label><input id="extra-otv-base" name="manualOtvBase" type="number" min="0" step="any"></div>
 </div><label class="confirm-tax"><input type="checkbox" name="standardOtv" value="yes"> Standart nispi ÖTV: doğruladığım başlangıç matrahına Bandrol’ü ekle (yalnız oran gir).</label></fieldset>
-<fieldset id="finish-kdv"><legend>KDV · manuel</legend><div class="field-grid">
+<fieldset id="finish-kdv"><legend>KDV</legend><div id="general-kdv-guide" class="muted"></div><div class="field-grid">
 <div><label for="extra-kdv-amount">KDV Doğrudan tutar (TL)</label><input id="extra-kdv-amount" name="manualKdvAmount" type="number" min="0" step="any"></div>
 <div><label for="extra-kdv-rate">KDV Oran (%)</label><input id="extra-kdv-rate" name="manualKdvRate" type="number" min="0" step="any"></div>
 <div><label for="extra-kdv-base">KDV Matrah (TL)</label><input id="extra-kdv-base" name="manualKdvBase" type="number" min="0" step="any"></div>

@@ -1,7 +1,8 @@
+import { renderExciseGuide, renderGeneralVatChoice } from '../modules/otv-guide-controls.js';
 import { fromGeneral, storeRecipe } from '../modules/tax-bank.js';
 import { formatMoney, moneyInput, readSheet, aggregate, rowAmounts, hasInput, COLUMNS, TAXES } from './sheet.js';
 import { syncBandrol } from '../modules/bandrol-controls.js';
-import { calculateCustomsOnly, getCustomsRate, getNispiExcise, normalizeTariff, validDate } from '../hesaplama.js';
+import { calculateCustomsOnly, getCustomsRate, getNispiExcise, getStandardVat, normalizeTariff, validDate } from '../hesaplama.js';
 const $ = id => document.getElementById(id);
 const form = $('general-form'), date = $('general-date'), gtip = $('general-gtip');
 const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
@@ -31,13 +32,22 @@ function controls(){
     for(const f of $(id).querySelectorAll('input'))f.disabled=!active;
     any ||= active;
   }
-  const otv=getNispiExcise(key,date.value), hint=$('general-otv-hint');
+  const otv=getNispiExcise(key,date.value), vat=getStandardVat(key,date.value), hint=$('general-otv-hint');
   hint.replaceChildren();
-  if(otv){
-    const link=tag('a','GİB · IV sayılı liste');link.href=otv.source;
-    hint.append('Nispi ÖTV %'+otv.percent.replace('.',',')+' · Normal ithalatta KDV %20. Standart ithalat matrahını açarsan ve ÖTV girişlerini boş bırakırsan oran otomatik uygulanır. ',link,
-      ' · Pilot doğrulama: '+otv.start+' – '+otv.checkedThrough+'.');
-  } else if(/^2[24]\./.test(key??''))hint.append('Özel hesap gerekiyorsa Alkol ve Tütün modülünü kullan; doğruladığın ÖTV’yi tutar olarak girebilirsin.');
+  for(const r of [otv,vat].filter(Boolean)){
+    const link=tag('a',r.kind+' %'+r.percent.replace('.',',')+' · '+r.authority);link.href=r.source;
+    hint.append(link,' · ');
+  }
+  if(otv||vat)hint.append('Standart ithalat matrahı açık ve ilgili satır boşsa oran otomatik uygulanır.');
+  renderExciseGuide($('general-otv-guide'),{
+    code:key,date:date.value,rate:form.elements.manualOtvRate,amount:form.elements.manualOtvAmount,
+    onChoice:()=>{form.querySelector('#finish-taxes').open=true; form.elements.manualOtvRate.dispatchEvent(new Event('input',{bubbles:true}));}
+  });
+  renderGeneralVatChoice($('general-kdv-guide'),{
+    code:key,date:date.value,record:vat,standard:form.elements.autoTaxBase.checked,
+    rate:form.elements.manualKdvRate,base:form.elements.manualKdvBase,amount:form.elements.manualKdvAmount,
+    onChoice:()=>form.elements.manualKdvRate.dispatchEvent(new Event('input',{bubbles:true}))
+  });
   $('general-manual').hidden=!any;syncBandrol(form);$('result').hidden=true;$('message').hidden=true;pending=null;
 }
 form.addEventListener('input', event=>{

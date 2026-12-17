@@ -2,6 +2,7 @@ import { exciseAmounts, amountNotes } from './modules/excise.js';
 import { CUSTOMS_RATES, EXCISE_RATES, OTHER_COUNTRIES, AIRWRAP_RULE, AIRWRAP_VAT } from './data/rates.js';
 import { TEA_ROWS, teaLevy, confirmedExcise, passengerInfo, specialQuantity } from './modules/special.js';
 import { add, decimal as d, divideBy, fixed, max, mul } from './modules/decimal.js';
+import { reviewedImportRate, requiresSpecialExcise } from './modules/ithalat-otv-kdv.js';
 import { tabloOrani } from './modules/gumruk-tablosu.js';
 
 export const profiles = Object.freeze({
@@ -174,10 +175,17 @@ export function normalizeTariff(input) {
 }
 
 export function getNispiExcise(gtip,date){
+  if(validDate(date)){
+    const reviewed=reviewedImportRate('ÖTV',gtip,date);
+    if(reviewed)return reviewed;
+  }
   return validDate(date)&&/^8516\.32\.00\.00\.(11|12|19)$/.test(gtip??'')&&inEffect(AIRWRAP_RULE,date)?AIRWRAP_RULE:null;
 }
 export function getStandardVat(gtip,date){
-  return getNispiExcise(gtip,date)?AIRWRAP_VAT:null;
+  if(!validDate(date))return null;
+  const reviewed=reviewedImportRate('KDV',gtip,date);
+  if(reviewed)return reviewed;
+  return /^8516\.32\.00\.00\.(11|12|19)$/.test(gtip??'')&&inEffect(AIRWRAP_RULE,date)?AIRWRAP_VAT:null;
 }
 export function calculateCustomsOnly(input, customsRules = CUSTOMS_RATES) {
   const { date } = input;
@@ -192,7 +200,7 @@ export function calculateCustomsOnly(input, customsRules = CUSTOMS_RATES) {
     prepared[prefix+'Rate']=official.percent;
     sourced.push([key,official]);
   }
-  const totals=finishTaxes(prepared,value,rows,unresolved,null,date,{nispi:!/^2[24]/.test(tariffKey??'')});
+  const totals=finishTaxes(prepared,value,rows,unresolved,null,date,{nispi:!requiresSpecialExcise(tariffKey)});
   for(const [key,official] of sourced){
     const line=rows.find(r=>r.key===key);
     if(line)Object.assign(line,sourceInfo(official),{label:key+' (tarifeden, nispi)',manual:false});

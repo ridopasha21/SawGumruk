@@ -24,3 +24,34 @@ test('KEMT: eşya adı yazılınca GTİP önerilir; seçince GV ve İGV kendili�
   await expect(page.locator('.ad-oneri').first()).toBeHidden();
   await expect(field('gtip')).toHaveValue('9504.50.00.00.00');
 });
+
+test('KEMT: koşula bağlı ÖTV oranı kullanıcı tarafından seçilir ve GTİP değişince taşınmaz', async ({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const form=page.locator('#row-calc'), field=name=>form.locator(`[name="${name}"]`);
+  await field('taxDate').fill('2026-12-18');
+  await field('standardImport').check();
+  await field('gtip').fill('3307.10.00.10.00');
+  await expect(field('otvTotal-rate')).toHaveValue('');
+  const guide=form.locator('#calc-otv-guide');
+  await expect(guide.getByRole('link',{name:/IV sayılı Liste/})).toBeVisible();
+  await guide.getByRole('button',{name:/Tıraş köpüğü ve tıraş kremi/}).click();
+  await expect(field('otvTotal-rate')).toHaveValue('6.7');
+  await field('gtip').fill('3303.00.10.00.00');
+  await expect(field('otvTotal-rate')).toHaveValue('20');
+  await expect(field('kdv-rate')).toHaveValue('20');
+});
+
+test('KEMT: bilinmeyen KDV’ye sessizce %20 verilmez, kullanıcı liste dışını seçebilir',async ({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const form=page.locator('#row-calc'), field=name=>form.locator(`[name="${name}"]`);
+  await field('taxDate').fill('2026-12-18');
+  await field('standardImport').check();
+  await field('gtip').fill('9608.10.10.00.00');
+  await expect(field('kdv-rate')).toHaveValue('');
+  await form.locator('#calc-kdv-guide').getByRole('button',{name:/İndirimli listeler dışında/}).click();
+  await expect(field('kdv-rate')).toHaveValue('20');
+  await field('gtip').fill('6403.12.00.00.00');
+  await expect(field('kdv-rate')).toHaveValue('10');
+});

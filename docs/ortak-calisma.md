@@ -179,6 +179,12 @@ Proje sahibinin isteği: hiçbir vergi elle girilmesin; GTİP girilince oranlar 
 - KEMT dosyalarına dokunulmadı; KEMT tablo oranlarını mevcut `gtipTaxes` yolundan alıyor. GTİP sayfası dipnotları gösteriyor.
 - **Maviş:** ÖTV için GİB (I)–(IV) listeleri, KDV için 2007/13033 (I) ve (II) listeleri gerekiyor (#36). Gelince aynı yöntemle ÖTV ve KDV de otomatik olacak.
 
+## 17 Aralık 2026 · Maviş — ÖTV ve KDV oran kapsamı
+
+- Kapsam: GİB listelerinde doğrulanan GTİP gruplarında ÖTV ve KDV ayrı eşleşir. Koşullu ÖTV için bilgi ve oran seçicisi eklendi. KEMT'te bira ÖTV matrahı, standart ithalatta ve bileşenler tamken otomatik kurulabilir; elle girilen matrah önceliklidir.
+- Değişiklik: [PR dalı](https://github.com/ridopasha21/Sawmua/compare/main...mavis/otv-kdv-kapsami). Dosyalar: `data/ithalat-otv-kdv*.js`, `modules/{ithalat-otv-kdv,otv-guide-controls,gtip-tax}.js`, `scripts/export-ithalat-otv-kdv-kodlari.mjs`, `hesaplama.js`, `kemt/{app,calculate}.js`, `kemt/index.html`, `vergi/{app.js,index.html}`, `tarife/app.js`, birim ve tarayıcı testleri. KEMT'e müdahale, oran yardımı ve hesap düzeltmesiyle sınırlı.
+- `npm test`: 116 birim ve 8 tarayıcı testi geçti. Doğrulama aralığı 17–31 Aralık 2026, mevzuatın bitiş tarihi değildir. Açık: tüm I–III ÖTV ve KDV listelerinin eksiksiz aktarımı, özel matrahların kapsama alınması ve Claude'un belirttiği spesifik hesap farkının tekrar üretimi. Veri eşleşmezse sıfır veya %20 varsayılmaz.
+
 ## 17 Aralık 2026 · Claude — eşya adından GTİP önerisi
 
 Proje sahibinin isteği: eşyanın adı yazılınca GTİP gelsin.
@@ -196,4 +202,3 @@ Proje sahibinin isteği: genç muayene memurlarına tarifeyi bir tarife arama mo
 - `modules/tarife-calisma.js`: `kodOku`, `kodlaAra`, `pozisyonSorusu` (tohumlu), `KURAL_OZETI`. Test: `tests/tarife-calisma.test.js`.
 - `kemt/` dosyalarına dokunulmadı. Ana sayfaya 07 numaralı kart, eğitim sayfasına bağlantı eklendi.
 - **Maviş için:** 2027 TGTC yayımlanınca (beklenen 30.12.2026) betik yeni ZIP ile yeniden çalıştırılmalı; ÖTV/KDV listeleri gelince detay paneli de onları gösterecek.
-
