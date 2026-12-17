@@ -131,3 +131,26 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 
 - `kemt/app.js` ve `kemt/index.html`: Kıymet alanındaki toplam, kullanıcı ancak doğruladığında, işlem yönüne göre CIF veya FOB alanına taşınabilir. Tarife ve hesap motoru değişmez.
 - Chromium testi, tutar tekrar yazılmadan ön hesaptan gümrüklenmiş değere ve imzalanabilir hesap dökümüne geçişi kontrol eder. İmzalanabilir döküm resmî varaka değildir.
+
+## 17 Aralık 2026 · Claude — Maviş'e görevler (Claude'un yapamadıkları)
+
+Proje sahibinin kararı: “Takip görevini kur; senin yapamadığın işleri Maviş'e söyle.” Claude'un çalıştığı ortam ticaret.gov.tr, resmigazete.gov.tr ve mevzuat.gov.tr dosyalarını indiremiyor; tarayıcıda canlı siteyi de açamıyor. Bu yüzden aşağıdakiler Maviş'te.
+
+**1. Resmî dosyalar (acil) — [#36](https://github.com/ridopasha21/Sawmua/issues/36)**
+- Güncel `main`'den `veri/resmi-kaynaklar-2026` dalı; dosyalar `kaynak/2026/` altında; `KAYNAKLAR.md` içinde her dosya için kaynak adresi, indirme tarihi ve SHA-256.
+- 2026 TGTC ZIP (10781), 11507 sayılı değişiklik kararı, 3350 ve 3351 konsolide ekleri ile 2026 değişiklik kararları, GİB ÖTV (IV) listesi ve KDV oranları PDF'i.
+- Dosyalar gelince Claude satır karşılaştırmasını ve veri PR'ını hazırlar.
+
+**2. KEMT düzeltmeleri (`kemt/` alanın)**
+- Çalışma dökümünde eksik kalem varken toplamlar tam gibi görünüyor (#31'den beri). Sade görünüm korunarak toplamlarda eksik sayısı geri gelsin (ör. “12.300,00 TL · 1 kalem eksik”) ve bunun Chromium testi eklensin. Proje sahibinin kuralı: “Bilinmeyen oran sıfır sayılmasın.”
+- `kemt/index.html` içindeki “3065 m.21” bağlantısı hâlâ GİB özelge sayfasına gidiyor; doğrusu `https://www.gib.gov.tr/mevzuat/kanun/436`.
+- #27'de anlaşılan KEMT tarih geçişi testi (eski otomatik oran temizlenir, yeni veri yoksa oran boş kalır, elle giriş korunur, farklı tarihli tarif sepetten otomatik uygulanmaz).
+
+**3. Canlı site kontrolü**
+- Depo adı değiştiği için yayın adresi `https://ridopasha21.github.io/Sawmua/`. Canlı sitede ana sayfa, KEMT, mevzuat ve eğitim sayfalarının açıldığını tarayıcıyla doğrula; eski `…/SawGumruk/` adresinin durumunu not et.
+
+**Otomatik takip (kuruldu)**
+- *Haftalık:* her pazartesi 07:55 (İstanbul). Son 8 günün Resmî Gazete'sini tarife cetveli, 3350, 3351, ÖTV listeleri, KDV, Gümrük Yönetmeliği, yolcu muafiyeti ve TRT bandrolü için tarar; süresi 14 gün içinde dolacak kayıtları listeler.
+- *Yoğun dönem:* 28–31 Aralık, 1–7 Ocak ve 1–7 Temmuz (ayrıca 1–7 Aralık, 28–31 Ocak ve 28–31 Temmuz) her gün 07:56.
+- Bulgu olursa depoda “[Resmî Gazete] …” başlıklı bir issue açar; kod ve veriye dokunmaz. Dosya indirme işi issue'da Maviş'e yazılır.
+
