@@ -206,6 +206,21 @@ for (const id of ['office','event-date','detection-date']) $(id).addEventListene
 editor();
 
 
+let checkedCalculation=null;
+function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’ya bas.'){
+  checkedCalculation=null;
+  $('save-item').disabled=true;
+  $('save-next-item').disabled=true;
+  $('calc-preview').textContent=message;
+  $('calc-results').hidden=true;
+  $('calc-result-lines').replaceChildren();
+  $('calc-bases').textContent='';
+  $('calc-error').hidden=true;
+  for(const el of $('calc-taxes').querySelectorAll('input[data-auto-basis]')){
+    delete el.dataset.autoBasis;
+    el.placeholder=el.dataset.defaultValue?($('direction').value==='İthalat'?'Otomatik: CIF':'Otomatik: FOB'):'';
+  }
+}
 const tariffFields=['taxDate','exciseCount','exciseRetail','exciseLitres','exciseAbv','exciseImportBase','specificQuantity','specificUnit','specificRate','specificSince','specificSource'];
 function openCalculator(row, number, dialogFields=null) {
   activeRow=row;
@@ -259,10 +274,23 @@ function openCalculator(row, number, dialogFields=null) {
       if(field==='base'&&['gv','igv'].includes(key)){
         control.dataset.defaultValue='true';control.placeholder=direction==='İthalat'?'Otomatik: CIF':'Otomatik: FOB';
       }
+      if(field==='amount'&&['trt','culture'].includes(key)){
+        const skip=tag('button','Uygulanmıyor: 0 TL');
+        skip.type='button';
+        skip.className='tax-not-applicable';
+        skip.setAttribute('aria-label',label+' uygulanmıyor: 0 TL gir');
+        skip.addEventListener('click',()=>{
+          if(['amount','rate','base'].some(f=>form.elements[key+'-'+f].value.trim()))return;
+          control.value='0';
+          control.dispatchEvent(new Event('input',{bubbles:true}));
+        });
+        td.append(skip);
+      }
       tr.append(td);
     }
     taxBody.append(tr);
   }
+  resetCalculation();
   if(!$('row-dialog').open)$('row-dialog').showModal();
   $('row-dialog').scrollTop=0;
   $('calc-description').focus();
@@ -335,26 +363,36 @@ function updateCalcPreview() {
     }
   }
 
-  for(const el of $('calc-taxes').querySelectorAll('input[data-auto-basis]')){delete el.dataset.autoBasis;el.placeholder=el.dataset.defaultValue?($('direction').value==='İthalat'?'Otomatik: CIF':'Otomatik: FOB'):'';}
-  try {
-    const result=calculateItem(readCalcRow(),calcInputs(),$('direction').value), f=result.fields;
-    $('calc-preview').textContent=f.directValue
-      ? 'Kıymet '+f.directValue+' TL · Hesaplanan vergi '+(result.knownTax||'—')+
-        ' TL · Kıymet + hesaplanan vergi '+(result.directTotal||'—')+' TL (ön hesap)'
-      : 'FOB '+(f.fob||'—')+' · CIF '+(f.cif||'—')+
-      ' · Vergi '+(result.knownTax||'—')+' · Gümrüklenmiş değer '+(f.value||'—')+' (TL)'+
-      (result.provisionalBasis?' · '+result.provisionalBasis+' üzerinden ön hesap. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik.':'');
-    const calculated=result.audit.filter(t=>t.automatic).map(t=>{
-      const el=$('calc-taxes').querySelector('[name="'+t.key+'-base"]');
-      if(el){el.dataset.autoBasis='true';el.placeholder=t.basis+' TL';}
-      return t.short+' matrahı: '+t.basis+' TL';
-    });
-    $('calc-bases').textContent=[...calculated,...result.audit.filter(t=>t.notes).map(t=>t.notes),
-      ...(result.missingTariff.length?['Vergi toplamı için eksik kalemler var.']:[])].join(' · ');
-  } catch(error) {
-    if((context.useTariff||context.pureSpecific)&&importing&&form.elements.description.value) $('calc-bases').textContent=error.message;
-    $('calc-preview').textContent='Kıymet ve vergi girdikçe ön hesap burada görünür. Eksik girdiler sıfır sayılmaz.';
+  for(const button of $('calc-taxes').querySelectorAll('.tax-not-applicable')){
+    button.disabled=[...button.closest('tr').querySelectorAll('input')].some(el=>el.value.trim());
   }
+}
+function showCalculation(result){
+  const f=result.fields;
+  const lines=$('calc-result-lines');lines.replaceChildren();
+  for(const t of result.audit){
+    const row=tag('tr'), label=tag('th',t.short);label.scope='row';
+    const rate=t.rule?taxRateText(t.rule):t.rate&&/^\d+(?:[.,]\d+)?$/.test(t.rate)?'%'+t.rate.replace('.',','):t.rate||'—';
+    const amount=tag('td',t.amount+' TL');amount.className='amount';
+    row.append(label,tag('td',t.basis||'—'),tag('td',rate),amount);lines.append(row);
+    if(t.automatic){
+      const el=$('row-calc').elements[t.key+'-base'];
+      if(el){el.dataset.autoBasis='true';el.placeholder=t.basis+' TL';}
+    }
+  }
+  const provisional=!result.complete?' (ön hesap)':'';
+  $('calc-preview').textContent='Vergi toplamı'+provisional+': '+result.knownTax+' TL'
+    +(f.directValue?' · Kıymet + hesaplanan vergi: '+result.directTotal+' TL'
+      :f.value?' · Gümrüklenmiş değer: '+f.value+' TL':' · Gümrüklenmiş değer hesaplanmadı.');
+  $('calc-bases').textContent=[
+    ...result.audit.filter(t=>t.notes).map(t=>t.notes),
+    ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
+    ...(result.provisionalBasis?['Kullanılan kıymet: '+result.provisionalBasis+'.']:[])
+  ].join(' · ');
+  $('calc-results').hidden=false;
+  $('save-item').disabled=false;
+  $('save-next-item').disabled=false;
+  $('calc-preview').focus();
 }
 function updateDirectionFields(){
   if(!activeRow)return;
@@ -382,9 +420,10 @@ $('row-calc').elements.directValue.addEventListener('input',()=>{
   if(first&&$('direction').value==='İthalat'&&!/^24/.test($('row-calc').elements.gtip.value.replace(/\D/g,'')))
     $('standard-import').checked=true;
 });
-$('direction').addEventListener('change',()=>{updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
+$('direction').addEventListener('change',()=>{resetCalculation();updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
 $('row-calc').addEventListener('input',event=>{
   if(['gtip','taxDate','manualTariff'].includes(event.target.name))$('all-taxes').checked=false;
+  resetCalculation(checkedCalculation?'Girdi değişti. Kaydetmeden önce yeniden hesapla.':undefined);
   updateDirectionFields();updateCalcPreview();
 });
 $('row-calc').addEventListener('submit',event=>{
@@ -393,22 +432,32 @@ $('row-calc').addEventListener('submit',event=>{
   const request=calcInputs();
   try {
     const draft=readCalcRow();
-    const activeIndex=rows.indexOf(activeRow);
-    const hasCalculation=draft.fob||[request.directValue,request.unitFob,request.cif,request.freight,request.insurance,request.vatExtras].some(Boolean)||
-      request.zeroCosts||request.complete||request.pureSpecific||Object.values(request.taxes).some(t=>t.amount||t.base||t.rate);
-    const result=hasCalculation?calculateItem(draft,request,$('direction').value):null;
-    if(activeIndex<0){if(rows.length>=LIMIT)throw new Error('Kalem sınırına ulaşıldı.');rows.push(activeRow);}
-    documentDirection=$('direction').value;
-    delete activeRow.otvFixed;delete activeRow.otvApplied;
+    const direction=$('direction').value;
     const itemKeys=Object.fromEntries(['description','model','gtip','quantity','unit','fob'].map(key=>[key,draft[key]]));
-    const blankTax=Object.fromEntries(taxColumns.map(([key])=>[key,'']));
-    Object.assign(activeRow,itemKeys,result?.fields??{...blankTax,cif:'',tax:'',value:'',directValue:''},
-      {_savedCalc:result?request:null,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null});
+    const signature=JSON.stringify([itemKeys,request,direction]);
+    if(!event.submitter||event.submitter.id==='calculate-item'){
+      resetCalculation();
+      const result=calculateItem(draft,request,direction);
+      if(!result.knownTax)throw new Error('En az bir vergi hesapla. Yalnız uygulanmadığını doğruladığın vergiye 0 gir.');
+      checkedCalculation={signature,result};
+      showCalculation(result);
+      return;
+    }
+    if(!checkedCalculation||checkedCalculation.signature!==signature){
+      resetCalculation();
+      throw new Error('Kaydetmeden önce Hesapla’ya bas.');
+    }
+    const {result}=checkedCalculation, activeIndex=rows.indexOf(activeRow);
+    if(activeIndex<0){if(rows.length>=LIMIT)throw new Error('Kalem sınırına ulaşıldı.');rows.push(activeRow);}
+    documentDirection=direction;
+    delete activeRow.otvFixed;delete activeRow.otvApplied;
+    Object.assign(activeRow,itemKeys,result.fields,
+      {_savedCalc:request,_calcDirection:documentDirection,_calcStale:false,_editedKeys:null});
     const at=rows.indexOf(activeRow),next=at+1;
     editor();
     if(show() && !result?.complete) status(result?.provisionalBasis
       ? result.provisionalBasis==='Kıymet'?'Kıymet üzerinden vergi ön hesabı kaydedildi. Resmî gümrüklenmiş değer hesaplanmadı.':result.provisionalBasis+' üzerinden ön hesap satıra aktarıldı. '+(result.direction==='İthalat'?'CIF':'FOB')+' eksik; gümrüklenmiş değer hesaplanmadı.'
-      : result?'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.':'Eşya kalemi kaydedildi. Kıymet ve vergiler boş bırakıldı.');
+      : 'Kalem hesaplandı. Vergiler eksiksiz onaylanmadığı için gümrüklenmiş değer boş bırakıldı.');
     if(event.submitter?.id==='save-next-item'&&next<LIMIT)openCalculator(rows[next]??{},next+1);
     else $('row-dialog').close();
   } catch(err) {
