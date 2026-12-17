@@ -108,5 +108,7 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 
 ## 17 Aralık 2026 · Maviş — sade KEMT çıktısı ve ilgili kişiler
 
+- PR: [#31 — sade çıktı ve geçici kişi bilgileri](https://github.com/ridopasha21/Sawmua/pull/31).
+
 - Kapsam: `kemt/app.js`, `kemt/index.html`, `kemt/style.css` ve Chromium testi. Tutar sunumu ve çıktı formu değişir; hesap motoru, tarife verisi ve imzalı çıktı doğrulaması değişmez.
 - Ad soyad ve pasaport numarası yalnız açık sayfada ve alınan çıktıda yer alır; taslağa, ürün arşivine ve yedeğe kaydedilmez. Pilot uyarısı korunur. Resmî KEMT şablonu doğrulanmadı.
