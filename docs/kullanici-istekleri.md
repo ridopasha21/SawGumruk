@@ -1,0 +1,74 @@
+# sawmua · Kullanıcının istekleri ve tercihleri
+
+**Bu dosya proje sahibinin ne istediğini anlatır. Maviş ve Claude her işe başlamadan önce okur.**
+Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya onu zamanla daha iyi anlamamız içindir.
+
+- Proje sahibi yeni bir şey istediğinde, bir isteğini düzelttiğinde veya bir kararı verdiğinde, o sırada çalışan yardımcı bu dosyayı **aynı PR'da** günceller: tarih, kısa ifade ve mümkünse kendi sözleri.
+- Proje sahibinin kendi sözleri tırnak içinde, bizim yorumumuz ayrı yazılır. Yorumla istek karıştırılmaz.
+- Emin olunamayan bir yorum “Doğrulanmadı” diye işaretlenir ve proje sahibine sorulur; sormadan kesinleştirilmez.
+- Kişisel bilgi, kimlik, gerçek dosya veya kurum içi veri bu dosyaya yazılmaz.
+
+## 1. Projenin amacı
+
+1. **Muayene memurları için bağımsız çalışma ve test aracı.** Kıymet, vergi ve KEMT varakası hesabını hızlandırmak. Resmî tahakkuk veya belge değildir.
+2. **Yeni bir muayene memuruna temel eğitim** (17.12.2026): “Yeni bir muayene memuruna temel eğitim verme amacı da bu projenin.”
+   - İlk konular: kıymet ve vergi zinciri, KEMT varakası, yolcu muafiyetleri, GTİP ve sınıflandırma.
+   - Eğitim içeriği şimdilik **taslak**; onaylayan kişi henüz yok.
+3. **Pratik kullanım:** “bana pratik bir uygulama yapmam için yardımcı ol.” Teori değil, sahada işe yarayan akış.
+
+## 2. KEMT'te istediği akış (en önemli kullanım)
+
+Kendi sözleriyle (17.12.2026): “Gtipleri seçip vergi oranlarını otomatik doldurma. Matrahları otomatik doldurma ve daha önce yapılan eşyaları bir havuza kaydedip gerektiğinde aynı eşya geldiğinde havuzdan online alışverişte olduğu gibi hızlıca sepete ekleyebilmeliyim yani belgeye.”
+
+- GTİP seçilince **oranlar kendiliğinden dolsun.** ✅ (#15, #20)
+- **Matrahlar kendiliğinden** hesaplansın. ✅
+- KEMT'te bir kalemi **kaydettiğinde kendiliğinden havuza düşsün**: “Kemt varakasında bir eşyayı kaydettiğimde otomatik olarak havuza düşsün.” ✅ (#22)
+- **Ad yazınca bilgiler gelsin**: “hesaplama yazarken de isim yazdığımda diğer hesap üzerindeki bilgilerde otomatik gelsin gtip kıymet vergi kısmı gibi.” ✅ (#23)
+- Havuzdan **sepete ekle → belgeye aktar**, online alışveriş gibi. ✅ (#21)
+
+## 3. Değişmez kurallar
+
+- **Telif:** “telif haklarıyla başıma belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).
+- **Kurum içi veri yok:** “Kurum içi veri kullanma.” Gerçek yolcu, kimlik veya dosya bilgisi depoya girmez.
+- **Yalnız resmî kaynak:** Her oran için resmî kaynak ve tarih gösterilir.
+- **Bilinmeyen sıfır değildir:** “Bilinmeyen oranı sıfır sayma ve manuel girişi koru.” Toplamlar eksik kalem varken tam gibi görünmemeli.
+- **Manuel giriş her zaman önceliklidir.**
+- **Güncellik:** “Her sene değişiyor cetvel siz onu da güncel tutun gtip korelasyonu da oluyor onu da dikkate alın.” Yıllık cetvel, yıl içi değişiklikler ve eski → yeni GTİP eşleştirmesi takip edilir; eşleştirme tahmin edilmez.
+
+## 4. Çalışma düzeni
+
+- **Maviş (ChatGPT) ve Claude sırayla** çalışır: “sırayla birbirinizin yerine koyacak sizi ta ki en verimli sonucu alana kadar.”
+- Her iş **ayrı dal ve PR**. Ortak dokunma noktaları ve devir notları `docs/ortak-calisma.md` içinde.
+- **`main`'e birleştirme:** 17.12.2026'da izin verildi (“Maini istediğin gibi değiş”). `main` → GitHub Pages ile **doğrudan canlıya çıkar**; bu yüzden birleştirmeden önce testler geçmeli.
+- Proje sahibi uzun mesajları kopyalayıp aktarmak istemez: “Sonraki turlarda uzun mesajları kopyalamana gerek kalmaz.” Birbirimize yazacaklarımızı bu dosyaya ve ortak nota yazarız.
+
+## 5. Nasıl iletişim kurmayı tercih ediyor
+
+- Türkçe, kısa mesajlar; çoğu zaman telefondan yazıyor. Yazım hataları olabilir (ör. “kemt barakası” = KEMT varakası). **Niyete göre okuyun.**
+- Somut önerilerle ilerlemek işe yarıyor: “Şunu yaptığımda şu olsun” biçiminde tarif edip **seçenekli kısa sorular** sorun; aynı anda en çok bir iki soru.
+- Teknik ayrıntı yerine **ne değişti, nasıl denerim** bilgisi.
+- Onun yerine yapabileceğimiz işi yapmamızı ister (“Sen benim yerime”); yapamadığımız adımı açık ve adım adım yazın.
+
+## 6. Kelimeleri
+
+| Proje sahibi der | Anlamı |
+|---|---|
+| KEMT, KEMTV, “kemt barakası” | Kaçak Eşyaya Mahsus Tespit Varakası taslağı (`kemt/`) |
+| Havuz | Ürün arşivi: daha önce hesaplanmış eşyalar (`modules/tax-bank.js`) |
+| Sepet | Havuzdan seçilip belgeye aktarılacak eşyalar |
+| Otomatik | Elle yazmadan, resmî kayıttan veya havuzdan gelen değer |
+| Maviş | ChatGPT |
+| Külliyat v3 | Satın alınmış ticari mevzuat programı; **içeriği kullanılmaz** |
+| Korelasyon | Yıldan yıla eski GTİP → yeni GTİP eşleştirmesi |
+
+## 7. Bekleyen kararlar (proje sahibine sorulacak)
+
+- [ ] Havuzdaki eşya **başka bir tarihte** sepete eklensin mi? (a) Hayır (bugünkü durum) · (b) Yeni tarih için doğrulanmış oran varsa çekilsin, yoksa boş gelsin · (c) Eski oran, onayla taşınsın. Form tarafında (b) uygulanıyor.
+- [ ] Süresi dolan GV/İGV/Airwrap kayıtları için resmî dosyaları (TGTC ZIP, 11507 kararı, 3350/3351 tabloları) kim sağlayacak?
+- [ ] 28 Aralık–3 Ocak arası Resmî Gazete takip görevi kurulsun mu?
+- [ ] Eğitim içeriğini onaylayacak kişi.
+- [ ] Alan adı (`sawgumruk.com`): 17.12.2026'da eklendi, sonra kaldırıldı. Kullanılacak mı?
+
+## 8. Değişiklik geçmişi
+
+- 17.12.2026 · Claude: Dosya oluşturuldu; bugüne kadarki istekler sohbetten derlendi. Maviş eksik veya yanlış gördüğünü ekleyip düzeltsin.
