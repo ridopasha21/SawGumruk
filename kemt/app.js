@@ -420,7 +420,7 @@ function showCalculation(result,pending=[]){
     +(f.directValue?' · Kıymet + hesaplanan vergi: '+result.directTotal+' TL'
       :f.value?' · Gümrüklenmiş değer: '+f.value+' TL':' · Gümrüklenmiş değer hesaplanmadı.');
   $('calc-bases').textContent=[
-    ...(pending.length?['Bu sonuç kaydedilemez. Eksik kesintileri gir veya uygulanmadığını doğrula.']:[]),
+    ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
     ...(result.provisionalBasis?['Kullanılan kıymet: '+result.provisionalBasis+'.']:[])
@@ -428,7 +428,7 @@ function showCalculation(result,pending=[]){
   $('calc-results').hidden=false;
   $('save-item').disabled=pending.length>0;
   $('save-next-item').disabled=pending.length>0;
-  $('calc-preview').focus();
+  $(pending.length?'calc-optional-resolve':'calc-preview').focus();
 }
 function updateDirectionFields(){
   if(!activeRow)return;
