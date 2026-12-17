@@ -158,3 +158,4 @@ Proje sahibinin kararı: “Takip görevini kur; senin yapamadığın işleri Ma
 
 - `kemt/app.js`, `kemt/index.html`: Eksik vergi varsa taslakta «Hesaplanan vergiler» başlığı; 3065 bağlantısı kanun sayfasına yönelir. Hesap motoru, tarife ve imzalı çıktı kontrolü değişmez.
 - `e2e/kemt-akisi.spec.js`, `e2e/kemt-toplam-imza.spec.js`: tarih değişiminde eski otomatik oran temizlenir, manuel oran korunur, farklı tarihli kayıt sepete eklenmez. 96 birim ve 5 Chromium testi başarılı. Yayın onayı bekliyor.
+- [PR #39](https://github.com/ridopasha21/Sawmua/pull/39). Yayındaki ana sayfa, KEMT, mevzuat ve eğitim adresleri HTTP 200 döndü; eski SawGumruk yolu HTTP 404.
