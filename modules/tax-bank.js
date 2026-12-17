@@ -184,7 +184,7 @@ export function importBackup(raw,storage=localStorage){
   let parsed;
   try {parsed=JSON.parse(raw.replace(/^\uFEFF/,''));}
   catch {throw new Error('Dosya geçerli bir JSON yedeği değil.');}
-  if(parsed?.format!==BACKUP_FORMAT||parsed.version!==1)throw new Error('Bu dosya SAW GÜMRÜK ürün arşivi yedeği değil veya sürümü desteklenmiyor.');
+  if(parsed?.format!==BACKUP_FORMAT||parsed.version!==1)throw new Error('Bu dosya sawmua ürün arşivi yedeği değil veya sürümü desteklenmiyor.');
   const imported=validateBackupEntries(parsed.entries);
   const current=readBank(storage);
   const seen=new Set(current.map(backupKey));
