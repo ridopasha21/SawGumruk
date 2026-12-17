@@ -145,7 +145,7 @@ dialog::backdrop{background:#08101dc8}
  #tax-appendix h3{break-after:avoid}
 }
 @media print{
- @page{size:A4 landscape;margin:11mm 9mm 13mm;@bottom-left{content:"SAW GÜMRÜK  ·  KEMTV TASLAĞI";font-size:7.5pt;color:#465264}@bottom-right{content:"Sayfa " counter(page) " / " counter(pages);font-size:7.5pt;color:#465264}}
+ @page{size:A4 landscape;margin:11mm 9mm 13mm;@bottom-left{content:"SAW GÜMRÜK  ·  KEMT";font-size:7.5pt;color:#465264}@bottom-right{content:"Sayfa " counter(page) " / " counter(pages);font-size:7.5pt;color:#465264}}
  .document-heading{border:1px solid #22354a;border-top:3px solid #22354a;border-radius:0;background:white;box-shadow:none}
  .document-heading .draft-mark{color:#3d4654;letter-spacing:.08em}
  .document-meta,.document-person{font-size:8pt}

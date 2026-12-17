@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {asTl,cents,columns,extendedColumns,kemtTaxColumns,legacyTaxColumns,parseTsv,taxColumns,templateColumns,validate} from '../kemt/model.js';
+import {asTl,cents,columns,extendedColumns,kemtTaxColumns,legacyTaxColumns,parseTsv,taxColumns,templateColumns,validate,reportTotals} from '../kemt/model.js';
 
 test('100 satır Excel girişinden tek liste, kesin TL toplamı ve sıfır kaybı',()=>{
   const header=columns.map(x=>x[1]).join('\t');
@@ -112,4 +112,28 @@ test('Kültür kesintisi toplamda bir kez yer alır, ÖTV ve KDV matrahı varsay
   assert.equal(byTax.culture.amount,1200n);
   assert.equal(primaryTaxes(items[0]).trt.amount,1000n);
   assert.throws(()=>calculateItem(line,{...input,taxes:{...input.taxes,kdv:{rate:'20'}}},'İthalat'),/Kültür kesintisi.*elle/);
+});
+
+
+test('KEMT çıktısı ön hesap toplamını gümrüklenmiş değer toplamından ayırır',()=>{
+  const base={description:'Kurgusal',unit:'adet',quantity:'1'};
+  const common={gv:'243',igv:'2700',otvTotal:'800,18',kdv:'2548,64',trt:'0',culture:'0'};
+  const {items,sums}=validate([
+    {...base,...common,directValue:'9000',_savedCalc:{}},
+    {...base,...common,cif:'9000',tax:'6291,82',value:'15291,82'}
+  ]);
+  const report=reportTotals(items,'İthalat');
+  assert.deepEqual(report.provisional,{amount:1529182n,missing:0,entered:1});
+  assert.equal(sums.value.entered,1);
+  assert.equal(sums.value.missing,1);
+  assert.equal(items[0].taxPartial,true);
+  assert.equal(report.firstUnchecked,0);
+  assert.equal(reportTotals(items.slice(1),'İthalat').firstUnchecked,-1);
+  assert.equal(reportTotals(items.slice(1),'İhracat').firstUnchecked,0);
+  assert.equal(reportTotals([{...items[1],value:1529181n}],'İthalat').firstUnchecked,0);
+});
+
+test('yalnız girilmiş genel vergi toplamı imza alanlı hesap dökümü için yeterli değildir',()=>{
+  const {items}=validate([{description:'Kurgusal',unit:'adet',quantity:'1',cif:'9000',tax:'0',value:'9000'}]);
+  assert.equal(reportTotals(items,'İthalat').firstUnchecked,0);
 });
