@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kalem-hesapla"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=matrah-onizle"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kalem-hesapla"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kayit-adimi"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../vergi/"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="../alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a>
 <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
@@ -109,7 +109,6 @@
 <table class="calc-table"><thead><tr><th scope="col">Vergi</th><th scope="col">Matrah (TL)</th><th scope="col">Oran (%)</th><th scope="col">Doğrudan tutar (TL)</th></tr></thead><tbody id="calc-taxes"></tbody></table>
 </div>
 <p id="calc-matrah-status" class="muted" aria-live="polite"></p>
-<button type="button" id="calc-optional-resolve" hidden></button>
 <label class="check-label"><input type="checkbox" id="all-taxes"> Bu kalem için gümrüklenmiş değere eklenecek vergilerin tamamını girdim.</label>
 <p class="muted">Gümrüklenmiş değer için kural: <a href="https://mevzuat.adalet.gov.tr/mevzuat/103106" rel="noopener noreferrer">5607 sayılı Kanun m.2/1-b</a>. Kıymet tespitinin ve vergilerin doğruluğunu uygulama denetlemez.</p>
 <p id="calc-preview" class="calc-preview" role="status" tabindex="-1">Vergi tutarlarını görmek için Hesapla’ya bas.</p>
@@ -118,6 +117,7 @@
 </div>
 <p id="calc-bases" class="muted" aria-live="polite"></p>
 <p id="calc-error" role="alert" hidden></p>
+<button type="button" id="calc-optional-resolve" hidden></button>
 <div class="buttons"><button id="calculate-item" class="primary" type="submit">Hesapla</button><button id="save-item" type="submit" disabled>Kaydet ve kapat</button><button id="save-next-item" type="submit" disabled>Kaydet ve sonraki kaleme geç</button></div>
 </form>
 </dialog>
