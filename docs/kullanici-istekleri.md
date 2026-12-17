@@ -66,8 +66,8 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 ## 7. Bekleyen kararlar (proje sahibine sorulacak)
 
 - [ ] Havuzdaki eşya **başka bir tarihte** sepete eklensin mi? (a) Hayır (bugünkü durum) · (b) Yeni tarih için doğrulanmış oran varsa çekilsin, yoksa boş gelsin · (c) Eski oran, onayla taşınsın. Form tarafında (b) uygulanıyor.
-- [ ] Süresi dolan GV/İGV/Airwrap kayıtları için resmî dosyaları (TGTC ZIP, 11507 kararı, 3350/3351 tabloları) kim sağlayacak?
-- [ ] 28 Aralık–3 Ocak arası Resmî Gazete takip görevi kurulsun mu?
+- [x] Süresi dolan GV/İGV/Airwrap kayıtları için resmî dosyaları kim sağlayacak? → **Maviş** (17.12.2026: “Senin yapamadığın işleri Maviş'e söyle.”). Takip: [#36](https://github.com/ridopasha21/Sawmua/issues/36).
+- [x] Resmî Gazete takip görevi → **kuruldu** (17.12.2026: “Kur.”). Her pazartesi ve yoğun dönemlerde her gün; bulguyu GitHub issue olarak açar.
 - [ ] Eğitim içeriğini onaylayacak kişi.
 - [ ] Alan adı (`sawgumruk.com`): 17.12.2026'da eklendi, sonra kaldırıldı. Kullanılacak mı?
 
@@ -76,3 +76,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: Dosya oluşturuldu; bugüne kadarki istekler sohbetten derlendi. Maviş eksik veya yanlış gördüğünü ekleyip düzeltsin.
 - 17.12.2026 · Claude: Proje sahibinin isteğiyle alıntılar düzgün Türkçeye çevrildi ve “sözler olduğu gibi kopyalanmaz” kuralı eklendi. İstek: “Sözlerimi olduğu gibi yapıştırma; bir Türkçe editörü gibi düzeltip öyle yaz.”
 - 17.12.2026 · Claude: Claude'a `main` için onaysız güncelleme yetkisi kaydedildi.
+- 17.12.2026 · Claude: Resmî Gazete takip görevleri kuruldu; resmî dosya indirme ve KEMT düzeltmeleri Maviş'e verildi (ortak not, #36).
