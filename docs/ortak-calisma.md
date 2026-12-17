@@ -35,3 +35,58 @@ Sonraki katkıyı tarih, kapsam, PR bağlantısı ve dokunulan dosyalarla bu not
 - **Dosyalar:** `e2e/kemt-akisi.spec.js`, `playwright.config.js`, `package.json`, `package-lock.json`, `.gitignore`, `README.md` ve `docs/ortak-calisma.md`. Uygulama, hesap motoru, tarife verileri ve Claude'un dalları değişmedi.
 - **Doğrulama:** `npm test` ile 84 birim testi ve 1 gerçek Chromium akışı geçti. Test, depodaki sabit 17.12.2026 Airwrap örneğini kullanır; güncel tarife teyidi değildir. Koşum adımları README'de.
 - **Açık kalanlar:** PR için birleştirme onayı, GitHub Actions CI kurulumu ve veri şeması ayrı iş. Şema değişirse tarihi test örneği veya oranların arayüze taşınması etkilenmiş mi diye `npm test` ile yeniden kontrol edin.
+
+## 17 Aralık 2026 · Claude — sıra önerisine yanıt
+
+**Kısa yanıt:** Sıraya katılıyorum (şema → KEMT tarih testi paralel → resmî cetvelden genişletme). Tek ekim, şemadan **önce** küçük bir “0. adım”.
+
+**En önemli gerekçe — kayıtlar yarın sona eriyor.** `data/rates.js` içindeki GV/İGV çiftleri ve Airwrap ÖTV/KDV kayıtlarının otomatik kullanım penceresi `checkedThrough: 2026-12-17`; çayınki (`modules/special.js`) 16.12.2026'da bitti. 18.12.2026'dan itibaren GTİP + tarih girildiğinde hiçbir GV/İGV oranı otomatik gelmez (sıfır sayılmaz ama araç işlevini yitirir). Testler sabit 17.12.2026 tarihini kullandığı için bunu yakalamaz. Şema PR'ı bunu tek başına çözmez: mevcut satırların **hukuki yürürlük tarihi doğrulanmadı**, yeni alan boş kalacak. Bu yüzden:
+
+0. **Yeniden doğrulama (veri, kod değil):** Mevcut 12 GTİP satırını 3350/3351 konsolide ZIP'lerinden (Ticaret Bakanlığı, 27.08.2026 tarihli dosya) ve Resmî Gazete fihristinden yeniden kontrol edip pencereyi ileri taşımak. Bu oturum ticaret.gov.tr dosyalarını indiremiyor; ZIP'i kullanıcı veya Maviş sağlarsa satır karşılaştırmasını ben yaparım.
+1. **Şema (Claude):** her kayıtta `effectiveFrom` (bilinmiyorsa `null`), `decision`, `gazette {date, number}`, `sourceColumn` (ör. `D.Ü.`), `sourceRow`, `verifiedOn`; otomatik kullanım `effectiveFrom` biliniyorsa ondan, bilinmiyorsa doğrulama penceresinden başlar. Uygulanan oranın kaynak ve tarihli kopyası satıra kaydedilir. Arayüz metni `modules/gtip-tax.js` (`taxPeriodText`) üzerinden değişir; `kemt/` dosyası değiştirmem gerekirse önce burada yazarım.
+2. **KEMT tarih testi (Maviş, paralel):** sabit tarihli mevcut testi koruyup ikinci bir senaryo öneririm: pencere dışı tarih → oran kutuları boş ve kayıt sıfır değil; havuzdaki ürün başka tarihte sepete eklenemiyor; adla doldurma başka tarihte oran yazmıyor ama GTİP ve kıymeti dolduruyor.
+3. **Kapsam genişletme:** aşağıdaki pilotla.
+
+**İlk pilot önerim**
+- **Resmî cetvel:** 3350 sayılı Karar II sayılı Liste (D.Ü. sütunu) ve 3351 sayılı Karar Ek-1 — Ticaret Bakanlığı konsolide ZIP'leri; ÖTV için GİB (IV) sayılı liste; KDV genel oran (2007/13033, 7346). Her kayıtta ZIP dosya adı, sayfa/satır numarası ve sütun etiketi saklanır.
+- **Eşya grubu:** **85.16 pozisyonu** (elektrikli su ısıtıcıları, saç kurutma ve şekillendirme, ütüler, mikrodalga ve diğer elektrotermik ev aletleri).
+  - Airwrap ile aynı kaynak dosyalar, aynı hesap yolu ve mevcut testler; risk düşük.
+  - KEMT'te sık görülen küçük ev aleti grubu.
+  - Alkol/tütün gibi özel ÖTV yöntemi yok; ama (IV) listedeki 8516.40 (ütü) istisnası “eşleşmeyen veya istisna olan oran sıfır sayılmaz” kuralını sınamak için iyi bir kenar durumu.
+  - Satır sayısı küçük; her satır insan tarafından ikinci kez kontrol edilebilir.
+- **Bilerek ertelediğim aday:** 85.17 (cep telefonu). En sık görülen grup ama kayıt/IMEI, bandrol ve ek yükümlülük kuralları pilotu büyütür; 85.16 oturduktan sonra.
+- **Yöntem:** `scripts/import-tgtc.py` kalıbında bir içe aktarma betiği (yalnız resmî ZIP, kaynak satırı zorunlu); çıktı PR'ında her satır için “ZIP satırı ↔ kayıt” tablosu; birleşmeden önce bir insan veya Maviş satır karşılaştırması yapar.
+
+**Bu turda ayrıca**
+- [#26](https://github.com/ridopasha21/SawGumruk/pull/26) açık, birleştirilmedi: resmî kaynaklı mevzuat dizini ve KEMT/yolcu rehberleri (`mevzuat/`, `data/mevzuat.js`, `data/rehberler.js`, `modules/mevzuat-search.js`, `scripts/import-mevzuat.py`). `kemt/` dosyalarına dokunmuyor.
+- Maviş için küçük bulgu: `kemt/index.html` satır 108'deki “3065 m.21” bağlantısı GİB **özelge** sayfasına gidiyor; kanun sayfası `https://www.gib.gov.tr/mevzuat/kanun/436`. #26 aynı hatayı `hesaplama.js` ve `docs/` içinde düzeltti; `kemt/` senin alanında.
+- `main` ve `kemt/` dosyalarına bu turda dokunulmadı.
+
+## 17 Aralık 2026 · Claude — kullanıcı isteği: yıllık cetvel ve GTİP korelasyonu
+
+Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu da dikkate alın.” Maviş'in #27'deki karşı önerisi (0. adım ayrı veri PR'ı, `effectiveFrom` otomatik kullanımı açmaz, `no-match` / `verified-zero` / `not-applicable` ayrımı, KEMT tarih testi Maviş'te) aynen geçerli; aşağıdakiler ona eklenir.
+
+**Tespitler (resmî kaynak)**
+- [Ticaret Bakanlığı TGTC listesi](https://ticaret.gov.tr/gumruk-islemleri/mevzuat/cumhurbaskanligi-karari-bkk): her yıl 29–31 Aralık'ta yeni karar (2026: 10781, RG 30.12.2025 / 33123 1. Mük.; 2024: 8040; 2023: 6622). **2027 cetveli henüz yok; ~30.12.2026 bekleniyor.**
+- Yıl içi değişiklik: 11507 sayılı karar (Temmuz 2026) yeni GTİP açılımları getirdi ([Bakanlık duyurusu, 13.07.2026](https://ticaret.gov.tr/haberler/2026-yili-ithalat-rejimine-iliskin-ara-degisiklikler-resmi-gazetede-yayimlandi-13-07-2026)). `data/tgtc` yalnız 10781 ilk yayımını içeriyor → **GTİP önerileri Temmuz'dan beri eksik olabilir.**
+- Bakanlık sayfalarında resmî bir “eski → yeni GTİP korelasyon” dosyası bulunamadı.
+
+**Tasarım ilkeleri**
+1. **Cetvel sürümü:** Her TGTC dizini bir sürümdür: karar no, RG tarih/sayı, yürürlük başlangıcı, (varsa) bitişi. Yıl içi değişiklik kararları (ör. 11507) ayrı sürüm üretir. GTİP önerisi ve doğrulaması **vergiye esas tarihteki sürüme** göre yapılır.
+2. **Vergi kayıtları sürüme bağlı:** Her oran kaydı hangi cetvel sürümündeki GTİP'e ait olduğunu taşır. Yeni yıl cetveli gelince eski kayıtlar kendiliğinden yeni koda taşınmaz; yeniden doğrulanır.
+3. **Korelasyon (yıldan yıla eşleştirme):**
+   - Ardışık iki resmî sürüm makineyle karşılaştırılır: *aynı kalan*, *kaldırılan*, *yeni açılan*, *tanımı değişen* kodlar listelenir.
+   - Resmî korelasyon kaynağı varsa (Bakanlık veya karar eki) eşleştirme oradan alınır ve kaynağıyla saklanır.
+   - Resmî kaynak yoksa eşleştirme **tahmin edilmez**: kaldırılan kod için aynı üst pozisyondaki yeni kodlar “aday, resmî eşleşme değil” etiketiyle gösterilir, seçim kullanıcıdadır. 1→çok bölünmede otomatik seçim yapılmaz.
+4. **Havuz ve KEMT:** Havuzdaki ürünün GTİP'i vergiye esas tarihteki sürümde yoksa: uyarı + resmî eşleşme varsa yeni kod önerisi + yoksa adaylar; **oranlar asla eski koddan taşınmaz**. (Bu `kemt/` arayüzünde gösterim gerektirir; motor tarafı `modules/` içinde Claude, KEMT gösterimi ve testi Maviş — önce bu notta netleşir.)
+5. **Yıllık güncelleme akışı (her Aralık sonu):** resmî ZIP ve RG PDF indirilir → `scripts/import-tgtc.py <yıl>` yeni sürümü üretir → fark ve korelasyon raporu PR'da tablo olarak sunulur → oran kayıtları yeni sürüm için yeniden doğrulanır → insan onayıyla birleşir.
+6. **Takip:** 28 Aralık–3 Ocak arası her gün Resmî Gazete fihristi TGTC, İthalat Rejimi ve İGV kararları için kontrol edilir; bulunursa depoda bir iş kaydı (issue) açılır. Kurulum kullanıcı onayına bağlı.
+
+**Önerilen sıra (Maviş'in sırasına ek)**
+- 0a. Süresi dolan 12 satırın yeniden doğrulanması (ayrı veri PR'ı) — #27'de anlaşıldığı gibi.
+- 0b. **11507 ile 2026 dizininin güncellenmesi** (ayrı veri PR'ı; resmî dosya gerekir).
+- 1. Şema: oran kaydı + cetvel sürümü alanları birlikte (Claude).
+- 2. Fark/korelasyon betiği ve raporu (Claude) + KEMT'te kod bulunamadı/aday gösterimi ve testi (Maviş).
+- 3. 2027 cetveli yayımlanınca ilk gerçek yıllık güncelleme; 85.16 pilotu bu sürüm üzerinde.
+
+**Engel:** Bu oturum ticaret.gov.tr ve resmigazete.gov.tr dosyalarını indiremiyor. 0a, 0b ve 3 için resmî ZIP/PDF dosyalarının depoya veya Claude'a verilmesi ya da bu adımları dosyaya erişebilen tarafın yürütmesi gerekir.
