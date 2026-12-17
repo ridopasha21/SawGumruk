@@ -1,0 +1,5 @@
+# GTİP önerileri
+- Kaynak: [Ticaret Bakanlığı, 2026 TGTC paketi](https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2026%20TGTC.zip), 10781 sayılı karar, RG 30.12.2025, 33123 (1. Mükerrer), yürürlük 01.01.2026. İndeks yalnızca ilk yayımdır; sonraki değişiklikler (ör. 11507) dahil değildir. Öneriler sınıflandırma kararı değildir. Güncel kayıt TARA'da ve ilgili mevzuatta kontrol edilmelidir.
+- `python scripts/import-tgtc.py 2026-TGTC.zip` (xlrd) resmî dosyalardaki birinci çalışma sayfasından kod, tanım ve hiyerarşik bağlamı üretir; ücretli kaynak, vergi haddi ve kişi verisi kullanılmaz. Başlangıç rakamı başına bir JSON yüklenir.
+- KEMT ve genel verginin tablo ve kalem formları ile özel verginin genel/çay girişleri aynı bileşeni kullanır. Ok/Enter, dokunma ve manuel giriş korunur. Kod seçimi yalnızca mevcut GTİP alanını doldurur; hesaplama kuralları ve tarihli vergi verileri değişmez.
+- Geri alma: Bu PR'ın birleştirme commit'ini revert et; hesap kayıtları ve tarayıcı depolaması için veri göçü yoktur.

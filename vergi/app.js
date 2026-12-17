@@ -140,6 +140,7 @@ function paint(){
     for(const [key,label] of COLUMNS){
       const td=tag('td'),input=tag('input');input.value=rec.key[key]||'';
       input.setAttribute('aria-label',(i+1)+'. kalem '+label);input.maxLength=key==='name'?150:20;
+      if(key==='gtip'){input.dataset.gtipPicker='';input.inputMode='decimal';}
       if(key==='date'){input.type='date';input.value=rec.key[key]||'';}
       if(['fob','cif','value'].includes(key))input.inputMode='decimal';
       input.addEventListener('input',()=>{

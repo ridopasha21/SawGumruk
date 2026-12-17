@@ -59,6 +59,7 @@ function editor() {
     for (const [key,label] of editorColumns()) {
       const td=tag('td'), input=tag('input');
       input.value=row[key]??'';input.maxLength=300;
+      if(key==='gtip'){input.dataset.gtipPicker='';input.inputMode='decimal';}
       if(key==='otvTotal'&&row[key]==null){
         try { const v=exciseInput(row); if(v.amount!==null) {input.value=asTl(v.amount); if(v.partial)input.title='Eski tablodan bir bileşen eksik.';} } catch {}
       }
