@@ -1,6 +1,7 @@
 # Değişiklik geçmişi
 
 ## 17.12.2026
+- Yeni “Temel eğitim” sayfası (`egitim/`): kıymet ve vergi zinciri, KEMT, yolcu muafiyetleri ve GTİP konularında ders, alıştırma ve kısa sınav. Alıştırma cevapları hesap motoruyla üretilir; içerik onaylanana kadar taslak.
 - Yeni “Mevzuat ve rehberler” sayfası (`mevzuat/`): resmî kaynaklı mevzuat dizini, Türkçe arama, KEMT ve yolcu muafiyeti rehberleri, değişiklik kaydı ve 30 günden eski kontrol uyarısı. `scripts/import-mevzuat.py` resmî metni madde madde içeri alır. 3065 m.21 bağlantıları özelge sayfası yerine kanun sayfasına düzeltildi (kemt/index.html hariç).
 - KEMT hesap penceresinde eşya adı havuzdaki bir kayıtla eşleşince GTİP, birim, adet × birim kıymet ve standart ithalat dolar; oranlar yalnız aynı vergiye esas tarihte doldurulur. Elle doldurulmuş GTİP veya kıymet ezilmez; TRT bandrolü ve kültür kesintisi otomatik 0 yapılmaz.
 - KEMT’te Kaydet’e basınca uygun kalem ürün havuzuna otomatik eklenir; ayrı “Havuza kaydet” düğmesi kaldırıldı. Aynı ad ve tarihli kayıt çoğaltılmaz veya ezilmez. Uygun olmayan kalem belgeye yine kaydedilir; nedeni durum satırında görünür.
