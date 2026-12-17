@@ -10,7 +10,7 @@ const row={description:'Airwrap test',gtip:'851632000019',quantity:'1',unit:'ade
 const req={cif:'11000',useTariff:true,taxDate:date,standardImport:true,complete:true,taxes:{trt:{amount:'0'},culture:{amount:'0'}}};
 test('12 haneli GTİP ve doğrulanan tarih gerekir; kaynak ve oranlar taşınır',()=>{
   assert.deepEqual(gtipTaxes('851632',date),[]);
-  assert.deepEqual(gtipTaxes(row.gtip,'2026-12-18').map(r=>[r.kind,r.percent]),[['GV','2.7'],['İGV','30']]); // ÖTV/KDV doğrulanmadı
+  assert.deepEqual(gtipTaxes(row.gtip,'2026-12-18').map(r=>[r.kind,r.percent]),[['GV','2.7'],['İGV','30'],['ÖTV','6.7'],['KDV','20']]);
   assert.deepEqual(gtipTaxes(row.gtip,'2027-01-01'),[]);
   assert.deepEqual(gtipTaxes('240220000000',date),[]);
   assert.deepEqual(gtipTaxes(row.gtip,'2026-02-29'),[]);
@@ -47,7 +47,7 @@ test('Genel vergi aynı kaynaklı ÖTV ve KDV’yi hesaplar; manuel ÖTV ezilmez
 test('KEMT sigara miktarı adet ve PSF ile; matrah kıymet değildir ve maktu bir kez eklenir',()=>{
   const x=calculateItem({...row,gtip:'240220900018'},{...req,exciseCount:'20',exciseRetail:'100'},'İthalat');
   assert.equal(x.fields.otvTotal,'69,65');
-  assert.equal(x.complete,false);
+  assert.equal(x.complete,true);
   assert.throws(()=>calculateItem({...row,gtip:'240220900018'},req,'İthalat'),/sigara adedi/);
 });
 test('KEMT malt birası: litre × derece ve nispi matrah karşılaştırılır',()=>{
@@ -64,4 +64,35 @@ test('Salt maktu: birim × TL; kaynak, tarih ve tek yöntem gerekir',()=>{
   assert.throws(()=>calculateItem(row,{...input,specificSince:'2026-12-18'},'İthalat'),/yürürlük/);
   assert.throws(()=>calculateItem(row,{...input,taxes:{otvTotal:{rate:'5'}}},'İthalat'),/yalnız bir/);
   assert.equal(fixed(exciseAmounts({base:'200',percent:'10',units:'10',minimum:'1',specific:'3',packages:'2'}).total),'26.00');
+});
+
+test('KDV is independent of ÖTV and uses indirimli listeler before the general rate',()=>{
+  for(const [code,rate] of [['090230000000','1'],['640312000000','10'],['160431000000','10'],['961700000012','20']]){
+    const rule=gtipTaxes(code,date).find(r=>r.kind==='KDV');
+    assert.equal(rule?.percent,rate,code);
+    assert.match(rule.source,/gib/);
+  }
+  assert.equal(gtipTaxes('330799999999',date).find(r=>r.kind==='KDV'),undefined);
+  assert.equal(gtipTaxes('711319000011',date).find(r=>r.kind==='KDV'),undefined); // altın/özel matrah
+});
+test('IV liste istisnası ve nitelik koşulu korunur',()=>{
+  for(const code of ['330300900011','851640000000','330710001000','851713000019','850760000019'])
+    assert.equal(gtipTaxes(code,date).find(r=>r.kind==='ÖTV'),undefined,code);
+  for(const [code,rate] of [['330300100000','20'],['950450000000','20'],['851631000019','6.7']])
+    assert.equal(gtipTaxes(code,date).find(r=>r.kind==='ÖTV')?.percent,rate,code);
+});
+test('Özel matrah veya asgari sınır gereken akıllı telefona basit ÖTV zinciri uygulanmaz',()=>{
+  const phone={...row,gtip:'851713000019'}, input={...req,taxes:{...req.taxes,otvTotal:{rate:'50'}}};
+  assert.throws(()=>calculateItem(phone,input,'İthalat'),/tek oranlı/);
+  assert.throws(()=>calculateCustomsOnly({gtip:phone.gtip,date,value:'11000',autoTaxBase:'yes',
+    bandrolMode:'none',otherTaxAmount:'0',manualOtvRate:'50'}),/özel hesap/);
+  assert.equal(calculateItem(phone,{...input,taxes:{...req.taxes,otvTotal:{amount:'500'}}},'İthalat').fields.otvTotal,'500,00');
+});
+test('KEMT bira: otomatik matrah ÖTV’yi içermez; KDV matrahı nihai ÖTV’yi içerir',()=>{
+  const beer={...row,gtip:'220300010000'};
+  const x=calculateItem(beer,{...req,cif:'100',exciseAbv:'5',exciseLitres:'1'},'İthalat');
+  assert.match(x.audit.find(r=>r.key==='otvTotal').basis,/^120\.00 TL/);
+  assert.equal(x.fields.otvTotal,'89,14');
+  assert.equal(x.audit.find(r=>r.key==='kdv').basis,'209,14');
+  assert.equal(x.fields.kdv,'41,83');
 });

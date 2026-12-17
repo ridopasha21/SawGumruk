@@ -1,6 +1,6 @@
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { KURAL_OZETI, dotted, kodOku, kodlaAra, pozisyonSorusu, rastgele } from '../modules/tarife-calisma.js';
-import { getCustomsRate } from '../hesaplama.js';
+import { gtipTaxes, taxRateText } from '../modules/gtip-tax.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -35,19 +35,19 @@ async function detayGoster(gtip) {
   for (const z of k.duzeyler) { const tr = el('tr'); tr.append(el('td', z.hane), el('td', z.ad + ' (' + z.aciklama + ')'), el('td', z.metin ?? 'Cetvelde bu düzey için ayrı satır yok')); t.append(tr); }
   host.append(el('h4', 'Kodu oku'), t);
   if (k.birim) host.append(el('p', 'İstatistik ölçü birimi: ' + k.birim));
-  // Vergiler: GV/İGV resmî tablodan; ÖTV/KDV henüz otomatik değil.
   const tarih = $('tarih').value || bugun, vb = el('div');
   vb.append(el('h4', 'Vergiler (Diğer Ülkeler · ' + tarih.split('-').reverse().join('.') + ')'));
-  for (const kind of ['GV', 'İGV']) {
-    const v = getCustomsRate(kind, dotted(d), tarih), p = el('p', '', 'vergi-satir');
+  const rates=gtipTaxes(dotted(d),tarih);
+  for (const kind of ['GV', 'İGV', 'ÖTV', 'KDV']) {
+    const v = rates.find(r=>r.kind===kind), p = el('p', '', 'vergi-satir');
     if (!v) p.textContent = kind + ': bu tarih için otomatik kayıt yok (bileşik/maktu oran ya da kapsam dışı). Sıfır sayılmaz; TARA’dan kontrol et.';
     else {
-      p.append(el('strong', kind + ': ' + (v.notApplicable ? 'uygulanmaz' : '%' + v.percent.replace('.', ','))), ' · ', link(v.authority, v.source));
+      p.append(el('strong', kind + ': ' + taxRateText(v)), ' · ', link(v.authority, v.source));
       for (const f of v.footnotes ?? []) p.append(el('small', ' Dipnot (' + f.no + '): ' + f.metin));
     }
     vb.append(p);
   }
-  vb.append(el('p', 'ÖTV ve KDV: resmî listeler henüz uygulamaya alınmadı; elle doğrula.', 'muted'));
+  vb.append(el('p', 'KDV oranı standart, vergiye tabi ithalat içindir. Kapsam dışı oranlar, istisnalar ve özel matrahlar ayrıca kontrol edilir.', 'muted'));
   host.append(vb);
   const bolum = genel.bolumler.find(b => b.no === k.bolum?.no || b.bolum === k.bolum?.no);
   if (bolum?.notlar?.length) { const de = el('details'); de.append(el('summary', 'Bölüm ' + bolum.bolum + ' notları'), notParagraflari(bolum.notlar)); host.append(de); }

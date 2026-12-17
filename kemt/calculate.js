@@ -1,3 +1,4 @@
+import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,taxRateText } from '../modules/gtip-tax.js';
 import { exciseAmounts,amountNotes } from '../modules/excise.js';
@@ -67,8 +68,8 @@ export function calculateItem(row, input, direction) {
   if(standard&&direction!=='İthalat')throw new Error('Standart matrah zinciri yalnız ithalat için kullanılabilir.');
   const units=['gv','igv','tkf','emy','kkdf','tutunFon','otherTax'];
   const applicable=key=>entered(taxInputs[key]?.rate)&&!entered(taxInputs[key]?.base);
-  if(standard&&applicable('otvTotal')&&/^2[24]/.test(String(row.gtip??'').replace(/\D/g,'')))
-    throw new Error('Alkol ve tütün için standart nispi ÖTV matrahı kullanılmaz. Özel hesabı kullanın veya doğruladığınız tutarı girin.');
+  if(standard&&applicable('otvTotal')&&requiresSpecialExcise(row.gtip))
+    throw new Error('Alkol, tütün ve diğer özel ÖTV kapsamındaki bu GTİP için tek oranlı standart hesap kullanılmaz. Özel hesabı kullanın veya doğruladığınız tutarı girin.');
   const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
   const chainOrder=[...units,'culture','trt','otvTotal','kdv'];
   const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
@@ -103,7 +104,14 @@ export function calculateItem(row, input, direction) {
           packages:divideBy(count,special.packageSize),specific:special.specific});
         basisLabel=fixed(retail)+' TL toplam PSF · '+fixed(count,0)+' adet';
       } else {
-        const base=decimal(input.exciseImportBase,'ÖTV hariç ithalat KDV matrahı',{positive:true});
+        let importBase=input.exciseImportBase;
+        if(!entered(importBase)&&standard){
+          if(starting===null||['gv','igv','trt'].some(k=>taxAmounts[k]===null))
+            throw new Error('Bira ÖTV’sinin otomatik matrahı için kıymet, GV, İGV ve TRT bandrolünü belirleyin.');
+          if((taxAmounts.culture??0n)>0n)throw new Error('Kültür kesintisi varsa bira ÖTV’sinin doğrulanmış matrahını girin.');
+          importBase=plain(starting+taxAmounts.trt);
+        }
+        const base=decimal(importBase,'ÖTV hariç ithalat KDV matrahı',{positive:true});
         const litres=decimal(input.exciseLitres,'Toplam bira hacmi (L)',{positive:true});
         const abv=decimal(input.exciseAbv,'Alkol derecesi',{positive:true});
         if(abv[0]>100n*abv[1])throw new Error('Alkol derecesi %100’ü aşamaz.');

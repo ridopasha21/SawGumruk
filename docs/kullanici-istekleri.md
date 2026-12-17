@@ -34,6 +34,9 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - ÖTV ve KDV: GİB'in ÖTV listeleri ve KDV oran listeleri gelince aynı yöntemle otomatik olacak (Maviş dosyaları getirecek, #36). O zamana kadar boş kalır; sıfır yazılmaz.
 - **Eşya adını yazınca GTİP gelsin** (17.12.2026): “Eşyanın adını yazınca GTİP otomatik gelsin.” Havuzdaki eşyada tam otomatik ✅ (#23); yeni eşyada resmî cetvel tanımlarından en fazla 6 öneri; dokununca GTİP ve GV/İGV dolar. ✅ (#42) Tek bir kodu kendiliğinden seçmez, çünkü sınıflandırma tahmin edilmez.
 
+- **KDV ve ÖTV** (17.12.2026): “İndirimli KDV listelerinde yer almayan vergiye tabi eşyaya genel %20 oranı uygulansın. ÖTV oranı otomatik belirlenemiyorsa, yürürlükteki seçenekler ve uygulama koşulları gösterilsin, oranı kullanıcı seçsin. ÖTV hesabı ayrıca kontrol edilsin.”
+  - Uygulama: Eşleşme olmaması listelerin dışında olmak anlamına gelmez. Kesin eşleşme yoksa listeler ve istisnalar kontrol edildikten sonra kullanıcı genel oranı seçebilir.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).

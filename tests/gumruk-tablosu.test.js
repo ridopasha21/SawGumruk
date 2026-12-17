@@ -52,7 +52,7 @@ test('dipnot numarası ve metni oranla birlikte taşınır',()=>{
 
 test('özel kural listesiyle çağrıldığında tablo kullanılmaz; KEMT ve GTİP sayfası tablo oranını kullanır',()=>{
   assert.equal(getCustomsRate('GV','3303.00.10.00.00',d,[]),null);
-  assert.deepEqual(gtipTaxes('330300100000',d).map(r=>[r.kind,r.percent]),[['GV','0'],['İGV','25']]);
+  assert.deepEqual(gtipTaxes('330300100000',d).map(r=>[r.kind,r.percent]),[['GV','0'],['İGV','25'],['ÖTV','20'],['KDV','20']]);
   const x=calculateItem({description:'Parfüm',gtip:'3303.00.10.00.00',quantity:'1',unit:'adet'},{cif:'1000',useTariff:true,taxDate:d,taxes:{}},'İthalat');
   assert.deepEqual([x.fields.gv,x.fields.igv],['0,00','250,00']);
 });
