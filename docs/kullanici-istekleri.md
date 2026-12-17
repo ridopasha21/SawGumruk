@@ -36,6 +36,9 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 
 - **KDV ve ÖTV** (17.12.2026): “İndirimli KDV listelerinde yer almayan vergiye tabi eşyaya genel %20 oranı uygulansın. ÖTV oranı otomatik belirlenemiyorsa, yürürlükteki seçenekler ve uygulama koşulları gösterilsin, oranı kullanıcı seçsin. ÖTV hesabı ayrıca kontrol edilsin.”
   - Uygulama: Eşleşme olmaması listelerin dışında olmak anlamına gelmez. Kesin eşleşme yoksa listeler ve istisnalar kontrol edildikten sonra kullanıcı genel oranı seçebilir.
+  - **Doğru anlam (Claude, 17.12.2026; proje sahibi “Maviş istediklerimi tam anlamıyor” dedi):** Genel oran **kendiliğinden** gelmeli; düğmeyle seçtirmek istenen şey değil. Güvenli yolu, KDV (I) ve (II) sayılı listelerin **tamamını** GTİP bazında almaktır: kod listedeyse indirimli oran, değilse %20 otomatik gelir. %20 düğmesi listeler tamamlanana kadar geçici çözümdür.
+  - ÖTV için de aynı: (IV) sayılı listenin tamamı alınınca listedeki GTİP'te oran otomatik gelir, listede olmayanda ÖTV “uygulanmaz” yazar. Kullanıcıdan seçim yalnız GTİP'in tek başına yetmediği satırlarda istenir (ör. 33.07, cep telefonu matrah dilimleri).
+  - Durum (17.12.2026): Cetveldeki 15.717 GTİP'ten GV 14.811'inde otomatik; ÖTV yalnız 101'inde, KDV 1.518'inde. Eksik olan, GİB'in KDV oranları ve ÖTV (IV) sayılı liste dosyalarıdır.
 
 ## 3. Değişmez kurallar
 
@@ -89,3 +92,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: Resmî Gazete takip görevleri kuruldu; resmî dosya indirme ve KEMT düzeltmeleri Maviş'e verildi (ortak not, #36).
 - 17.12.2026 · Maviş: Eksik verilerle oluşturulan KEMT taslağında tutar “Hesaplanan vergiler” başlığıyla gösterilir. Satırlara “koşullu” veya eksik kalem sayısı eklenmez. Eksik tutar sıfır sayılmaz.
 - 17.12.2026 · Claude: Tarife çalışma isteği eklendi (§1).
+- 17.12.2026 · Claude: KDV/ÖTV isteğinin doğru anlamı yazıldı: bütün GTİP'lerde otomatik; düğme geçici.
