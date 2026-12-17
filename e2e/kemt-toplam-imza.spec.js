@@ -82,3 +82,25 @@ test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri tasla
   await expect(page.locator('#document-people')).not.toContainText('KURGU-456');
   await expect(page.locator('#sheet-count')).toHaveText('1 kalem');
 });
+
+test('Doğrulanmış CIF seçilince aynı tutar gümrüklenmiş değere ve imzalanabilir döküme geçer',async({page})=>{
+  await page.goto('/kemt/');
+  const dialog=await calculate(page,'Doğrulanmış kıymet',false);
+  await dialog.locator('input[name=directValue]').fill('11000');
+  for(const [key,amount] of Object.entries({gv:297,igv:3300,otvTotal:978,kdv:3115}))
+    await dialog.locator('input[name="'+key+'-amount"]').fill(String(amount));
+  await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await expect(dialog.locator('#calc-preview')).toContainText('18.690,00 TL');
+  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await page.locator('#editor').getByRole('button',{name:'1. kalemi hesapla',exact:true}).click();
+  await dialog.getByRole('button',{name:'Doğrulanmış CIF olarak kullan'}).click();
+  await expect(dialog.locator('input[name=cif]')).toHaveValue('11000.00');
+  await expect(dialog.locator('input[name=directValue]')).toHaveValue('');
+  await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
+  await expect(dialog.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 18.690,00 TL');
+  await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await page.getByText('İmzaya hazır hesap dökümü',{exact:true}).click();
+  await expect(page.locator('#document-title')).toHaveText('KEMT Hesap Dökümü');
+  await expect(page.locator('#document-mark')).toBeHidden();
+  await expect(page.locator('#summary dt').filter({hasText:'Toplam gümrüklenmiş değer'}).locator('+ dd')).toHaveText('18.690,00 TL');
+});

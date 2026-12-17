@@ -350,7 +350,7 @@ function openCalculator(row, number, dialogFields=null) {
   if(!$('row-dialog').open)$('row-dialog').showModal();
   $('row-dialog').scrollTop=0;
   $('calc-description').focus();
-  if(!dialogFields)updateCalcPreview();
+  if(!dialogFields){updateDirectionFields();updateCalcPreview();}
 }
 $('calc-close').addEventListener('click',()=>$('row-dialog').close());
 $('row-dialog').addEventListener('close',()=>{activeRow=null;});
@@ -507,6 +507,9 @@ function updateDirectionFields(){
   const form=$('row-calc');
   const label=form.elements.description.value.trim(), qty=form.elements.quantity.value, unit=form.elements.unit.value.trim();
   $('calc-item').textContent=[label||'Eşya cinsi girilmedi',qty&&unit?qty+' '+unit:'Miktar/birim girilmedi',direction].join(' · ');
+  $('use-verified-value-wrap').hidden=!form.elements.directValue.value||form.elements.directValue.validity.stepMismatch;
+  $('use-verified-value').textContent='Doğrulanmış '+(direction==='İthalat'?'CIF':'FOB')+' olarak kullan';
+  $('use-verified-value').disabled=Boolean(['totalFob','unitFob','cif','freight','insurance'].some(name=>form.elements[name].value)||form.elements.zeroCosts.checked);
   $('import-values').hidden=direction!=='İthalat';
   $('standard-import-fields').hidden=direction!=='İthalat';
   $('standard-import').disabled=direction!=='İthalat';
@@ -526,6 +529,19 @@ $('row-calc').elements.directValue.addEventListener('input',()=>{
   control.dataset.entered=String(Boolean(control.value));
   if(first&&$('direction').value==='İthalat'&&!/^24/.test($('row-calc').elements.gtip.value.replace(/\D/g,'')))
     $('standard-import').checked=true;
+});
+$('use-verified-value').addEventListener('click',()=>{
+  const form=$('row-calc'),f=form.elements;
+  if(!activeRow||!f.directValue.value||!f.directValue.validity.valid||$('use-verified-value').disabled)return;
+  const target=$('direction').value==='İthalat'?f.cif:f.totalFob;
+  target.value=f.directValue.value;
+  f.directValue.value='';
+  f.directValue.dataset.entered='false';
+  $('detailed-values').open=true;
+  resetCalculation();
+  updateDirectionFields();
+  updateCalcPreview();
+  target.focus();
 });
 $('direction').addEventListener('change',()=>{resetCalculation();updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
 // Havuzdan doldurma: eşya adı havuzdaki bir kayıtla tam eşleşince GTİP, birim, kıymet ve
