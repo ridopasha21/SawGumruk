@@ -127,5 +127,7 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 
 ## 17 Aralık 2026 · Maviş — KEMT’te doğrulanmış kıymete geçiş
 
+- PR: [#35 — doğrulanmış kıymete geçiş](https://github.com/ridopasha21/Sawmua/pull/35).
+
 - `kemt/app.js` ve `kemt/index.html`: Kıymet alanındaki toplam, kullanıcı ancak doğruladığında, işlem yönüne göre CIF veya FOB alanına taşınabilir. Tarife ve hesap motoru değişmez.
 - Chromium testi, tutar tekrar yazılmadan ön hesaptan gümrüklenmiş değere ve imzalanabilir hesap dökümüne geçişi kontrol eder. İmzalanabilir döküm resmî varaka değildir.
