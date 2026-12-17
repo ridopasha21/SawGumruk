@@ -4,7 +4,7 @@
 .results li,.changes li{line-height:1.5}
 .results small,.changes small,.guide small{display:block;color:var(--muted,#667)}
 .kind{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.02em;padding:.05rem .45rem;border-radius:999px;border:1px solid currentColor;margin-right:.4rem;opacity:.8}
-.stale{color:#b45309;font-weight:600}
+.stale{color:var(--warning);font-weight:600}
 .guide{border-top:1px solid var(--line,#ddd);padding:.6rem 0}
 .guide ol{padding-left:1.2rem;display:grid;gap:.5rem}
 .refs{font-size:.85rem}

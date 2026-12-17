@@ -55,7 +55,7 @@ async function detayGoster(gtip) {
   const bolum = genel.bolumler.find(b => b.no === k.bolum?.no || b.bolum === k.bolum?.no);
   if (bolum?.notlar?.length) { const de = el('details'); de.append(el('summary', 'Bölüm ' + bolum.bolum + ' notları'), notParagraflari(bolum.notlar)); host.append(de); }
   if (fas?.notlar?.length) { const de = el('details'); de.append(el('summary', 'Fasıl ' + fas.fasil + ' notları'), notParagraflari(fas.notlar)); host.append(de); }
-  const l = el('p', '', 'refs'); l.append(link('TARA’da güncel kodu ve önlemleri kontrol et', 'https://uygulama.gtb.gov.tr/Tara/TarifeBasitArama'), ' ', link('Bağlayıcı Tarife Bilgisi', 'https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama'));
+  const l = el('p', '', 'refs'); l.append(Object.assign(el('a', 'GTİP kartında aç'), { href: '../kart/?gtip=' + d }), ' ', link('TARA’da güncel kodu ve önlemleri kontrol et', 'https://uygulama.gtb.gov.tr/Tara/TarifeBasitArama'), ' ', link('Bağlayıcı Tarife Bilgisi', 'https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama'));
   host.append(l);
   history.replaceState(null, '', '?gtip=' + d + '#ara');
   host.focus();
