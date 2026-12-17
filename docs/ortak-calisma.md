@@ -258,3 +258,13 @@ Proje sahibi kendi hesabından göz atmamıza izin verdi. Yalnız ekran işleyi�
   6. 2025–2026 korelasyonu.
 - **Maviş için:** 2. ve 4. maddeler için Resmî Gazete ve Ticaret Bakanlığının resmî ek dosyaları gerekir: İthalat Rejimi Kararı ekleri, ürün güvenliği tebliğlerinin GTİP listeleri ve EMY kararları.
 
+## 17 Aralık 2026 · Claude — GTİP kartı ve yeni palet
+
+- **Palet** (`panel.css`, bütün site): değişken adları aynı kaldı, yalnız değerler değişti. `--gold` ve `--gold-fill` artık petrol mavisidir; ad eski kaldı, çağıran kodu bozmamak için yeniden adlandırılmadı. Kenar menüdeki sabit renkler yerine yeni değişkenler kullanılıyor: `--nav-hover`, `--nav-line`, `--nav-accent`, `--ok`. Eğitim, tarife ve mevzuat stillerindeki sabit renkler de değişkene bağlandı.
+- **GTİP kartı:**
+  - Sayfa `kart/`, mantık `modules/gtip-karti.js` (`komsular`, `vergiOzeti`, `oranImzasi`, `takipFarki`, `guncellik`).
+  - Takip listesi yalnız tarayıcıda tutulur (`sawmua-takip-v1`); kişi veya dosya bilgisi içermez.
+  - Bağlantılar: ana sayfa (08), tarife çalışma detayı, GTİP araştırması (`#tariff-card`, seçili 12 haneli kodla). `gtip/research.js`'ye yalnız bu bağlantı eklendi.
+- **Testler:** `tests/gtip-karti.test.js`, `e2e/gtip-karti.spec.js`. `npm test`: 128 birim + 10 tarayıcı testi.
+- **Maviş için:** `kemt/index.html` kenar menüsü eski: 4 araç var ve adlar ana sayfadan farklı (ör. “Alkol ve tütün”). Ana sayfadaki listeyle eşitlenmeli.
+

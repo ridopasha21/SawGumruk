@@ -1,0 +1,71 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTİP kartı · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kart-1"></script></head>
+<body><main id="workspace" class="workspace kart-sayfa">
+<div class="topbar"><p><a href="../">← Ana sayfa</a> · <a href="../gtip/">GTİP ve BTB araştırması</a> · <a href="../tarife/">Tarife çalışma</a></p><button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button></div>
+
+<form class="kart-arama" id="arama" role="search" autocomplete="off">
+  <label class="kart-arama-kutu">GTİP veya eşya adı<input id="q" type="search" placeholder="Örn. 8516.32.00.00.11 veya saç kurutma" inputmode="search"></label>
+  <label class="kart-tarih">Vergiye esas tarih<input id="tarih" type="date"></label>
+  <ol id="oneriler" class="kart-oneriler" hidden></ol>
+</form>
+
+<div class="kart-yerlesim">
+  <aside class="kart-agac" aria-label="Tarife ağacı">
+    <details id="agac-kap" open><summary id="agac-baslik">Tarife ağacı</summary><div id="agac"><p class="muted">Bir GTİP seç; fasılın pozisyonları burada listelenir.</p></div></details>
+  </aside>
+
+  <article class="kart" id="kart" aria-live="polite">
+    <section class="kart-bos" id="bos">
+      <h1>GTİP kartı</h1>
+      <p>Bir koda ait vergileri, dayanaklarını, kodun hane hane okunuşunu ve bölüm-fasıl notlarını tek ekranda gösterir. Yukarıya 12 haneli GTİP’i veya eşyanın adını yaz.</p>
+      <p class="muted">Örnekler: <a href="?gtip=851632000011">8516.32.00.00.11</a> · <a href="?gtip=330300100000">3303.00.10.00.00</a> · <a href="?gtip=640399930000">6403.99.93.00.00</a></p>
+    </section>
+    <div id="icerik" hidden>
+      <header class="kart-bas">
+        <div class="kod-serit" id="kod-serit" role="group" aria-label="GTİP hane grupları"></div>
+        <h1 id="tanim"></h1>
+        <p class="muted" id="ust"></p>
+        <div class="kart-eylem">
+          <button type="button" id="takip">Takibe al</button>
+          <a class="action" id="hesaba">Genel vergi hesabına aktar</a>
+          <nav class="komsu" aria-label="Komşu kodlar"><a class="action" id="onceki" rel="prev"></a><a class="action" id="sonraki" rel="next"></a></nav>
+        </div>
+      </header>
+
+      <section aria-labelledby="vergi-baslik">
+        <h2 id="vergi-baslik">Vergiler</h2>
+        <p class="muted" id="vergi-not"></p>
+        <dl class="vergiler" id="vergiler"></dl>
+      </section>
+
+      <section aria-labelledby="okunus-baslik">
+        <h2 id="okunus-baslik">Kodun okunuşu</h2>
+        <table class="okunus"><thead><tr><th scope="col">Hane</th><th scope="col">Düzey</th><th scope="col">Cetveldeki metin</th></tr></thead><tbody id="okunus"></tbody></table>
+        <p class="muted" id="birim"></p>
+      </section>
+
+      <section aria-labelledby="not-baslik" id="notlar-bolum">
+        <h2 id="not-baslik">Bölüm ve fasıl notları</h2>
+        <div id="notlar"></div>
+      </section>
+
+      <section aria-labelledby="bag-baslik">
+        <h2 id="bag-baslik">Bağlantılar</h2>
+        <ul class="baglantilar" id="baglantilar"></ul>
+      </section>
+    </div>
+
+    <section class="takip" aria-labelledby="takip-baslik">
+      <h2 id="takip-baslik">Takip listem</h2>
+      <p class="muted">Takibe aldığın kodlar bu cihazda saklanır. Oranı değişen kod işaretlenir.</p>
+      <ul id="takip-liste" class="takip-liste"></ul>
+    </section>
+
+    <footer class="guncellik" aria-labelledby="gunc-baslik">
+      <h2 id="gunc-baslik">Veriler ne kadar güncel</h2>
+      <ul id="guncellik"></ul>
+      <p class="muted">Bağımsız çalışma aracıdır; resmî tahakkuk veya sınıflandırma kararı değildir. Tereddütte TARA ve Bağlayıcı Tarife Bilgisi esas alınır.</p>
+    </footer>
+  </article>
+</div>
+</main></body></html>

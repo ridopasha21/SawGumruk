@@ -1,6 +1,8 @@
 # Değişiklik geçmişi
 
 ## 17.12.2026
+- Göz yormayan yeni palet (açık ve koyu tema), hizalı rakamlar, belirgin klavye odağı, hareket azaltma tercihine uyum.
+- Yeni “GTİP kartı” (`kart/`): tarife ağacı, kod şeridi, önceki/sonraki kod, GV/İGV/ÖTV/KDV ve dayanakları, kodun okunuşu, notlar, güncellik satırı ve takip listesi.
 - ÖTV ve KDV bütün GTİP'lerde GİB'in güncel listelerinden kendiliğinden gelir. Listede olmayan eşyada KDV %20 ve “ÖTV uygulanmaz” otomatiktir. Eşyanın niteliğine bağlı satırlarda (tıbbi cihaz, kitap, meyve suyu vb.) gerekçeli seçenek düğmeleri; maktu ve dilimli ailelerde özel hesap uyarısı. Ambalajlı meyve suyunda KDV %1 hatası düzeltildi (ÖTV'ye tabi gıdada %10). KEMT'te %0 oran matrah beklemeden 0 TL.
 - Yeni “Tarife çalışma” sayfası (`tarife/`): genç muayene memurları için tarife arama motoru, GTİP'i hane hane okuma, bölüm ve fasıl notları, cetvelde gezinti, Genel Yorum Kuralları ve resmî cetvelden üretilen pozisyon alıştırması. Kaynak: 2026 TGTC (10781 sayılı Karar); 11507 değişikliği dahil değil.
 - Eşya adı yazılınca resmî cetvel tanımlarından GTİP önerisi (KEMT ve GTİP araştırması). Öneriye dokununca GTİP ve GV/İGV dolar; elle girilen GTİP korunur.

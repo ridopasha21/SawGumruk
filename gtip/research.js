@@ -12,6 +12,8 @@ function update(){
     transfer.href=target.href;
   }else transfer.removeAttribute('href');
   transfer.hidden=!code;
+  const card=$('tariff-card');
+  if(card){card.hidden=!code; if(code)card.href='../kart/?gtip='+code+(date.value?'&tarih='+date.value:''); else card.removeAttribute('href');}
   copyGtip.hidden=!code;
   copyName.hidden=!name.value.trim();
 }

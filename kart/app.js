@@ -1,0 +1,200 @@
+import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
+import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
+import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
+
+const $ = id => document.getElementById(id);
+const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const dis = (text, href) => Object.assign(el('a', text), { href, target: '_blank', rel: 'noopener noreferrer' });
+const bugun = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
+const tr = s => s.split('-').reverse().join('.');
+const tarifeVeri = new URL('../data/tarife/', import.meta.url);
+
+let genel = null, idx = null, satirlar = null, kodlar = null, aktif = null;
+const fasillar = new Map();
+const genelYukle = async () => genel ??= await fetch(new URL('genel.json', tarifeVeri)).then(r => r.json());
+const fasilYukle = no => fasillar.get(no) ?? fasillar.set(no, fetch(new URL('fasil/' + no + '.json', tarifeVeri)).then(r => r.ok ? r.json() : null).catch(() => null)).get(no);
+async function cetvel() {
+  if (!idx) { idx = await cetvelIndeksi(); satirlar = idx.map(x => x.r); kodlar = satirlar.map(r => r[0]).filter(c => /^\d{12}$/.test(c)).sort(); }
+  return satirlar;
+}
+
+// Takip listesi yalnız bu tarayıcıda tutulur (kişisel veya dosya bilgisi içermez).
+const TAKIP = 'sawmua-takip-v1';
+const takipOku = () => { try { return JSON.parse(localStorage.getItem(TAKIP)) ?? {}; } catch { return {}; } };
+const takipYaz = v => { try { localStorage.setItem(TAKIP, JSON.stringify(v)); return true; } catch { return false; } };
+
+const DUZEYLER = [['Fasıl', 0, 2], ['Pozisyon', 2, 4], ['Alt pozisyon', 4, 6], ['Kombine Nomenklatür', 6, 8], ['Türkiye', 8, 12]];
+
+function notKutusu(baslik, liste) {
+  const d = el('details'), box = el('div', '', 'notlar');
+  for (const p of liste) box.append(el('p', p, /^(alt pozisyon|tali fas|bölüm|ek) not/i.test(p) ? 'ara-baslik' : ''));
+  d.append(el('summary', baslik), box);
+  return d;
+}
+
+function vergiSatiri(tur, v) {
+  const dt = el('dt', tur), dd = el('dd', '', 'vergi vergi-' + v.durum);
+  const deger = v.durum === 'oran' ? v.metin : v.durum === 'uygulanmaz' ? 'Uygulanmaz' : v.durum === 'secim' ? 'Seçim gerekir' : v.durum === 'ozel' ? 'Özel hesap' : 'Kayıt yok';
+  dd.append(el('span', deger, 'vergi-deger num'));
+  const ac = el('div', '', 'vergi-aciklama');
+  if (v.durum === 'secim') {
+    const ul = el('ul', '', 'secenekler');
+    for (const s of v.secenekler) ul.append(el('li', s.label + ' · %' + s.percent.replace('.', ',')));
+    ac.append(el('p', v.aciklama), ul);
+  } else if (v.aciklama) ac.append(el('p', v.aciklama));
+  if (v.dayanak) { const p = el('p', '', 'kaynak'); p.append(v.kaynak ? dis(v.dayanak, v.kaynak) : v.dayanak); if (v.sure) p.append(el('span', ' · ' + v.sure)); ac.append(p); }
+  for (const f of v.dipnotlar ?? []) ac.append(el('p', 'Dipnot ' + f.no + ': ' + f.metin, 'dipnot'));
+  dd.append(ac);
+  return [dt, dd];
+}
+
+async function kartGoster(gtip, { gecmis = true } = {}) {
+  const d = String(gtip).replace(/\D/g, '');
+  await cetvel(); await genelYukle();
+  const satir = satirlar.find(r => r[0] === d);
+  if (!satir || d.length !== 12) { $('bos').hidden = false; $('icerik').hidden = true; $('bos').querySelector('p').textContent = d ? noktaliGuvenli(d) + ' 2026 cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.' : ''; return; }
+  aktif = d;
+  const fas = await fasilYukle(d.slice(0, 2)), k = kodOku(d, { genel, fasil: fas, satir }), tarih = $('tarih').value || bugun;
+  $('bos').hidden = true; $('icerik').hidden = false;
+
+  // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
+  const serit = $('kod-serit'); serit.replaceChildren();
+  DUZEYLER.forEach(([ad, a, b], i) => {
+    const parca = el('span', '', 'kod-parca kod-d' + i), metin = k.duzeyler[i]?.metin ?? 'Bu düzey için ayrı satır yok';
+    parca.title = ad + ': ' + metin;
+    parca.append(el('span', d.slice(a, b), 'kod-hane num'), el('span', ad, 'kod-duzey'));
+    serit.append(parca);
+  });
+  $('tanim').textContent = satir[1];
+  $('ust').textContent = [k.bolum ? 'Bölüm ' + k.bolum.no : null, 'Fasıl ' + d.slice(0, 2) + (fas?.baslik ? ': ' + fas.baslik : ''), satir[2] || null].filter(Boolean).join(' · ');
+
+  const { onceki, sonraki } = komsular(kodlar, d);
+  for (const [id, kod, yon] of [['onceki', onceki, '‹ '], ['sonraki', sonraki, '']]) {
+    const a = $(id); a.hidden = !kod;
+    if (kod) { a.textContent = id === 'onceki' ? yon + noktali(kod) : noktali(kod) + ' ›'; a.href = '?gtip=' + kod; a.onclick = e => { e.preventDefault(); kartGoster(kod); }; }
+  }
+  const hesap = new URL('../vergi/', location.href); hesap.searchParams.set('gtip', d); hesap.searchParams.set('date', tarih); $('hesaba').href = hesap.href;
+
+  const ozet = vergiOzeti(d, tarih);
+  $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
+  $('vergiler').replaceChildren(...Object.entries(ozet).flatMap(([t, v]) => vergiSatiri(t, v)));
+
+  $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
+  $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
+
+  const bolum = genel.bolumler.find(b => b.bolum === k.bolum?.no), notlar = [];
+  if (bolum?.notlar?.length) notlar.push(notKutusu('Bölüm ' + bolum.bolum + ' notları', bolum.notlar));
+  if (fas?.notlar?.length) notlar.push(notKutusu('Fasıl ' + fas.fasil + ' notları', fas.notlar));
+  $('notlar').replaceChildren(...(notlar.length ? notlar : [el('p', 'Bu bölüm ve fasıl için not yok.', 'muted')]));
+  $('notlar-bolum').hidden = false;
+
+  const li = (...c) => { const l = el('li'); l.append(...c); return l; };
+  $('baglantilar').replaceChildren(
+    li(dis('TARA’da güncel tarife ve önlemler', 'https://uygulama.gtb.gov.tr/Tara/TarifeBasitArama')),
+    li(dis('Bağlayıcı Tarife Bilgisi araması', 'https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama')),
+    li(Object.assign(el('a', 'Tarife çalışmada aç'), { href: '../tarife/?gtip=' + d })),
+    li(Object.assign(el('a', 'Mevzuat ve rehberler'), { href: '../mevzuat/' })),
+  );
+
+  takipDugmesi(); await agacCiz(d, fas);
+  if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : ''));
+  document.title = noktali(d) + ' · GTİP kartı · sawmua';
+}
+const noktaliGuvenli = d => d.length === 12 ? noktali(d) : d;
+
+async function agacCiz(d, fas) {
+  const poz = d.slice(0, 4), host = $('agac');
+  $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · Fasıl ' + d.slice(0, 2)), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
+  const pozlar = Object.keys(fas?.tanimlar ?? {}).filter(k => k.length === 4).sort();
+  const liste = el('ul', '', 'agac-pozlar');
+  for (const p of pozlar) {
+    const item = el('li'), det = el('details'); det.open = p === poz;
+    const sum = el('summary'); sum.append(el('span', p.slice(0, 2) + '.' + p.slice(2), 'num agac-kod'), el('span', fas.tanimlar[p], 'agac-metin')); sum.title = fas.tanimlar[p];
+    det.append(sum);
+    det.addEventListener('toggle', () => { if (det.open && det.childElementCount === 1) det.append(kodListesi(p, d)); });
+    if (det.open) det.append(kodListesi(p, d));
+    item.append(det); liste.append(item);
+  }
+  host.replaceChildren(liste);
+  // Yalnız ağaç kutusunun içinde kaydır; sayfanın kendisi yerinde kalır.
+  const kutu = host.closest('.kart-agac'), sec = host.querySelector('[aria-current="true"]');
+  if (matchMedia('(max-width: 959px)').matches) $('agac-kap').open = false;
+  else if (kutu && sec) kutu.scrollTop = sec.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
+}
+function kodListesi(p, d) {
+  const ul = el('ul', '', 'agac-kodlar');
+  for (const r of satirlar.filter(x => x[0].startsWith(p))) {
+    const a = Object.assign(el('a'), { href: '?gtip=' + r[0] });
+    a.append(el('span', noktali(r[0]), 'num agac-kod'), ' ', r[1]);
+    if (r[0] === d) a.setAttribute('aria-current', 'true');
+    a.addEventListener('click', e => { e.preventDefault(); kartGoster(r[0]); window.scrollTo({ top: 0 }); });
+    const li = el('li'); li.append(a); ul.append(li);
+  }
+  return ul;
+}
+
+function takipDugmesi() {
+  const var_ = Boolean(takipOku()[aktif]), b = $('takip');
+  b.textContent = var_ ? 'Takipten çıkar' : 'Takibe al';
+  b.setAttribute('aria-pressed', String(var_));
+}
+$('takip').addEventListener('click', () => {
+  const t = takipOku();
+  if (t[aktif]) delete t[aktif];
+  else t[aktif] = { eklendi: bugun, son: oranImzasi(vergiOzeti(aktif, bugun)) };
+  if (!takipYaz(t)) { $('takip').textContent = 'Bu tarayıcı kayda izin vermiyor'; return; }
+  takipDugmesi(); takipCiz();
+});
+
+async function takipCiz() {
+  const t = takipOku(), ul = $('takip-liste'); ul.replaceChildren();
+  const kayitlar = Object.entries(t);
+  if (!kayitlar.length) { ul.append(el('li', 'Henüz takip ettiğin kod yok. Bir kartı açıp “Takibe al”a dokun.', 'muted')); return; }
+  await cetvel();
+  for (const [kod, kayit] of kayitlar) {
+    const simdi = oranImzasi(vergiOzeti(kod, bugun)), fark = takipFarki(kayit.son, simdi);
+    const li = el('li', '', fark.length ? 'degisti' : '');
+    const a = Object.assign(el('a'), { href: '?gtip=' + kod }); a.append(el('span', noktali(kod), 'num agac-kod'), ' ', satirlar.find(r => r[0] === kod)?.[1] ?? '');
+    a.addEventListener('click', e => { e.preventDefault(); kartGoster(kod); window.scrollTo({ top: 0 }); });
+    li.append(a, el('span', ' ' + ['GV', 'İGV', 'ÖTV', 'KDV'].map(k => k + ' ' + simdi[k].replace('uygulanmaz (eklerde yok)', '—').replace('uygulanmaz (ÖTV listelerinde yok)', '—').replace('secim', 'seçim').replace('ozel', 'özel').replace(/^yok$/, '?')).join(' · '), 'muted num'));
+    if (fark.length) {
+      const not = el('p', 'Değişti: ' + fark.map(f => f.tur + ' ' + f.eski + ' → ' + f.yeni).join('; '), 'degisim');
+      const gordum = el('button', 'Gördüm'); gordum.type = 'button';
+      gordum.addEventListener('click', () => { const x = takipOku(); x[kod].son = simdi; takipYaz(x); takipCiz(); });
+      li.append(not, gordum);
+    }
+    ul.append(li);
+  }
+}
+
+// Arama: rakamla başlıyorsa GTİP öneki, değilse eşya adı.
+let aramaNo = 0, zaman;
+async function ara() {
+  const q = $('q').value.trim(), ol = $('oneriler'), no = ++aramaNo;
+  if (q.length < 2) { ol.hidden = true; return; }
+  await cetvel(); if (no !== aramaNo) return;
+  const sonuc = /^[\d.\s]+$/.test(q) ? kodlaAra(satirlar, q, 12) : adaGoreAra(idx, q, 10);
+  ol.replaceChildren(...sonuc.map(s => {
+    const li = el('li'), b = el('button'); b.type = 'button';
+    b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
+    b.addEventListener('click', () => { ol.hidden = true; $('q').value = noktali(s.gtip); kartGoster(s.gtip); });
+    li.append(b); return li;
+  }));
+  if (!sonuc.length) ol.replaceChildren(el('li', 'Sonuç yok. Daha kısa bir kod veya başka bir kelime dene.', 'muted'));
+  ol.hidden = false;
+}
+$('q').addEventListener('input', () => { clearTimeout(zaman); zaman = setTimeout(ara, 220); });
+$('q').addEventListener('keydown', e => { if (e.key === 'Escape') $('oneriler').hidden = true; });
+$('arama').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = $('q').value.replace(/\D/g, '');
+  if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
+});
+$('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); });
+
+const params = new URLSearchParams(location.search);
+$('tarih').value = /^\d{4}-\d{2}-\d{2}$/.test(params.get('tarih') ?? '') ? params.get('tarih') : bugun;
+genelYukle().then(g => $('guncellik').replaceChildren(...guncellik(g.kaynak).map(s => { const li = el('li'); li.append(el('strong', s.ad + ': ')); li.append(s.url ? dis(s.metin, s.url) : s.metin); return li; })));
+takipCiz();
+const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
+if (ilk) kartGoster(ilk, { gecmis: false });

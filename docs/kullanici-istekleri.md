@@ -50,6 +50,12 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
     - takip listesi ve güncellik tarihi.
   - Sınır: Telif kuralı gereği yalnız işleyişten esinlenilir; içerik, açıklama, düzen ve veri kopyalanmaz. Veriler resmî kaynaklardan (Resmî Gazete, Ticaret Bakanlığı, GİB) kurulur.
 
+- **Göz yormayan tasarım** (17.12.2026): “İnsanı ve gözü yormayan, daha güzel tasarım ve renk planlarına açığım.”
+  - Uygulama: Bütün siteye sakin bir palet geldi. Saf beyaz ve saf siyah kullanılmıyor; zemin hafif yeşilimsi gri, yazı koyu yeşil-gri, tek vurgu rengi petrol mavisi. “Seçim gerekiyor” uyarıları hardal, hatalar kiremit rengiyle gösteriliyor. Gece modunda zemin koyu yeşil-lacivert, yazı kırık beyaz. Dışarıdan font yüklenmez (kurum ağlarında engellenebilir); rakamlar hizalı.
+- **GTİP kartı** (17.12.2026): mevzuat.net'in işleyişinden esinlenen tek ekranlık kart (`kart/`). İlk sürüm ✅
+  - İçerik: tarife ağacı, kod şeridi (hane grupları ve düzeyleri), önceki ve sonraki kod, dört vergi ve dayanakları, kodun okunuşu, bölüm ve fasıl notları, bağlantılar, güncellik satırı ve bu cihazda saklanan takip listesi (oranı değişen kod işaretlenir).
+  - Sırada: menşe ülkeye göre GV, ek mali yükümlülük, gerekli belgeler ve denetimler.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).
@@ -105,3 +111,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: KDV/ÖTV isteğinin doğru anlamı yazıldı: bütün GTİP'lerde otomatik; düğme geçici.
 - 17.12.2026 · Claude: ÖTV ve KDV bütün GTİP'lerde otomatik hâle getirildi (GİB'in güncel listeleri).
 - 17.12.2026 · Claude: mevzuat.net işleyişinden esinlenme isteği ve sınırı kaydedildi.
+- 17.12.2026 · Claude: Göz yormayan palet ve GTİP kartı eklendi.

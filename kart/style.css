@@ -1,0 +1,85 @@
+/* GTİP kartı: tek vurgu kod şerididir; geri kalan yüzeyler sakin ve düz tutulur. */
+.kart-sayfa{max-width:1200px;margin:0 auto}
+.kart-arama{position:relative;display:grid;grid-template-columns:1fr minmax(150px,200px);gap:12px;margin:8px 0 18px}
+.kart-arama label{display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem}
+.kart-arama input{font-size:1rem;color:var(--fg)}
+.kart-oneriler{position:absolute;z-index:20;top:100%;left:0;right:0;margin:6px 0 0;padding:6px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #1e2b261f;max-height:60vh;overflow:auto}
+.kart-oneriler button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer;line-height:1.4}
+.kart-oneriler button:hover,.kart-oneriler button:focus-visible{background:var(--sub);outline:2px solid var(--link);outline-offset:-2px}
+.kart-oneriler small{display:block;color:var(--muted);font-size:.82rem}
+.kart-yerlesim{display:grid;gap:20px;align-items:start}
+@media (min-width:960px){.kart-yerlesim{grid-template-columns:300px minmax(0,1fr)}.kart-agac{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.kart-agac,.kart{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.kart-agac{padding:10px 12px}
+.kart-agac>details>summary{font-weight:650;cursor:pointer;padding:4px 2px;line-height:1.35}
+.agac-fasil{color:var(--muted);font-size:.82rem;margin-top:2px;text-transform:none}
+.agac-pozlar,.agac-kodlar{list-style:none;margin:0;padding:0}
+.agac-pozlar>li{border-top:1px solid var(--line)}
+.agac-pozlar summary{cursor:pointer;padding:7px 2px;font-size:.88rem;line-height:1.35;list-style:none;display:flex;gap:6px;align-items:baseline}
+.agac-pozlar summary::-webkit-details-marker{display:none}
+.agac-pozlar summary::before{content:'▸';color:var(--muted);flex:none}
+.agac-pozlar details[open]>summary::before{content:'▾'}
+.agac-metin{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}
+.agac-kodlar{padding:0 0 8px 6px}
+.agac-kodlar a{display:block;padding:5px 8px;border-radius:7px;color:var(--fg);text-decoration:none;font-size:.85rem;line-height:1.35}
+.agac-kodlar a:hover{background:var(--sub)}
+.agac-kodlar a[aria-current=true]{background:var(--sub);box-shadow:inset 3px 0 var(--gold-fill);font-weight:600}
+.agac-kod{color:var(--muted);font-weight:600;white-space:nowrap}
+.kart{padding:24px 26px}
+.kart h2{font-size:1.05rem;margin:28px 0 8px;letter-spacing:0}
+.kart-bos h1{margin-top:0}
+.kart-bos p{max-width:62ch}
+.kart-bas h1{font-size:1.4rem;line-height:1.3;margin:14px 0 4px;max-width:58ch}
+.kart-bas>.muted{margin:0 0 14px;max-width:70ch}
+/* Kod şeridi: her hane grubunun düzeyi okunur; renk derinliği düzeyi gösterir. */
+.kod-serit{display:flex;flex-wrap:wrap;gap:6px}
+.kod-parca{display:flex;flex-direction:column;align-items:center;padding:6px 12px 5px;border-radius:9px;border:1px solid color-mix(in srgb,var(--gold-fill) 35%,var(--line));min-width:3.4rem}
+.kod-d0{background:color-mix(in srgb,var(--gold-fill) 8%,var(--panel))}
+.kod-d1{background:color-mix(in srgb,var(--gold-fill) 15%,var(--panel))}
+.kod-d2{background:color-mix(in srgb,var(--gold-fill) 23%,var(--panel))}
+.kod-d3{background:color-mix(in srgb,var(--gold-fill) 31%,var(--panel))}
+.kod-d4{background:color-mix(in srgb,var(--gold-fill) 40%,var(--panel))}
+.kod-hane{font-size:clamp(1.55rem,4.6vw,2.35rem);font-weight:700;letter-spacing:.06em;line-height:1.1;color:var(--fg)}
+.kod-duzey{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.kart-eylem{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kart-eylem #takip[aria-pressed=true]{background:color-mix(in srgb,var(--gold-fill) 14%,var(--sub));border-color:var(--gold-fill)}
+.komsu{display:flex;gap:8px;margin-left:auto}
+.komsu .action{font-variant-numeric:tabular-nums;font-weight:600}
+/* Vergiler: tür · değer · dayanak */
+.vergiler{display:grid;grid-template-columns:4.2rem minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+.vergiler dt,.vergiler dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.vergiler dt{font-weight:700;color:var(--muted);padding-top:15px}
+.vergi-deger{display:block;font-size:1.35rem;font-weight:650;line-height:1.25}
+.vergi-aciklama p{margin:4px 0;max-width:70ch}
+.vergi-aciklama .kaynak,.vergi-aciklama .dipnot{font-size:.86rem;color:var(--muted)}
+.vergi-uygulanmaz .vergi-deger,.vergi-yok .vergi-deger{color:var(--muted);font-weight:600}
+.vergi-secim,.vergi-ozel{box-shadow:inset 3px 0 var(--warning);padding-left:12px!important}
+.vergi-secim .vergi-deger,.vergi-ozel .vergi-deger{color:var(--warning)}
+.secenekler{margin:4px 0;padding-left:1.1rem}
+.okunus{width:100%;border-collapse:collapse;font-size:.92rem}
+.okunus th{text-align:left;color:var(--muted);font-weight:600;font-size:.82rem;padding:6px 8px;border-bottom:1px solid var(--line)}
+.okunus td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.okunus td:first-child{white-space:nowrap;font-weight:600;width:1%}
+.notlar p{margin:6px 0;max-width:72ch;line-height:1.6}
+.notlar .ara-baslik{font-weight:650;margin-top:12px}
+#notlar details{border-top:1px solid var(--line);padding:6px 0}
+#notlar summary{cursor:pointer;font-weight:600}
+.baglantilar{margin:0;padding-left:1.1rem;line-height:1.9}
+.takip{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}
+.takip-liste{list-style:none;margin:0;padding:0}
+.takip-liste>li{padding:9px 10px;border-bottom:1px solid var(--line);line-height:1.45}
+.takip-liste a{color:var(--fg);text-decoration:none;font-weight:600}
+.takip-liste a:hover{text-decoration:underline}
+.takip-liste .degisti{background:var(--warning-bg);box-shadow:inset 3px 0 var(--warning)}
+.degisim{margin:4px 0;color:var(--warning);font-weight:600}
+.guncellik{margin-top:26px;font-size:.86rem;color:var(--muted)}
+.guncellik ul{padding-left:1.1rem;margin:4px 0;line-height:1.7}
+.guncellik h2{font-size:.95rem}
+@media (max-width:640px){
+  .kart-arama{grid-template-columns:1fr}
+  .kart{padding:18px 16px}
+  .vergiler{grid-template-columns:3.4rem minmax(0,1fr)}
+  .komsu{margin-left:0;width:100%}
+  .komsu .action{flex:1;font-size:.85rem;padding:8px}
+  .okunus th:nth-child(2),.okunus td:nth-child(2){display:none}
+}
