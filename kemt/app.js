@@ -213,11 +213,14 @@ function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’y
   $('save-next-item').disabled=true;
   $('calc-preview').textContent=message;
   $('calc-results').hidden=true;
+  $('calc-optional-resolve').hidden=true;
+  $('calc-matrah-status').textContent='';
   $('calc-result-lines').replaceChildren();
   $('calc-bases').textContent='';
   $('calc-error').hidden=true;
   for(const el of $('calc-taxes').querySelectorAll('input[data-auto-basis]')){
     delete el.dataset.autoBasis;
+    el.removeAttribute('title');
     el.placeholder=el.dataset.defaultValue?($('direction').value==='İthalat'?'Otomatik: CIF':'Otomatik: FOB'):'';
   }
 }
@@ -318,6 +321,30 @@ function readCalcRow(){
     throw new Error('GTİP 6, 8, 10 veya 12 haneli olmalı ya da boş bırakılmalı.');
   return candidate;
 }
+const optionalNames={trt:'TRT bandrolü',culture:'Kültür kesintisi'};
+function optionalBlanks(request,direction){
+  if(direction!=='İthalat'||!request.standardImport||!request.useTariff)return [];
+  return Object.keys(optionalNames).filter(key=>!Object.values(request.taxes[key]).some(v=>String(v).trim()));
+}
+function calculateWithBases(row,request,direction){
+  const pending=optionalBlanks(request,direction);
+  if(!pending.length)return {result:calculateItem(row,request,direction),pending};
+  // Only a labelled, unsavable preview; never pass these assumed amounts to the saved calculation.
+  const taxes={...request.taxes};
+  for(const key of pending)taxes[key]={amount:'0'};
+  return {result:calculateItem(row,{...request,complete:false,taxes},direction),pending};
+}
+function pendingLabel(pending){return pending.map(k=>optionalNames[k]).join(' ve ');}
+function putAutoBases(result,conditional){
+  for(const t of result.audit.filter(t=>t.automatic)){
+    const el=$('row-calc').elements[t.key+'-base'];
+    if(el){
+      el.dataset.autoBasis='true';
+      el.placeholder=t.basis+' TL';
+      el.title=(conditional&&['otvTotal','kdv','trt'].includes(t.key)?'Koşullu matrah: ':'Otomatik matrah: ')+t.basis+' TL';
+    }
+  }
+}
 function updateCalcPreview() {
   if(!activeRow)return;
   $('calc-bases').textContent='';
@@ -366,32 +393,41 @@ function updateCalcPreview() {
   for(const button of $('calc-taxes').querySelectorAll('.tax-not-applicable')){
     button.disabled=[...button.closest('tr').querySelectorAll('input')].some(el=>el.value.trim());
   }
+  const direction=$('direction').value, pending=optionalBlanks(context,direction);
+  const resolve=$('calc-optional-resolve');
+  resolve.hidden=!pending.length;
+  resolve.textContent=pending.length?pendingLabel(pending)+' uygulanmıyor: 0 TL gir ve hesapla':'';
+  const hint=$('calc-matrah-status');
+  hint.textContent=pending.length?pendingLabel(pending)+' henüz belirlenmedi. Bu kalemler netleşene kadar matrah önizlemesi koşulludur.':'';
+  try {
+    const preview=calculateWithBases(readCalcRow(),context,direction);
+    putAutoBases(preview.result,preview.pending.length>0);
+  } catch {}
 }
-function showCalculation(result){
+function showCalculation(result,pending=[]){
   const f=result.fields;
   const lines=$('calc-result-lines');lines.replaceChildren();
   for(const t of result.audit){
+    if(pending.includes(t.key))continue;
     const row=tag('tr'), label=tag('th',t.short);label.scope='row';
     const rate=t.rule?taxRateText(t.rule):t.rate&&/^\d+(?:[.,]\d+)?$/.test(t.rate)?'%'+t.rate.replace('.',','):t.rate||'—';
     const amount=tag('td',t.amount+' TL');amount.className='amount';
     row.append(label,tag('td',t.basis||'—'),tag('td',rate),amount);lines.append(row);
-    if(t.automatic){
-      const el=$('row-calc').elements[t.key+'-base'];
-      if(el){el.dataset.autoBasis='true';el.placeholder=t.basis+' TL';}
-    }
   }
+  putAutoBases(result,pending.length>0);
   const provisional=!result.complete?' (ön hesap)':'';
-  $('calc-preview').textContent='Vergi toplamı'+provisional+': '+result.knownTax+' TL'
+  $('calc-preview').textContent=(pending.length?'Koşullu: '+pendingLabel(pending)+' uygulanmıyorsa. ':'')+'Vergi toplamı'+provisional+': '+result.knownTax+' TL'
     +(f.directValue?' · Kıymet + hesaplanan vergi: '+result.directTotal+' TL'
       :f.value?' · Gümrüklenmiş değer: '+f.value+' TL':' · Gümrüklenmiş değer hesaplanmadı.');
   $('calc-bases').textContent=[
+    ...(pending.length?['Bu sonuç kaydedilemez. Eksik kesintileri gir veya uygulanmadığını doğrula.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),
     ...(result.missingTariff.length?['Eksik vergi kalemleri var; toplam koşulludur.']:[]),
     ...(result.provisionalBasis?['Kullanılan kıymet: '+result.provisionalBasis+'.']:[])
   ].join(' · ');
   $('calc-results').hidden=false;
-  $('save-item').disabled=false;
-  $('save-next-item').disabled=false;
+  $('save-item').disabled=pending.length>0;
+  $('save-next-item').disabled=pending.length>0;
   $('calc-preview').focus();
 }
 function updateDirectionFields(){
@@ -426,6 +462,15 @@ $('row-calc').addEventListener('input',event=>{
   resetCalculation(checkedCalculation?'Girdi değişti. Kaydetmeden önce yeniden hesapla.':undefined);
   updateDirectionFields();updateCalcPreview();
 });
+$('calc-optional-resolve').addEventListener('click',()=>{
+  if(!activeRow)return;
+  const form=$('row-calc'), pending=optionalBlanks(calcInputs(),$('direction').value);
+  if(!pending.length)return;
+  for(const key of pending)form.elements[key+'-amount'].value='0';
+  resetCalculation();
+  updateCalcPreview();
+  form.requestSubmit($('calculate-item'));
+});
 $('row-calc').addEventListener('submit',event=>{
   event.preventDefault();
   if(!activeRow) return;
@@ -437,10 +482,11 @@ $('row-calc').addEventListener('submit',event=>{
     const signature=JSON.stringify([itemKeys,request,direction]);
     if(!event.submitter||event.submitter.id==='calculate-item'){
       resetCalculation();
-      const result=calculateItem(draft,request,direction);
-      if(!result.knownTax)throw new Error('En az bir vergi hesapla. Yalnız uygulanmadığını doğruladığın vergiye 0 gir.');
-      checkedCalculation={signature,result};
-      showCalculation(result);
+      const {result,pending}=calculateWithBases(draft,request,direction);
+      updateCalcPreview();
+      if(!result.audit.some(t=>!pending.includes(t.key)))throw new Error('En az bir vergi hesapla. Yalnız uygulanmadığını doğruladığın vergiye 0 gir.');
+      if(!pending.length)checkedCalculation={signature,result};
+      showCalculation(result,pending);
       return;
     }
     if(!checkedCalculation||checkedCalculation.signature!==signature){
@@ -461,6 +507,7 @@ $('row-calc').addEventListener('submit',event=>{
     if(event.submitter?.id==='save-next-item'&&next<LIMIT)openCalculator(rows[next]??{},next+1);
     else $('row-dialog').close();
   } catch(err) {
+    updateCalcPreview();
     $('calc-error').textContent=err.message;$('calc-error').hidden=false;
   }
 });
