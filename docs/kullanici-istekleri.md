@@ -15,6 +15,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 2. **Yeni bir muayene memuruna temel eğitim** (17.12.2026): “Bu projenin bir amacı da yeni bir muayene memuruna temel eğitim vermektir.”
    - İlk konular: kıymet ve vergi zinciri, KEMT varakası, yolcu muafiyetleri, GTİP ve sınıflandırma.
    - Eğitim içeriği şimdilik **taslak**; onaylayan kişi henüz yok.
+   - **Tarife çalışma** (17.12.2026): “Genç muayene memurları için bir tarife çalışma bölümü yap; tarifeleri onlara bir tarife arama motoruyla öğret.” Karşılığı `tarife/` sayfasıdır.
 3. **Pratik kullanım:** “Pratik bir uygulama geliştirmeme yardımcı ol.” Teori değil, sahada işe yarayan akış.
 
 ## 2. KEMT'te istediği akış (en önemli kullanım)
@@ -82,3 +83,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: Claude'a `main` için onaysız güncelleme yetkisi kaydedildi.
 - 17.12.2026 · Claude: Resmî Gazete takip görevleri kuruldu; resmî dosya indirme ve KEMT düzeltmeleri Maviş'e verildi (ortak not, #36).
 - 17.12.2026 · Maviş: Eksik verilerle oluşturulan KEMT taslağında tutar “Hesaplanan vergiler” başlığıyla gösterilir. Satırlara “koşullu” veya eksik kalem sayısı eklenmez. Eksik tutar sıfır sayılmaz.
+- 17.12.2026 · Claude: Tarife çalışma isteği eklendi (§1).
