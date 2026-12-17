@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=gtip-oran"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../vergi/"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="../alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a>
 <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
@@ -55,12 +55,13 @@
 <label>Eşya cinsi / tanımı<input id="calc-description" name="description" required maxlength="300"></label>
 <label>Marka / model (isteğe bağlı)<input name="model" maxlength="300"></label>
 <label>GTİP (isteğe bağlı)<input name="gtip" data-gtip-picker inputmode="decimal" maxlength="20"></label>
+<label>Vergiye esas tarih<input type="date" name="taxDate"></label>
 <label>Miktar<input name="quantity" type="number" min="0.000001" step="any" required></label>
 <label>Birim<input name="unit" list="kemt-units" maxlength="40" required></label>
 <datalist id="kemt-units"><option value="adet"><option value="kg"><option value="gram"><option value="litre"><option value="set"><option value="paket"><option value="karton"></datalist>
 </div></fieldset>
 <details class="calc-direction"><summary>Hesap yönünü değiştir</summary><label>Belgenin hesap yönü <select id="direction"><option>İthalat</option><option>İhracat</option></select></label><small>Değişiklik bu kalem uygulandığında belgeye yansır. Önceki hesaplanan kalemler yeniden hesaplanmalıdır.</small></details>
-<p class="warning">Uygulanacak oranları doğrula. Standart ithalatta matrahları buradan hesaplatabilir veya gerektiğinde elle girebilirsin. Doğrudan vergi tutarı girersen o satırda oran ve matrah girme. GTİP’ten otomatik vergi seçilmez. Ticari TRT bandrolü için matraha ÖTV ve TRT bandrolünü dahil etme. Yolcuya ilişkin maktu bandrolü bu yüzde akışıyla hesaplama. Kültür kesintisi için doğrulanmış tutarı veya oran ve matrahı gir. Kesinti varsa TRT bandrolü, ÖTV ve KDV için otomatik matrah kullanılmaz.</p>
+<p class="warning">Uygulanacak oranları doğrula. Standart ithalatta matrahları buradan hesaplatabilir veya gerektiğinde elle girebilirsin. Doğrudan vergi tutarı girersen o satırda oran ve matrah girme. GTİP ve vergiye esas tarih eşleştiğinde doğrulanmış oranlar otomatik dolar. Ticari TRT bandrolü için matraha ÖTV ve TRT bandrolünü dahil etme. Yolcuya ilişkin maktu bandrolü bu yüzde akışıyla hesaplama. Kültür kesintisi için doğrulanmış tutarı veya oran ve matrahı gir. Kesinti varsa TRT bandrolü, ÖTV ve KDV için otomatik matrah kullanılmaz.</p>
 <div class="fields"><label>Kıymet (TL)<input name="directValue" type="number" min="0" step="0.01"></label></div>
 <p class="muted">Kalemin toplam kıymetini yaz. Bu alan vergi ön hesabı içindir; resmî gümrüklenmiş değer yerine geçmez.</p>
 <details class="calc-direction" id="detailed-values"><summary>Ayrıntılı kıymet girişi</summary>
@@ -76,9 +77,9 @@
 </div>
 <p class="muted">CIF varsa doğrudan gir. Yoksa FOB, navlun ve sigortadan hesaplanır. Toplam FOB veya birim FOB’dan birini gir; birim FOB girilirse miktarla çarpılır. GV ve İGV’de matrahı boş bırakırsan eldeki kıymet kullanılır. İthalatta CIF, ihracatta FOB eksikse bu yalnız ön hesaptır. Diğer vergiler için geçerli matrah veya tutar gerekir.</p>
 </details>
-<fieldset id="calc-tariff"><legend>Tarifeden vergi getir</legend>
-<label class="check-label"><input type="checkbox" name="useTariff"> Doğrulanan kayıtları kullan (GV/İGV: Diğer Ülkeler)</label>
-<label>Vergiye esas tarih<input type="date" name="taxDate"></label>
+<fieldset id="calc-tariff"><legend>Otomatik tarife oranları · Diğer Ülkeler</legend>
+<small>GTİP ve tarih eşleşince doğrulanmış oranlar alanlara yazılır. Boş oran sıfır değildir.</small>
+<label class="check-label"><input type="checkbox" name="manualTariff"> Oranları elle gir</label>
 <p id="calc-tariff-note" class="muted" aria-live="polite"></p>
 <div class="fields" id="calc-cig-fields" hidden>
 <label>Toplam sigara adedi<input type="number" name="exciseCount" min="1" step="1"></label>
