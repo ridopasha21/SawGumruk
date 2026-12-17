@@ -12,6 +12,7 @@ function render(){
     const p=document.createElement('p');
     const a=document.createElement('a');a.href=rule.source;a.textContent=rule.authority;
     p.append(rule.kind+' · '+taxRateText(rule)+' · ',a,' · '+taxPeriodText(rule));
+    for(const f of rule.footnotes??[]){const n=document.createElement('small');n.style.display='block';n.textContent='Dipnot ('+f.no+'): '+f.metin;p.append(n);}
     results.append(p);
   }
   const missing=['GV','İGV','ÖTV','KDV','TRT bandrolü','Kültür kesintisi'].filter(k=>!data.some(r=>r.kind===k));

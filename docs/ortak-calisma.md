@@ -170,3 +170,12 @@ Maviş'in #38 paketiyle (SHA-256 değerleri `KAYNAKLAR.md` ile aynı) karşıla�
 - **Değişmeyen:** Airwrap ÖTV (IV liste) ve KDV kayıtları doğrulanamadı (PDF'ler pakette yok); 17.12.2026'da biter, sonrasında elle girilir. 11507 TGTC değişikliği hâlâ eksik; ancak 27.08.2026 konsolide tablosu bu üç 8516.32 kodunu hâlâ içeriyor.
 - **Testler:** “Pencere dışı” örnek tarihleri 2027'ye çekildi (Maviş'in `e2e/kemt-akisi.spec.js` tarih geçişi adımı dahil; anlamı değişmedi). Kapsamı bitmiş GV ile bira ÖTV'sinin durmaması, eski pencereyi taklit eden test verisiyle korunuyor. `npm test`: 96 birim + 5 Chromium geçti.
 
+## 17 Aralık 2026 · Claude — bütün GTİP'ler için otomatik GV/İGV
+
+Proje sahibinin isteği: hiçbir vergi elle girilmesin; GTİP girilince oranlar otomatik dolsun.
+- `scripts/import-gv-igv.py`: #38'deki 3350/3351 konsolide ZIP'lerinden “Diğer Ülkeler” sütununu içeri alır → `data/gumruk-2026.js` (üretilmiş; elle düzenlenmez). GV 14.906, İGV 4.618 GTİP. Kaynak sayfa, satır, sütun, dipnot numarası ve metni, SHA-256 saklanır.
+- Otomatik alınmayanlar: III/IV sayılı listeler (tarım payı/EMY bileşik yapı) ve sayı olmayan 76 GV hücresi (maktu, en az/en çok). Çakışan kayıt yok.
+- `modules/gumruk-tablosu.js` + `getCustomsRate`: elle doğrulanmış kayıt önce, yoksa tablo. 3351 eklerinde olmayan eşyada İGV “uygulanmaz (%0)” olarak ayrı işaretli; GTİP'in GV kaydı yoksa İGV de dönmez.
+- KEMT dosyalarına dokunulmadı; KEMT tablo oranlarını mevcut `gtipTaxes` yolundan alıyor. GTİP sayfası dipnotları gösteriyor.
+- **Maviş:** ÖTV için GİB (I)–(IV) listeleri, KDV için 2007/13033 (I) ve (II) listeleri gerekiyor (#36). Gelince aynı yöntemle ÖTV ve KDV de otomatik olacak.
+

@@ -26,6 +26,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - KEMT'te bir kalemi **kaydettiğinde kendiliğinden havuza düşsün**: “KEMT varakasında bir eşyayı kaydettiğimde eşya otomatik olarak havuza eklensin.” ✅ (#22)
 - **Ad yazınca bilgiler gelsin**: “Hesap yaparken eşyanın adını yazdığımda, önceki hesaptaki GTİP, kıymet ve vergi bilgileri de otomatik gelsin.” ✅ (#23)
 - Havuzdan **sepete ekle → belgeye aktar**, online alışveriş gibi. ✅ (#21)
+- **Hiçbir vergi elle girilmesin** (17.12.2026): “KDV'yi, ÖTV'yi ya da herhangi bir vergiyi elle girmek istemiyorum; GTİP'i girince otomatik dolsun.” · “O GTİP'te ÖTV varsa oran oradan alınsın.”
+  - GV ve İGV: cetveldeki bütün GTİP'ler için resmî tablolardan otomatik. ✅ (#41) Bileşik veya maktu GV (ör. “%4,5, en az 0,3 €/adet”) yüzdeyle hesaplanamadığı için otomatik gelmez.
+  - ÖTV ve KDV: GİB'in ÖTV listeleri ve KDV oran listeleri gelince aynı yöntemle otomatik olacak (Maviş dosyaları getirecek, #36). O zamana kadar boş kalır; sıfır yazılmaz.
+- **Eşya adını yazınca GTİP gelsin** (17.12.2026): “Eşyanın adını yazınca GTİP otomatik gelsin.” Havuzdaki eşyada tam otomatik ✅ (#23); yeni eşyada resmî cetvel tanımlarından öneri listesi (sınıflandırma kararı değil). ⏳
 
 ## 3. Değişmez kurallar
 
