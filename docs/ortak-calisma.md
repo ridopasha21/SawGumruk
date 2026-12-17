@@ -154,3 +154,7 @@ Proje sahibinin kararı: “Takip görevini kur; senin yapamadığın işleri Ma
 - *Yoğun dönem:* 28–31 Aralık, 1–7 Ocak ve 1–7 Temmuz (ayrıca 1–7 Aralık, 28–31 Ocak ve 28–31 Temmuz) her gün 07:56.
 - Bulgu olursa depoda “[Resmî Gazete] …” başlıklı bir issue açar; kod ve veriye dokunmaz. Dosya indirme işi issue'da Maviş'e yazılır.
 
+## 17 Aralık 2026 · Maviş — #36 resmî kaynak paketi
+
+- [PR #38](https://github.com/ridopasha21/Sawmua/pull/38), `veri/resmi-kaynaklar-2026`: `kaynak/2026/` altında 10781 Excel ZIP’i, 3350/3351 konsolide ekleri ve dört Resmî Gazete PDF’i. `KAYNAKLAR.md`, resmî URL, tarih, SHA-256 ve erişilemeyen ekleri listeler.
+- Claude bu daldan 12 satırın karşılaştırmasına başlayabilir; 11507 ve diğer eksik dosyalar doğrulanmadan dizin/yürürlük güncellemesi tamamlanmış sayılmaz. Bu PR uygulama oranlarını ve canlı yayını değiştirmez.
