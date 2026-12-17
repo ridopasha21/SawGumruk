@@ -17,13 +17,17 @@ export const taxColumns = [
   ['kdv','Katma değer vergisi (KDV)','KDV'],
   ['kkdf','Kaynak Kullanımını Destekleme Fonu (KKDF)','KKDF'],
   ['tutunFon','Tütün fonu','Tütün fonu'],
-  ['otherTax','Diğer vergiler / yükümlülükler','Diğer']
+  ['otherTax','Diğer vergiler / yükümlülükler','Diğer'],
+  ['culture','Kültür kesintisi','Kültür kesintisi']
 ];
-export const extendedColumns = [...columns, ...taxColumns];
+export const legacyTaxColumns=taxColumns.filter(([k])=>k!=='culture');
+export const extendedColumns = [...columns, ...legacyTaxColumns];
+const validationColumns=[...columns,...taxColumns];
 const templateBasic=columns.filter(([key])=>key!=='source');
-export const templateColumns=[...templateBasic,...taxColumns];
+export const kemtTaxColumns=['gv','igv','otvTotal','kdv','trt','culture'].map(key=>taxColumns.find(([k])=>k===key));
+export const templateColumns=[...templateBasic,...kemtTaxColumns];
 const legacyExcise = [['otvFixed','ÖTV (maktu)'],['otvApplied','ÖTV (uygulanan nispi/asgari)']];
-const legacyInputColumns = [...columns,...taxColumns.flatMap(entry=>entry[0]==='otvTotal'?legacyExcise:[entry])];
+const legacyInputColumns = [...columns,...legacyTaxColumns.flatMap(entry=>entry[0]==='otvTotal'?legacyExcise:[entry])];
 export function exciseInput(row) {
   const unified=cents(row.otvTotal);
   if(unified!==null)return {amount:unified,partial:false};
@@ -69,15 +73,15 @@ export function parseTsv(source) {
   if ((table[0]?.[0] ?? '').trim().toLocaleLowerCase('tr-TR')==='eşya cinsi') table.shift();
   if (!table.length || table.length>LIMIT) throw new Error('1–'+LIMIT+' kalem yapıştırın.');
   return table.map((r,i)=>{
-    const schema=[templateBasic,columns,templateColumns,extendedColumns,legacyInputColumns].find(entries=>entries.length===r.length);
-    if (!schema) throw new Error((i+1)+'. veri satırı: 9, 10, 19, 20 veya 21 sütun olmalı.');
+    const schema=[templateBasic,columns,templateColumns,[...templateBasic,...legacyTaxColumns],extendedColumns,legacyInputColumns].find(entries=>entries.length===r.length);
+    if (!schema) throw new Error((i+1)+'. veri satırı: 9, 10, 15, 19, 20 veya 21 sütun olmalı.');
     return Object.fromEntries(schema.map(([key],j)=>[key,r[j].trim()]));
   });
 }
 export function validate(rows) {
   if (!Array.isArray(rows)||!rows.length||rows.length>LIMIT) throw new Error('1–'+LIMIT+' kalem girin.');
   const afterBlanks=rows.map((row,i)=>({row,num:i+1}))
-    .filter(({row})=>[...extendedColumns,...legacyExcise].some(([key])=>String(row[key]??'').trim()));
+    .filter(({row})=>[...validationColumns,...legacyExcise].some(([key])=>String(row[key]??'').trim()));
   if(!afterBlanks.length) throw new Error('En az bir dolu kalem girin.');
   const subtotal = () => ({amount:0n,missing:0,entered:0});
   const sums=Object.fromEntries(moneyKeys.map(k=>[k,subtotal()]));
@@ -85,7 +89,7 @@ export function validate(rows) {
   let unallocated=0n;
   const items=afterBlanks.map(({row:r,num})=>{
     const item={};
-    for (const [key,label] of extendedColumns) {
+    for (const [key,label] of validationColumns) {
       const value=String(r[key]??'').trim();
       if(value.length>300) throw new Error(num+'. kalem: '+label+' alanı en fazla 300 karakter olmalı.');
       item[key]=value;
@@ -114,7 +118,7 @@ export function validate(rows) {
       addSum(sums[key],item[key]);
     }
     const stated=readMoney('tax','Vergi toplamı');
-    let knownTax=0n, knownCount=0;
+    let knownTax=0n, knownCount=0, knownLegacyCount=0;
     item.taxes={};
     for(const [key,label] of taxColumns) {
       let amount,partial=false;
@@ -125,13 +129,13 @@ export function validate(rows) {
       } else amount=readMoney(key,label);
       item.taxes[key]=amount;
       addSum(byTax[key],amount,partial);
-      if(amount!==null){knownTax+=amount;if(!partial)knownCount++;}
+      if(amount!==null){knownTax+=amount;if(!partial&&kemtTaxColumns.some(([k])=>k===key))knownCount++;if(!partial&&key!=='culture')knownLegacyCount++;}
       delete item[key];
     }
-    if(stated!==null && (stated<knownTax || (knownCount===taxColumns.length && stated!==knownTax)))
+    if(stated!==null && (stated<knownTax || ((knownCount===kemtTaxColumns.length||knownLegacyCount===legacyTaxColumns.length) && stated!==knownTax)))
       throw new Error(num+'. kalem: Vergi toplamı ile vergi türlerinin toplamı uyuşmuyor.');
-    item.tax=stated ?? (knownCount>0 ? knownTax : null);
-    item.taxPartial=stated===null && knownCount>0 && knownCount<taxColumns.length;
+    item.tax=stated ?? (Object.values(item.taxes).some(amount=>amount!==null) ? knownTax : null);
+    item.taxPartial=stated===null && item.tax!==null && knownCount<kemtTaxColumns.length && knownLegacyCount<legacyTaxColumns.length;
     item.unallocatedTax=stated===null?0n:stated-knownTax;
     unallocated+=item.unallocatedTax;
     addSum(sums.tax,item.tax,item.taxPartial);
@@ -145,6 +149,6 @@ export function primaryTaxes(item) {
   return {
     gv:{amount:taxes.gv},igv:{amount:taxes.igv},
     otv:{amount:taxes.otvTotal,partial:item.otvPartial},
-    kdv:{amount:taxes.kdv},tax:{amount:item.tax,partial:item.taxPartial}
+    kdv:{amount:taxes.kdv},trt:{amount:taxes.trt},culture:{amount:taxes.culture},tax:{amount:item.tax,partial:item.taxPartial}
   };
 }
