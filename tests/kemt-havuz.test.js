@@ -59,3 +59,34 @@ test('havuz kaydı mevcut depolama ve aynı ürün/tarih kuralıyla saklanır',(
   assert.equal(readBank(storage)[0].name,'Airwrap');
   assert.throws(()=>storeRecipe({...save(row,auto),name:'airwrap'},storage),/zaten kayıtlı/);
 });
+
+test('Kaydet ile otomatik havuz: uygun kalem eklenir, aynısı tekrar eklenmez, farklısı eskisini ezmez',async()=>{
+  const {autoPool}=await import('../modules/tax-bank.js');
+  const storage=memory();
+  const result=calculateItem(row,auto,'İthalat');
+  const first=autoPool('Airwrap',row,auto,result,storage);
+  assert.equal(first.saved,true);
+  assert.equal(readBank(storage).length,1);
+  const again=autoPool('airwrap',row,auto,result,storage);
+  assert.equal(again.saved,false);
+  assert.match(again.message,/zaten var/);
+  const other={...auto,directValue:'36000'};
+  const changed=autoPool('Airwrap',row,other,calculateItem(row,other,'İthalat'),storage);
+  assert.equal(changed.saved,false);
+  assert.match(changed.message,/eskisi korundu/);
+  assert.equal(readBank(storage)[0].unitValue,'11.000,00');
+});
+
+test('otomatik havuz kalem kaydını engellemez: uygun olmayan hesap ve okunamayan depolama yalnız not döndürür',async()=>{
+  const {autoPool}=await import('../modules/tax-bank.js');
+  const storage=memory();
+  const bandrol={...auto,taxes:{...auto.taxes,trt:{amount:'50'}}};
+  const skipped=autoPool('Airwrap',row,bandrol,calculateItem(row,bandrol,'İthalat'),storage);
+  assert.equal(skipped.saved,false);
+  assert.match(skipped.message,/^Havuza eklenmedi: .*TRT bandrolü/);
+  assert.equal(readBank(storage).length,0);
+  const broken={getItem:()=>'bozuk json',setItem:()=>{throw new Error('dolu');}};
+  const failed=autoPool('Airwrap',row,auto,calculateItem(row,auto,'İthalat'),broken);
+  assert.equal(failed.saved,false);
+  assert.match(failed.message,/^Havuza eklenmedi/);
+});

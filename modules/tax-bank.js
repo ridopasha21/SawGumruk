@@ -69,6 +69,22 @@ export function fromKemt(name, row, request, result) {
   if(differs.length)throw new Error('Havuzdan yeniden hesap aynı tutarı vermiyor ('+differs.map(([k])=>k).join(', ')+'). Kayıt yapılmadı.');
   return recipe;
 }
+// KEMT'te Kaydet'e basıldığında çağrılır. Kalemin belgeye kaydını hiçbir durumda engellemez:
+// uygun değilse veya depolama okunamıyorsa yalnız nedenini döndürür.
+const sameRates=(a,b)=>applicable.every(([,key])=>a.rates[key]?.rate===b.rates?.[key]?.rate);
+export function autoPool(name, row, request, result, storage=localStorage) {
+  let recipe;
+  try {recipe=fromKemt(name,row,request,result);}
+  catch(e){return {saved:false,message:'Havuza eklenmedi: '+e.message};}
+  try {
+    const twin=readBank(storage).find(r=>r.name.toLocaleLowerCase('tr-TR')===recipe.name.toLocaleLowerCase('tr-TR')&&r.date===recipe.date);
+    if(twin)return {saved:false,message:twin.unitValue===recipe.unitValue&&sameRates(recipe,twin)
+      ?'“'+recipe.name+'” bu tarihle havuzda zaten var.'
+      :'Havuzda aynı ad ve tarihli farklı bir kayıt var; eskisi korundu. Değiştirmek için eski kaydı silip kalemi yeniden kaydet.'};
+    storeRecipe(recipe,storage);
+  } catch(e){return {saved:false,message:'Havuza eklenmedi: '+e.message};}
+  return {saved:true,recipe,message:'“'+recipe.name+'” havuza eklendi.'};
+}
 export function readBank(storage=localStorage) {
   const raw=storage.getItem(KEY);
   const entries=raw?JSON.parse(raw):[];
