@@ -210,7 +210,7 @@ function manualTax(input,key,prefix,date,floor=null){
     manual:true,manualDate:date,authority:'Kullanıcı girişi',source:null,
     notes:'Uygulanabilirlik, tutar ve yasal matrah resmen doğrulanmadı.'};
 }
-export const VAT_IMPORT_LAW = 'https://gib.gov.tr/mevzuat/kanun/436/ozelge/29910';
+export const VAT_IMPORT_LAW = 'https://www.gib.gov.tr/mevzuat/kanun/436';
 export const EXCISE_BASE_LAW = 'https://gib.gov.tr/mevzuat/kanun/437/madde/8010';
 export const BANDROL_LAW = 'https://www.trt.net.tr/bandrol/mevzuat/3093-sayili-turkiye-radyo-televizyon-kurumu-gelirleri-kanunu';
 export const BANDROL_ORDER = 'https://ticaret.gov.tr/data/5d483f6c13b8762b40ceaeec/b236eb641bd35273c091b4e13e04bba7.pdf';

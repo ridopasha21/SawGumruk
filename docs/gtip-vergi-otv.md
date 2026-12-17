@@ -8,7 +8,7 @@
 - **Tütün içeren sigara:** [11489](https://www.resmigazete.gov.tr/eskiler/2026/07/20260703M1-2.pdf), 03.07.2026: %42, 2,2953 TL/adet asgari maktu, 23,7404 TL/20 adet maktu. Toplam perakende satış fiyatı üzerinden nispi ile adet üzerinden asgari maktu karşılaştırılır. Büyük tutara maktu eklenir. Sigara ve bira otomatik kayıtları 31.12.2026 sonrasında tekrar doğrulanmalıdır.
 - **Diğer ürünlerde manuel:** KEMT’te salt maktu seçilirse doğrulanmış TL/birim tutarı, toplam birim, dayanak ve yürürlük tarihi gerekir. Bu yöntem asgari maktu ile aynı değildir. Alkol/tütün yardımcısında litre, saf alkol litresi, litre × derece, adet ve gram birbirinden ayrılır; güncel tutar ve kaynak kullanıcı tarafından teyit edilir.
 
-Hesabın dayanağı: [4760 m.11](https://gib.gov.tr/mevzuat/kanun/437/madde/8010), [m.12](https://gib.gov.tr/mevzuat/kanun/437/madde/8016) ve [3065 m.21](https://gib.gov.tr/mevzuat/kanun/436/ozelge/39032). KEMT kaleminde vergi tarihi ayrıca girilir; olay veya tespit tarihinden otomatik tahmin edilmez. Manuel oran/matrah/tutar önceliklidir; salt maktu ve normal ÖTV aynı anda girilemez. Doğrudan kıymet tek başına resmî gümrüklenmiş değer üretmez.
+Hesabın dayanağı: [4760 m.11](https://gib.gov.tr/mevzuat/kanun/437/madde/8010), [m.12](https://gib.gov.tr/mevzuat/kanun/437/madde/8016) ve [3065 m.21](https://www.gib.gov.tr/mevzuat/kanun/436). KEMT kaleminde vergi tarihi ayrıca girilir; olay veya tespit tarihinden otomatik tahmin edilmez. Manuel oran/matrah/tutar önceliklidir; salt maktu ve normal ÖTV aynı anda girilemez. Doğrudan kıymet tek başına resmî gümrüklenmiş değer üretmez.
 
 ## Doğrulama ve geri dönüş
 
