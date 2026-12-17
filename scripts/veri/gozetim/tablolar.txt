@@ -1,0 +1,1063 @@
+T|2026/44|46245|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8433.90.00.10.01|15|
+T|2026/45|46246|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|2
+R|8708.99.93.99.17|10|
+R|8708.99.97.99.17|10|
+T|2026/42|46243|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8213.00.00.10.11|20|Terzi makasları (yalnız 12,7 cm ve üstündeki makaslar)
+T|2026/41|46242|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|7324.10.00.00.00|13|
+T|2026/43|46244|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|2
+R|8409.91.00.00.12|25|Pistonlar (motosikletlerde kullanılan pistonlar hariç)
+R|8409.99.00.00.12|25|Pistonlar (motosikletlerde kullanılan pistonlar hariç)
+T|2026/40|46241|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|7308.40.00.00.00|4|
+T|2026/39|46239|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|7229.90.90.00.12|1,8|
+T|2026/38|46238|11.07.2026|33307|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|7010.10.00.00.00|10|
+T|2026/37|45094|09.04.2026|33219|Bu Tebliğ yayımı tarihinde yürürlüğe girer||2018/6|Kg*|38
+R|8424.90.80.00.12|12|
+R|8481.10.05.00.00|30|
+R|8481.10.19.00.00|15|
+R|8481.10.99.00.00|20|
+R|8481.20.10.00.00|15|
+R|8481.20.90.00.00|20|
+R|8481.30.91.00.00|15|
+R|8481.30.99.00.00|15|Diğerleri (Çakmak imalatında kullanılmaya mahsus olanlar hariç)
+R|8481.40.10.00.00|10|
+R|8481.40.90.00.11|20|
+R|8481.40.90.00.19|20|
+R|8481.80.11.00.00|20|
+R|8481.80.19.00.01|15|
+R|8481.80.19.00.09|15|
+R|8481.80.19.00.12|12|
+R|8481.80.31.00.00|10|
+R|8481.80.39.00.00|15|
+R|8481.80.40.00.00|15|
+R|8481.80.51.00.00|20|
+R|8481.80.59.00.11|20|
+R|8481.80.59.00.19|20|
+R|8481.80.61.00.00|5|
+R|8481.80.63.00.00|10|
+R|8481.80.69.00.00|10|
+R|8481.80.71.00.00|10|
+R|8481.80.73.00.00|20|
+R|8481.80.79.00.00|15|
+R|8481.80.81.00.00|20|
+R|8481.80.85.00.11|10|
+R|8481.80.85.00.19|12|
+R|8481.80.87.00.00|10|
+R|8481.80.99.00.11|5|
+R|8481.80.99.00.12|15|
+R|8481.80.99.00.13|15|
+R|8481.80.99.00.21|15|
+R|8481.80.99.00.29|15|
+R|8481.90.00.00.11|5|
+R|8481.90.00.00.19|10|
+T|2026/36|44987|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|9026.80.20.90.00|60|Diğerleri (yalnız kalorimetreler)
+T|2026/35|44986|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|21
+R|8429.11.00.00.11|10|
+R|8429.20.00.00.11|15|
+R|8429.40.10.00.11|6|
+R|8429.40.10.00.19|9|
+R|8429.40.30.00.00|6|
+R|8429.40.90.00.00|10|
+R|8429.51.10.10.11|6|
+R|8429.51.10.10.19|8|
+R|8429.51.10.90.11|5|
+R|8429.51.10.90.19|5|
+R|8429.51.91.00.00|5|
+R|8429.51.99.10.11|10|
+R|8429.51.99.10.19|10|
+R|8429.51.99.90.11|9|
+R|8429.51.99.90.19|9|
+R|8429.52.10.00.00|6|
+R|8429.52.90.00.11|10|
+R|8429.52.90.00.19|6|
+R|8429.59.00.10.11|10|
+R|8429.59.00.10.19|5|
+R|8429.59.00.90.00|5|
+T|2026/34|44985|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|17
+R|8418.21.10.00.00|7|
+R|8418.21.51.00.00|6|
+R|8418.21.59.00.00|7|
+R|8418.21.91.00.00|4|
+R|8418.21.99.00.00|4|
+R|8418.30.80.00.00|6|
+R|8418.40.20.00.00|6|
+R|8418.40.80.00.00|5,5|
+R|8421.12.00.00.11|8|
+R|8421.12.00.00.19|8|
+R|8422.11.00.00.00|5|
+R|8450.11.11.00.00|3|
+R|8450.11.19.00.00|3|
+R|8450.11.90.00.00|2,5|
+R|8450.12.00.00.00|4|
+R|8451.21.00.00.11|5,5|
+R|8451.21.00.00.19|6|
+T|2026/32|44983|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2007/28|Ton*|7
+R|7304.31.20.90.00|1.800|
+R|~73.06 (7306.30.12.90.00, 7306.30.18.90.00, 7306.40.20.90.00, 7306.40.80.90.00, 7306.61.10.00.00 hariç)|900|Demir veya çelikten diğer ince ve kalın borular ve içi boş profiller (örneğin açık dikiş veya kaynak yapılmış, perçin yapılmış veya benzeri şekilleri kapatılmış)
+R|7306.30.12.90.00|1.800|
+R|7306.30.18.90.00|1.300|
+R|7306.40.20.90.00|3.700|
+R|7306.40.80.90.00|3.000|
+R|7306.61.10.00.00|2.000|
+T|2026/33|44984|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Ton*|3
+R|2501.00.91.00.00|700|İnsanların tüketimine mahsus tuz (yalnız farmasötik tuzlar)
+R|2501.00.99.10.00|700|Saf sodyum klorür (yalnız farmasötik tuzlar)
+R|2501.00.99.90.00|700|Diğerleri (yalnız farmasötik tuzlar)
+T|2026/31|44982|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2011/3|Kg*|6
+R|2833.40.00.10.00|1,9|
+R|2833.40.00.20.00|1,7|
+R|2833.40.00.30.00|2|
+R|4601.99.10.00.00|1,5|
+R|8466.20.91.00.11|5,5|
+R|8483.30.32.90.00|4|
+T|2026/30|44981|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2008/8|Adet|4
+R|9003.11.00.00.00|20|
+R|9003.19.00.00.00|20|
+R|9004.10.91.00.00|20|
+R|9004.10.99.00.00|20|
+T|2026/29|44980|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|11/7/2026|2008/7|Ton*|4
+R|3918.90.00.00.00|2.500|
+R|3926.90.97.20.00|5.000|
+R|4008.21.10.00.00|3.000|
+R|4016.91.00.00.00|5.000|
+T|2026/28|44979|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2008/2|Adet|5
+R|8528.71.00.00.11|40|
+R|8528.71.00.00.19|40|
+R|8529.90.30.90.00|20|Diğerleri (Yalnızca uydu yayınlarını almaya mahsus cihazlar ile internete erişim sağlayan bir modem içeren ve interaktif bilgi değişim fonksiyonu olan, televizyon sinyallerini alabilen bir mikro-işlemci esaslı aygıtı ola
+R|8529.90.93.00.00|20|85.27 ve 85.28 pozisyonlarındaki cihazlara ait olanlar (Yalnızca uydu yayınlarını almaya mahsus cihazlar ile internete erişim sağlayan bir modem içeren ve interaktif bilgi değişim fonksiyonu olan, televizyon sinyallerini
+R|8529.90.96.90.00|20|Diğerleri (Yalnızca uydu yayınlarını almaya mahsus cihazlar ile internete erişim sağlayan bir modem içeren ve interaktif bilgi değişim fonksiyonu olan, televizyon sinyallerini alabilen bir mikro-işlemci esaslı aygıtı ola
+T|2026/27|44978|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2007/32|Kg*|10
+R|7117.11.00.00.00|45|
+R|7117.19.00.90.11|60|
+R|7117.19.00.90.21|105|
+R|7117.19.00.90.29|75|
+R|7117.90.00.10.00|60|
+R|7117.90.00.20.00|60|
+R|7117.90.00.30.00|60|
+R|7117.90.00.40.19|60|
+R|7117.90.00.50.00|30|Her türlü maddeden yapılmış kol düğmeleri ve diğer düğmeler (adi metaller hariç)
+R|7117.90.00.90.00|60|
+T|2026/26|44977|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2007/9|Kg*|26
+R|9401.31.00.00.00|2,5|
+R|9401.39.00.00.00|2,5|
+R|9401.41.00.00.00|3,75|
+R|9401.49.00.00.00|4|
+R|9401.52.00.00.00|5,5|
+R|9401.53.00.00.00|5|
+R|9401.59.00.00.00|5,5|
+R|9401.61.00.00.11|7,5|
+R|9401.61.00.00.19|7,5|
+R|9401.71.00.00.11|8|
+R|9401.71.00.00.19|12|
+R|9401.79.00.00.11|4,5|
+R|9401.79.00.00.19|4,5|
+R|9401.80.00.00.11|7|
+R|9401.80.00.00.19|7|
+R|9401.91.90.00.00|1,5|
+R|9401.99.80.00.00|4|
+R|9403.20.80.90.00|6|
+R|9403.60.10.00.00|4,5|
+R|9403.60.30.00.00|18|
+R|9403.60.90.10.00|3,75|
+R|9403.60.90.90.00|3,75|
+R|9403.82.00.00.00|4,5|
+R|9403.83.00.00.00|5|
+R|9403.89.00.00.00|2,5|
+R|9403.99.10.00.00|4|
+T|2026/25|44976|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2006/13|Kg*|7
+R|3925.20.00.00.00|5|
+R|3925.30.00.00.11|6|
+R|3925.30.00.00.12|6|
+R|3925.30.00.00.19|6|
+R|6702.10.00.00.11|12|
+R|6702.10.00.00.12|12|
+R|6702.10.00.00.15|10|
+T|2026/24|44975|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2006/7|Ton*|10
+R|3924.10.00.00.21|3.900|
+R|3924.10.00.00.22|3.900|
+R|3924.10.00.00.29|6.600|
+R|3924.10.00.00.31|3.900|
+R|3924.10.00.00.32|3.900|
+R|3924.10.00.00.39|5.000|
+R|3924.90.00.00.11|2.500|
+R|3924.90.00.00.13|3.000|
+R|3924.90.00.00.19|4.000|
+R|3926.40.00.00.19|7.000|
+T|2026/23|44974|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2005/2|Ton*|2
+R|3406.00.00.20.00|4.000|
+R|3406.00.00.80.00|2.900|
+T|2026/22|44973|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2004/17|Ton*|1
+R|8210.00.00.00.12|8.000|
+T|2026/21|44972|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2004/14||6
+H|GTP/GTİP ¦ Eşya Tanımı ¦ Birim Gümrük Kıymeti ‖ 9603.29.30.00.00 ¦ Saç fırçaları ¦ 11.000 (ABD Doları/Ton*) ‖ 9603.29.80.00.00 ¦ Diğerleri ¦ 6.000 (ABD Doları/Ton*)
+R|9603.29.30.00.00|11.000 (ABD Doları/Ton*)|
+R|9603.29.80.00.00|6.000 (ABD Doları/Ton*)|
+R|9603.30.10.00.00|0,35 (ABD Doları/Adet)|
+R|9603.30.90.00.00|19.000 (ABD Doları/Ton*)|
+R|9603.40|2.000 (ABD Doları/Ton*)|Boya, badana, vernik yapma ve benzeri işlerde kullanılan fırçalar (9603.30 alt pozisyonundaki fırçalar hariç); boya pedleri ve ruloları
+R|9603.90|2.000 (ABD Doları/Ton*)|
+T|2026/18|44971|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|3
+R|8415.10.90.00.19|250|
+R|8415.90.00.90.09|150|
+R|8415.90.00.90.12|100|
+T|2026/20|44970|31.12.2025|33124 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2005/3|Ton*|2
+R|9031.80.80.90.11|20.000|
+R|9031.80.80.90.19|7.000|
+T|2026/17|44969|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|17/4/2026||Adet|5
+R|8703.21.10.90.19|5.078|Diğerleri (yalnız motor gücü 18 kW.yı geçmeyen ATV’ler)
+R|8703.21.10.90.19|12.000|Diğerleri (yalnız motor gücü 18 kW.ı geçen fakat 37 kW.ı geçmeyen ATV’ler)
+R|8703.21.10.90.19|25.000|Diğerleri (yalnız motor gücü 37 kW.ı geçen fakat 75 kW.ı geçmeyen ATV’ler)
+R|8703.21.10.90.19|35.000|Diğerleri (yalnız motor gücü 75 kW.ı geçen fakat 130 kW.ı geçmeyen ATV’ler)
+R|8703.21.10.90.19|44.890|Diğerleri (yalnız motor gücü 130 kW.ı geçen ATV’ler)
+T|2026/16|44968|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|9506.40.00.00.11|5|
+T|2026/15|44967|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8708.22|6,5|
+T|2026/19|44966|31.12.2025|33134 (4. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|2
+R|8507.60.00.00.22|12|
+R|8507.60.00.00.23|15|
+T|2026/14|44965|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8708.21.90.00.00|12|
+T|2026/13|44964|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8529.10.30.90.00|1,7|Diğerleri (Yalnız televizyon çanak antenleri için)
+T|2026/12|44963|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8428.40.00.00.00|5|
+T|2026/11|44962|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8424.10.00.00.11|6,8|
+T|2026/10|44961|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|4
+R|8421.21.00.00.00|10|
+R|8421.23.00.00.00|10|
+R|8421.31.00.90.00|10|
+R|8421.39.25.90.00|10|
+T|2026/9|44960|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|1
+R|8414.80.22.90.11|90|
+T|2026/8|44959|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8305.20.00.21.00|1,7|
+T|2026/7|44958|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|3
+R|8212.10.10.00.00|20|
+R|8212.20.00.10.00|20|
+R|8212.20.00.20.00|20|
+T|2026/6|44957|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|7320.10|3,5|
+T|2026/5|44956|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|2
+R|7314.31.00.00.00|3,5|
+R|7314.39.00.00.00|3,5|
+T|2026/4|44955|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Ton*|2
+R|6802.21|700|
+R|6802.91.00.00.19|700|
+T|2026/3|44954|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|3926.90.97.90.20|30|
+T|2026/2|44953|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|3824.99.92.00.34|2,5|
+T|2026/1|44952|31.12.2025|33124 4.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|9
+R|3701.30.00.00.21|40|
+R|4804.11.11.00.00|0,7|
+R|4804.11.15.00.00|0,7|
+R|4804.11.19.00.00|0,7|
+R|4804.11.90.00.11|0,7|
+R|4804.11.90.00.12|0,7|
+R|4804.11.90.00.13|0,7|
+R|4804.21.10.00.00|1|
+R|4804.21.90.00.00|1|
+T|2025/10|42746|06.11.2025|33069|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|2
+R|8510.10.00.00.00|10,5|
+R|8510.20.00.00.11|10,5|
+T|2025/9|42662|19.09.2025|33022|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|11/7/2026|2017/2|Kg*|16
+R|4011.10.00.10.00|5,5|
+R|4011.10.00.90.09|4,5|
+R|4011.10.00.90.11|5|
+R|4011.10.00.90.12|6|
+R|4011.10.00.90.18|5,5|
+R|4011.20.10.00.11|6|
+R|4011.20.10.00.12|5,5|
+R|4011.20.10.00.19|6|
+R|4011.20.90.00.11|5|
+R|4011.20.90.00.19|5,5|
+R|4011.40.00.00.00|5|
+R|4011.50.00.00.00|3|
+R|4011.70.00.00.00|5,5|
+R|4012.90.20.00.11|6|Dolgu lastikleri (yalnız forkliftler için olanlar)
+R|4013.20.00.00.00|3,5|
+R|4013.90.00.00.11|6|
+T|2025/8|42661|19.09.2025|33022|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2007/25|Kg*|2
+R|4015.12.00.00.11|10|
+R|4015.12.00.00.19|10|
+T|2025/7|42640|06.09.2025|33009|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|3905.29.00.00.00|2,5|Diğerleri (yalnızca toz polimerler)
+T|2025/6|42639|06.09.2025|33009|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8302.20.00.00.00|5,5|Küçük Tekerlekler (Yalnız cam balkon tekerleği)
+T|2025/5|42605|15.08.2025|32987|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|7307.99.80.00.00|2,5|
+T|2025/4|42572|31.07.2025|32972|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|8418.69.00.99.12|16|
+T|2025/1|41286|11.01.2025|32779|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|11/7/2026||Kg*|4
+R|3909.40.00.00.12|1,5|
+R|4811.59.00.90.01|5|
+R|4811.90.00.90.01|1,75|
+R|4811.90.00.90.09|1,75|
+T|2025/3|42571|31.07.2025|32972|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|2918.16.00.00.13|1,5|
+T|2025/2|42521|04.07.2025|32946|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|7018.20.00.00.00|0,60|
+T|2024/13|41230|31.12.2024|32769 (3.Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|5
+R|8701.91.10.00.00|5.078|
+R|8701.92.10.00.00|12.000|
+R|8701.93.10.00.00|25.000|
+R|8701.94.10.00.00|35.000|
+R|8701.95.10.00.00|44.890|
+T|2024/13|41272|31.12.2024|32769 (3. Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|5
+R|8701.91.10.00.00|5.078|
+R|8701.92.10.00.00|12.000|
+R|8701.93.10.00.00|25.000|
+R|8701.94.10.00.00|35.000|
+R|8701.95.10.00.00|44.890|
+T|2024/14|41197|31.12.2024|32769 (3.Mükerrer)|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2015/5|Adet|10
+R|8711.10.00.00.11|1.188|
+R|8711.10.00.00.19|1.386|
+R|8711.20.10.00.00|4.000|
+R|8711.20.92.00.11|1.386|
+R|8711.20.92.00.19|1.980|
+R|8711.20.98.00.00|4.000|
+R|8711.30.10.00.00|5.000|
+R|8711.30.90.00.00|5.000|
+R|8711.40.00.00.00|6.500|
+R|8711.50.00.00.00|10.000|
+T|2024/12|41124|29.11.2024|32737|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2019/8|Kg*|10
+R|8427.10.10.00.00|7|Kaldırma yüksekliği 1 m. veya daha fazla olanlar (Personel yükseltici platformlar hariç)
+R|8427.10.90.00.00|8|Diğerleri (Personel yükseltici platformlar hariç)
+R|8427.20.11.00.00|4|Arazi forkliftleri ve istiflemeye mahsus diğer yük arabaları (Personel yükseltici platformlar hariç)
+R|8427.20.19.00.00|6|Diğerleri (Personel yükseltici platformlar hariç)
+R|8427.20.90.00.00|4|Diğerleri (Personel yükseltici platformlar hariç)
+R|8427.90.00.10.00|5|Mekanik kaldırma platformlu yük arabaları (Yalnız manuel transpaletler)
+R|8427.90.00.10.00|4|Mekanik kaldırma platformlu yük arabaları (Personel yükseltici platformlar ve manuel transpaletler hariç)
+R|8427.90.00.90.00|5|Diğerleri (Yalnız manuel transpaletler)
+R|8427.90.00.90.00|4|Diğerleri (Personel yükseltici platformlar, caraskallar ve manuel transpaletler hariç)
+R|8431.20|4|
+T|2024/9|41009|28.08.2024|32646|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|7
+R|7315.11.10.00.00|1,5|
+R|8714.10.10.00.00|3,5|
+R|8714.10.20.00.00|3,5|
+R|8714.10.30.00.00|3,5|
+R|8714.10.40.00.00|2,5|
+R|8714.10.50.00.00|3,5|
+R|8714.10.90.00.19|3,5|
+T|2024/10|41008|28.08.2024|32646|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2013/11||9
+H|GTİP ¦ Eşyanın Tanımı ¦ Birim Gümrük Kıymeti ‖ 4814.20.00.00.00 ¦ Duvar kağıtları ve benzeri duvar kaplamaları (ön yüzü pürtüklü kabartmalı, boyalı, desen baskılı veya başka şekilde dekore edilmiş bir kat plastikle sıvanmış veya kaplanmış kâğıttan meydana gelmiş olanlar) ¦ 10 (ABD Doları/kg*) ‖ 4814
+R|4814.20.00.00.00|10 (ABD Doları/kg*)|
+R|4814.90.10.00.00|10 (ABD Doları/kg*)|
+R|4814.90.70.10.00|10 (ABD Doları/kg*)|
+R|4814.90.70.20.00|6 (ABD Doları/kg*)|
+R|4814.90.70.30.00|6 (ABD Doları/kg*)|
+R|4814.90.70.90.00|6 (ABD Doları/kg*)|
+R|8418.30.20.00.00|165 (ABD Doları/adet)|
+R|8544.30.00.00.00|30 (ABD Doları/kg*)|Ateşleme bujilerine mahsus kablo bağlantı takımları; taşıtlarda, uçaklarda veya gemilerde kullanılan türden diğer kablo bağlantı takımları (Yalnız akü takviye kablosu)
+R|8544.42.90.00.00|30 (ABD Doları/kg*)|Diğerleri (Yalnız akü takviye kablosu)
+T|2024/11|40999|24.08.2024|32642|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|3917.40.00.00.19|10|Diğerleri (yalnızca rezistans telleri döşeli ve terminal pimleri bulunan soket/semer tipli polietilen ek parçalar)
+T|2024/8|40964|08.08.2024|32626|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|17/7/2025||Kg*|2
+R|3818.00.10.00.00|170|Dope edilmiş silisyum (yalnız mavi devre levhaları (blue wafer))
+R|3818.00.90.00.00|170|Diğerleri (yalnız mavi devre levhaları (blue wafer))
+T|2024/7|40939|25.07.2024|32612|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2010/6||2
+H|GTİP ¦ Eşyanın Tanımı ¦ Birim Gümrük Kıymeti ‖ 8715.00.10.00.00 ¦ Bebek arabaları ¦ 100 (ABD Doları/Adet) ‖ 8715.00.90.00.00 ¦ Aksam ve parçalar ¦ 25 (ABD Doları/ Kg*)
+R|8715.00.10.00.00|100 (ABD Doları/Adet)|
+R|8715.00.90.00.00|25 (ABD Doları/ Kg*)|
+T|2024/5|40841|16.05.2024|32548|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2004/20|Kg*|35
+R|7318.11.00.00.00|6|
+R|7318.12.10.00.00|6,5|
+R|7318.12.90.00.00|4,5|
+R|7318.13.00.00.00|6|
+R|7318.14.10.00.00|6,5|
+R|7318.14.91.00.00|6|
+R|7318.14.99.00.00|6|
+R|7318.15.20.00.00|6|
+R|7318.15.35.00.11|6,5|
+R|7318.15.35.00.12|6,5|
+R|7318.15.42.00.11|6|
+R|7318.15.42.00.12|6|
+R|7318.15.48.00.11|6,5|
+R|7318.15.48.00.12|6,5|
+R|7318.15.52.00.00|6,5|
+R|7318.15.58.00.00|6|
+R|7318.15.62.00.00|6,5|
+R|7318.15.68.00.00|6|
+R|7318.15.75.00.00|6,5|
+R|7318.15.82.00.00|6|
+R|7318.15.88.00.00|6,5|
+R|7318.15.95.00.11|4,5|
+R|7318.15.95.00.12|4,5|
+R|7318.16.31.00.00|6,5|
+R|7318.16.39.00.00|6,5|
+R|7318.16.40.00.00|6|
+R|7318.16.60.00.00|8|
+R|7318.16.92.00.00|6|
+R|7318.16.99.00.00|6|
+R|7318.19.00.00.00|6|
+R|7318.21.00.00.00|6|
+R|7318.22.00.00.00|6|
+R|7318.23.00.00.00|6|
+R|7318.24.00.00.00|6|
+R|7318.29.00.00.00|6|
+T|2024/6|40842|17.05.2024|32549|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|31/5/2024|2013/10||13
+H|GTİP ¦ Eşyanın Tanımı ¦ Birim Gümrük Kıymeti (ABD Doları)* ‖ 3921.90.60.00.11 ¦ Polietilenden olanlar (Yalnız mesnedi şerit ve benzerlerinden dokunmuş mensucattan olanlar) ¦ 2,5 $/Kg ‖ 8208.30.00.00.00 ¦ Gıda sanayiinde kullanılan makinalara veya mutfak cihazlarına mahsus olanlar (Yalnız 8509.40 güm
+B|3921.90.60.00.11 ¦ Polietilenden olanlar (Yalnız mesnedi şerit ve benzerlerinden dokunmuş mensucattan olanlar) ¦ 2,5 $/Kg
+B|8208.30.00.00.00 ¦ Gıda sanayiinde kullanılan makinalara veya mutfak cihazlarına mahsus olanlar (Yalnız 8509.40 gümrük tarife pozisyonlu gıda maddelerini öğütücü ve/veya karıştırıcı elektrikli ev cihazlarının kesici, öğütücü ve doğrayıcı uçları) ¦ 25 $/Kg
+B|8301.40.11.00.00 ¦ Silindirli kapı kilitleri (topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç) ¦ 20 $/Kg
+B|8301.40.19.00.11 ¦ Soğuk hava depolarına mahsus olanlar (topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç) ¦ 20 $/Kg
+B|8301.40.19.00.19 ¦ Diğerleri (topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç) ¦ 20 $/Kg
+B|8301.60.00.00.11 ¦ Kapı kilidi silindirleri (barel) ¦ 15 $/Kg
+B|8301.60.00.00.19 ¦ Diğerleri ¦ 15 $/Kg
+B|9105.21.00.00.00 ¦ Elektrikle çalışanlar ¦ 3,5 $/Adet
+B|9609.10.10.00.00 ¦ "Kurşunları" grafitten olanlar ¦ 30 $/Kg
+B|9609.10.90.00.00 ¦ Diğerleri ¦ 30 $/Kg
+B|9613.10.00.00.00 ¦ Tekrar doldurulamayan gazlı cep çakmakları ¦ 0,08 $/Adet
+B|9613.20.00.00.11 ¦ Ateşleme sistemi elektrikli olanlar ¦ 0,16 $/Adet
+B|9613.20.00.00.19 ¦ Diğer ateşleme sistemli olan doldurulabilen gazlı cep çakmakları ¦ 0,08 $/Adet
+T|2024/4|40840|16.05.2024|32548|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||||0
+T|2024/2|40758|21.03.2024|32496|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|31/12/2025|2015/3|Kg*|7
+R|3920.10|3|
+R|3920.20.21.00.11|3|
+R|3920.20.21.00.19|3|
+R|3920.62.19.00.00|2,5|Diğerleri (yalnız bioryante polietilen tereftalat film ve pet-g shrink film)
+R|3920.69.00.00.00|2,5|Diğer poliesterlerden olanlar (yalnız bioryante polietilen tereftalat film ve pet-g shrink film)
+R|3921.19|5|Diğer plastiklerden olanlar (pet köpük hariç)
+R|3921.90.10.00.00|2,5|Poliesterlerden olanlar (yalnız bioryante polietilen tereftalat film ve pet-g shrink film)
+T|2024/3|40831|02.05.2024|32534|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|25/9/2024|2007/1|Adet|4
+R|8517.18.00.00.19|35|
+R|8517.71.00.00.00|5|Her türlü antenler ve anten yansıtıcıları; bunların aksam-parçaları (Yalnızca telefon cihazlarına ait olanlar)
+R|8517.79.00.00.00|100|Diğerleri (Yalnızca telefon cihazlarına ait olan ve üzerine en az bir komponent dizilmiş ana kartlar)
+R|8517.79.00.00.00|5|
+T|2024/1|40757|21.03.2024|32496|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|26/12/2024|2007/30|Kg*|3
+R|3926.40.00.00.11|15|
+R|3926.90.97.90.14|3|
+R|3926.90.97.90.18|5,5|
+T|2023/10|40449|28.10.2023|32353|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|15/2/2025||Adet|2
+R|8504.40.83.90.12|20.000|Elektrikli araçlar için şarj istasyonları (Yalnız karayolu taşıtları için olanlar*)
+R|8504.40.95.90.12|1.000|
+T|2023/8|40238|29.05.2023|32205|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2004/2|Kg*|24
+R|6911.10.00.00.11|4|
+R|6911.10.00.00.12|5,5|
+R|6911.10.00.00.19|6|
+R|6911.90.00.00.11|8,5|
+R|6911.90.00.00.12|6,5|
+R|6911.90.00.00.19|6|
+R|6912.00.21.00.00|6|
+R|6912.00.23.00.00|4,5|
+R|6912.00.25.00.11|3|
+R|6912.00.25.00.12|3,5|
+R|6912.00.25.00.19|4,5|
+R|6912.00.29.00.00|4,5|
+R|6912.00.81.00.00|5,5|
+R|6912.00.83.00.00|7,5|
+R|6912.00.85.00.00|4,5|
+R|6912.00.89.00.00|5|
+R|6913.10.00.00.10|9|
+R|6913.10.00.00.90|7|
+R|6913.90.10.00.00|4,5|
+R|6913.90.93.00.10|9|
+R|6913.90.93.00.90|4,5|
+R|6913.90.98.00.00|6|
+R|6914.10.00.00.00|5|
+R|6914.90.00.00.00|8|
+T|2023/9|40162|28.04.2023|32174|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|15/2/2025||Kg*|1
+R|3907.99.80.00.00|3,5|Diğerleri (polibütilen tereftalat (PBT), polibütilen adipat tereftalat (PBAT), polibütilen süksinat (PBS), polibütilen süksinat tereftalat (PBST) hariç)
+T|2023/7|40161|23.03.2023|32141|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|31/12/2025|2013/6|Adet|36
+R|7321.11.90.00.11|75|Gaz yakıtlı olanlar (Dağcı ocakları hariç)
+R|8508.11.00.00.11|300|Gerilimi 110 Volt veya daha fazla olanlar (yalnız robot/akıllı süpürgeler)
+R|8508.11.00.00.11|120|Gerilimi 110 Volt veya daha fazla olanlar (robot/akıllı süpürgeler hariç)
+R|8508.11.00.00.19|300|Diğerleri (yalnız robot/akıllı süpürgeler)
+R|8508.11.00.00.19|150|Diğerleri (yalnız şarj edilebilen dik kullanımlı elektrik süpürgeleri)
+R|8508.19.00.00.00|100|
+R|8509.40.00.00.12|120|Mikserler (yalnız tezgah üstü hazneli (3 Lt-10 Lt) stand mikserler)
+R|8509.40.00.00.12|40|Mikserler (tezgah üstü hazneli (3 Lt-10 Lt) stand mikserler hariç)
+R|8509.40.00.00.13|60|
+R|8509.40.00.00.14|40|
+R|8509.40.00.00.15|65|
+R|8509.40.00.00.19|65|
+R|8516.10.11.00.00|10|
+R|8516.10.80.00.11|10|
+R|8516.10.80.00.12|15|
+R|8516.10.80.00.13|10|
+R|8516.10.80.00.19|10|
+R|8516.29.91.00.11|100|
+R|8516.29.91.00.19|100|
+R|8516.29.99.00.12|60|
+R|8516.29.99.00.13|60|Diğer ısıtıcı ve sobalar (Dizel motorlu araçlarda kullanılan ön ısıtma kaloriferi- PTC heater- hariç)
+R|8516.31.00.00.11|40|
+R|8516.31.00.00.19|40|
+R|8516.40.00.00.11|60|
+R|8516.60.10.00.00|250|
+R|8516.60.50.00.00|15|Pişirme sacları, kaynatma halkaları ve ısıtma levhaları (Yalnız elektrikli set üstü ocaklar)
+R|8516.60.70.00.00|30|
+R|8516.60.90.00.11|40|
+R|8516.60.90.00.19|125|Diğerleri (yalnız airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar))
+R|8516.60.90.00.19|100|Diğerleri (airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar) hariç))
+R|8516.71.00.00.11|85|Sadece kahve yapmaya mahsus olanlar
+R|8516.71.00.00.12|50|Sadece çay yapmaya mahsus olanlar
+R|8516.71.00.00.19|80|
+R|8516.72.00.00.00|30|
+R|8516.79.20.00.00|125|Fritözler (yalnız airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar))
+R|8516.79.70.00.00|125|Diğerleri (yalnız airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar))
+T|2023/5|40094|25.02.2023|32115|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|2
+R|8806.23.00.00.00|30.000|Maksimum kalkış ağırlığı 7 kg’ı geçen fakat 25 kg’ı geçmeyenler (Yalnız ‘9/6/2021 tarihli ve 31506 mükerrer sayılı Resmî Gazete’de yayımlanan Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik’ kapsamındaki ruhsatland
+R|8806.24.00.00.00|30.000|Maksimum kalkış ağırlığı 25 kg’ı geçen fakat 150 kg’ı geçmeyenler (Yalnız ‘9/6/2021 tarihli ve 31506 mükerrer sayılı Resmî Gazete’de yayımlanan Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik’ kapsamındaki ruhsatla
+T|2023/6|40120|23.02.2023|32113|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|3
+R|4419.19.00.00.11|6|
+R|4419.90.00.90.11|6|
+R|4421.99.99.00.11|6|
+T|2023/3|40052|28.01.2023|32087|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg|8
+R|7019.11.00.00.00|2|
+R|7019.12.00.00.00|2|
+R|7019.13.00.00.00|2|
+R|7019.14.00.00.00|2|
+R|7019.15.00.00.00|2|
+R|7019.19.00.00.00|2|
+R|7019.90.00.10.00|2|
+R|7019.90.00.30.00|2|
+T|2023/4|40047|27.01.2023|32086|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|2905.45.00.00.00|2,5|
+T|2023/2|40046|27.01.2023|32086|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|17/7/2025||Kg*|1
+R|8541.42.00.00.00|170|
+T|2023/1|40034|24.01.2023|32083|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|3
+R|1702.90.50.00.19|1,25|
+R|2207.20.00.10.01|1,15|
+R|2207.20.00.10.09|1,15|
+T|2022/6|39942|31.12.2022|32060 5.Mükerrer|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|2
+R|8425.41.00.00.00|1.500|Servis istasyonları veya garajlarda kullanılan türdeki sabit kriko sistemleri (Yalnız maksimum kaldırma yüksekliği en az bir metre ve üzeri olanlar)
+R|8479.89.97.90.11|1.400|
+T|2022/5|39901|21.12.2022|32050|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|12/2/2025||Kg*|21
+R|6506.10.10.90.00|8|Diğerleri (Yalnız bisiklet ve motosiklet için olanlar)
+R|8301.40.90.00.00|2,75|Diğer kilitler (Yalnız bisiklet ve motosiklet için olanlar)
+R|8306.10.00.00.00|10|Ziller, çanlar, gonglar ve benzerleri (Yalnız bisiklet için olanlar)
+R|8414.20.20.00.00|1,75|
+R|8512.10.00.00.00|8|
+R|8714.91.30.00.00|1,75|
+R|8714.91.90.00.00|2,5|
+R|8714.92.10.00.00|3,25|
+R|8714.92.90.00.00|1,5|
+R|8714.93.00.00.00|2|Tekerlek poyraları (tekerlek poyrasına dayanan kontrpedallı frenler ve poyra frenleri hariç) ve tekerlekler için zincir dişlileri
+R|8714.94.20.00.00|2,25|
+R|8714.94.90.00.00|2,25|
+R|8714.95.00.00.00|2,5|
+R|8714.96.10.00.00|1,5|
+R|8714.96.30.00.00|1,5|
+R|8714.96.90.00.00|1,5|
+R|8714.99.10.00.00|1,25|
+R|8714.99.30.00.00|1,75|
+R|8714.99.50.00.00|2|
+R|8714.99.90.00.11|1,25|
+R|8714.99.90.00.19|1,25|
+T|2022/4|40025|17.12.2022|32046|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer||2011/7|Kg*|6
+R|7002.32.00.00.00|6|0 oC ile 300 oC'ler arasındaki ısıda doğrusal genleşme katsayısı 5x10-6/Kelvin'i geçmeyen (ısıya dayanıklı) diğer camlardan (yalnız çapı 20 mm’yi geçen fakat 80 mm’yi geçmeyen cam borular)
+R|7002.39.00.00.00|6|Diğerleri (yalnız çapı 20 mm’yi geçen fakat 80 mm’yi geçmeyen cam borular)
+R|7020.00.30.00.00|6|0 oC ile 300 oC'ler arasındaki ısıda genleşme katsayısı 5x10-6/Kelvin'i geçmeyen (ısıya dayanıklı) camdan olanlar (yalnız çapı 20 mm’yi geçen fakat 80 mm’yi geçmeyen cam borular)
+R|7020.00.80.00.00|6|Diğerleri (yalnız çapı 20 mm’yi geçen fakat 80 mm’yi geçmeyen cam borular)
+R|8419.90.85.90.12|6|Şofben ve diğer su ısıtıcılarına ait olanlar (yalnız güneş enerjisi sistemlerinde kullanılan cam boru ve vakumlu cam boru tüpleri)
+R|8419.12.00.00.00|8|
+T|2022/3|40022|14.12.2022|32043|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|||Kg|1
+R|9021.29.00.00.00|1.000|
+T|2022/2|39848|25.10.2022|31994|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|28/12/2024,17/12/2022||Kg*|1
+R|2918.14.00.00.00|1,5|
+T|2022/1|39126|24.12.2021|31699|Bu Tebliğ 1/1/2022 tarihinde yürürlüğe girer|26/2/2022|2010/8,2021/1,2021/2,2021/3||0
+T|2021/4|38831|03.07.2021|31530|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer||2011/4||7
+H|GTİP ¦ Eşyanın Tanımı ‖ 3501.10.90.00.00 ¦ Diğer kazeinler ‖ 3501.90.90.00.11 ¦ Sodyum kazeinat
+B|3501.10.90.00.00 ¦ Diğer kazeinler
+B|3501.90.90.00.11 ¦ Sodyum kazeinat
+B|3501.90.90.00.19 ¦ Diğerleri
+B|3502.20.91.00.00 ¦ Kurutulmuş (yaprak, pul, flokon, ve toz halinde)
+B|3502.20.99.00.00 ¦ Diğerleri
+B|3504.00.10.00.00 ¦ Bu faslın 1 no'lu ek notunda belirtilmiş olan konsantre süt proteinleri
+B|3504.00.90.00.19 ¦ Diğerleri
+T|2020/9|36094|25.12.2020|31345|Bu Tebliğ yayımı tarihinde yürürlüğe girer|9/3/2023,17/7/2026|2019/1||0
+T|2020/8|34520|15.05.2020|31128|Bu Tebliğ yayımı tarihinde yürürlüğe girer|||Ton*|1
+R|0807.11.00.00.00|300|
+T|2020/7|34511|13.05.2020|31126|Bu Tebliğ yayımı tarihinde yürürlüğe girer|||Ton*|1
+R|0701.90|500|
+T|2020/6|34500|08.05.2020|31121|Bu Tebliğ yayımı tarihinde yürürlüğe girer|11/7/2026,22/1/2021||Adet|1
+R|8517.13.00.00.19|250|
+T|2020/5|34443|14.04.2020|31099|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|18/1/2022|2017/3|Kg*|1
+R|8541.43.00.00.00|25|
+T|2020/4|34376|20.03.2020|31074|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|||Kg*|1
+R|8413.60.31.90.11|15|
+T|2020/1|34304|22.02.2020|31047|Bu Tebliğ yayımı tarihini takip eden 10 uncu gün yürürlüğe girer|11/7/2026|2016/5|Kg*|18
+R|~70.05 (7005.29 hariç)|0,6|Float cam ve yüzeyi taşlanmış veya parlatılmış cam (plakalar halinde) absorblayıcı (emici) veya yansıtıcı ya da yansıtıcı olmayan bir tabakası olsun olmasın, fakat başka şekilde işlenmemiş / /
+R|~70.05 (7005.29 hariç)|0,6|Float cam ve yüzeyi taşlanmış veya parlatılmış cam (plakalar halinde) absorblayıcı (emici) veya yansıtıcı ya da yansıtıcı olmayan bir tabakası olsun olmasın, fakat başka şekilde işlenmemiş / /
+R|7005.29|0,5|
+R|~70.06 (7006.00.90.00.19 hariç)|0,7|70.03.70.04 veya 70.05 Pozisyonlarındaki camların bombelendirilmiş, kenar işlemeli, aşındırılmış, delinmiş, emaye baskı uygulanmış veya başka şekilde işlenmiş, fakat diğer malzemelerle çerçevelenmemiş veya donatılmamış o
+R|~70.06 (7006.00.90.00.19 hariç)|0,7|70.03.70.04 veya 70.05 Pozisyonlarındaki camların bombelendirilmiş, kenar işlemeli, aşındırılmış, delinmiş, emaye baskı uygulanmış veya başka şekilde işlenmiş, fakat diğer malzemelerle çerçevelenmemiş veya donatılmamış o
+R|7006.00.90.00.19|7|
+R|~70.07 (7007.11.10.00.11, 7007.11.10.00.12, 7007.11.10.00.19, 7007.11.10.00.29, 7007.19.80.00.23, 7007.19.80.00.28, 7007.21.20.00.21, 7007.21.20.00.29, 7007.21.20.00.31 ve 7007.21.20.00.39 hariç)|0,7|Emniyet camları [sertleştirilmiş (temperlenmiş) veya lamine edilmiş camlardan] / /
+R|~70.07 (7007.11.10.00.11, 7007.11.10.00.12, 7007.11.10.00.19, 7007.11.10.00.29, 7007.19.80.00.23, 7007.19.80.00.28, 7007.21.20.00.21, 7007.21.20.00.29, 7007.21.20.00.31 ve 7007.21.20.00.39 hariç)|0,7|Emniyet camları [sertleştirilmiş (temperlenmiş) veya lamine edilmiş camlardan] / /
+R|7007.11.10.00.11|4|
+R|7007.11.10.00.12|4|
+R|7007.11.10.00.19|4|
+R|7007.11.10.00.29|4|
+R|7007.19.80.00.23|1|
+R|7007.19.80.00.28|1|
+R|7007.21.20.00.21|4,5|
+R|7007.21.20.00.29|4,5|
+R|7007.21.20.00.31|4,5|
+R|7007.21.20.00.39|4,5|
+T|2020/2|34284|19.02.2020|31044|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|||Kg|1
+R|8535.30.90.00.11|7,5|
+T|2019/9|34056|22.11.2019|30956|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer||2015/1|Kg*|2
+R|8432.29.90.00.19|10|
+R|8701.10.00.00.00|10|
+T|2019/10|34072|27.12.2019|30991|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|||Adet|1
+R|4421.10.00.00.00|2|
+T|2019/7|33884|12.10.2019|30916|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|||kg*|1
+R|4010.11.00.00.00|6|Sadece metalle takviye edilmiş olanlar
+T|2019/6|33766|03.09.2019|30877|Bu Tebliğ yayımı tarihinde yürürlüğe girer|11/7/2026|2007/5|Ton*|26
+R|9503.00.10.00.11|5.000|
+R|9503.00.10.00.12|10.000|
+R|9503.00.10.00.13|6.000|
+R|9503.00.10.00.19|7.500|Diğerleri (Akülü arabalar hariç)
+R|9503.00.10.00.19|25.000|Diğerleri (Yalnız akülü arabalar)
+R|9503.00.21.00.00|13.000|
+R|9503.00.29.00.00|5.000|
+R|9503.00.30.00.11|8.000|
+R|9503.00.35.00.11|15.000|
+R|9503.00.39.00.11|7.500|
+R|9503.00.41.00.11|10.500|
+R|9503.00.49.00.11|10.000|
+R|9503.00.55.00.11|8.000|
+R|9503.00.61.00.11|5.000|
+R|9503.00.69.00.11|6.000|
+R|9503.00.70.00.11|9.000|
+R|9503.00.75.00.11|12.000|
+R|9503.00.79.00.11|10.000|
+R|9503.00.81.00.11|8.000|
+R|9503.00.85.00.11|9.000|
+R|9503.00.87.00.11|10.000|
+R|9503.00.95.00.11|7.000|
+R|9503.00.99.00.11|8.000|
+R|9504.40.00.00.00|10.000|
+R|95.05|30.000|Bayram, karnaval veya diğer eğlenceler için eşya (sihirbazlık eşyası veya sürpriz eşyası dahil) (9505.10.90.00.00 hariç)
+R|9505.10.90.00.00|50.000|
+T|2019/5|33765|03.09.2019|30877|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer||2008/3|Ton*|3
+R|3923.21.00.00.19|3.200|
+R|3923.29.10.00.19|3.200|
+R|3923.29.90.00.19|3.200|
+T|2019/2|32600|15.06.2019|30802|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|31/12/2025|2013/3|Kg*|5
+R|3919.10.15.00.00|4,5|
+R|3919.10.80.20.00|4,5|
+R|3919.90.80.30.11|3,5|
+R|3919.90.80.30.19|3,5|
+R|3919.90.80.90.00|4|Diğerleri (Yalnız yapışkan sürülmüş polipropilen mesnetli mamul)
+T|2019/4|33764|03.09.2019|30877|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|18/1/2022||Kg*|2
+R|8539.51.00.00.00|14|
+R|8539.52.00.00.00|14|
+T|2018/15|31140|31.12.2018|30642 (4.Mükerrer)|Bu Tebliğ yayımını takip eden 30 uncu günde yürürlüğe girer|||Kg*|4
+R|7311.00.11.10.00|3|
+R|7311.00.11.90.00|3|
+R|7311.00.13.10.00|3|
+R|7311.00.13.90.00|3|
+T|2018/8|24814|16.09.2018|30537|Bu Tebliğ yayımı tarihinde yürürlüğe girer|11/7/2026|2008/17|Kg*|7
+R|8708.93.90.00.11|10|
+R|8708.93.90.00.21|9|
+R|8708.93.90.00.22|9|Disk komplesi (yalnız debriyaj diski)
+R|8708.93.90.00.29|2|
+R|8708.93.90.00.31|9|
+R|8708.93.90.00.32|9|Disk komplesi (yalnız debriyaj diski)
+R|8708.93.90.00.39|2|
+T|2018/14|24758|07.07.2018|30471 Mükerrer|Bu Tebliğ yayımı tarihinde yürürlüğe girer|16/8/2019,7/6/2020|2010/9|Kg|12
+R|8201.50.00.00.11|20|
+R|8203.20.00.00.11|20|
+R|8203.20.00.00.12|20|
+R|8203.30.00.00.00|20|
+R|8204.11.00.00.00|20|
+R|8204.12.00.00.00|20|
+R|8204.20.00.00.00|10|
+R|8205.20.00.00.11|20|
+R|8205.30.00.00.00|20|
+R|8205.40.00.00.00|20|
+R|~8205.59.80.00.19 (Değişik satır:RG-7/6/2020-31148)|30|Diğerleri
+R|8206.00.00.00.00|20|
+T|2018/11|24685|19.06.2018|30453|Bu Tebliğ yayımı tarihinde yürürlüğe girer||2010/5|Kg*|2
+R|3918.10.10.00.11|5|
+R|3918.10.90.00.19|5|
+T|2018/12|24686|19.06.2018|30453|Bu Tebliğ yayımı tarihinde yürürlüğe girer||2010/10|Kg*|1
+R|7307.19|2,5|
+T|2018/10|24677|13.06.2018|30450|Bu Tebliğ yayımı tarihinde yürürlüğe girer|11/7/2026|2016/3|Kg*|3
+R|8431.31.00.00.11|25|
+R|8431.31.00.00.12|2|
+R|8431.31.00.00.19|8|
+T|2018/13|24675|12.06.2018|30449|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|7/6/2020||Kg*|1
+R|3207.40.85.00.00|0,8|
+T|2018/9|24606|23.05.2018|30429|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|7/6/2020|2005/7|Ton*|5
+R|4010.31.00.00.00|20.000|
+R|4010.32.00.00.00|7.500|Dış çevresi 60 cm.yi geçen fakat 180 cm.yi geçmeyen,kesiti trapez şeklinde (V-kolanlar) olan(V-yivli olanlar hariç) sonsuz transmisyon kolanları
+R|4010.33.00.00.00|20.000|
+R|4010.34.00.00.00|7.500|Dış çevresi 180 cm.yi geçen fakat 240 cm.yi geçmeyen, kesiti trapez şeklinde (V-kolanlar) olan (V-yivli olanlar hariç) sonsuz transmisyon kolanları
+R|4010.39.00.00.00|15.000|
+T|2018/7|24557|03.05.2018|30410|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|11/7/2026|2008/20|Ölçü|6
+H|GTİP ¦ Eşyanın Tanımı ¦ Ölçü Birimi* ¦ Birim Gümrük Kıymeti (ABD Doları/Ölçü Birimi) ‖ 8512.30.90.00.11 ¦ Elektrikli kornalar ¦ Kilogram ¦ 10 ‖ 8512.30.90.00.12 ¦ Sirenler ¦ Kilogram ¦ 10
+R|8512.30.90.00.11|10|
+R|8512.30.90.00.12|10|
+R|8512.30.90.00.19|40|
+R|8517.69.10.00.00|100|
+R|8517.69.20.00.00|100|
+R|8531.10.30.00.19|25|
+T|2018/5|24517|16.04.2018|30393|Bu Tebliğ yayımı tarihinde yürürlüğe girer|11/7/2026|2013/8|Ton*|7
+R|6907.21.00.00.00|1.000|
+R|6907.22.00.00.00|1.000|
+R|6907.23.00.00.00|1.000|
+R|6907.30.00.00.00|1.500|Mozaik küpler ve benzerleri (6907.40 alt pozisyonundakiler hariç)
+R|6907.40.00.00.00|1.000|
+R|6910.10.00.00.00|5.500|
+R|6910.90.00.00.00|5.500|
+T|2018/2|24505|08.04.2018|30385|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|10/12/2022|2010/3|m3|5
+R|4412.10.00.00.00|900|
+R|4412.31|900|
+R|4412.33|900|
+R|4412.34.00.00.00|900|
+R|4412.39.00.00.00|900|
+T|2018/4|24442|06.03.2018|30352|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|22/11/2019,7/6/2020|2011/11|Kg*|4
+R|~3921.12.00.00.00 (Değişik satır:RG-7/6/2020-31148)|5|Vinilklorür polimerlerinden olanlar
+R|3921.90.41.00.00|2,5|
+R|3921.90.43.00.00|2,5|
+R|3921.90.90.90.00|2,5|
+T|2018/1|24428|02.03.2018|30348|Bu Tebliğ yayımı tarihinde yürürlüğe girer|31/12/2025|2012/6|Adet|3
+R|8712.00|300|
+R|8714.91.10.00.11|35|
+R|8714.91.10.00.19|35|
+T|2018/3|24425|01.03.2018|30347|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|13/4/2018,7/6/2020,13/6/2018|2009/5|Kilogram*|7
+R|8507.10.20.00.11|4|
+R|~8507.10.20.00.12 (Değişik satır:RG-7/6/2020-31148)|5|Ağırlığı 5 kg.ı geçenler /
+R|8507.10.80.00.11|3,25|
+R|8507.10.80.00.12|3,25|
+R|8507.20.20.00.11|3,25|
+R|8507.20.20.00.19|3,25|
+R|8507.20.80.00.00|3,25|
+T|2017/13|24185|16.12.2017|30272|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|18/4/2025|2013/4|Adet|2
+R|9608.10|0,30|
+R|9608.20|0,22|
+T|2017/10|23911|23.09.2017|30189|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer||2009/1|Kg|2
+R|9617.00.00.00.11|15|
+R|9617.00.00.00.19|15|
+T|2017/12|23898|16.09.2017|30182|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|17/10/2017|2015/4|Kg*|1
+R|3920.51.00.00.00|10|
+T|2017/11|23794|26.07.2017|30135|Bu Tebliğ yayımı tarihinde yürürlüğe girer||2015/2|Ton|1
+R|3901.10.90.00.11|1.350|
+T|2017/7|23705|30.06.2017|30110|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|||Ton*|23
+R|0102.29.05.00.00|3.000|
+R|0102.29.10.00.00|3.500|
+R|0102.29.21.00.00|3.000|
+R|0102.29.29.00.00|3.500|
+R|0102.29.41.00.00|3.000|
+R|0102.29.49.00.00|3.500|
+R|0102.29.51.00.11|3.000|
+R|0102.29.51.00.19|3.000|
+R|0102.29.59.00.00|3.500|
+R|0102.29.61.00.11|3.000|
+R|0102.29.61.00.19|3.000|
+R|0102.29.69.00.00|3.500|
+R|0102.29.91.00.11|3.000|
+R|0102.29.91.00.19|3.000|
+R|0102.29.99.00.00|3.500|
+R|0201.10.00.00.00|4.500|
+R|0201.20|4.500|
+R|0202.10.00.00.00|4.500|
+R|0202.20|4.500|
+R|10.01|200|
+R|10.03|200|
+R|1005.90.00.00.11|500|
+R|1005.90.00.00.19|200|
+T|2017/9|23685|22.06.2017|30104|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|31/12/2025|2007/3|Ton*|24
+R|7013.10.00.10.00|2.500|
+R|7013.10.00.90.00|2.500|
+R|7013.22.10.00.00|5.000|
+R|7013.22.90.00.00|4.000|
+R|7013.28.10.00.00|2.500|
+R|7013.28.90.00.00|2.500|
+R|7013.33.11.00.00|6.500|
+R|7013.33.19.00.00|5.000|
+R|7013.33.91.00.00|4.500|
+R|7013.33.99.00.00|4.000|
+R|7013.37.10.00.00|2.500|
+R|7013.37.51.00.00|2.500|
+R|7013.37.59.00.00|2.500|
+R|7013.37.91.00.00|2.500|
+R|7013.37.99.00.00|2.500|
+R|7013.41.10.00.00|4.500|
+R|7013.41.90.00.00|4.000|
+R|7013.42.00.00.00|2.500|
+R|7013.49.10.00.00|2.500|
+R|7013.49.91.00.00|2.500|
+R|7013.49.99.00.00|2.500|
+R|7013.91.10.00.00|5.500|
+R|7013.91.90.00.00|4.500|
+R|7013.99.00.00.00|2.500|
+T|2017/8|23610|28.05.2017|30079|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|1/12/2017|2009/2|Ton*|2
+R|3903.11.00.00.00|1.525|
+R|3903.19.00.00.00|1.425|
+T|2017/6|23603|24.05.2017|30075|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|7/6/2020||Kg*|5
+R|~7315.11.90.00.11 (Değişik satır:RG-7/6/2020-31148)|6|Transmisyon Zincirleri
+R|7315.11.90.00.19|5|
+R|7315.12.00.00.11|7|
+R|7315.12.00.00.19|10|
+R|7315.19.00.00.00|5|
+T|2017/1|23502|11.04.2017|30035|Bu Tebliğ yayım tarihini takip eden 30 uncu gün yürürlüğe girer|16/2/2024|2008/18|Kg*|4
+R|8482.10.10.00.12|15|
+R|8482.10.90.00.11|15|
+R|8482.10.90.00.12|15|
+R|8482.10.90.00.13|15|
+T|2017/5|23478|04.04.2017|30028|Bu Tebliğ, 1 inci maddedeki tabloda yer alan 1212||2006/3||2
+H|GTİP ¦ Eşyanın Tanımı ¦ Birim Gümrük Kıymeti (ABD doları/ton*) ‖ 1209.91.80.00.11 ¦ Kabak tohumu ¦ 3.000 ‖ 1212.99.95.00.19 ¦ Diğerleri ¦ 3.000
+R|1209.91.80.00.11|3.000|
+R|1212.99.95.00.19|3.000|
+T|2016/6|23112|16.12.2016|29920|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|||Kg*|1
+R|2827.10.00.00.00|0,35|
+T|2016/4|22607|25.06.2016|29753|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|12/2/2025||Kg*|4
+R|8409.91.00.00.11|20|Alüminyumdan silindir kapakları (motosikletlerde kullanılanlar hariç)
+R|8409.91.00.00.11|6|Alüminyumdan silindir kapakları (yalnız motosikletlerde kullanılanlar)
+R|8409.99.00.00.11|20|Alüminyumdan silindir kapakları (motosikletlerde kullanılanlar hariç)
+R|8409.99.00.00.11|6|Alüminyumdan silindir kapakları (yalnız motosikletlerde kullanılanlar)
+T|2016/1|21461|18.03.2016|29657|Bu Tebliğ yayımı tarihini takip eden 30 uncu gün yürürlüğe girer|18/1/2022||Ton|1
+R|4418.99.00.00.19|2.500|Diğerleri (Yalnız doğal ahşap (masif) panel)
+T|2015/8|21237|12.11.2015|29530|Bu Tebliğ yayım tarihini takip eden otuzuncu gün yürürlüğe girer|30/12/2022||Ton|3
+R|8431.41|6.500|
+R|8431.42|6.500|
+R|8431.49|6.500|Diğerleri (8431.49.20.29.00 ve 8431.49.80.00.00 GTİP altında yer alan Metal/Kauçuk ekskavatör paletleri ve bunlara ait zincir ve/veya pabuçlar hariç)
+T|2015/7|21085|22.08.2015|29453|Bu Tebliğ yayımı tarihinde itibaren yürürlüğe girer|21/1/2021||Ton|5
+R|7312.10.81.00.00|3.000|
+R|7312.10.83.00.00|3.000|
+R|7312.10.85.00.00|3.000|
+R|7312.10.89.00.00|3.000|
+R|7312.10.98.00.00|3.000|
+T|2014/3|20268|05.12.2014|29196|Bu Tebliğ yayım tarihini takip eden otuzuncu gün yürürlüğe girer|||Adet|1
+R|8703.10.18.00.00|5.500|Diğerleri (Yalnız Golf Arabaları)
+T|2014/2|20073|26.09.2014|29131|Bu Tebliğ yayımı tarihinde yürürlüğe girer|||Kg*|1
+R|7321.19.00.00.00|7|
+T|2014/1|19554|05.04.2014|28963|Bu Tebliğ yayım tarihini takip eden otuzuncu gün yürürlüğe girer|||Brüt|1
+H|GTİP ¦ Eşyanın Tanımı ¦ Birim Gümrük Kıymeti (ABD Doları/Brüt kg) ‖ 2809.20.00.00.16 ¦ Gıda sanayiinde kullanılanlar ¦ 1,6
+R|2809.20.00.00.16|1,6|
+T|2013/12|18721|13.08.2013|28734|Bu Tebliğ yayım tarihini takip eden otuzuncu gün yürürlüğe girer|7/6/2020||Kg*|1
+R|8716.80.00.90.18|12|Diğerleri (Yalnız pazar arabaları)
+T|2013/7|18311|20.04.2013|28624|Bu Tebliğ yayım tarihini takip eden otuzuncu gün yürürlüğe girer||||2
+H|GTP ¦ Eşyanın Tanımı ‖ 8413.91.00.00.00 ¦ Pompalara ait olanlar [Yalnız akaryakıt ve lpg pompalarında kullanılan brodimetre, debimetre, akışölçer ve benzeri metreler] ‖ 90.26 ¦ Sıvı ve gazların akış, seviye basınç veya değişebilir diğer özelliklerini ölçmeye veya muayenesine mahsus alet ve cihazlar
+B|8413.91.00.00.00 ¦ Pompalara ait olanlar [Yalnız akaryakıt ve lpg pompalarında kullanılan brodimetre, debimetre, akışölçer ve benzeri metreler]
+B|90.26 ¦ Sıvı ve gazların akış, seviye basınç veya değişebilir diğer özelliklerini ölçmeye veya muayenesine mahsus alet ve cihazlar (debimetreler, seviye göstergeleri, manometreler, kalorimetreler gibi) (90.14, 90.15, 90.28 veya 90.32 pozisyonlarındaki alet ve cihazlar hariç) [Yalnız akaryakıt ve lpg
+T|2013/5|17286|13.04.2013|28617|Bu Tebliğ yayımı tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg|1
+R|6810.19.00.00.00|2|Diğerleri (Yalnız Kuvars Esaslı Kompoze Taşlar)
+T|2013/1|17210|16.03.2013|28589|Bu Tebliğ yayım tarihini takip eden otuzuncu gün yürürlüğe girer|18/1/2022||Kg*|4
+R|4418.21.10.00.11|6|
+R|4418.21.90.00.11|6|
+R|4418.29.50.00.11|6|
+R|4418.29.80.00.11|6|
+T|2012/7|16766|15.11.2012|28468|Bu Tebliğ yayım tarihini takip eden otuzuncu gün yürürlüğe girer|||Kg*|1
+R|9403.70.00.00.00|7|Plastik maddelerden mobilyalar (Yalnız plastik bebek yürütücüleri)
+T|2012/5|16640|27.09.2012|28424|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|||Kg*|1
+R|8467.19.00.00.00|30|Diğerleri (Yalnız havalı zımba ve çivi tabancaları)
+T|2012/2|16331|05.07.2012|28344|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|19/2/2014||m2|1
+R|68.09|5|Yalnız alçı ve alçı esaslı bileşiklerden levhalar, plakalar, panolar, karolar ve benzerleri
+T|2012/1|15779|10.01.2012|28169|Bu Tebliğ yayımı tarihinden otuz gün sonra yürürlüğe girer|5/2/2013,7/6/2020,24/10/2012||Kg*|4
+R|8302.10.00.00.11|5|
+R|8302.10.00.00.19|6,5|
+R|8302.42.00.00.00|5|Diğerleri, mobilyalar için olanlar (Koltuk amortisörleri hariç)
+R|8302.50.00.00.00|5|
+T|2011/10|15407|19.10.2011|28089|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|11/7/2012||Kg|4
+R|8201.10.00.00.11|8|
+R|8201.10.00.00.12|8|
+R|8201.30.00.00.12|7|
+R|8201.90.00.90.12|7|
+T|2011/8|15125|20.07.2011|28000|Bu Tebliğ yayımı tarihinde yürürlüğe girer|||Adet|10
+R|8528.72.20.00.00|45|
+R|8528.72.20.00.00|90|
+R|8528.72.40.00.00|140|
+R|8528.72.40.00.00|170|
+R|8528.72.40.00.00|230|
+R|8528.72.60.00.00|275|
+R|8528.72.60.00.00|415|
+R|8528.72.60.00.00|435|
+R|8528.72.80.00.00|470|
+R|8528.72.80.00.00|550|
+T|2011/9|15291|11.09.2011|28051|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|5/2/2013||Kg*|6
+R|7326.90.92.00.00|6,5|Açık kalıpta dövülmüş (Yalnız motor gergi rayları)
+R|7326.90.94.00.00|6,5|Kapalı kalıpta dövülmüş (Yalnız motor gergi rayları)
+R|7326.90.96.00.00|6,5|Sinterlenmiş (Yalnız motor gergi rayları)
+R|7326.90.98.00.11|6,5|Kelepçeler (Yalnız motor gergi rayları)
+R|7326.90.98.00.19|6,5|Diğerleri (Yalnız motor gergi rayları)
+R|8503.00.99.90.19|6,5|Diğerleri (Yalnız motor gergi rayları)
+T|2011/6|14977|12.05.2011|27932|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|7/6/2020||Kg*|2
+R|8483.50.20.00.12|16|
+R|8483.50.80.00.12|16|
+T|2010/4|13971|09.05.2010|27576|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|22/1/2022,18/1/2022||Kg*|7
+R|6813.81.00.10.00|5|
+R|6813.81.00.90.00|5|
+R|6813.89.00.00.00|20|
+R|8708.30.91.00.11|6|
+R|8708.30.91.00.19|6|
+R|8708.30.99.00.11|10|
+R|8708.30.99.00.19|10|
+T|2009/9|13304|09.08.2009|27314|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|7/6/2020,11/7/2012||Kg*|5
+R|8515.31.00.00.00|30|
+R|8515.39.13.00.00|20|
+R|8515.39.18.00.00|20|
+R|8515.39.90.00.00|20|
+R|8515.90.80.90.19|40|
+T|2009/11|13584|06.12.2009|27424|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Kg|1
+R|9021.39.90.00.11|300|
+T|2009/4|12811|22.01.2009|27118|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Kg|2
+R|6806.20.90.00.12|4|
+R|6806.20.90.00.13|4|
+T|2009/3|12810|22.01.2009|27118|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|11/7/2012||Kg*|2
+R|8202.31.00.00.00|12|
+R|8202.39.00.00.00|20|
+T|2008/19|12387|29.08.2008|26982|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|5/2/2013,11/7/2012||Kg*|9
+R|8211.10.00.00.11|12|
+R|8211.10.00.00.12|12|
+R|8211.10.00.00.19|12|
+R|8211.91.00.00.00|12|
+R|8211.92.00.00.00|12|
+R|8211.93.00.00.10|12|
+R|8211.93.00.00.90|12|
+R|8211.94.00.00.00|12|
+R|8211.95.00.00.00|12|
+T|2008/15|12228|28.06.2008|26920|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Kg*|1
+R|8708.80.35.00.00|6|
+T|2008/16|12229|28.06.2008|26920|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Kg*|1
+R|8708.91.35.00.00|15|
+T|2008/13|12212|20.06.2008|26912|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||adet|1
+R|9105.11.00.00.00|5|
+T|2008/14|12227|28.06.2008|26920|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|7/6/2020,28/7/2011||Kg*|2
+R|8708.70.50.00.13|8|
+R|8708.70.99.00.13|6|
+T|2008/12|12113|03.05.2008|26865|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Kg*|3
+R|6702.90.00.00.11|10|
+R|6702.90.00.00.12|10|
+R|6702.90.00.00.15|8|
+T|2008/11|12100|27.04.2008|26859|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|7/6/2020,11/7/2012||Kg*|2
+R|8536.20.10.00.11|11|
+R|8536.20.10.00.19|23|
+T|2008/10|12074|09.04.2008|26842|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|28/7/2011|||3
+H|G.T.P. ¦ Eşya Tanımı ‖ 9004.10.10.00.00 ¦ Optik tarzda işlenmiş camları olanlar ‖ 9004.90.10.00.11 ¦ Optik tarzda işlenmiş camları olanlar
+B|9004.10.10.00.00 ¦ Optik tarzda işlenmiş camları olanlar
+B|9004.90.10.00.11 ¦ Optik tarzda işlenmiş camları olanlar
+B|9004.90.90.00.11 ¦ Optik tarzda işlenmiş camları olanlar
+T|2008/9|12041|19.03.2008|26821|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|1/8/2013||Ton*|1
+R|0806.20|3.000|
+T|2008/4|11938|30.01.2008|26772|Bu Tebliğ yayımı tarihinde yürürlüğe girer|11/7/2012,10/10/2024|||4
+H|G.T.İ.P. ¦ Eşyanın Tanımı ‖ 8407.31.00.00.00 ¦ Silindir hacmi 50 cm3.ü geçmeyenler ‖ 8407.32.10.00.00 ¦ Silindir hacmi 50 cm3.ü geçen fakat 125 cm3.ü geçmeyenler
+B|8407.31.00.00.00 ¦ Silindir hacmi 50 cm3.ü geçmeyenler
+B|8407.32.10.00.00 ¦ Silindir hacmi 50 cm3.ü geçen fakat 125 cm3.ü geçmeyenler
+B|8407.32.90.00.00 ¦ Silindir hacmi 125 cm3.ü geçen fakat 250 cm3.ü geçmeyenler
+B|8714.10.00.00.00 ¦ Motosikletlere ait olanlar (mopedler dahil) (yalnızca şasiler)
+T|2008/5|11939|30.01.2008|26772|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|11/7/2012,20/1/2023|||1
+H|G.T.İ.P. ¦ Eşyanın Tanımı ‖ 9003.90.00.00.00 ¦ Aksam ve parçalar
+B|9003.90.00.00.00 ¦ Aksam ve parçalar
+T|2008/1|11919|22.01.2008|26764|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||adet|1
+R|8531.10.30.00.11|15|
+T|2007/31|11696|02.11.2007|26688|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|11/7/2012||Kg|3
+R|9615.11.00.00.00|15|
+R|9615.19.00.00.00|15|
+R|9615.90|15|
+T|2007/27|11481|02.08.2007|26601|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|19/7/2012,28/7/2011||Ton*|1
+R|0805.50|900|
+T|2007/26|11482|02.08.2007|26601|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|11/7/2012,11/11/2014||Kg|8
+R|6601.10.00.00.00|30|
+R|6601.91.00.00.00|6|
+R|6601.99|12|
+R|6602.00.00.00.00|8|
+R|6603.20.00.00.00|15|
+R|6603.90.10.00.00|6|
+R|6603.90.90.10.00|15|
+R|6603.90.90.90.00|15|
+T|2007/19|11266|19.04.2007|26498|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|7/6/2020,28/7/2011||Ton*|1
+R|3920.43.10.00.00|3.300|
+T|2007/18|11185|10.03.2007|26458|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|18/6/2010,28/7/2011||Ton*|1
+R|~4820.30.00.00.00+|3.600|Klasörler, ciltler (kitap kapakları hariç), dosya gömlekleri ve kapakları
+T|2007/17|11184|10.03.2007|26458|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Ton*|1
+R|3922.90.00.90.12|7.000|
+T|2007/11|11002|10.01.2007|26399|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|28/7/2011||Ton*|1
+R|9018.31|7.000|
+T|2007/16|11183|10.03.2007|26458|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|4/1/2011,28/7/2011||Ton*|1
+R|3407.00.00.90.12|10.000|
+T|2007/13|11147|01.03.2007|26449|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|28/7/2011||Ton*|2
+R|1207.40.90.00.11|1.200|
+R|1207.40.90.00.12|1.600|
+T|2007/10|11001|10.01.2007|26399|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|7/6/2020,24/2/2021,28/7/2011||Kg*|3
+R|8504.31.29.00.00|30|
+R|9030.33.70.90.00|140|Diğerleri (Yalnız voltmetreler ve ampermetreler )
+R|9030.39.00.19.00|100|Diğerleri (Yalnız voltmetreler ve ampermetreler )
+T|2007/7|10998|10.01.2007|26399|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|7/6/2020,24/2/2021,28/7/2011||Ton*|4
+R|8518.21.00.00.00|12.000|
+R|8518.22.00.00.00|16.000|
+R|8518.29.00.90.00|8.000|
+R|8518.90.00.50.00|3.500|
+T|2007/4|10995|10.01.2007|26399|Bu Tebliğ yayımını takip eden 15 inci gün yürürlüğe girer|11/7/2012|||0
+T|2006/21|10878|21.12.2006|26383|||||0
+T|2006/19|10813|29.11.2006|26361|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Ton*|1
+R|4820.10.30.00.00|4.000|
+T|2006/18|10812|29.11.2006|26361|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|22/1/2008,28/7/2011||Ton*|1
+R|4820.10.90.00.11|4.400|
+T|2006/17|10811|29.11.2006|26361|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|28/7/2011||Ton*|1
+R|3926.10.00.00.00|4.000|
+T|2006/11|10322|23.05.2006|26176|Bu Tebliğ yayımını takip eden 30 uncu gün yürürlüğe girer|11/7/2012,22/1/2022,18/1/2022,24/2/2021||Kg*|21
+R|~9405.11 (9405.11.90.00.00 hariç)|8|LED ışık kaynağı ile kullanılmaya mahsus olanlar
+R|9405.11.90.00.00|60|Diğer maddelerden olanlar (adi metallerden olanlar hariç)
+R|9405.11.90.00.00|17|Diğer maddelerden olanlar (yalnızca adi metallerden olanlar)
+R|~9405.19 (9405.19.90.00.00 hariç)|8|Diğerleri
+R|9405.19.90.00.00|60|Diğer maddelerden olanlar (adi metallerden olanlar hariç)
+R|9405.19.90.00.00|17|Diğer maddelerden olanlar (yalnızca adi metallerden olanlar)
+R|9405.21|10|
+R|9405.29|10|
+R|9405.31.00.00.00|8|
+R|9405.39.00.00.00|8|
+R|9405.41.10.00.00|14|
+R|9405.41.31.00.00|8|
+R|9405.41.39.00.00|20|
+R|9405.42.10.00.00|14|
+R|9405.42.31.00.00|8|
+R|9405.42.39.00.00|20|
+R|9405.49.10.00.00|14|
+R|9405.49.40.00.00|8|
+R|9405.49.90.00.00|20|Diğer maddelerden olanlar (Kızma esaslı elektrik ampul ve tüplerle kullanılmaya mahsus olanlar veya floresans lambalarla kullanılmaya mahsus olanlar hariç)
+R|9405.49.90.00.00|8|Diğer maddelerden olanlar (Yalnızca kızma esaslı elektrik ampul ve tüplerle kullanılmaya mahsus olanlar veya floresans lambalarla kullanılmaya mahsus olanlar)
+R|9405.50|10|
+T|2006/2|9891|07.02.2006|26073||11/7/2012,13/4/2016||Ton*|7
+R|0713.31.00.00.19|1.000|
+R|0713.32.00.00.19|1.000|
+R|0713.33.90.00.11|1.000|
+R|0713.33.90.00.19|1.000|
+R|0713.34.00.00.19|1.000|
+R|0713.35.00.00.19|1.000|
+R|0713.39.00.00.19|1.000|
+T|2005/17|9387|03.09.2005|25925||11/7/2012||Kg*|1
+R|6802.91.00.00.11|2|
+T|2005/14|9507|29.07.2005|25890||11/7/2012||Ton*|1
+R|7009.91|500|
+T|2005/12|9026|08.07.2005|25869||28/7/2011||Kg*|5
+R|3922.10.00.00.11|12|
+R|3922.10.00.00.12|12|
+R|9019.10.90.00.13|20|
+R|9019.10.90.00.19|17|
+R|9019.10.90.00.25|17|
+T|2005/9|8950|16.06.2005|25847||11/7/2012,14/5/2016||Brüt|6
+H|GTİP ¦ Eşyanın Tanımı ¦ Birim Gümrük Kıymeti (ABD Doları/Brüt Kg) ‖ 8546.20.00.00.11 ¦ Anma gerilimi 36 kV.yı geçmeyenler ¦ 5 ‖ 8546.20.00.00.12 ¦ Anma gerilimi 36 kV.yı geçen fakat 170 kV.yı geçmeyenler ¦ 5
+R|8546.20.00.00.11|5|
+R|8546.20.00.00.12|5|
+R|8546.20.00.00.13|5|
+R|8546.90.10.10.11|10|
+R|8546.90.10.10.12|10|
+R|8546.90.10.10.13|10|
+T|2004/18|8602|20.11.2004|25646||28/7/2011||Kg*|1
+R|9017.80.10.90.19|8|
+T|2005/4|8814|29.01.2005|25711||14/6/2008,28/7/2011||Ton*|1
+R|36.04|20.000|
+T|2004/15|8942|22.10.2004|25621||11/5/2023,29/07/2005,28/7/2011|||0
+T|2004/9|8624|28.08.2004|25567||28/7/2011|||3
+H|G.T.İ.P. ¦ Madde Adı ‖ 8518.21.90.00.00 ¦ Diğerleri ‖ 8518.22.90.00.00 ¦ Diğerleri
+B|8518.21.90.00.00 ¦ Diğerleri
+B|8518.22.90.00.00 ¦ Diğerleri
+B|8518.29.80.00.00 ¦ Diğerleri
+T|2004/5|8826|18.07.2004|25526|||||0
+T|2004/8|8786|21.08.2004|25560|||||0
+T|2004/4|8824|18.07.2004|25526||31/12/2004|||0
+T|2004/3|8823|18.07.2004|25526||15/04/2005,24/1/2009||Kg*|1
+R|9025.11|35|

@@ -287,3 +287,14 @@ Proje sahibi: “Direksiyon sende.” · “KEMT hazırlarken menşe ülke için
 - **Testler:** `tests/mense.test.js`, `e2e/mense.spec.js`. `npm test`: 134 birim + 12 tarayıcı testi.
 - **Açık iş:** GTS hariç sektörlerin (S-8b, S-11a…) EK-2/EK-4 ürün grubu listelerinden otomatik çözümü. Şimdilik uyarı veriliyor ve GV otomatik dolmuyor.
 
+## 17 Aralık 2026 · Claude — gözetim kıymetleri
+
+Proje sahibi: “Gözetim kıymetlerini de genel arama motorumuza ekleyelim.”
+- **Kaynak:** Mevzuat Bilgi Sistemi (mevzuat.gov.tr), başlığında “İthalatta Gözetim Uygulanmasına İlişkin Tebliğ” geçen 194 kayıt. Sunucudan erişilemediği için tablolar tarayıcıda çıkarıldı (`scripts/gozetim-tarayici.js`) ve `scripts/veri/gozetim/` altına anlık görüntü olarak kondu. Ticaret Bakanlığı sitesinde yürürlükteki gözetimlerin toplu listesi bulunamadı.
+- **Ayıklama:** Yürürlükteki başka bir gözetim tebliğinin açıkça kaldırdığı tebliğ alınmadı (Mevzuat Bilgi Sistemi'nde hâlâ görünen 2015/1, 2019/9 ile kaldırılmış). 2024/13 iki kez kayıtlı; bir kez alındı.
+- **Elle okunanlar (`EKLER`, kaynağıyla):** 2024/4 (tablo RG'de resim), 2006/21 (PDF), 2007/4 (EK I, RG metni), 2004/15, 2004/5, 2004/4 (metin içinde), 2011/8 ve 2018/7 (satır başına koşul veya birim), 2020/9 ve 2022/1 ek listeleri (ek .docx dosyalarından).
+- **Veri:** `scripts/import-gozetim.py --kontrol 2026-12-17` → `data/gumruk/gozetim.json` (191 tebliğ, 1.077 satır, ~124 KB, yalnız gerektiğinde yüklenir). Her tebliğde RG tarihi/sayısı, hesaplanan yürürlük tarihi, son değişiklik tarihi, muafiyet ve not.
+- **Eşleştirme (`modules/gozetim.js`):** GTİP önek eşleşmesi; satırdaki “(… hariç)” kodları dışarıda; aynı tebliğde en özel satır seçilir (73.06 → 900 $/ton, 7306.30.12.90.00 → 1.800 $/ton). Aynı kodda koşula bağlı birden çok eşik (ATV motor gücü) tek tabloda.
+- **Görünüm (`modules/gozetim-gorunum.js`):** `kart/` (ayrıntılı, kıymet karşılaştırmalı) ve `gtip/` (kısa satır). `kemt/` dosyalarına dokunulmadı.
+- **Maviş'e açık iş:** 2026 cetvelinde olmayan 50 kodun resmî korelasyonla yeni karşılığı (oyuncak 9503.00.10–99 / 2019/6, debriyaj 8708.93.90 / 2018/8, 7323.93–99 / 2007/4, 9617, 3818, 4811 vb.). 2004/8 sayılı tebliğin metni (RG 21.08.2004/25560) okunamadı.
+- **Testler:** `tests/gozetim.test.js`, `e2e/gozetim.spec.js`. `npm test`: 145 birim + 15 tarayıcı testi.

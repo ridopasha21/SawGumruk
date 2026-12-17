@@ -72,3 +72,33 @@ small{font-size:.8rem}
 .tool-index{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--sub);color:var(--gold);font:750 .75rem ui-monospace,monospace}
 @media(max-width:920px){.mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.mobile-nav a{font-size:.75rem}}
 @media(max-width:600px){.tool-deck{grid-template-columns:minmax(0,1fr)}.tool-card{min-height:0}}
+
+/* Gözetim (GTİP kartı ve GTİP araştırması) */
+.gozetim-kural{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--gold-fill);border-radius:9px;background:var(--panel)}
+.gozetim-belge,.gozetim-kayit{border-left-color:var(--warning)}
+.gozetim-kural p{margin:4px 0;max-width:72ch}
+.gozetim-ust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.gozetim-tur{font-size:.84rem;font-weight:650;color:var(--muted)}
+.gozetim-eski{font-size:.78rem;padding:1px 8px;border-radius:99px;background:var(--warning-bg);color:var(--warning)}
+.gozetim-esik{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.gozetim-esik strong{font-size:1.3rem;font-weight:650;line-height:1.25}
+.gozetim-esik .muted{font-size:.86rem}
+.gozetim-kosul{font-weight:560}
+.gozetim-ek,.gozetim-kural .kaynak,.gozetim-kaynak{font-size:.86rem;color:var(--muted)}
+.gozetim-karsilastir{display:grid;gap:4px;max-width:24rem;margin:8px 0 2px}
+.gozetim-karsilastir label{font-size:.9rem}
+.gozetim-sonuc{min-height:1.4em;font-weight:600}
+.gozetim-alti{color:var(--warning)}
+.gozetim-ustu{color:var(--ok)}
+.gozetim-olasi{margin:8px 0}
+.gozetim-olasi summary{cursor:pointer;color:var(--warning);font-weight:600}
+.gozetim-olasi li{margin:5px 0;max-width:72ch}
+.gozetim-satir small{display:block;color:var(--warning)}
+.gozetim-tablo{width:100%;border-collapse:collapse;margin:6px 0;font-size:.94rem}
+.gozetim-tablo th{text-align:left;font-size:.8rem;font-weight:600;color:var(--muted);padding:4px 6px;border-bottom:1px solid var(--line)}
+.gozetim-tablo td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.gozetim-tablo td:nth-child(2){white-space:nowrap;font-weight:600}
+.gozetim-hucre{font-weight:600;font-size:.86rem}
+.gozetim-hucre.gozetim-alti{color:var(--warning)}
+.gozetim-hucre.gozetim-ustu{color:var(--ok)}
+@media (max-width:640px){.gozetim-tablo thead{display:none}.gozetim-tablo tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--line)}.gozetim-tablo td{border:0;padding:0}.gozetim-tablo td:first-child{grid-column:1/-1}}
