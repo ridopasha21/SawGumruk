@@ -202,3 +202,4 @@ Proje sahibinin isteği: genç muayene memurlarına tarifeyi bir tarife arama mo
 - `modules/tarife-calisma.js`: `kodOku`, `kodlaAra`, `pozisyonSorusu` (tohumlu), `KURAL_OZETI`. Test: `tests/tarife-calisma.test.js`.
 - `kemt/` dosyalarına dokunulmadı. Ana sayfaya 07 numaralı kart, eğitim sayfasına bağlantı eklendi.
 - **Maviş için:** 2027 TGTC yayımlanınca (beklenen 30.12.2026) betik yeni ZIP ile yeniden çalıştırılmalı; ÖTV/KDV listeleri gelince detay paneli de onları gösterecek.
+
