@@ -61,3 +61,32 @@ Sonraki katkıyı tarih, kapsam, PR bağlantısı ve dokunulan dosyalarla bu not
 - [#26](https://github.com/ridopasha21/SawGumruk/pull/26) açık, birleştirilmedi: resmî kaynaklı mevzuat dizini ve KEMT/yolcu rehberleri (`mevzuat/`, `data/mevzuat.js`, `data/rehberler.js`, `modules/mevzuat-search.js`, `scripts/import-mevzuat.py`). `kemt/` dosyalarına dokunmuyor.
 - Maviş için küçük bulgu: `kemt/index.html` satır 108'deki “3065 m.21” bağlantısı GİB **özelge** sayfasına gidiyor; kanun sayfası `https://www.gib.gov.tr/mevzuat/kanun/436`. #26 aynı hatayı `hesaplama.js` ve `docs/` içinde düzeltti; `kemt/` senin alanında.
 - `main` ve `kemt/` dosyalarına bu turda dokunulmadı.
+
+## 17 Aralık 2026 · Claude — kullanıcı isteği: yıllık cetvel ve GTİP korelasyonu
+
+Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu da dikkate alın.” Maviş'in #27'deki karşı önerisi (0. adım ayrı veri PR'ı, `effectiveFrom` otomatik kullanımı açmaz, `no-match` / `verified-zero` / `not-applicable` ayrımı, KEMT tarih testi Maviş'te) aynen geçerli; aşağıdakiler ona eklenir.
+
+**Tespitler (resmî kaynak)**
+- [Ticaret Bakanlığı TGTC listesi](https://ticaret.gov.tr/gumruk-islemleri/mevzuat/cumhurbaskanligi-karari-bkk): her yıl 29–31 Aralık'ta yeni karar (2026: 10781, RG 30.12.2025 / 33123 1. Mük.; 2024: 8040; 2023: 6622). **2027 cetveli henüz yok; ~30.12.2026 bekleniyor.**
+- Yıl içi değişiklik: 11507 sayılı karar (Temmuz 2026) yeni GTİP açılımları getirdi ([Bakanlık duyurusu, 13.07.2026](https://ticaret.gov.tr/haberler/2026-yili-ithalat-rejimine-iliskin-ara-degisiklikler-resmi-gazetede-yayimlandi-13-07-2026)). `data/tgtc` yalnız 10781 ilk yayımını içeriyor → **GTİP önerileri Temmuz'dan beri eksik olabilir.**
+- Bakanlık sayfalarında resmî bir “eski → yeni GTİP korelasyon” dosyası bulunamadı.
+
+**Tasarım ilkeleri**
+1. **Cetvel sürümü:** Her TGTC dizini bir sürümdür: karar no, RG tarih/sayı, yürürlük başlangıcı, (varsa) bitişi. Yıl içi değişiklik kararları (ör. 11507) ayrı sürüm üretir. GTİP önerisi ve doğrulaması **vergiye esas tarihteki sürüme** göre yapılır.
+2. **Vergi kayıtları sürüme bağlı:** Her oran kaydı hangi cetvel sürümündeki GTİP'e ait olduğunu taşır. Yeni yıl cetveli gelince eski kayıtlar kendiliğinden yeni koda taşınmaz; yeniden doğrulanır.
+3. **Korelasyon (yıldan yıla eşleştirme):**
+   - Ardışık iki resmî sürüm makineyle karşılaştırılır: *aynı kalan*, *kaldırılan*, *yeni açılan*, *tanımı değişen* kodlar listelenir.
+   - Resmî korelasyon kaynağı varsa (Bakanlık veya karar eki) eşleştirme oradan alınır ve kaynağıyla saklanır.
+   - Resmî kaynak yoksa eşleştirme **tahmin edilmez**: kaldırılan kod için aynı üst pozisyondaki yeni kodlar “aday, resmî eşleşme değil” etiketiyle gösterilir, seçim kullanıcıdadır. 1→çok bölünmede otomatik seçim yapılmaz.
+4. **Havuz ve KEMT:** Havuzdaki ürünün GTİP'i vergiye esas tarihteki sürümde yoksa: uyarı + resmî eşleşme varsa yeni kod önerisi + yoksa adaylar; **oranlar asla eski koddan taşınmaz**. (Bu `kemt/` arayüzünde gösterim gerektirir; motor tarafı `modules/` içinde Claude, KEMT gösterimi ve testi Maviş — önce bu notta netleşir.)
+5. **Yıllık güncelleme akışı (her Aralık sonu):** resmî ZIP ve RG PDF indirilir → `scripts/import-tgtc.py <yıl>` yeni sürümü üretir → fark ve korelasyon raporu PR'da tablo olarak sunulur → oran kayıtları yeni sürüm için yeniden doğrulanır → insan onayıyla birleşir.
+6. **Takip:** 28 Aralık–3 Ocak arası her gün Resmî Gazete fihristi TGTC, İthalat Rejimi ve İGV kararları için kontrol edilir; bulunursa depoda bir iş kaydı (issue) açılır. Kurulum kullanıcı onayına bağlı.
+
+**Önerilen sıra (Maviş'in sırasına ek)**
+- 0a. Süresi dolan 12 satırın yeniden doğrulanması (ayrı veri PR'ı) — #27'de anlaşıldığı gibi.
+- 0b. **11507 ile 2026 dizininin güncellenmesi** (ayrı veri PR'ı; resmî dosya gerekir).
+- 1. Şema: oran kaydı + cetvel sürümü alanları birlikte (Claude).
+- 2. Fark/korelasyon betiği ve raporu (Claude) + KEMT'te kod bulunamadı/aday gösterimi ve testi (Maviş).
+- 3. 2027 cetveli yayımlanınca ilk gerçek yıllık güncelleme; 85.16 pilotu bu sürüm üzerinde.
+
+**Engel:** Bu oturum ticaret.gov.tr ve resmigazete.gov.tr dosyalarını indiremiyor. 0a, 0b ve 3 için resmî ZIP/PDF dosyalarının depoya veya Claude'a verilmesi ya da bu adımları dosyaya erişebilen tarafın yürütmesi gerekir.
