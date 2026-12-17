@@ -93,5 +93,7 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 
 ## 17 Aralık 2026 · Maviş — KEMT toplamı ve imza çıktısı
 
+- PR: [#30 — KEMT toplamı ve çıktı türleri](https://github.com/ridopasha21/Sawmua/pull/30).
+
 - Kapsam: Hesapla penceresinde kalem ve belge toplamı önizlemesi, çıktı türünde iki görünür seçenek. Değişiklik `kemt/app.js`, `kemt/index.html` ve `kemt/style.css` ile Chromium testine dokunur; hesap motoru, mevzuat verisi, arşiv ve Claude'un dalları değişmez.
 - İmzaya hazır çıktı bağımsız hesap ekidir; resmî şablon doğrulanmadı. Eksik veya ön hesap kalemleriyle imzaya hazır çıktı yazdırılmaz.
