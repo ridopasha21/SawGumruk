@@ -4,10 +4,18 @@ export const OTHER_COUNTRIES = 'Diğer Ülkeler';
 // A verification snapshot, not a claim that a rate first entered into force on this day.
 const gvZip='https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip';
 const igvZip='https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/%C4%B0GV.zip';
-// Pilot coverage, not statutory start/end dates. Move each window only after
-// checking the applicable official source and any changes for the added dates.
-const gvWindow={start:'2026-12-15',checkedThrough:'2026-12-17'};
-const igvWindow={start:'2026-12-15',checkedThrough:'2026-12-17'};
+// Otomatik kullanım penceresi; hukuki başlangıç/bitiş tarihi DEĞİLDİR.
+// 17.12.2026 doğrulaması (#36, kaynak/2026/KAYNAKLAR.md):
+//  - 3350 konsolide ZIP (SHA-256 64d1f615…) 27.08.2026 değişikliğini içerir; Bakanlığın 2026 değişiklik
+//    listesinde 27.08.2026'dan sonra karar yok → GV başlangıcı 27.08.2026.
+//  - 3351 konsolide ZIP (SHA-256 ac2731d9…) 11.07.2026 (11508) değişikliğini içerir; sonrasında karar yok
+//    → İGV başlangıcı 11.07.2026.
+//  - Bitiş 31.12.2026: yıllık rejim sınırı. Arada çıkacak değişiklik Resmî Gazete takip görevince issue
+//    olarak açılır; pencere o zaman yeniden değerlendirilir. 2027 için yeni yıl kararlarıyla yeniden doğrula.
+//  - Sütun: II sayılı Liste ve 3351 Ek-1'de 7. sütun, tarım dosyası ve Ek-2'de “DÜ/D.Ü.” = Diğer Ülkeler
+//    (konsolide pakette İçindekiler ve Kısaltmalar).
+const gvWindow={start:'2026-08-27',checkedThrough:'2026-12-31',verifiedOn:'2026-12-17'};
+const igvWindow={start:'2026-07-11',checkedThrough:'2026-12-31',verifiedOn:'2026-12-17'};
 const reviewedPairs=[
   ['8516.32.00.00.11','2.7','30','85 · satır 319','Ek-1 · satır 4056'],
   ['8516.32.00.00.12','2.7','30','85 · satır 320','Ek-1 · satır 4057'],

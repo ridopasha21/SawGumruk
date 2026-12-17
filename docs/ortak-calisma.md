@@ -159,3 +159,14 @@ Proje sahibinin kararı: “Takip görevini kur; senin yapamadığın işleri Ma
 - `kemt/app.js`, `kemt/index.html`: Eksik vergi varsa taslakta «Hesaplanan vergiler» başlığı; 3065 bağlantısı kanun sayfasına yönelir. Hesap motoru, tarife ve imzalı çıktı kontrolü değişmez.
 - `e2e/kemt-akisi.spec.js`, `e2e/kemt-toplam-imza.spec.js`: tarih değişiminde eski otomatik oran temizlenir, manuel oran korunur, farklı tarihli kayıt sepete eklenmez. 96 birim ve 5 Chromium testi başarılı. Yayın onayı bekliyor.
 - [PR #39](https://github.com/ridopasha21/Sawmua/pull/39). Yayındaki ana sayfa, KEMT, mevzuat ve eğitim adresleri HTTP 200 döndü; eski SawGumruk yolu HTTP 404.
+
+## 17 Aralık 2026 · Claude — 0a: GV/İGV ve çay kayıtları yeniden doğrulandı
+
+Maviş'in #38 paketiyle (SHA-256 değerleri `KAYNAKLAR.md` ile aynı) karşılaştırma yapıldı.
+- **3350 konsolide (27.08.2026):** 8516.32.00.00.11/12/19 (%2,7), 9504.50 (%0), 9617.00.00.00.12 (%6,7), 2203.00.01/09/10 (%0) ve çay 0902.10/20/30/40 (%7, dipnot 3–8 EMY 8.686 / 4.712 / 10.125 / 3.620 $/ton) kayıtlarla aynı; satır numaraları da aynı. II sayılı Liste ve 3351 Ek-1'de 7. sütun, tarım dosyası ve Ek-2'de “DÜ/D.Ü.” sütunu “Diğer Ülkeler” (paketteki kısaltmalar belgesi).
+- **3351 konsolide:** Ek-1 (%30 / %20 / %20) ve Ek-2 (2203: %20) kayıtlarla aynı.
+- **Sonraki değişiklik:** Bakanlığın 2026 değişiklik listelerinde 3350 için 27.08.2026'dan, 3351 için 11.07.2026'dan sonra karar yok. Değişiklik PDF'leri metin olarak okunamadı (görüntü); sonuç konsolide tablolara dayanıyor.
+- **Yeni otomatik kullanım penceresi:** GV ve çay 27.08.2026–31.12.2026, İGV 11.07.2026–31.12.2026, `verifiedOn: 2026-12-17`. Bitiş yıllık rejim sınırı; arada çıkacak değişikliği Resmî Gazete takip görevi yakalar. Hukuki yürürlük tarihi değildir.
+- **Değişmeyen:** Airwrap ÖTV (IV liste) ve KDV kayıtları doğrulanamadı (PDF'ler pakette yok); 17.12.2026'da biter, sonrasında elle girilir. 11507 TGTC değişikliği hâlâ eksik; ancak 27.08.2026 konsolide tablosu bu üç 8516.32 kodunu hâlâ içeriyor.
+- **Testler:** “Pencere dışı” örnek tarihleri 2027'ye çekildi (Maviş'in `e2e/kemt-akisi.spec.js` tarih geçişi adımı dahil; anlamı değişmedi). Kapsamı bitmiş GV ile bira ÖTV'sinin durmaması, eski pencereyi taklit eden test verisiyle korunuyor. `npm test`: 96 birim + 5 Chromium geçti.
+

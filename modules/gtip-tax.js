@@ -34,6 +34,6 @@ export function taxRateText(rule){
     (rule.specific?' · maktu '+n(rule.specific)+' '+rule.specificUnit:'');
 }
 export function taxPeriodText(rule){
-  return rule.verificationOnly?'Pilot doğrulama aralığı: '+rule.start+' – '+rule.checkedThrough :
+  return rule.verificationOnly?'Doğrulanmış otomatik kullanım: '+rule.start+' – '+rule.checkedThrough+(rule.verifiedOn?' · son kontrol '+rule.verifiedOn:'') :
     'Yürürlük: '+rule.start+' · otomatik kullanım sınırı: '+rule.checkedThrough;
 }

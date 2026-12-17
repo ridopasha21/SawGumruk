@@ -10,7 +10,8 @@ const row={description:'Airwrap test',gtip:'851632000019',quantity:'1',unit:'ade
 const req={cif:'11000',useTariff:true,taxDate:date,standardImport:true,complete:true,taxes:{trt:{amount:'0'},culture:{amount:'0'}}};
 test('12 haneli GTİP ve doğrulanan tarih gerekir; kaynak ve oranlar taşınır',()=>{
   assert.deepEqual(gtipTaxes('851632',date),[]);
-  assert.deepEqual(gtipTaxes(row.gtip,'2026-12-18'),[]);
+  assert.deepEqual(gtipTaxes(row.gtip,'2026-12-18').map(r=>[r.kind,r.percent]),[['GV','2.7'],['İGV','30']]); // ÖTV/KDV doğrulanmadı
+  assert.deepEqual(gtipTaxes(row.gtip,'2027-01-01'),[]);
   assert.deepEqual(gtipTaxes('240220000000',date),[]);
   assert.deepEqual(gtipTaxes(row.gtip,'2026-02-29'),[]);
   assert.deepEqual(gtipTaxes(row.gtip,date).map(r=>[r.kind,r.percent]),[['GV','2.7'],['İGV','30'],['ÖTV','6.7'],['KDV','20']]);
@@ -29,7 +30,7 @@ test('KEMT manuel giriş öncelikli, eksik vergi sıfır sayılmaz ve FOB/CIF va
   assert.equal(x.fields.otvTotal,'100,00');
   assert.equal(x.fields.value,'');
   assert.equal(x.directTotal,'17636,40');
-  assert.throws(()=>calculateItem(row,{...req,taxDate:'2026-12-18',taxes:{kdv:{rate:'20'}}},'İthalat'),/GV/);
+  assert.throws(()=>calculateItem(row,{...req,taxDate:'2027-01-01',taxes:{kdv:{rate:'20'}}},'İthalat'),/GV/);
   assert.throws(()=>calculateItem(row,{...req,taxes:{}},'İthalat'),/bandrol/);
   const p=calculateItem(row,{...req,standardImport:false},'İthalat');
   assert.equal(p.fields.tax,'');
