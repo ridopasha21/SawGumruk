@@ -90,3 +90,34 @@ test('otomatik havuz kalem kaydını engellemez: uygun olmayan hesap ve okunamay
   assert.equal(failed.saved,false);
   assert.match(failed.message,/^Havuza eklenmedi/);
 });
+
+test('ad ile havuzdan doldurma: aynı tarihte oranlar, farklı tarihte oran yok; adet × birim kıymet',async()=>{
+  const {findRecipe,recipeFill}=await import('../modules/tax-bank.js');
+  const recipe=save(row,auto,'Dyson Airwrap');
+  const older={...recipe,id:'x',date:'2026-12-15'};
+  assert.equal(findRecipe([older,recipe],'  dyson AIRWRAP ','2026-12-16').date,'2026-12-16');
+  assert.equal(findRecipe([older,recipe],'Dyson Airwrap','2026-12-20').date,'2026-12-16');
+  assert.equal(findRecipe([recipe],'Dyson'),null);
+  assert.equal(findRecipe([recipe],''),null);
+  const same=recipeFill(recipe,{quantity:'2',taxDate:date});
+  assert.deepEqual([same.gtip,same.unit,same.quantity,same.directValue,same.taxDate],['8516.32.00.00.19','adet','2','22000.00',date]);
+  assert.deepEqual(same.rates,{gv:'2.7',igv:'30',otvTotal:'6.7',kdv:'20'});
+  const noDate=recipeFill(recipe,{});
+  assert.deepEqual([noDate.quantity,noDate.directValue,noDate.taxDate],['1','11000.00',date]);
+  const later=recipeFill(recipe,{quantity:'1',taxDate:'2026-12-20'});
+  assert.equal(later.rates,null);
+  assert.equal(later.taxDate,'2026-12-20');
+  assert.match(later.note,/doldurulmadı/);
+  assert.equal(recipeFill(recipe,{quantity:'abc'}).quantity,'1');
+});
+
+test('havuzdan doldurulan değerlerle hesap, kaydedilen kalemle aynı vergileri verir',async()=>{
+  const {recipeFill}=await import('../modules/tax-bank.js');
+  const recipe=save(row,auto);
+  const fill=recipeFill(recipe,{quantity:'3',taxDate:date});
+  const taxes=Object.fromEntries(Object.entries(fill.rates).map(([k,rate])=>[k,{rate}]));
+  const again=calculateItem({...row,gtip:fill.gtip,quantity:fill.quantity,unit:fill.unit},
+    {directValue:fill.directValue,taxDate:fill.taxDate,standardImport:true,taxes:{...taxes,trt:{amount:'0'},culture:{amount:'0'}}},'İthalat');
+  const original=calculateItem(row,auto,'İthalat');
+  for(const key of ['gv','igv','otvTotal','kdv'])assert.equal(again.fields[key],original.fields[key],key);
+});

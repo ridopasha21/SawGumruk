@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=cikti-turu"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=otomatik-havuz"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=cikti-turu"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=havuzdan-doldur"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../vergi/"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="../alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a>
 <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
@@ -53,7 +53,8 @@
 <div class="panel-header"><div><p class="eyebrow">Kalem hesabı · Taslak</p><h2 id="calc-title">Kalemi hesapla</h2></div><button type="button" id="calc-close">Kapat</button></div>
 <p id="calc-item" class="muted"></p>
 <fieldset class="item-fields"><legend>Eşya bilgileri</legend><div class="fields">
-<label>Eşya cinsi / tanımı<input id="calc-description" name="description" required maxlength="300"></label>
+<label>Eşya cinsi / tanımı<input id="calc-description" name="description" required maxlength="300" list="pool-names" autocomplete="off"></label><datalist id="pool-names"></datalist>
+<p id="pool-fill-note" class="muted" aria-live="polite"></p>
 <label>Marka / model (isteğe bağlı)<input name="model" maxlength="300"></label>
 <label>GTİP (isteğe bağlı)<input name="gtip" data-gtip-picker inputmode="decimal" maxlength="20"></label>
 <label>Vergiye esas tarih<input type="date" name="taxDate"></label>
