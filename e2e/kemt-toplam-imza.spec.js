@@ -56,3 +56,29 @@ test('Doğrudan kıymet yalnız ön hesap verir ve imzaya hazır yazdırılmaz',
   await page.locator('#print').click();
   expect(await page.evaluate(()=>window.__printCalls)).toBe(1);
 });
+
+test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri taslağa kaydedilmez',async({page})=>{
+  await page.goto('/kemt/');
+  await page.locator('#paste').fill(['Örnek eşya','','','1','adet','','1000','','','100','0','','','',''].join('\t'));
+  await page.locator('#append').click();
+  await expect(page.locator('#summary dt').filter({hasText:'Vergi toplamı'}).locator('+ dd')).toHaveText('100,00 TL');
+  await expect(page.locator('#lines tbody tr').first().locator('td').nth(9)).toHaveText('0,00');
+  await expect(page.locator('#tax-summary dt').filter({hasText:'TRT bandrolü'}).locator('+ dd')).toHaveText('-');
+  await expect(page.locator('#document')).not.toContainText(/koşullu|kısmi|kalem eksik/i);
+  await page.locator('#case-people > summary').click();
+  for(const [i,name,passport] of [[0,'Örnek Bir','KURGU-123'],[1,'Örnek İki','KURGU-456']]){
+    await page.getByRole('button',{name:'Kişi ekle',exact:true}).click();
+    await page.getByLabel('Ad soyad',{exact:true}).nth(i).fill(name);
+    await page.getByLabel('Pasaport numarası',{exact:true}).nth(i).fill(passport);
+    await expect(page.locator('#document-people li').nth(i)).toHaveText('Ad soyad: '+name+' · Pasaport numarası: '+passport);
+  }
+  await page.getByRole('button',{name:'Kişiyi kaldır',exact:true}).first().click();
+  await expect(page.locator('#document-people')).not.toContainText('KURGU-123');
+  await expect(page.locator('#draft-status')).toHaveText('Taslak bu sekmede kaydedildi.');
+  const saved=await page.evaluate(()=>JSON.stringify([Object.entries(sessionStorage),Object.entries(localStorage)]));
+  expect(saved).not.toMatch(/KURGU-|Örnek İki/);
+  await page.reload();
+  await expect(page.locator('#case-person-entries input')).toHaveCount(0);
+  await expect(page.locator('#document-people')).not.toContainText('KURGU-456');
+  await expect(page.locator('#sheet-count')).toHaveText('1 kalem');
+});
