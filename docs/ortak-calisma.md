@@ -27,3 +27,11 @@ Sonraki katkıyı tarih, kapsam, PR bağlantısı ve dokunulan dosyalarla bu not
 - Açık karar (kullanıcıda): havuzdaki kayıt başka bir tarihte sepete eklenemiyor. Form tarafında başka tarihte oranlar boş geliyor; sepet tarafı için kullanıcı kararı bekleniyor.
 - Bilinen veri sınırı: GV/İGV/Airwrap ÖTV kayıtlarındaki `start`/`checkedThrough` doğrulama penceresidir (15–17.12.2026), hukuki yürürlük değildir; 18.12.2026'dan itibaren bu kayıtlar otomatik eşleşmez. Çay kayıtlarının penceresi 16.12.2026'da bitti.
 - Önerilen iş bölümü: Claude kayıt şemasını (hukuki yürürlük, karar/RG, kaynak sütunu, doğrulama tarihi ayrı) `data/rates.js`, `hesaplama.js`, `modules/` tarafında; Maviş kalıcı tarayıcı testini (`GTİP seç → Hesapla → Kaydet → havuzdan ad ile doldur → sepete ekle`). Şema PR'ı `kemt/` dosyalarına dokunursa önce bu notta belirtilir.
+
+## 17 Aralık 2026 · Maviş — KEMT tarayıcı testi
+
+- **PR:** [#25 — KEMT akışını kalıcı Chromium testiyle doğrula](https://github.com/ridopasha21/SawGumruk/pull/25).
+- **Kapsam:** GTİP önerisi ve otomatik oranlar → koşullu hesapta kaydetmenin kapalı kalması → Hesapla/Kaydet → otomatik ürün havuzu → yeni kalemde eşya adıyla doldur ve adet değiştir → yeniden hesapla/kaydet → sepet → tek belge. Tutarlar ve belge toplamı arayüzden doğrulanır.
+- **Dosyalar:** `e2e/kemt-akisi.spec.js`, `playwright.config.js`, `package.json`, `package-lock.json`, `.gitignore`, `README.md` ve `docs/ortak-calisma.md`. Uygulama, hesap motoru, tarife verileri ve Claude'un dalları değişmedi.
+- **Doğrulama:** `npm test` ile 84 birim testi ve 1 gerçek Chromium akışı geçti. Test, depodaki sabit 17.12.2026 Airwrap örneğini kullanır; güncel tarife teyidi değildir. Koşum adımları README'de.
+- **Açık kalanlar:** PR için birleştirme onayı, GitHub Actions CI kurulumu ve veri şeması ayrı iş. Şema değişirse tarihi test örneği veya oranların arayüze taşınması etkilenmiş mi diye `npm test` ile yeniden kontrol edin.
