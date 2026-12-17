@@ -86,8 +86,10 @@
 </div>
 <p class="muted">CIF varsa doğrudan gir. Yoksa FOB, navlun ve sigortadan hesaplanır. Toplam FOB veya birim FOB’dan birini gir; birim FOB girilirse miktarla çarpılır. GV ve İGV’de matrahı boş bırakırsan eldeki kıymet kullanılır. İthalatta CIF, ihracatta FOB eksikse bu yalnız ön hesaptır. Diğer vergiler için geçerli matrah veya tutar gerekir.</p>
 </details>
-<fieldset id="calc-tariff"><legend>Otomatik tarife oranları · Diğer Ülkeler</legend>
+<fieldset id="calc-tariff"><legend>Otomatik tarife oranları</legend>
 <small>GTİP ve tarih eşleşince doğrulanmış oranlar alanlara yazılır. Boş oran sıfır değildir.</small>
+<label class="mense-label">Menşe ülke (GV için)<select name="mense" id="calc-mense"><option value="">Diğer Ülkeler (anlaşma veya belge yok)</option></select></label>
+<p id="calc-mense-note" class="muted" aria-live="polite"></p>
 <label class="check-label"><input type="checkbox" name="manualTariff"> Oranları elle gir</label>
 <p id="calc-tariff-note" class="muted" aria-live="polite"></p>
 <div id="calc-otv-guide" class="muted"></div>

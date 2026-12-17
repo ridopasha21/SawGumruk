@@ -268,3 +268,22 @@ Proje sahibi kendi hesabından göz atmamıza izin verdi. Yalnız ekran işleyi�
 - **Testler:** `tests/gtip-karti.test.js`, `e2e/gtip-karti.spec.js`. `npm test`: 128 birim + 10 tarayıcı testi.
 - **Maviş için:** `kemt/index.html` kenar menüsü eski: 4 araç var ve adlar ana sayfadan farklı (ör. “Alkol ve tütün”). Ana sayfadaki listeyle eşitlenmeli.
 
+## 17 Aralık 2026 · Claude — menşe ülkeye göre GV, balıkçılık ve EMY
+
+Proje sahibi: “Direksiyon sende.” · “KEMT hazırlarken menşe ülke için otomatik doldurma seçeneği koy.”
+- **Veri:**
+  - `scripts/import-gv-ulkeler.py`, 3350 konsolide paketinden bütün ülke sütunlarını (I, II, IV sayılı listeler; 93 sayfa, 15.551 GTİP) `data/gumruk/ulkeler.json`'a alıyor.
+  - V, VI ve VII sayılı listeler `data/gumruk/kosullu.json`'a gidiyor.
+  - Doğrulama: “Diğer Ülkeler” sütunu ana tabloyla birebir aynı.
+  - İki dosya da yalnız gerektiğinde (ülke seçilince veya kart açılınca) yükleniyor.
+- **Ana tablo:** `scripts/import-gv-igv.py` artık IV sayılı listeyi (balıkçılık) da alıyor; GV 14.906 → 15.475 GTİP. EMY (Diğer Ülkeler) GV kaydında `emy` alanında ve dayanak metninde.
+- **Ülke grupları:** `modules/mense.js`. Kaynaklar 3350 “İçindekiler ve Kısaltmalar” ve EK-1 (GTS ülkeleri ve hariç sektörleri); AB'nin 27 üyesi ayrıca. Birden fazla gruba giren ülkede en düşük oran ve dayanağı gösteriliyor.
+- **`kemt/` dokunuşları (Maviş'in alanı):**
+  - `kemt/index.html`: “Menşe ülke” seçimi.
+  - `kemt/app.js`: veri yükleme, not, `gvMense`; `tariffFields`'a `mense` eklendi, böylece seçim kalemle birlikte saklanıyor.
+  - `kemt/calculate.js`: `input.gvMense` aynı GTİP ve doğrulama penceresi içindeyse GV kuralı olarak kullanılıyor.
+  - `kemt/style.css`: seçim kutusu.
+  - EMY'nin KEMT'te otomatik doldurulması yok; not olarak “Diğer vergiler satırına gir” yazıyor.
+- **Testler:** `tests/mense.test.js`, `e2e/mense.spec.js`. `npm test`: 134 birim + 12 tarayıcı testi.
+- **Açık iş:** GTS hariç sektörlerin (S-8b, S-11a…) EK-2/EK-4 ürün grubu listelerinden otomatik çözümü. Şimdilik uyarı veriliyor ve GV otomatik dolmuyor.
+

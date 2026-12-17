@@ -1,6 +1,7 @@
 # Değişiklik geçmişi
 
 ## 17.12.2026
+- Menşe ülkeye göre GV: KEMT kalem penceresinde ve GTİP kartında “Menşe ülke” seçimi (3350 tablolarının bütün sütunları). Balıkçılık ürünlerinde GV ve Ek Mali Yükümlülük. V sayılı (askıya alınan) ve VI–VII sayılı (nihai kullanım) liste uyarıları.
 - Göz yormayan yeni palet (açık ve koyu tema), hizalı rakamlar, belirgin klavye odağı, hareket azaltma tercihine uyum.
 - Yeni “GTİP kartı” (`kart/`): tarife ağacı, kod şeridi, önceki/sonraki kod, GV/İGV/ÖTV/KDV ve dayanakları, kodun okunuşu, notlar, güncellik satırı ve takip listesi.
 - ÖTV ve KDV bütün GTİP'lerde GİB'in güncel listelerinden kendiliğinden gelir. Listede olmayan eşyada KDV %20 ve “ÖTV uygulanmaz” otomatiktir. Eşyanın niteliğine bağlı satırlarda (tıbbi cihaz, kitap, meyve suyu vb.) gerekçeli seçenek düğmeleri; maktu ve dilimli ailelerde özel hesap uyarısı. Ambalajlı meyve suyunda KDV %1 hatası düzeltildi (ÖTV'ye tabi gıdada %10). KEMT'te %0 oran matrah beklemeden 0 TL.

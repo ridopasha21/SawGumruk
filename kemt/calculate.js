@@ -48,7 +48,12 @@ export function calculateItem(row, input, direction) {
   const otherBase=directValue??(direction==='İthalat'?fob:cif);
   const provisionalBasis=primaryBase===null&&otherBase!==null?(directValue!==null?'Kıymet':direction==='İthalat'?'FOB':'CIF'):'';
   const taxAmounts={};
-  const rates=input.useTariff&&direction==='İthalat'?gtipTaxes(row.gtip,input.taxDate):[];
+  let rates=input.useTariff&&direction==='İthalat'?gtipTaxes(row.gtip,input.taxDate):[];
+  // Menşe ülke seçildiyse GV, 3350 tablosundaki o ülkenin sütunundan gelir (aynı GTİP ve doğrulama penceresi içinde).
+  const mense=input.gvMense, dig=v=>String(v??'').replace(/\D/g,'');
+  if(input.useTariff&&direction==='İthalat'&&mense?.kind==='GV'&&dig(mense.gtip)===dig(row.gtip)&&validDate(input.taxDate)&&
+    input.taxDate>=mense.start&&input.taxDate<=mense.checkedThrough&&/^\d+(?:\.\d+)?$/.test(String(mense.percent)))
+    rates=[...rates.filter(r=>r.kind!=='GV'),mense];
   if(input.useTariff&&direction==='İthalat'&&!validDate(input.taxDate))throw new Error('Otomatik tarife için vergiye esas tarihi girin.');
   const taxInputs={...input.taxes};
   const automaticRates=new Map();

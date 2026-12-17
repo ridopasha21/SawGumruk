@@ -8,7 +8,8 @@ Kullanım:
 
 Kurallar (proje sahibinin ve ortak notun kuralları):
 - Yalnız resmî konsolide tablolar; ticari program veya üçüncü taraf kopyası kullanılmaz.
-- GV: I ve II sayılı listeler. III ve IV (tarım payı, ek mali yükümlülük içeren bileşik yapı) otomatik alınmaz.
+- GV: I, II ve IV sayılı listeler. IV sayılı listede (balıkçılık) Diğer Ülkeler EMY oranı ayrıca saklanır ve GV
+  kaydının dayanağında gösterilir. III sayılı liste (tarım payı içeren bileşik yapı) otomatik alınmaz.
 - Hücre sayı değilse (ör. özgül vergi) satır otomatik alınmaz. Aynı GTİP iki listede farklı oranla geçerse
   otomatik alınmaz. Bilinmeyen oran sıfır yazılmaz.
 - Dipnot numaraları ve dipnot metinleri saklanır; arayüz oranla birlikte gösterir.
@@ -74,6 +75,16 @@ def find_du(rows):
     return None
 
 
+def find_emy_du(rows):
+    """IV sayılı listede “EK MALİ YÜKÜMLÜLÜK” bölümündeki ikinci “DÜ” sütunu."""
+    for r in rows[:7]:
+        cells = ['' if c is None else str(c).strip() for c in r]
+        idx = [i for i, c in enumerate(cells) if c.replace(' ', '') in ('DÜ', 'D.Ü.', 'D.Ü')]
+        if len(idx) >= 2:
+            return idx[1]
+    return None
+
+
 def collect(zip_path, wanted, kind, log):
     out, notes, sources = {}, {}, []
     for label, fname, ws in sheets(zip_path, wanted):
@@ -84,6 +95,7 @@ def collect(zip_path, wanted, kind, log):
         if du is None:
             log.append(f'{kind} {label}/{ws.title}: Diğer Ülkeler sütunu bulunamadı, sayfa atlandı')
             continue
+        emy_du = find_emy_du(rows) if label == 'IV sayılı Liste' else None
         src = len(sources)
         sources.append({'liste': label, 'dosya': fname, 'sayfa': ws.title.strip(), 'sutun': du + 1})
         sheet_notes = {}
@@ -107,7 +119,8 @@ def collect(zip_path, wanted, kind, log):
                 log.append(f'{kind} {gtip}: “{cells[du]}” sayı değil ({label}/{ws.title} satır {i}), otomatik alınmadı')
                 out.setdefault(gtip, []).append(None)
                 continue
-            out.setdefault(gtip, []).append((value, src, i, sorted(set(foot), key=int)))
+            emy = rate(cells[emy_du])[0] if emy_du is not None else None
+            out.setdefault(gtip, []).append((value, src, i, sorted(set(foot), key=int), emy if emy not in (None, '0') else ''))
         notes[src] = sheet_notes
     final = {}
     for gtip, entries in out.items():
@@ -121,7 +134,7 @@ def collect(zip_path, wanted, kind, log):
 
 
 def pack(rows):
-    return ';'.join(f'{g}|{v}|{s}|{i}|{".".join(f)}' for g, (v, s, i, f) in sorted(rows.items()))
+    return ';'.join(f'{g}|{v}|{s}|{i}|{".".join(f)}' + (f'|{e}' if e else '') for g, (v, s, i, f, *rest) in sorted(rows.items()) for e in [rest[0] if rest else ''])
 
 
 def main():
@@ -131,7 +144,7 @@ def main():
     ap.add_argument('--bitis', required=True); ap.add_argument('--kontrol', required=True)
     a = ap.parse_args()
     log = []
-    gv_lists = lambda n: 'I sayılı Liste' if re.search(r'(^|/)I say', n) else (
+    gv_lists = lambda n: 'I sayılı Liste' if re.search(r'(^|/)I say', n) else 'IV sayılı Liste' if re.search(r'(^|/)IV say', n) else (
         'II sayılı Liste' if re.search(r'II Say|II say', n) and not re.search(r'III|VII', n) else None)
     igv_lists = lambda n: '3351 Ekleri' if re.search(r'EK', n, re.I) else None
     gv, gv_notes, gv_src = collect(a.zip3350, gv_lists, 'GV', log)

@@ -56,6 +56,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - İçerik: tarife ağacı, kod şeridi (hane grupları ve düzeyleri), önceki ve sonraki kod, dört vergi ve dayanakları, kodun okunuşu, bölüm ve fasıl notları, bağlantılar, güncellik satırı ve bu cihazda saklanan takip listesi (oranı değişen kod işaretlenir).
   - Sırada: menşe ülkeye göre GV, ek mali yükümlülük, gerekli belgeler ve denetimler.
 
+- **KEMT'te menşe ülke** (17.12.2026): “KEMT hazırlarken menşe ülke için bir otomatik doldurma seçeneği koy; böylece o ülkenin oranları kendiliğinden dolsun.” ✅
+  - Uygulama: KEMT kalem penceresinde “Menşe ülke” seçimi var; varsayılan “Diğer Ülkeler”. Ülke seçilince GV, 3350 sayılı Kararın o ülkeye ait sütunundan dolar ve hesap bu oranı kullanır. Tercihli oranın yalnız geçerli dolaşım veya menşe belgesiyle uygulanacağı yazılır. GTS hariç sektörü olan ülkede GV otomatik dolmaz, uyarı çıkar.
+  - Aynı seçim GTİP kartında da var. Balıkçılık ürünlerinde Ek Mali Yükümlülük gösterilir. V sayılı (askıya alınan) ve VI–VII sayılı (nihai kullanım) listelerdeki indirimler yalnız uyarı olarak çıkar.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).
@@ -112,3 +116,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: ÖTV ve KDV bütün GTİP'lerde otomatik hâle getirildi (GİB'in güncel listeleri).
 - 17.12.2026 · Claude: mevzuat.net işleyişinden esinlenme isteği ve sınırı kaydedildi.
 - 17.12.2026 · Claude: Göz yormayan palet ve GTİP kartı eklendi.
+- 17.12.2026 · Claude: Menşe ülkeye göre GV (KEMT ve GTİP kartı), balıkçılık GV ve EMY, V–VII sayılı liste uyarıları eklendi.
