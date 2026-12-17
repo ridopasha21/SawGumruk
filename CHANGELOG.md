@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 17.12.2026
+- GTİP aramasında tarihli, kaynaklı pilot oranlar; KEMT’te aynı kayıtlarla hesap ve manuel giriş.
+- 8516.32 alt kodlarında standart nispi ÖTV/KDV, sigara ve malt birasında ayrı asgari maktu yöntemleri.
+- KEMT’te doğrulanmış salt maktu TL/birim hesabı ve Alkol/Tütün’de ölçü birimi seçimi.
+- GV/İGV çift satırları 17.12.2026 için yeniden doğrulandı. Çay kayıtlarının kapsamı değişmedi.
+
 ## 16.12.2026
 - GV, İGV, çay EMY ve ÖTV artık ortak tarih kilidine bağlı değil.
 - 3350 ve 3351 sayılı kararların Ticaret Bakanlığı tablolarında pilot satırları yeniden kontrol edildi: 15–16.12.2026. Bu, verginin yasal başlangıç/bitiş tarihi değildir.

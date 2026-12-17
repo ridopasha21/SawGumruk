@@ -6,8 +6,8 @@ const gvZip='https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%2
 const igvZip='https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/%C4%B0GV.zip';
 // Pilot coverage, not statutory start/end dates. Move each window only after
 // checking the applicable official source and any changes for the added dates.
-const gvWindow={start:'2026-12-15',checkedThrough:'2026-12-16'};
-const igvWindow={start:'2026-12-15',checkedThrough:'2026-12-16'};
+const gvWindow={start:'2026-12-15',checkedThrough:'2026-12-17'};
+const igvWindow={start:'2026-12-15',checkedThrough:'2026-12-17'};
 const reviewedPairs=[
   ['8516.32.00.00.11','2.7','30','85 · satır 319','Ek-1 · satır 4056'],
   ['8516.32.00.00.12','2.7','30','85 · satır 320','Ek-1 · satır 4057'],
@@ -42,3 +42,12 @@ export const EXCISE_RATES = Object.freeze([
   }),
 ]);
 
+
+const ivSource='https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf';
+export const AIRWRAP_RULE=Object.freeze({kind:'ÖTV',method:'nispi',percent:'6.7',source:ivSource,authority:'4760 sayılı Kanun, IV sayılı Liste · 85.16',
+  start:'2026-12-15',checkedThrough:'2026-12-17',verificationOnly:true});
+
+export const AIRWRAP_VAT=Object.freeze({kind:'KDV',method:'nispi',percent:'20',
+  authority:'2007/13033 sayılı Karar m.1/1-a · 7346 sayılı Karar',
+  source:'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf',
+  start:'2023-07-10',checkedThrough:AIRWRAP_RULE.checkedThrough});

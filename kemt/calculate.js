@@ -1,3 +1,6 @@
+import { validDate } from '../hesaplama.js';
+import { gtipTaxes,taxRateText } from '../modules/gtip-tax.js';
+import { exciseAmounts,amountNotes } from '../modules/excise.js';
 import { decimal, divideBy, fixed, mul } from '../modules/decimal.js';
 import { cents, taxColumns } from './model.js';
 
@@ -44,13 +47,28 @@ export function calculateItem(row, input, direction) {
   const otherBase=directValue??(direction==='İthalat'?fob:cif);
   const provisionalBasis=primaryBase===null&&otherBase!==null?(directValue!==null?'Kıymet':direction==='İthalat'?'FOB':'CIF'):'';
   const taxAmounts={};
+  const rates=input.useTariff&&direction==='İthalat'?gtipTaxes(row.gtip,input.taxDate):[];
+  if(input.useTariff&&direction==='İthalat'&&!validDate(input.taxDate))throw new Error('Otomatik tarife için vergiye esas tarihi girin.');
+  const taxInputs={...input.taxes};
+  const automaticRates=new Map();
+  for(const [key,kind] of [['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']]){
+    const rule=rates.find(r=>r.kind===kind);
+    const manual=taxInputs[key];
+    if(!rule||(key==='otvTotal'&&input.pureSpecific)||[manual?.rate,manual?.amount,manual?.base].some(entered))continue;
+    if(['otvTotal','kdv'].includes(key)&&rule.method==='nispi'&&!input.standardImport)continue;
+    automaticRates.set(key,rule);
+    if(key!=='otvTotal'||rule.method==='nispi')taxInputs[key]={rate:rule.percent};
+  }
+  const special=automaticRates.get('otvTotal');
+  const specialMode=special&&!['nispi'].includes(special.method);
+
   const audit=[];
   const standard=input.standardImport===true;
   if(standard&&direction!=='İthalat')throw new Error('Standart matrah zinciri yalnız ithalat için kullanılabilir.');
   const units=['gv','igv','tkf','emy','kkdf','tutunFon','otherTax'];
-  const applicable=key=>entered(input.taxes?.[key]?.rate)&&!entered(input.taxes?.[key]?.base);
-  if(standard&&applicable('otvTotal')&&/^24/.test(String(row.gtip??'').replace(/\D/g,'')))
-    throw new Error('Tütün için otomatik nispi ÖTV matrahı kullanılmaz. Uygulanacak ÖTV tutarını özel hesaptan girin.');
+  const applicable=key=>entered(taxInputs[key]?.rate)&&!entered(taxInputs[key]?.base);
+  if(standard&&applicable('otvTotal')&&/^2[24]/.test(String(row.gtip??'').replace(/\D/g,'')))
+    throw new Error('Alkol ve tütün için standart nispi ÖTV matrahı kullanılmaz. Özel hesabı kullanın veya doğruladığınız tutarı girin.');
   const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
   const chainOrder=[...units,'culture','trt','otvTotal','kdv'];
   const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
@@ -60,7 +78,43 @@ export function calculateItem(row, input, direction) {
     const [key,label,short]=taxColumns.find(entry=>entry[0]===k);
     if(key==='trt'&&(primaryBase??otherBase)!==null)
       starting=(primaryBase??otherBase)+extra+units.reduce((n,k)=>n+(taxAmounts[k]??0n),0n);
-    const calc=input.taxes?.[key] ?? {};
+    const calc=taxInputs[key] ?? {};
+    if(key==='otvTotal'&&input.pureSpecific){
+      if(direction!=='İthalat')throw new Error('Bu ÖTV yardımcısı yalnız ithalat içindir.');
+      if([calc.rate,calc.amount,calc.base].some(entered))throw new Error('Maktu ÖTV veya normal ÖTV girişi: yalnız bir yöntem seçin.');
+      if(!validDate(input.taxDate)||!validDate(input.specificSince)||input.specificSince>input.taxDate||
+         !entered(input.specificSource)||!entered(input.specificUnit))
+        throw new Error('Maktu ÖTV için vergi tarihi, yürürlük tarihi, hesaplama birimi ve resmî kaynak gerekli.');
+      const units=decimal(input.specificQuantity,'Maktu ÖTV toplam birim miktarı',{positive:true});
+      const result=exciseAmounts({packages:units,specific:input.specificRate});
+      const amount=money(fixed(result.total),'Maktu ÖTV tutarı');
+      taxAmounts[key]=amount;
+      audit.push({key,short,rate:input.specificRate+' TL/birim',basis:fixed(units,4)+' '+input.specificUnit,amount:plain(amount),
+        notes:'Maktu ÖTV: '+plain(amount)+' TL · '+input.specificSource+' · yürürlük: '+input.specificSince});
+      continue;
+    }
+    if(key==='otvTotal'&&specialMode){
+      let result, basisLabel;
+      if(special.method==='sigara'){
+        const raw=input.exciseCount;
+        const count=decimal(raw,'Toplam sigara adedi',{positive:true,integer:true});
+        const retail=decimal(input.exciseRetail,'Toplam perakende satış fiyatı',{positive:true});
+        result=exciseAmounts({base:retail,percent:special.percent,units:count,minimum:special.minimum,
+          packages:divideBy(count,special.packageSize),specific:special.specific});
+        basisLabel=fixed(retail)+' TL toplam PSF · '+fixed(count,0)+' adet';
+      } else {
+        const base=decimal(input.exciseImportBase,'ÖTV hariç ithalat KDV matrahı',{positive:true});
+        const litres=decimal(input.exciseLitres,'Toplam bira hacmi (L)',{positive:true});
+        const abv=decimal(input.exciseAbv,'Alkol derecesi',{positive:true});
+        if(abv[0]>100n*abv[1])throw new Error('Alkol derecesi %100’ü aşamaz.');
+        result=exciseAmounts({base,percent:special.percent,units:mul(litres,abv),minimum:special.minimum});
+        basisLabel=fixed(base)+' TL · '+fixed(litres,4)+' L × '+fixed(abv,4)+' derece';
+      }
+      const amount=money(fixed(result.total),'ÖTV tutarı');
+      taxAmounts[key]=amount;
+      audit.push({key,short,rate:taxRateText(special),basis:basisLabel,amount:plain(amount),rule:special,notes:amountNotes(result)});
+      continue;
+    }
     const direct=money(calc.amount,label+' tutarı');
     const hasRate=entered(calc.rate), hasBase=entered(calc.base), useValue=calc.useValue===true;
     if(direct!==null && (hasRate||hasBase||useValue))
@@ -72,25 +126,31 @@ export function calculateItem(row, input, direction) {
     const automatic=usingAuto(key);
     let basis;
     if(automatic){
+      if(input.useTariff&&(taxAmounts.gv===null||taxAmounts.igv===null||(key!=='trt'&&taxAmounts.trt===null)))
+        throw new Error(label+': Otomatik matrah için önce GV, İGV ve varsa bandrolü belirleyin. Uygulanmayan vergi için 0 yazın.');
       if((taxAmounts.culture??0n)>0n) throw new Error(label+': Kültür kesintisi girildiğinde doğrulanmış matrahı veya tutarı elle girin.');
       basis=starting;
       if(basis!==null&&key!=='trt')basis+=taxAmounts.trt??0n;
-      if(basis!==null&&key==='kdv')basis+=taxAmounts.otvTotal??0n;
+      if(basis!==null&&key==='kdv'){
+        if(input.useTariff&&taxAmounts.otvTotal===null)throw new Error('Otomatik KDV için önce uygulanacak ÖTV’yi belirleyin; uygulanmıyorsa ÖTV tutarına 0 yazın.');
+        basis+=taxAmounts.otvTotal??0n;
+      }
     } else basis=(useValue||defaultValue)?(primaryBase??otherBase):money(calc.base,label+' matrahı');
     if(hasRate&&basis===null)throw new Error(label+': Matrah eksik. Standart ithalat hesabını açın veya bu vergi için matrahı girin.');
     const amount=direct??(hasRate?roundedProduct(basis,divideBy(parsePercent(calc.rate,label+' oranı'),100)):null);
-    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key)});
+    if(amount!==null)audit.push({key,short,manual:direct!==null,rate:hasRate?String(calc.rate).trim():'',basis:plain(basis),amount:plain(amount),automatic:autoBasis(key),rule:automaticRates.get(key)});
     taxAmounts[key]=amount;
   }
   const known=Object.values(taxAmounts).filter(amount=>amount!==null);
   const sum=known.length ? known.reduce((a,b)=>a+b,0n) : null;
-  const complete=input.complete===true&&!provisionalBasis;
+  const missingTariff=input.useTariff&&direction==='İthalat'?['gv','igv','otvTotal','kdv','trt','culture'].filter(k=>taxAmounts[k]===null):[];
+  const complete=input.complete===true&&!provisionalBasis&&missingTariff.length===0;
   if(input.complete===true&&sum===null)throw new Error('Vergilerin tamamı girildiyse en az bir vergi tutarı belirtin. Vergi yoksa ilgili kaleme açıkça 0 yazın.');
   const value=complete&&primaryBase!==null ? primaryBase+sum : null;
   if(primaryBase===null && sum===null && otherBase===null) throw new Error('Kıymet veya vergi girdisi yok.');
   return {
     fields:{directValue:plain(directValue),fob:plain(fob),cif:plain(cif),tax:complete?plain(sum):'',value:plain(value),
       ...Object.fromEntries(Object.entries(taxAmounts).map(([key,amount])=>[key,plain(amount)]))},
-    knownTax:plain(sum), directTotal:plain(directValue!==null&&sum!==null?directValue+sum:null), direction, complete, audit, provisionalBasis
+    knownTax:plain(sum), directTotal:plain(directValue!==null&&sum!==null?directValue+sum:null), direction, complete, audit, provisionalBasis,missingTariff
   };
 }

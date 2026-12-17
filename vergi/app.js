@@ -1,7 +1,7 @@
 import { fromGeneral, storeRecipe } from '../modules/tax-bank.js';
 import { formatMoney, moneyInput, readSheet, aggregate, rowAmounts, hasInput, COLUMNS, TAXES } from './sheet.js';
 import { syncBandrol } from '../modules/bandrol-controls.js';
-import { calculateCustomsOnly, getCustomsRate, normalizeTariff, validDate } from '../hesaplama.js';
+import { calculateCustomsOnly, getCustomsRate, getNispiExcise, normalizeTariff, validDate } from '../hesaplama.js';
 const $ = id => document.getElementById(id);
 const form = $('general-form'), date = $('general-date'), gtip = $('general-gtip');
 const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
@@ -31,6 +31,13 @@ function controls(){
     for(const f of $(id).querySelectorAll('input'))f.disabled=!active;
     any ||= active;
   }
+  const otv=getNispiExcise(key,date.value), hint=$('general-otv-hint');
+  hint.replaceChildren();
+  if(otv){
+    const link=tag('a','GİB · IV sayılı liste');link.href=otv.source;
+    hint.append('Nispi ÖTV %'+otv.percent.replace('.',',')+' · Normal ithalatta KDV %20. Standart ithalat matrahını açarsan ve ÖTV girişlerini boş bırakırsan oran otomatik uygulanır. ',link,
+      ' · Pilot doğrulama: '+otv.start+' – '+otv.checkedThrough+'.');
+  } else if(/^2[24]\./.test(key??''))hint.append('Özel hesap gerekiyorsa Alkol ve Tütün modülünü kullan; doğruladığın ÖTV’yi tutar olarak girebilirsin.');
   $('general-manual').hidden=!any;syncBandrol(form);$('result').hidden=true;$('message').hidden=true;pending=null;
 }
 form.addEventListener('input', event=>{
@@ -58,7 +65,7 @@ form.addEventListener('submit',e=>{
       const note=tag('small',(row.basis?(row.basis.includes('TL')?row.basis:tl(row.basis))+' matrah · ':'')+row.rate+' · ');
       note.className='tax-evidence';
       if(row.source||row.legalSource){
-        const a=tag('a',row.authority);a.href=row.legalSource||row.source;a.rel='noopener noreferrer';note.append(a);
+        const a=tag('a',row.authority);a.href=row.source||row.legalSource;a.rel='noopener noreferrer';note.append(a);
         if(row.start)note.append((row.verificationOnly?' · Tablo kapsamı: ':' · Yürürlük: ')+row.start);
         if(row.checkedThrough)note.append(' · Pilot kapsamı sonu: '+row.checkedThrough);
         if(row.manual)note.append(' · Kullanıcı girdisi');
@@ -109,7 +116,7 @@ function appendEvidence(target,result){
   const list=tag('ul');
   for(const row of result.rows){
     const li=tag('li',row.label+' · '+tl(row.amount)+' · '+(row.basis?'Matrah '+row.basis+' · ':'')+(row.rate||'')+' · ');
-    const src=row.legalSource||row.source;
+    const src=row.source||row.legalSource;
     if(src){const a=tag('a',row.authority||'Kaynak');try{const url=new URL(src);if(['https:','http:'].includes(url.protocol))a.href=url.href;}catch{}a.rel='noopener noreferrer';li.append(a);}
     else li.append('Manuel / '+(row.authority||'kaynak doğrulanmadı'));
     if(row.start)li.append((row.verificationOnly?' · Tablo kapsamı: ':' · Yürürlük: ')+row.start);

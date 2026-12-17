@@ -169,10 +169,10 @@ test('genel vergi: Dyson testinde ÖTV ve KDV matrahı yeniden girilmez', async(
 test('GV/İGV kapsamı bittiğinde sigara ve bira ÖTV’si durmaz; doğrulanmamış oran sıfır olmaz',()=>{
   assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-16').percent,'2.7');
   assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-12-16').percent,'30');
-  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-17'),null);
-  const next=calculate({...beer,date:'2026-12-17'});
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-18'),null);
+  const next=calculate({...beer,date:'2026-12-18'});
   assert.equal(next.rows.find(r=>r.label.startsWith('ÖTV')).amount,'89.14');
-  assert.match(next.unresolved.find(s=>s.startsWith('GV:')),/2026-12-16/);
+  assert.match(next.unresolved.find(s=>s.startsWith('GV:')),/2026-12-17/);
   assert.equal(next.totals,null);
   assert.equal(getExciseRate('bira','2027-01-01'),null);
 });

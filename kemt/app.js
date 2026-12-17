@@ -1,3 +1,4 @@
+import { gtipTaxes,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate } from './model.js';
@@ -204,12 +205,16 @@ for (const id of ['office','event-date','detection-date']) $(id).addEventListene
 editor();
 
 
+const tariffFields=['taxDate','exciseCount','exciseRetail','exciseLitres','exciseAbv','exciseImportBase','specificQuantity','specificUnit','specificRate','specificSince','specificSource'];
 function openCalculator(row, number, dialogFields={}) {
   activeRow=row;
   const prior=row._savedCalc;
   const direction=documentDirection;
   const form=$('row-calc');
   form.reset();
+  form.elements.useTariff.checked=prior?.useTariff===true;
+  form.elements.pureSpecific.checked=prior?.pureSpecific===true;
+  for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
   for(const name of ['description','model','gtip','quantity','unit']){
     const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;
   }
@@ -270,7 +275,7 @@ function calcInputs() {
     amount:data.get(key+'-amount')??'',rate:data.get(key+'-rate')??'',base:data.get(key+'-base')??''
   }]));
   return {directValue:data.get('directValue')??'',unitFob:data.get('unitFob')??'',cif:data.get('cif')??'',freight:data.get('freight')??'',
-    insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes};
+    insurance:data.get('insurance')??'',zeroCosts:data.has('zeroCosts'),standardImport:data.has('standardImport'),vatExtras:data.get('vatExtras')??'',complete:$('all-taxes').checked,taxes,useTariff:data.has('useTariff'),pureSpecific:data.has('pureSpecific'),...Object.fromEntries(tariffFields.map(n=>[n,data.get(n)??'']))};
 }
 function readCalcRow(){
   const data=new FormData($('row-calc'));
@@ -287,6 +292,32 @@ function readCalcRow(){
 function updateCalcPreview() {
   if(!activeRow)return;
   $('calc-bases').textContent='';
+  const form=$('row-calc'), context=calcInputs(), importing=$('direction').value==='İthalat';
+  $('calc-tariff').hidden=!importing;
+  const matches=importing&&context.useTariff?gtipTaxes(form.elements.gtip.value,context.taxDate):[];
+  for(const [key,kind] of [['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']]){
+    const field=form.elements[key+'-rate'];
+    const rule=matches.find(r=>r.kind===kind);
+    const canApply=rule&&(!['otvTotal','kdv'].includes(key)||context.standardImport&&rule.method==='nispi')&&
+      !(key==='otvTotal'&&context.pureSpecific)&&!Object.values(context.taxes[key]).some(v=>String(v).trim());
+    if(field)field.placeholder=canApply?'Tarife: %'+rule.percent.replace('.',','):'';
+  }
+  const kind=matches.find(r=>r.kind==='ÖTV')?.method;
+  $('calc-specific-fields').hidden=!context.pureSpecific;
+  const manual=context.pureSpecific||Object.values(context.taxes.otvTotal).some(v=>String(v).trim());
+  $('calc-cig-fields').hidden=manual||kind!=='sigara';
+  $('calc-beer-fields').hidden=manual||kind!=='bira';
+  const note=$('calc-tariff-note');note.replaceChildren();
+  if(importing&&context.useTariff){
+    for(const r of matches){
+      const a=tag('a',r.kind+' '+taxRateText(r));a.href=r.source;a.title=r.authority;
+      note.append(a,' ('+taxPeriodText(r)+') · ');
+    }
+    const missing=['GV','İGV','ÖTV','KDV','TRT bandrolü','Kültür kesintisi'].filter(k=>!matches.some(r=>r.kind===k));
+    note.append('Otomatik kayıt yok: '+missing.join(', ')+'. Geçerli tutarı gir; uygulanmıyorsa 0 yaz. Manuel giriş önceliklidir.');
+    if(kind==='nispi'&&!context.standardImport)note.append(' Kaynaklı nispi ÖTV ve KDV için standart ithalat matrahını aç. Alternatif olarak oran ve matrahı elle gir.');
+  }
+
   for(const el of $('calc-taxes').querySelectorAll('input[data-auto-basis]')){delete el.dataset.autoBasis;el.placeholder=el.dataset.defaultValue?($('direction').value==='İthalat'?'Otomatik: CIF':'Otomatik: FOB'):'';}
   try {
     const result=calculateItem(readCalcRow(),calcInputs(),$('direction').value), f=result.fields;
@@ -301,8 +332,10 @@ function updateCalcPreview() {
       if(el){el.dataset.autoBasis='true';el.placeholder=t.basis+' TL';}
       return t.short+' matrahı: '+t.basis+' TL';
     });
-    $('calc-bases').textContent=calculated.join(' · ');
-  } catch {
+    $('calc-bases').textContent=[...calculated,...result.audit.filter(t=>t.notes).map(t=>t.notes),
+      ...(result.missingTariff.length?['Vergi toplamı için eksik kalemler var.']:[])].join(' · ');
+  } catch(error) {
+    if((context.useTariff||context.pureSpecific)&&importing&&form.elements.description.value) $('calc-bases').textContent=error.message;
     $('calc-preview').textContent='Kıymet ve vergi girdikçe ön hesap burada görünür. Eksik girdiler sıfır sayılmaz.';
   }
 }
@@ -342,7 +375,7 @@ $('row-calc').addEventListener('submit',event=>{
     const draft=readCalcRow();
     const activeIndex=rows.indexOf(activeRow);
     const hasCalculation=draft.fob||[request.directValue,request.unitFob,request.cif,request.freight,request.insurance,request.vatExtras].some(Boolean)||
-      request.zeroCosts||request.complete||Object.values(request.taxes).some(t=>t.amount||t.base||t.rate);
+      request.zeroCosts||request.complete||request.pureSpecific||Object.values(request.taxes).some(t=>t.amount||t.base||t.rate);
     const result=hasCalculation?calculateItem(draft,request,$('direction').value):null;
     if(activeIndex<0){if(rows.length>=LIMIT)throw new Error('Kalem sınırına ulaşıldı.');rows.push(activeRow);}
     documentDirection=$('direction').value;
