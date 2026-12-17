@@ -2,7 +2,8 @@ import { exciseAmounts, amountNotes, exciseMeasure, measureLabels } from './exci
 import { decimal as d, divideBy, fixed, mul } from './decimal.js';
 
 export const TEA_SOURCE='https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip';
-export const TEA_WINDOW=Object.freeze({start:'2026-12-15',checkedThrough:'2026-12-16'});
+// 17.12.2026: 3350 konsolide I sayılı Liste 9. fasıl satır 12–15 ve dipnot 3–8 ile doğrulandı (bkz. data/rates.js).
+export const TEA_WINDOW=Object.freeze({start:'2026-08-27',checkedThrough:'2026-12-31',verifiedOn:'2026-12-17'});
 export const OTV_UNITS='https://gib.gov.tr/mevzuat/kanun/437/madde/8010';
 export const OTV_METHOD='https://gib.gov.tr/mevzuat/kanun/437/madde/8016';
 export const PASSENGERS='https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri';

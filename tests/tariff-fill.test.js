@@ -62,7 +62,7 @@ test('manuel giriş (oran, matrah veya tutar) otomatik oranı ezmez; salt maktu 
 });
 
 test('kayıt yoksa oran boş kalır; kaynaklı gerçek %0 ise yazılır; bilinmeyen oran sıfır sayılmaz',()=>{
-  const none=tariffRateFill(rates(air.gtip,'2026-12-18'),{standardImport:true,taxes:{}});
+  const none=tariffRateFill(rates(air.gtip,'2027-01-01'),{standardImport:true,taxes:{}});
   for(const key of ['gv','igv','otvTotal','kdv']){
     assert.equal(none[key].rate,null,key);
     assert.equal(none[key].reason,'kayıt yok');

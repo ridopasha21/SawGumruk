@@ -18,10 +18,10 @@ test('kuru siyah çayda 7 yüzde GV ve kg başına dövizli EMY ayrı görünür
  assert.throws(()=>calculate({...a,otherEmy:'5'}),/tekrar/);
  const refreshed=calculate({...a,date:'2026-12-16'});
  assert.equal(refreshed.rows.find(x=>x.label.startsWith('Çay EMY')).amount,'1012.50');
- assert.equal(refreshed.rows.find(x=>x.key==='GV').checkedThrough,'2026-12-16');
- const unverified=calculate({...a,date:'2026-12-17'});
+ assert.equal(refreshed.rows.find(x=>x.key==='GV').checkedThrough,'2026-12-31');
+ const unverified=calculate({...a,date:'2027-01-01',teaFxDate:'2027-01-01'});
  assert.equal(unverified.rows.some(x=>x.label.startsWith('Çay EMY')),false);
- const old=calculate({...a,date:'2026-12-14'});
+ const old=calculate({...a,date:'2026-08-26'});
  assert.equal(old.rows.some(x=>x.label.startsWith('Çay EMY')),false);
 });
 test('manuel şarap hacimle, damıtılmış içki saf alkolle, sarmalık tütün gramla hesaplanır',()=>{

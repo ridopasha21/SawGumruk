@@ -1,3 +1,4 @@
+import { CUSTOMS_RATES } from '../data/rates.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { calculate, getCustomsRate, getExciseRate, validDate } from '../hesaplama.js';
@@ -28,12 +29,13 @@ test('bira matrah yoksa yalnız alt sınır: 1 L × 5 × 17,8270', () => {
   const result = calculate(beer);
   assert.equal(result.litres,'1.0000');
   assert.equal(result.pure,'0.0500');
-  assert.equal(result.rows[0].amount,'89.14');
-  assert.match(result.rows[0].label,/alt sınırı/);
+  const otv=result.rows.find(r=>r.label.startsWith('ÖTV'));
+  assert.equal(otv.amount,'89.14');
+  assert.match(otv.label,/alt sınırı/);
   assert.equal(result.totals,null);
 });
 test('bira koşullu nispi karşılaştırması ve matrah alt sınırı', () => {
-  assert.equal(calculate({...beer,exciseBase:'200'}).rows[0].amount,'126.00');
+  assert.equal(calculate({...beer,exciseBase:'200'}).rows.find(r=>r.label.startsWith('ÖTV')).amount,'126.00');
   assert.throws(() => calculate({...beer,exciseBase:'99.99'}), /küçük olamaz/);
 });
 test('viski hacmi ve alkolü hesaplanır, doğrulanmamış oran eklenmez', () => {
@@ -115,14 +117,14 @@ test('alkol tütünde aynı toplam, doğrulanmış ÖTV öncelikli ve bira alt s
   assert.throws(()=>calculate({...beer,manualOtvAmount:'5'}),/asgari tutardan düşük/);
 });
 
-test('resmî 15–16 Aralık D.Ü. snapshot exact GTİP ve tarih ile, manuelden önce çalışır',async()=>{
+test('resmî D.Ü. kaydı (doğrulanmış pencere) exact GTİP ve tarih ile, manuelden önce çalışır',async()=>{
   const {calculateCustomsOnly}=await import('../hesaplama.js');
   const i={date:'2026-12-15',gtip:'851632000019',value:'1000',manualGv:'1',manualIgv:'0'};
   const v=calculateCustomsOnly(i);
   assert.deepEqual(v.rows.map(r=>r.amount),['27.00','300.00']);
   assert.equal(v.rows[1].verificationOnly,true);
   assert.match(v.rows[1].notes,/tavanı/);
-  assert.deepEqual(calculateCustomsOnly({...i,date:'2026-12-14'}).rows.map(r=>r.amount),['10.00','0.00']);
+  assert.deepEqual(calculateCustomsOnly({...i,date:'2026-07-10'}).rows.map(r=>r.amount),['10.00','0.00']); // iki pencerenin de dışı: manuel
   assert.equal(calculateCustomsOnly({...i,gtip:'851632',manualGv:'',manualIgv:''}).rows.length,0);
   assert.equal(getCustomsRate('İGV','2203.00','2026-12-15').percent,'20');
 });
@@ -169,8 +171,13 @@ test('genel vergi: Dyson testinde ÖTV ve KDV matrahı yeniden girilmez', async(
 test('GV/İGV kapsamı bittiğinde sigara ve bira ÖTV’si durmaz; doğrulanmamış oran sıfır olmaz',()=>{
   assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-16').percent,'2.7');
   assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-12-16').percent,'30');
-  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-18'),null);
-  const next=calculate({...beer,date:'2026-12-18'});
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-18').percent,'2.7');
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2027-01-01'),null);
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-08-26'),null);
+  assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-07-11').percent,'30');
+  // Kapsamı bitmiş GV/İGV kayıtlarıyla (17.12.2026'da biten eski pencere) bira ÖTV'si yine hesaplanır.
+  const expired=CUSTOMS_RATES.map(r=>({...r,checkedThrough:'2026-12-17'}));
+  const next=calculate({...beer,date:'2026-12-18'},expired);
   assert.equal(next.rows.find(r=>r.label.startsWith('ÖTV')).amount,'89.14');
   assert.match(next.unresolved.find(s=>s.startsWith('GV:')),/2026-12-17/);
   assert.equal(next.totals,null);
