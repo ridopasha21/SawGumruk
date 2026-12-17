@@ -1,5 +1,5 @@
 import { validDate } from '../hesaplama.js';
-import { gtipTaxes,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
+import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
@@ -373,9 +373,9 @@ function updateCalcPreview() {
   const form=$('row-calc'), context=calcInputs(), importing=$('direction').value==='İthalat';
   $('calc-tariff').hidden=!importing;
   const matches=importing&&context.useTariff?gtipTaxes(form.elements.gtip.value,context.taxDate):[];
-  for(const [key,kind] of [['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']]){
+  const fills=tariffRateFill(matches,context);
+  for(const key of ['gv','igv','otvTotal','kdv']){
     const field=form.elements[key+'-rate'];
-    const rule=matches.find(r=>r.kind===kind);
     if(!field)continue;
     if(field.dataset.tariffRate==='true'){
       field.value='';
@@ -383,8 +383,9 @@ function updateCalcPreview() {
       field.removeAttribute('title');
       delete field.dataset.tariffRate;
     }
-    if(rule&&!(key==='otvTotal'&&context.pureSpecific)&&!Object.values(context.taxes[key]).some(v=>String(v).trim())){
-      field.value=rule.percent;
+    const {rate,rule}=fills[key];
+    if(rate!==null){
+      field.value=rate;
       field.readOnly=true;
       field.dataset.tariffRate='true';
       field.title='Tarife: '+taxRateText(rule)+' · '+taxPeriodText(rule);

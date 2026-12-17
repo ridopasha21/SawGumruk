@@ -10,6 +10,24 @@ export function gtipTaxes(code,date){
   const nispi=getNispiExcise(gtip,date);
   return [...customs,...(rule?[{...rule,kind:'ÖTV',method:profile}]:nispi?[nispi,getStandardVat(gtip,date)]:[])];
 }
+const FILL_KEYS=[['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']];
+const typedValue=value=>String(value??'').trim()!=='';
+// KEMT "Oran" kutusuna hangi resmî kaydın yazılabileceğini belirler. Kurallar kemt/calculate.js ile aynıdır:
+// kutuda görünen oran, hesabın fiilen uygulayacağı orandır. Karar verilemeyen durumda oran null kalır;
+// bilinmeyen oran asla 0 sayılmaz. Resmî kaynaklı gerçek 0 oranı ('0' metni) ise yazılır.
+export function tariffRateFill(matches,{standardImport=false,pureSpecific=false,taxes={}}={}){
+  return Object.fromEntries(FILL_KEYS.map(([key,kind])=>{
+    const rule=matches.find(r=>r.kind===kind);
+    let reason=null;
+    if(!rule)reason='kayıt yok';
+    else if(Object.values(taxes[key]??{}).some(typedValue))reason='manuel giriş';
+    else if(key==='otvTotal'&&pureSpecific)reason='salt maktu';
+    // Sigara/bira ÖTV'si nispi + asgari maktu + maktu bileşiktir; tek "Oran" kutusu yalnız nispi kısmı gösterirdi.
+    else if(key==='otvTotal'&&rule.method!=='nispi')reason='bileşik ÖTV';
+    else if(['otvTotal','kdv'].includes(key)&&rule.method==='nispi'&&!standardImport)reason='standart ithalat matrahı kapalı';
+    return [key,{rate:reason?null:rule.percent,reason,rule:rule??null}];
+  }));
+}
 export function taxRateText(rule){
   const n=s=>String(s).replace('.',',');
   return '%'+n(rule.percent)+(rule.minimum?' · asgari maktu '+n(rule.minimum)+' '+rule.unit:'')+

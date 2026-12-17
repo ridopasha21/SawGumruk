@@ -5,6 +5,7 @@
 - 8516.32 alt kodlarında standart nispi ÖTV/KDV, sigara ve malt birasında ayrı asgari maktu yöntemleri.
 - KEMT’te doğrulanmış salt maktu TL/birim hesabı ve Alkol/Tütün’de ölçü birimi seçimi.
 - GV/İGV çift satırları 17.12.2026 için yeniden doğrulandı. Çay kayıtlarının kapsamı değişmedi.
+- KEMT oran kutusu: yalnız hesabın fiilen uygulayacağı resmî oran yazılır. Sigara/bira ÖTV’si bileşik olduğundan (nispi + asgari maktu + maktu) kutuya yazılmaz; standart ithalat matrahı kapalıyken nispi ÖTV ve KDV oranı da yazılmaz. Kayıt yoksa kutu boş kalır, sıfır sayılmaz.
 
 ## 16.12.2026
 - GV, İGV, çay EMY ve ÖTV artık ortak tarih kilidine bağlı değil.
