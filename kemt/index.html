@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kemt-toplam-imza"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kemt-toplam-imza"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kemt-sade-cikti"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kemt-sade-cikti"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../vergi/"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="../alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a>
 <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
@@ -12,6 +12,9 @@
 <p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Belge taslağı ve sepet, F5 sonrası geri gelsin diye yalnız bu sekmede tutulur. Sunucuya gönderilmez. Genel Vergi’de kaydettiğin ürünler bu tarayıcıda kalır. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
 <div class="fields"><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label></div>
 <div class="buttons"><button type="button" id="draft-clear">Taslağı ve sepeti temizle</button><small id="draft-status" role="status">Taslak aynı sekmede otomatik saklanır.</small></div>
+<details id="case-people"><summary>Hakkında işlem yapılan kişiler (isteğe bağlı)</summary>
+<p class="muted">Yalnız önizlemeye ve çıktıya eklenir. Bu alanlar yenilemede silinir, taslağa ve yedeğe kaydedilmez. Pilot sürümde gerçek kişi bilgisi girmeyin.</p>
+<div id="case-person-entries"></div><button type="button" id="case-person-add">Kişi ekle</button></details>
 <details open><summary>Excel’den toplu giriş</summary>
 <p>İlk satır başlık olabilir. Yeni şablon 9 temel veya 15 ayrıntılı sütunlu. Eski 10, 19, 20 ve 21 sütunlu şablonlar da kabul edilir. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
 <button id="template" type="button">Ayrıntılı Excel başlıklarını kopyala</button>
@@ -132,10 +135,10 @@
 <section id="document" hidden aria-labelledby="document-title">
 <header class="document-heading"><p class="draft-mark" id="document-mark">TASLAK · RESMÎ BELGE DEĞİLDİR</p><h2 id="document-title">Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2>
 <dl id="metadata" class="document-meta"></dl>
-<div class="document-person" id="document-person"><strong>Hakkında işlem yapılan kişinin adı, soyadı ve kimlik bilgileri (varsa):</strong><span class="write-line" aria-hidden="true"></span></div></header>
+<div class="document-person" id="document-person"><strong>Hakkında işlem yapılan kişiler</strong><ol id="document-people" hidden></ol><span id="document-person-blank" class="write-line" aria-label="Ad soyad ve pasaport numarası için boş alan"></span></div></header>
 <div class="scroll"><table id="lines" aria-label="Eşya, kıymet ve ana vergi sütunları"><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
 <p id="short-code-legend" hidden><small>† Kısa tarife numarasıdır; kesin 12 haneli GTİP değildir.</small></p>
-<p id="partial-legend" hidden><small>* Bir bileşen veya tutar eksik. Gösterilen değer kısmi; boş alan sıfır sayılmaz.</small></p>
+<p id="partial-legend" hidden><small>Vergi toplamına yalnız girilen veya hesaplanan tutarlar dahildir.</small></p>
 <section id="tax-appendix" hidden><h3>Ek vergi dökümü (TL)</h3><p><small>Eski şablondan gelen ek kalemler ve türü ayrılmamış tutarlar ana tablodaki vergi toplamının dökümüdür. Tekrar eklenmez.</small></p>
 <div class="scroll"><table id="tax-appendix-table"><thead></thead><tbody></tbody></table></div></section>
 <section id="doc-notes" hidden><h3>Ek notlar</h3><p id="notes-text"></p></section>

@@ -105,3 +105,10 @@ Kullanıcı: “Cetvel her yıl değişiyor, güncel tutun; GTİP korelasyonunu 
 
 - Kapsam: Hesapla penceresinde kalem ve belge toplamı önizlemesi, çıktı türünde iki görünür seçenek. Değişiklik `kemt/app.js`, `kemt/index.html` ve `kemt/style.css` ile Chromium testine dokunur; hesap motoru, mevzuat verisi, arşiv ve Claude'un dalları değişmez.
 - İmzaya hazır çıktı bağımsız hesap ekidir; resmî şablon doğrulanmadı. Eksik veya ön hesap kalemleriyle imzaya hazır çıktı yazdırılmaz.
+
+## 17 Aralık 2026 · Maviş — sade KEMT çıktısı ve ilgili kişiler
+
+- PR: [#31 — sade çıktı ve geçici kişi bilgileri](https://github.com/ridopasha21/Sawmua/pull/31).
+
+- Kapsam: `kemt/app.js`, `kemt/index.html`, `kemt/style.css` ve Chromium testi. Tutar sunumu ve çıktı formu değişir; hesap motoru, tarife verisi ve imzalı çıktı doğrulaması değişmez.
+- Ad soyad ve pasaport numarası yalnız açık sayfada ve alınan çıktıda yer alır; taslağa, ürün arşivine ve yedeğe kaydedilmez. Pilot uyarısı korunur. Resmî KEMT şablonu doğrulanmadı.

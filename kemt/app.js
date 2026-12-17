@@ -86,6 +86,30 @@ function editor() {
   });
   table.append(head,body);$('editor').replaceChildren(table);applyFilter();
 }
+// These fields are deliberately outside the draft and product bank.
+const personEntries=$('case-person-entries');
+function renderPeople(worksheet=$('document-mark').hidden) {
+  const people=[...personEntries.children].map(row=>[...row.querySelectorAll('input')].map(el=>el.value.trim()))
+    .filter(([name,passport])=>name||passport);
+  const list=$('document-people');
+  list.replaceChildren(...people.map(([name,passport])=>tag('li','Ad soyad: '+(name||'-')+' · Pasaport numarası: '+(passport||'-'))));
+  list.hidden=!people.length;
+  $('document-person-blank').hidden=Boolean(people.length);
+  $('document-person').hidden=worksheet&&!people.length;
+}
+$('case-person-add').addEventListener('click',()=>{
+  const row=tag('div');row.className='case-person-entry';
+  for(const [title,length] of [['Ad soyad',150],['Pasaport numarası',40]]){
+    const label=tag('label',title);
+    const input=tag('input');input.maxLength=length;input.autocomplete='off';input.spellcheck=false;
+    label.append(input);row.append(label);
+  }
+  const remove=tag('button','Kişiyi kaldır');remove.type='button';
+  remove.addEventListener('click',()=>{row.remove();renderPeople();$('case-person-add').focus();});
+  row.append(remove);personEntries.append(row);row.querySelector('input').focus();
+});
+personEntries.addEventListener('input',()=>renderPeople());
+window.addEventListener('pagehide',()=>{personEntries.replaceChildren();renderPeople();});
 const draftTitle='Kaçak Eşyaya Mahsus Tespit Varakası Taslağı';
 function show({printing=false}={}) {
   // The selection affects the copy only, never stored rows or tax rules.
@@ -106,7 +130,7 @@ function show({printing=false}={}) {
     $('document-title').textContent=heading;
     document.title=heading+' · Gümrük Muayene Asistanı';
     $('document-mark').hidden=worksheet;
-    $('document-person').hidden=worksheet;
+    renderPeople(worksheet);
     $('document-handover').hidden=worksheet;
     for(const [i,label] of (worksheet?['Hazırlayan','Kontrol eden','Tarih','İmza']:['Ambar görevlisi','Teslim eden','İlgili kişi (varsa)','Muayene memuru']).entries()){
       $('document-signatures').children[i].textContent=label;
@@ -134,12 +158,11 @@ function show({printing=false}={}) {
         const entry=taxes[key];
         const numerical=Boolean(entry)||key==='directValue'||moneyKeys.includes(key);
         const value=entry?entry.amount:row[key];
-        const td=tag('td',numerical?(value===null?'—':asTl(value)):(value||'—'));
+        const td=tag('td',numerical?(value===null?'-':asTl(value)):(value||'—'));
         if(numerical) td.className='amount';
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
         if(key==='description'&&row.bankDate)td.append(tag('small',' · Hesap kaydı '+row.bankDate.split('-').reverse().join('.')));
-        if(entry?.partial){td.append(tag('small','*'));anyPartial=true;}
-        if(key==='tax'&&row.taxPartial)td.append(tag('small',' · koşullu'));
+        if(entry?.partial)anyPartial=true;
         tr.append(td);
       }
       body.append(tr);
@@ -161,13 +184,12 @@ function show({printing=false}={}) {
       items.forEach((row,i)=>{
         if(!extraKeys.some(([key])=>row.taxes[key]!==null&&row.taxes[key]!==0n) && !(showUnallocated&&row.unallocatedTax>0n))return;
         const tr=tag('tr');tr.append(tag('td',i+1));
-        for(const [key] of extraKeys){const td=tag('td',row.taxes[key]===null?'—':asTl(row.taxes[key]));td.className='amount';tr.append(td);}
+        for(const [key] of extraKeys){const td=tag('td',row.taxes[key]===null?'-':asTl(row.taxes[key]));td.className='amount';tr.append(td);}
         if(showUnallocated){const td=tag('td',row.unallocatedTax?asTl(row.unallocatedTax):'—');td.className='amount';tr.append(td);}
         t.tBodies[0].append(tr);
       });
     }
-    const describe=({amount,missing,entered})=> !entered ? '-' :
-      asTl(amount)+' TL'+(missing ? ' (kısmi; '+missing+' kalem eksik)' : '');
+    const describe=({amount,entered})=> !entered ? '-' : asTl(amount)+' TL';
     for(const [key,title] of columns.filter(([key])=>moneyKeys.includes(key))) {
       summary.append(tag('dt',key==='value'?'Toplam gümrüklenmiş değer (TL)':title),tag('dd',describe(sums[key])));
     }
@@ -698,6 +720,7 @@ $('draft-clear').addEventListener('click',()=>{
   if($('row-dialog').open)$('row-dialog').close();
   activeRow=null;rows=[];documentDirection='İthalat';
   for(const id of draftFields)$(id).value='';
+  personEntries.replaceChildren();renderPeople();
   cartDraft.restore(null);
   try{clearDraft();}catch {}
   editor();invalidate();

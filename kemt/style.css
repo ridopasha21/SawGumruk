@@ -199,3 +199,8 @@ dialog::backdrop{background:#08101dc8}
 .output-modes span{display:block;padding:.45rem .7rem;border:1px solid currentColor;border-radius:.5rem}
 .output-modes input:checked + span{background:#b89a5e;color:#101b2b;font-weight:700}
 .output-modes input:focus-visible + span{outline:2px solid currentColor;outline-offset:2px}
+
+.case-person-entry{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:8px}
+#document-people{flex:1 0 100%;margin:0;padding-inline-start:22px;overflow-wrap:anywhere}
+#document-people li{break-inside:avoid}
+@media(max-width:620px){.case-person-entry{grid-template-columns:1fr}}
