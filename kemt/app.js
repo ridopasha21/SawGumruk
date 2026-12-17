@@ -2,7 +2,7 @@ import { validDate } from '../hesaplama.js';
 import { gtipTaxes,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { mountCart } from './cart.js';
-import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate } from './model.js';
+import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
 
 const $=id=>document.getElementById(id);
@@ -85,12 +85,32 @@ function editor() {
   });
   table.append(head,body);$('editor').replaceChildren(table);applyFilter();
 }
-function show() {
+const draftTitle='Kaçak Eşyaya Mahsus Tespit Varakası Taslağı';
+function show({printing=false}={}) {
+  // The selection affects the copy only, never stored rows or tax rules.
+  $('print-mode-note').textContent='Hesap dökümü resmî varakanın yerine geçmez.';
   try {
     const direction=documentDirection;
     const stale=rows.findIndex(row=>row._savedCalc && (row._calcStale || row._calcDirection!==direction));
     if(stale>=0)throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
     const {items,sums,byTax,unallocated}=validate(rows);
+    const {provisional,firstUnchecked,basisKey}=reportTotals(items,direction);
+    const requested=$('print-mode').value==='worksheet';
+    const worksheet=requested&&firstUnchecked<0;
+    const block=requested&&!worksheet
+      ? (firstUnchecked+1)+'. kalemi kontrol edin: '+basisKey.toUpperCase()+' ve vergi dökümü tam olmalı, gümrüklenmiş değer bunlarla uyuşmalı. Bu verilerle yalnız taslak yazdırılabilir.'
+      : '';
+    if(block)$('print-mode-note').textContent=block;
+    const heading=worksheet?'KEMT Hesap Dökümü':draftTitle;
+    $('document-title').textContent=heading;
+    document.title=heading+' · Gümrük Muayene Asistanı';
+    $('document-mark').hidden=worksheet;
+    $('document-person').hidden=worksheet;
+    $('document-handover').hidden=worksheet;
+    for(const [i,label] of (worksheet?['Hazırlayan','Kontrol eden','Tarih','İmza']:['Ambar görevlisi','Teslim eden','İlgili kişi (varsa)','Muayene memuru']).entries()){
+      $('document-signatures').children[i].textContent=label;
+    }
+    $('document-disclaimer').textContent=worksheet?'Bağımsız hesap dökümüdür; resmî KEMT varakasının yerine geçmez.':'Kıymet veya vergi doğrulaması eksikse bu taslak resmî işlemde kullanılmamalıdır.';
     const meta=$('metadata');meta.replaceChildren();
     const dateText=id=>$(id).value?$(id).value.split('-').reverse().join('.'):'—';
     for(const [label,value] of [['Olay tarihi',dateText('event-date')],
@@ -118,7 +138,7 @@ function show() {
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
         if(key==='description'&&row.bankDate)td.append(tag('small',' · Hesap kaydı '+row.bankDate.split('-').reverse().join('.')));
         if(entry?.partial){td.append(tag('small','*'));anyPartial=true;}
-        if(key==='tax'&&row.calculated)td.append(tag('small',' · koşullu'));
+        if(key==='tax'&&row.taxPartial)td.append(tag('small',' · koşullu'));
         tr.append(td);
       }
       body.append(tr);
@@ -148,14 +168,15 @@ function show() {
     const describe=({amount,missing,entered})=> !entered ? '-' :
       asTl(amount)+' TL'+(missing ? ' (kısmi; '+missing+' kalem eksik)' : '');
     for(const [key,title] of columns.filter(([key])=>moneyKeys.includes(key))) {
-      summary.append(tag('dt',title),tag('dd',describe(sums[key])));
+      summary.append(tag('dt',key==='value'?'Toplam gümrüklenmiş değer (TL)':title),tag('dd',describe(sums[key])));
     }
+    if(provisional.entered||provisional.missing)summary.append(tag('dt','Kıymet + hesaplanan vergi (ön hesap)'),tag('dd',describe(provisional)));
     for(const [key,title] of [...kemtTaxColumns,...extraKeys]) {
       taxSummary.append(tag('dt',title),tag('dd',describe(byTax[key])));
     }
     if(unallocated>0n) taxSummary.append(tag('dt','Türlere ayrılamayan vergi'),
       tag('dd',asTl(unallocated)+' TL'));
-    $('document').hidden=false;status(items.length+' kalem tek belgeye alındı.');
+    $('document').hidden=false;status(block||items.length+' kalem tek belgeye alındı.');
     const live=summary.cloneNode(true);
     live.removeAttribute('id');
     const liveTaxes=taxSummary.cloneNode(true);
@@ -163,7 +184,7 @@ function show() {
     const taxSection=tag('details','');
     taxSection.append(tag('summary','Vergi türleri'),liveTaxes);
     $('screen-summary').replaceChildren(live,taxSection);
-    return true;
+    return !printing||!block;
   } catch(err) { $('document').hidden=true; resetSummary(); status(err.message); return false; }
 }
 $('template').addEventListener('click',async()=>{
@@ -200,8 +221,9 @@ $('editor').addEventListener('keydown',event=>{
   const input=next?.cells[td.cellIndex]?.querySelector('input');
   if(input){event.preventDefault();input.focus();input.select();}
 });
-$('preview').addEventListener('click',show);
-$('print').addEventListener('click',()=>{if(show())window.print();});
+$('preview').addEventListener('click',()=>show());
+$('print-mode').addEventListener('change',()=>{if(rows.length)show();});
+$('print').addEventListener('click',()=>{if(show({printing:true}))window.print();});
 for (const id of ['office','event-date','detection-date']) $(id).addEventListener('change',invalidate);
 editor();
 
