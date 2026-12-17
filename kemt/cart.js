@@ -50,8 +50,9 @@ export function mountCart(transfer) {
     const q=fold(search.value.trim());
     const list=entries.filter(r=>!q||fold(r.name).includes(q)||r.gtip.replaceAll('.','').includes(q.replaceAll('.','')));
     if(!entries.length){
-      const link=node('a','Genel Vergi’den bir hesap kaydet');link.href='../vergi/';
-      const p=node('p','Henüz kayıtlı ürün yok. ');p.append(link);host.append(p);return;
+      const link=node('a','Genel Vergi’den');link.href='../vergi/';
+      const p=node('p','Henüz kayıtlı ürün yok. Bir kalemi hesapladıktan sonra “Ürün havuzuna kaydet” ile ya da ');
+      p.append(link,' kaydedebilirsin.');host.append(p);return;
     }
     if(!list.length){host.append(node('p','Bu aramayla eşleşen kayıt yok.'));return;}
     list.sort((a,b)=>(b.date===date.value)-(a.date===date.value)||a.name.localeCompare(b.name,'tr'));
@@ -155,6 +156,7 @@ export function mountCart(transfer) {
   };
   refresh();
   return {
+    refresh,
     snapshot:()=>({entries:[...cart],date:date.value,search:search.value}),
     restore(data){
       cart.clear();

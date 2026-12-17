@@ -1,0 +1,61 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateItem} from '../kemt/calculate.js';
+import {prepareCart} from '../kemt/cart.js';
+import {fromKemt,readBank,storeRecipe} from '../modules/tax-bank.js';
+
+const date='2026-12-16';
+const row={description:'Airwrap test',gtip:'8516.32.00.00.19',quantity:'3',unit:'adet'};
+const auto={directValue:'33000',useTariff:true,taxDate:date,standardImport:true,complete:true,
+  taxes:{trt:{amount:'0'},culture:{amount:'0'}}};
+const memory=()=>{const data=new Map();return {getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};};
+const save=(r,req,name='Airwrap')=>fromKemt(name,r,req,calculateItem(r,req,'İthalat'));
+
+test('KEMTV’de otomatik oranla hesaplanan kalem havuza birim kıymetle ve kaynaklı oranlarla kaydedilir',()=>{
+  const recipe=save(row,auto);
+  assert.equal(recipe.unitValue,'11.000,00');
+  assert.equal(recipe.date,date);
+  assert.equal(recipe.gtip,'8516.32.00.00.19');
+  assert.deepEqual(Object.fromEntries(Object.entries(recipe.rates).map(([k,v])=>[k,v.rate])),
+    {gv:'2.7',igv:'30',otvTotal:'6.7',kdv:'20'});
+  assert.ok(Object.values(recipe.rates).every(r=>r.source.startsWith('https://')));
+});
+
+test('havuzdan sepete: aynı tarihte farklı adetle aynı vergi kuralı uygulanır',()=>{
+  const recipe=save(row,auto);
+  const original=calculateItem(row,auto,'İthalat').fields;
+  const [same]=prepareCart([recipe],new Map([[recipe.id,'3']]),date);
+  for(const key of ['gv','igv','otvTotal','kdv'])assert.equal(same[key],original[key],key);
+  const [one]=prepareCart([recipe],new Map([[recipe.id,'1']]),date);
+  assert.deepEqual([one.directValue,one.gv,one.igv,one.otvTotal,one.kdv],['11000,00','297,00','3300,00','978,00','3115,00']);
+});
+
+test('CIF ile yapılan hesap da kaydedilir; elle oran girilirse kaynak “Kullanıcı girişi” olur',()=>{
+  const cif=save({...row,quantity:'1'},{...auto,directValue:'',cif:'11000'});
+  assert.equal(cif.unitValue,'11.000,00');
+  const manual={...auto,useTariff:false,manualTariff:true,taxes:{...auto.taxes,gv:{rate:'2,7'},igv:{rate:'30'},otvTotal:{rate:'6.7'},kdv:{rate:'20'}}};
+  const recipe=save({...row,gtip:'9999.99.99.99.99'},manual,'Kurgusal ürün');
+  assert.equal(recipe.rates.gv.rate,'2.7');
+  assert.ok(Object.values(recipe.rates).every(r=>r.source==='Kullanıcı girişi'));
+});
+
+test('havuz kaydı, yeniden üretilemeyecek veya eksik hesapları reddeder; bilinmeyen vergi sıfır sayılmaz',()=>{
+  assert.throws(()=>save(row,{...auto,standardImport:false}),/standart ithalat/);
+  assert.throws(()=>save({...row,fob:'33000'},{...auto,directValue:'',standardImport:true}),/FOB/);
+  assert.throws(()=>save(row,{...auto,taxes:{...auto.taxes,trt:{amount:'50'}}}),/TRT bandrolü/);
+  assert.throws(()=>save({...row,unit:'kg'},auto),/adet/);
+  assert.throws(()=>save(row,{...auto,taxes:{...auto.taxes,kdv:{amount:'100'}}}),/KDV/);
+  assert.throws(()=>save({...row,quantity:'7'},auto),/tam kuruş/);
+  assert.throws(()=>save({...row,gtip:'851632'},auto),/12 haneli/);
+  assert.throws(()=>save(row,auto,''),/ürün adı/);
+  // Kayıt dışı tarih: GV/İGV/ÖTV/KDV otomatik gelmez, hesap havuza girmez.
+  assert.throws(()=>save(row,{...auto,taxDate:'2026-12-18',complete:false,taxes:{...auto.taxes,gv:{rate:'2.7'},igv:{rate:'30'}}}),/ÖTV|KDV|vergi/);
+});
+
+test('havuz kaydı mevcut depolama ve aynı ürün/tarih kuralıyla saklanır',()=>{
+  const storage=memory();
+  const recipe=save(row,auto);
+  storeRecipe(recipe,storage);
+  assert.equal(readBank(storage)[0].name,'Airwrap');
+  assert.throws(()=>storeRecipe({...save(row,auto),name:'airwrap'},storage),/zaten kayıtlı/);
+});

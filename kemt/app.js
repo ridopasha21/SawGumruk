@@ -1,6 +1,7 @@
 import { validDate } from '../hesaplama.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
+import { fromKemt, storeRecipe } from '../modules/tax-bank.js';
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
@@ -316,6 +317,8 @@ function openCalculator(row, number, dialogFields=null) {
     taxBody.append(tr);
   }
   resetCalculation();
+  $('calc-pool').open=false;$('pool-status').textContent='';
+  $('pool-name').placeholder='Boş bırakırsan eşya cinsi ve model kullanılır';
   if(!$('row-dialog').open)$('row-dialog').showModal();
   $('row-dialog').scrollTop=0;
   $('calc-description').focus();
@@ -481,6 +484,7 @@ $('row-calc').elements.directValue.addEventListener('input',()=>{
 });
 $('direction').addEventListener('change',()=>{resetCalculation();updateDirectionFields();$('all-taxes').checked=false;updateCalcPreview();});
 $('row-calc').addEventListener('input',event=>{
+  if(event.target.closest('#calc-pool'))return; // Havuz adı hesabı değiştirmez.
   if(['gtip','taxDate','manualTariff'].includes(event.target.name))$('all-taxes').checked=false;
   resetCalculation(checkedCalculation?'Girdi değişti. Kaydetmeden önce yeniden hesapla.':undefined);
   updateDirectionFields();updateCalcPreview();
@@ -493,6 +497,19 @@ $('calc-optional-resolve').addEventListener('click',()=>{
   resetCalculation();
   updateCalcPreview();
   form.requestSubmit($('calculate-item'));
+});
+$('pool-save').addEventListener('click',()=>{
+  const out=$('pool-status');
+  try {
+    const draft=readCalcRow(), request=calcInputs(), direction=$('direction').value;
+    const itemKeys=Object.fromEntries(['description','model','gtip','quantity','unit','fob'].map(key=>[key,draft[key]]));
+    if(!checkedCalculation||checkedCalculation.signature!==JSON.stringify([itemKeys,request,direction]))
+      throw new Error('Havuza kaydetmeden önce Hesapla’ya bas ve eksik kalemleri tamamla.');
+    const name=$('pool-name').value.trim()||[draft.description,draft.model].filter(Boolean).join(' · ').slice(0,120);
+    storeRecipe(fromKemt(name,draft,request,checkedCalculation.result));
+    cartDraft.refresh();
+    out.textContent='“'+name+'” havuza kaydedildi ('+request.taxDate.split('-').reverse().join('.')+'). Kalemi belgeye almak için ayrıca Kaydet’e bas.';
+  } catch(err){out.textContent=err.message;}
 });
 $('row-calc').addEventListener('submit',event=>{
   event.preventDefault();

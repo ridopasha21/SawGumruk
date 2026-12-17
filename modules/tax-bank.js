@@ -33,6 +33,42 @@ export function fromGeneral(name, quantity, input, result) {
      throw new Error('Kıymet adede tam kuruş olarak bölünmeli; arşivde birim kıymet saklanır.');
   return {id:crypto.randomUUID(),name:label,gtip,date:input.date,unitValue:asTl(amount/qty),rates};
 }
+// KEMTV kalem hesabını ürün havuzuna çevirir. Kayıt, makeItem ile yeniden üretildiğinde
+// aynı dört vergi tutarını vermiyorsa kabul edilmez; havuz hiçbir zaman farklı tutar üretmez.
+const OTHER_KEMT_TAXES=['tkf','emy','trt','kkdf','tutunFon','otherTax','culture'];
+const zeroOrBlank=v=>!text(v)||cents(v)===0n;
+export function fromKemt(name, row, request, result) {
+  const label=text(name);
+  if(!label||label.length>120)throw new Error('Havuz için en fazla 120 karakterlik bir ürün adı yazın.');
+  if(result?.direction!=='İthalat')throw new Error('Havuza yalnız ithalat yönündeki hesaplar kaydedilir.');
+  if(request?.standardImport!==true)throw new Error('Havuza kaydetmek için standart ithalat matrahını açın.');
+  if(result.provisionalBasis==='FOB')throw new Error('Yalnız FOB ile yapılan ön hesap havuza kaydedilmez. Kıymet veya CIF girin.');
+  if(request.pureSpecific)throw new Error('Salt maktu ÖTV hesabı havuza kaydedilmez.');
+  if(text(request.vatExtras)&&cents(request.vatExtras)!==0n)throw new Error('Matraha eklenen diğer giderler havuzda saklanmaz.');
+  if(OTHER_KEMT_TAXES.some(key=>!zeroOrBlank(result.fields?.[key])))
+    throw new Error('TRT bandrolü, kültür kesintisi veya diğer yükümlülük içeren hesaplar havuza kaydedilmez.');
+  const gtip=normalizeTariff(row?.gtip);
+  if(!gtip||gtip.replaceAll('.','').length!==12||/^2[24]/.test(gtip))
+    throw new Error('Havuz için 12 haneli GTİP gerekli. Alkol ve tütün kaydedilmez.');
+  if(!validDate(request.taxDate))throw new Error('Havuz için vergiye esas tarihi girin.');
+  if(text(row.unit).toLocaleLowerCase('tr-TR')!=='adet')throw new Error('Havuzdaki ürünler adet birimiyle saklanır.');
+  const qty=count(row.quantity);
+  const total=cents(result.fields.directValue)??cents(result.fields.cif);
+  if(total===null||total<=0n||total%qty!==0n)
+    throw new Error('Kıymet adede tam kuruş olarak bölünmeli; havuzda birim kıymet saklanır.');
+  const rates=Object.fromEntries(applicable.map(([kind,key])=>{
+    const line=result.audit.find(a=>a.key===key);
+    const rate=text(line?.rate).replace(',','.');
+    if(!line||line.manual||!/^\d{1,8}(?:\.\d{1,8})?$/.test(rate))
+      throw new Error(kind+': Havuz için oranla hesaplanmış bir tutar gerekli (doğrudan tutar saklanmaz).');
+    return [key,{rate,source:line.rule?.source||'Kullanıcı girişi',since:line.rule?.start||''}];
+  }));
+  const recipe={id:crypto.randomUUID(),name:label,gtip,date:request.taxDate,unitValue:asTl(total/qty),rates};
+  const check=makeItem(recipe,String(qty),recipe.date);
+  const differs=applicable.filter(([,key])=>check[key]!==result.fields[key]);
+  if(differs.length)throw new Error('Havuzdan yeniden hesap aynı tutarı vermiyor ('+differs.map(([k])=>k).join(', ')+'). Kayıt yapılmadı.');
+  return recipe;
+}
 export function readBank(storage=localStorage) {
   const raw=storage.getItem(KEY);
   const entries=raw?JSON.parse(raw):[];

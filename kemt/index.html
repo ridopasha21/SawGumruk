@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=cikti-turu"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=cikti-turu-oran"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=cikti-turu"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=cikti-turu-havuz"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SG</span><span><strong>SAW GÜMRÜK</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../vergi/"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="../alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a>
 <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
@@ -117,6 +117,11 @@
 <table><thead><tr><th scope="col">Vergi</th><th scope="col">Matrah</th><th scope="col">Oran / yöntem</th><th scope="col">Hesaplanan tutar</th></tr></thead><tbody id="calc-result-lines"></tbody></table>
 </div>
 <p id="calc-bases" class="muted" aria-live="polite"></p>
+<details id="calc-pool" class="calc-direction"><summary>Ürün havuzuna kaydet</summary>
+<label>Havuzdaki ürün adı<input id="pool-name" maxlength="120" autocomplete="off"></label>
+<button id="pool-save" type="button">Havuza kaydet</button>
+<small>Önce Hesapla’ya bas. Standart ithalat, adet birimi ve oranla hesaplanan GV, İGV, ÖTV ve KDV gerekir. Kayıt yalnız aynı vergiye esas tarihte sepete eklenebilir. Bandrol, kültür kesintisi ve diğer yükümlülük içeren hesaplar saklanmaz.</small>
+<p id="pool-status" role="status"></p></details>
 <p id="calc-error" role="alert" hidden></p>
 <button type="button" id="calc-optional-resolve" hidden></button>
 <div class="buttons"><button id="calculate-item" class="primary" type="submit">Hesapla</button><button id="save-item" type="submit" disabled>Kaydet ve kapat</button><button id="save-next-item" type="submit" disabled>Kaydet ve sonraki kaleme geç</button></div>
