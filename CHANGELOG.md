@@ -1,6 +1,7 @@
 # Değişiklik geçmişi
 
 ## 17.12.2026
+- KEMTV hesap penceresinden “Ürün havuzuna kaydet”: standart ithalat, adet birimi ve oranla hesaplanan GV/İGV/ÖTV/KDV olan kalem, birim kıymeti ve oran kaynaklarıyla havuza alınır. Kayıt, havuzdan yeniden üretildiğinde aynı vergi tutarlarını vermiyorsa saklanmaz. Sepete ekleme kuralı (yalnız aynı vergiye esas tarih) değişmedi.
 - GTİP aramasında tarihli, kaynaklı pilot oranlar; KEMT’te aynı kayıtlarla hesap ve manuel giriş.
 - 8516.32 alt kodlarında standart nispi ÖTV/KDV, sigara ve malt birasında ayrı asgari maktu yöntemleri.
 - KEMT’te doğrulanmış salt maktu TL/birim hesabı ve Alkol/Tütün’de ölçü birimi seçimi.
