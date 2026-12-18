@@ -57,7 +57,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Sırada: menşe ülkeye göre GV, ek mali yükümlülük, gerekli belgeler ve denetimler.
 
 - **KEMT'te menşe ülke** (17.12.2026): “KEMT hazırlarken menşe ülke için bir otomatik doldurma seçeneği koy; böylece o ülkenin oranları kendiliğinden dolsun.” ✅
-  - Uygulama: KEMT kalem penceresinde “Menşe ülke” seçimi var; varsayılan “Diğer Ülkeler”. Ülke seçilince GV, 3350 sayılı Kararın o ülkeye ait sütunundan dolar ve hesap bu oranı kullanır. Tercihli oranın yalnız geçerli dolaşım veya menşe belgesiyle uygulanacağı yazılır. GTS hariç sektörü olan ülkede GV otomatik dolmaz, uyarı çıkar.
+  - Uygulama: KEMT kalem penceresinde “Menşe ülke” seçimi var; varsayılan “Diğer Ülkeler”. Ülke seçilince GV, 3350 sayılı Kararın o ülkeye ait sütunundan dolar ve hesap bu oranı kullanır. Tercihli oranın yalnız geçerli dolaşım veya menşe belgesiyle uygulanacağı yazılır. GTS hariç sektörleri 3350 EK-2 ve EK-4 listeleriyle çözülür: eşya hariç sektördeyse o grubun indirimi düşer, GV kalan en düşük uygun oranla dolar (18.12.2026).
   - Aynı seçim GTİP kartında da var. Balıkçılık ürünlerinde Ek Mali Yükümlülük gösterilir. V sayılı (askıya alınan) ve VI–VII sayılı (nihai kullanım) listelerdeki indirimler yalnız uyarı olarak çıkar.
 
 - **Gözetim kıymetleri** (17.12.2026): “Gözetim kıymetlerini de genel arama motorumuza ekleyelim.” ✅
