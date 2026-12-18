@@ -388,3 +388,11 @@ Proje sahibi: KEMT'te GTİP girilince vergiler otomatik dolsun; sigara, alkol ve
 - **`kemt/index.html`:** `#print-mode`, `#document-mark` ve `#document-disclaimer` kaldırıldı; `#calc-ozel-*` ve `#calc-trt-guide` eklendi; kişi bölümü açık.
 - **Açık iş:** III sayılı listenin alkol ve diğer tütün satırları için kaynaklı oranlar (Cumhurbaşkanı Kararları; RG ve GİB bu oturumda kapalı). Proje sahibi `resmigazete.gov.tr` ve `gib.gov.tr` (`cdn.gib.gov.tr`) izni verirse `data/rates.js` `EXCISE_RATES`'e eklenip KEMT'te özel ÖTV alanları kendiliğinden dolar.
 - **Testler:** `tests/kemt-hesap.test.js` (+5), `e2e/kemt-toplam-imza.spec.js` (güncellendi, +2), `e2e/kemt-akisi.spec.js` (TRT artık 0 geliyor). `npm test`: 171 birim + 30 tarayıcı testi.
+
+## 19 Aralık 2026 · Claude — tarife saptırması riski ve ihtisas gümrüğü
+
+Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırması yapabileceği yerler bulunsun (vergi avantajı olan, uygunluk gerektirmeyen, gözetimden kaçılan kodlar, ihtisas gümrüğü gerektiren eşya). Eşya bazında olsun: bu GTİP'te beyan edilmesi gerekirken şu GTİP'e saptırılabilir.
+- **`modules/saptirma.js`:** `kodProfili`, `avantaj`, `saptirmaRiski` (saf işlevler). Karşılaştırma aynı pozisyondaki (4 hane) kodlarla; aynı alt pozisyon işaretli. Pozisyonlar arası saptırma (ör. bütün eşyanın başka fasıldaki parça koduna) bu sürümde yok.
+- **İhtisas:** `scripts/import-ihtisas.py --kontrol 2026-12-19` → `data/gumruk/ihtisas.json`; kaynak Bakanlığın ihtisas sayfasındaki 28 .docx (`scripts/veri/ihtisas/NN.docx`). `KAPSAM` sözlüğündeki her cümle dosyada aranıyor; bulunamazsa betik durur. `modules/ihtisas.js` (`ihtisasYukle`, `ihtisasBul`). Önlem listesine `ihtisas` satırı eklendi.
+- **Açık iş:** kapsamı tebliğ ekinde olan 22 uygulama (tekstil 105, otomotiv 94, kozmetik 166 EK-1, saat 167, oyuncak 164 → TAREKS listesi, güneş paneli 188 vb.). Metinler mevzuat.gov.tr ve RG'de (bu oturumda kapalı). Ürün güvenliği (uygunluk) verisi gelince saptırma karşılaştırmasına “uygunluk denetiminden kaçar” da eklenecek.
+- **Testler:** `tests/saptirma.test.js` (4), `e2e/arastirma.spec.js` (+1). `npm test`: 175 birim + 31 tarayıcı testi.

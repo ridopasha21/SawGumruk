@@ -30,3 +30,15 @@ test('Ana sayfa: yalnız Araştırma ve KEMT', async ({ page }) => {
   await expect(page.locator('.tool-card')).toHaveCount(2);
   await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Araştırma/, /KEMT varakası/]);
 });
+
+test('Araştırma: tarife saptırması riski katlanmış; açınca iki yönlü liste ve ihtisas satırı', async ({ page }) => {
+  await page.goto('/kart/?gtip=851632000011');
+  const kap = page.locator('#saptirma-kap');
+  await expect(kap).not.toHaveAttribute('open', '');
+  await kap.locator('summary').click();
+  await expect(page.locator('#saptirma h3')).toHaveText(['Bu eşya şu kodlara saptırılabilir', 'Bu kod beyan edildiyse eşya aslında şu olabilir'], { timeout: 15000 });
+  await expect(page.locator('#saptirma .saptirma-liste').first()).toContainText('8516.90');
+  await expect(page.locator('#onlemler .onlem-satir', { hasText: 'İhtisas gümrüğü' })).toContainText('Bilgi');
+  await page.goto('/kart/?gtip=220830300000');
+  await expect(page.locator('#onlemler .onlem-satir', { hasText: 'İhtisas gümrüğü' })).toContainText('Alkollü içkiler');
+});

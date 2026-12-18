@@ -5,6 +5,8 @@ import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar, gtsDisiMetn
 import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
+import { saptirmaRiski, ihtisasYukle } from '../modules/saptirma.js';
+import { tpsaYukle } from '../modules/tpsa.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { REHBERLER } from '../data/rehberler.js';
@@ -93,6 +95,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   ekBilgiler(d, tarih, ozet);
   gozetimGoster(d, tarih);
   vergiOnlemCiz($('onlemler'), d, tarih, { atla: ['emy', 'askiya', 'nihai'], mense: $('mense').value, gecerli: () => aktif === d });
+  saptirmaHazirla(d, tarih);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
   $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
@@ -248,6 +251,50 @@ function pozisyonSatirlari(s, bas, son, d, yol) {
     ul.append(li);
   }
   return ul;
+}
+
+// Tarife saptırması riski: katlanmış bölüm açılınca hesaplanır (aynı pozisyondaki bütün kodlar karşılaştırılır).
+let saptirmaIcin = null;
+function saptirmaHazirla(d, tarih) {
+  saptirmaIcin = { d, tarih, mense: $('mense').value };
+  $('saptirma').replaceChildren(el('p', 'Açınca hesaplanır.', 'muted'));
+  if ($('saptirma-kap').open) saptirmaCiz();
+}
+$('saptirma-kap').addEventListener('toggle', () => { if ($('saptirma-kap').open && $('saptirma').dataset.kod !== saptirmaIcin?.d + saptirmaIcin?.tarih + saptirmaIcin?.mense) saptirmaCiz(); });
+async function saptirmaCiz() {
+  const is = saptirmaIcin; if (!is) return;
+  const host = $('saptirma'); host.dataset.kod = is.d + is.tarih + is.mense;
+  host.replaceChildren(el('p', 'Hesaplanıyor…', 'muted'));
+  const veri = {};
+  await Promise.all([['gozetim', gozetimYukle], ['tpsa', tpsaYukle], ['ihtisas', ihtisasYukle]].map(([k, f]) => f().then(v => { veri[k] = v; }).catch(() => { veri[k] = null; })));
+  await cetvel();
+  await new Promise(r => setTimeout(r, 0));
+  if (saptirmaIcin !== is) return;
+  const ulke = ulkeBul(is.mense), r = saptirmaRiski(is.d, is.tarih, kodlar, veri, { ulke, limit: 8 });
+  const tanim = kod => satirlar.find(x => x[0] === kod);
+  const liste = (baslik, aciklama, kalemler) => {
+    const kap = el('div', '', 'saptirma-grup');
+    kap.append(el('h3', baslik), el('p', aciklama, 'muted'));
+    if (!kalemler.length) { kap.append(el('p', 'Aynı pozisyonda bu yönde avantaj sağlayan kod yok.', 'muted')); return kap; }
+    const ol = el('ol', '', 'saptirma-liste');
+    for (const x of kalemler) {
+      const li = el('li'), t = tanim(x.kod), a = Object.assign(el('a'), { href: '?gtip=' + x.kod });
+      a.append(el('span', noktali(x.kod), 'num agac-kod'), ' ', t?.[1] ?? '');
+      a.addEventListener('click', e => { e.preventDefault(); kartGoster(x.kod); window.scrollTo({ top: 0 }); });
+      li.append(a);
+      if (t?.[2] || x.ayniAlt) li.append(el('small', [x.ayniAlt ? 'aynı alt pozisyon' : '', t?.[2] ?? ''].filter(Boolean).join(' · '), 'muted saptirma-ust'));
+      const ul = el('ul'); for (const m of x.maddeler) ul.append(el('li', m)); li.append(ul);
+      ol.append(li);
+    }
+    kap.append(ol); return kap;
+  };
+  host.replaceChildren(
+    el('p', 'Yalnız resmî kaynaklı verilerle (GV, İGV, ÖTV, KDV, EMY, TRT, gözetim, damping, korunma, ihtisas gümrüğü, özel ÖTV) aynı pozisyondaki kodlar karşılaştırılır.' +
+      (ulke ? ' Damping ve korunma ' + ulke.ad + ' menşeine göre.' : ' Menşe seçilirse damping ve korunma o ülkeye göre süzülür.') +
+      ' Kaydı olmayan vergi karşılaştırılmaz. Sınıflandırma eşyanın tanımına göre yapılır; bu liste muayenede nereye bakılacağını gösterir.', 'muted'),
+    liste('Bu eşya şu kodlara saptırılabilir', 'Eşya gerçekten ' + noktali(is.d) + ' ise, aşağıdaki kodlarla beyan edildiğinde yükümlülük azalır.', r.asagi),
+    liste('Bu kod beyan edildiyse eşya aslında şu olabilir', noktali(is.d) + ' beyan edilen eşya aşağıdaki kodlardan birine giriyorsa, doğru beyanda yükümlülük daha yüksektir.', r.yukari),
+  );
 }
 
 function takipDugmesi() {

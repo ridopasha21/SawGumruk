@@ -78,6 +78,9 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
     4. Kota ve tarife kontenjanları, kullanılmış eşya ve izne tabi eşya (2026 ithalat tebliğleri).
   - Bu işlerin hepsi resmî siteleri okumayı gerektiriyor; sunucudan erişim kapalı olduğu için proje sahibinin Chrome'u açıkken yapılır.
 
+- **Tarife saptırması riski** (19.12.2026): “Muayene memuru için kötü niyetli mükelleflerin tarife saptırması yapabileceği yerleri bul: vergi avantajı olan, uygunluk gerektirmeyen, gözetim kıymetinden kaçılan yerler; mesela ihtisas gümrüğü gerektiren eşyalar.” · “Eşya bazlı git: bu GTİP'e verilmesi gerekirken şu GTİP'e saptırabilir gibi.”
+  - Uygulama: Araştırma'da katlanmış “Tarife saptırması riski” bölümü (iki yönlü liste, nedenleriyle) ve önlemler listesinde “İhtisas gümrüğü” satırı. Uygunluk (ürün güvenliği) verisi kaynak açılınca eklenecek.
+
 - **KEMT ile imzalanacak varaka** (19.12.2026): “KEMT'te GTİP girildiğinde vergiler otomatik dolsun; sigara, alkol ve tütündeki gibi özel ÖTV hesabı gerektirenler için bile hesap yapılabilsin. Oraya da bir çeki düzen ver. KEMT çıktısı alırken taslak olduğunu belirten ifadeler de çıktıda olmasın, çünkü biz bu siteden KEMT yapıp imzalayacağız.” · “KEMTV'ye kişi bilgileri de girebilelim: isim, soyisim, pasaport no.”
   - Uygulama: vergiler canlı hesaplanır, EMY ve TRT kendiliğinden dolar, III sayılı liste için genel özel ÖTV hesabı var; çıktı tek tür ve taslak ifadesiz; kişi bilgileri yalnız çıktıya yazılır, kaydedilmez. Kural korunuyor: bilinmeyen tutar sıfır sayılmaz (kültür kesintisi belirtilmeden kalem kaydedilmez).
   - Bu istekle 18.12.2026 tarihli “KEMT'in vergi düzeni anlattığım gibi kalsın” kuralı daraltıldı: sütunlar ve hesap yapısı aynı, yalnız doldurma otomatikleşti.

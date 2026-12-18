@@ -115,3 +115,14 @@
 .agac-fasil-sec[aria-current=true]{background:var(--sub);font-weight:600}
 .agac-arac{margin:2px 0 6px;text-align:right}
 .agac-arac button{font-size:.8rem;padding:3px 10px}
+/* Tarife saptırması riski */
+.saptirma-bolum{margin-top:18px}
+.saptirma-bolum>details>summary{cursor:pointer;list-style:revert}
+.saptirma-bolum>details>summary h2{display:inline;font-size:1.15rem}
+.saptirma-grup{margin:12px 0}
+.saptirma-grup h3{font-size:1rem;margin:10px 0 2px}
+.saptirma-liste{padding-left:1.4rem;margin:6px 0;display:grid;gap:8px}
+.saptirma-liste>li{overflow-wrap:anywhere}
+.saptirma-liste a{font-weight:600}
+.saptirma-ust{display:block}
+.saptirma-liste ul{margin:2px 0 0;padding-left:1.1rem;font-size:.9rem}
