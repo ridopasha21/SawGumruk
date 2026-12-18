@@ -78,6 +78,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
     4. Kota ve tarife kontenjanları, kullanılmış eşya ve izne tabi eşya (2026 ithalat tebliğleri).
   - Bu işlerin hepsi resmî siteleri okumayı gerektiriyor; sunucudan erişim kapalı olduğu için proje sahibinin Chrome'u açıkken yapılır.
 
+- **Bütün vergiler ve önlemler** (18.12.2026): “Genel vergi araştırmasında yalnız dört vergi değil, bütün vergiler ve diğer ticaret politikası önlemleri olsun.” · “Vergiler yalnız KEMT'te sana anlattığım şekilde kalsın.”
+  - Uygulama: GTİP araştırması ve GTİP kartı dört vergiye ek olarak Ek Mali Yükümlülük, TRT bandrol ücreti, KKDF, gözetim, V–VII sayılı listeler, damping ve telafi edici vergi, korunma önlemi, ürün güvenliği denetimi, kota ve kullanılmış eşya satırlarını durumuyla gösterir. KEMT'e dokunulmadı.
+  - “İşlenmedi” satırları sıradaki işlerdir (tek site hedefi, yukarıda): kaynakları okununca birer birer “Var/Yok” olacak.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).
