@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 18.12.2026
+- Vergiye esas tarih kendiliğinden dolar. KEMT kalem penceresinde alan boşsa belge bilgilerindeki olay tarihi, olay tarihi yoksa bugünün tarihi (İstanbul saatiyle) yazılır; altında nereden geldiği görünür. Elle yazılan veya kalemle kaydedilmiş tarih ezilmez. GTİP araştırmasında tarih artık bugünle açılır; oranlar tarih girmeden gelir. Genel vergi hesabı, alkol ve tütün, GTİP kartı ve tarife sayfası zaten bugünle açılıyordu. Eğitim ve KEMT rehberi metinleri yeni davranışa göre güncellendi.
+
 ## 17.12.2026
 - Gözetim kıymetleri GTİP kartına ve GTİP araştırmasına geldi. Kaynak Mevzuat Bilgi Sistemi'nde yürürlükte görünen 191 “İthalatta Gözetim Uygulanmasına İlişkin Tebliğ” (1.077 satır, kontrol 17.12.2026). Kartta eşik (ör. 10 ABD $/kg brüt), birim gümrük veya CIF kıymeti ayrımı, koşul (“yalnız …”), muafiyet, yürürlük ve son değişiklik tarihi, tebliğe bağlantı ve “beyan edilen birim kıymet” karşılaştırması var. Kayda alma (2020/9 tekstil, 2022/1 tarım; kayıt merkeziyle) ve kıymet eşiği olmayan gözetim belgesi ayrıca gösterilir. 2026 cetvelinde artık bulunmayan 50 kod tahminle eşleştirilmez; aynı alt pozisyonda “kodu değişmiş olabilir” uyarısı çıkar.
 - Menşe ülkeye göre GV: KEMT kalem penceresinde ve GTİP kartında “Menşe ülke” seçimi (3350 tablolarının bütün sütunları). Balıkçılık ürünlerinde GV ve Ek Mali Yükümlülük. V sayılı (askıya alınan) ve VI–VII sayılı (nihai kullanım) liste uyarıları.

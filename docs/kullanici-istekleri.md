@@ -65,6 +65,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Kaynak: Mevzuat Bilgi Sistemi'ndeki konsolide tebliğler; açıkça yürürlükten kaldırılanlar alınmadı. Listede olmamak önlem olmadığı anlamına gelmez; TARA'dan teyit uyarısı her zaman görünür.
   - Açık: 2004/8 sayılı tebliğin metni okunamadı. 50 eski kod 2026 cetvelinde yok (çoğu oyuncak 2019/6, debriyaj 2018/8, mutfak eşyası 2007/4); resmî korelasyonla eşleştirilmesi gerekiyor.
 
+- **Vergiye esas tarih kendiliğinden dolsun** (17.12.2026): “Vergiye esas tarih otomatik dolsun.” ✅ (18.12.2026)
+  - Proje sahibinin seçimi: KEMT'te olay tarihi, olay tarihi yoksa bugünün tarihi. Diğer sayfalarda bugünün tarihi.
+  - Uygulama: Alan yalnız boşsa dolar; elle yazılan veya kalemle kaydedilmiş tarih ezilmez. KEMT'te tarihin nereden geldiği alanın altında yazar (“Olay tarihinden dolduruldu; farklıysa değiştir.”). Önceki “tarih tahmin edilmez, ayrıca girilir” kuralı bu istekle değişti; eğitim ve rehber metinleri de güncellendi.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).

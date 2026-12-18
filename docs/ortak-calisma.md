@@ -298,3 +298,15 @@ Proje sahibi: “Gözetim kıymetlerini de genel arama motorumuza ekleyelim.”
 - **Görünüm (`modules/gozetim-gorunum.js`):** `kart/` (ayrıntılı, kıymet karşılaştırmalı) ve `gtip/` (kısa satır). `kemt/` dosyalarına dokunulmadı.
 - **Maviş'e açık iş:** 2026 cetvelinde olmayan 50 kodun resmî korelasyonla yeni karşılığı (oyuncak 9503.00.10–99 / 2019/6, debriyaj 8708.93.90 / 2018/8, 7323.93–99 / 2007/4, 9617, 3818, 4811 vb.). 2004/8 sayılı tebliğin metni (RG 21.08.2004/25560) okunamadı.
 - **Testler:** `tests/gozetim.test.js`, `e2e/gozetim.spec.js`. `npm test`: 145 birim + 15 tarayıcı testi.
+
+## 18 Aralık 2026 · Claude — vergiye esas tarih kendiliğinden
+
+Proje sahibi: “Vergiye esas tarih otomatik dolsun.” KEMT için seçimi: “Olay tarihi, yoksa bugün.”
+- **`kemt/` dokunuşları (Maviş'in alanı):**
+  - `kemt/app.js`: `otomatikVergiTarihi(form)` kalem penceresi açılırken çalışır. `taxDate` boşsa `#event-date`, o da boşsa bugün (Europe/Istanbul) yazılır; `dataset.otomatik` olay/bugün olarak işaretlenir. Kullanıcı alana yazınca işaret ve not kalkar. Kaydedilmiş tarih (`_savedCalc.taxDate`) ezilmez.
+  - `kemt/index.html`: alanın altında `#tax-date-note`; app.js ve style.css sürüm etiketleri `kemt-vergi-tarihi`.
+  - `kemt/style.css`: not satırı.
+  - Havuzdan doldurma: tarih artık boş gelmediği için havuz kaydının tarihi alana taşınmaz. Kayıt başka tarihliyse oranlar havuzdan değil, GTİP otomasyonundan gelir (mevcut `recipeFill` kuralı).
+- **`gtip/tax.js`:** `#tariff-date` boşsa bugün.
+- **Metinler:** `data/egitim.js` (KEMT dersi ve sorusu), `data/rehberler.js` (KEMT rehberi 2. adım). Eski “tahmin edilmez, ayrıca girilir” ifadesi kaldırıldı.
+- **Testler:** `e2e/vergi-tarihi.spec.js` (2 test). `npm test`: 145 birim + 17 tarayıcı testi.

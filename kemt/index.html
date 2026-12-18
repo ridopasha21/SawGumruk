@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEMT Varakası Taslağı · Gümrük Muayene Asistanı</title>
-<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kemt-sade-cikti"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kemt-otv-kdv-kapsam"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kemt-vergi-tarihi"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kemt-vergi-tarihi"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../vergi/"><span class="nav-code">01</span> Genel vergi hesabı</a><a class="nav-link" href="../alkol-tutun/"><span class="nav-code">02</span> Alkol ve tütün</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">03</span> KEMT varakası</a>
 <details><summary>Hazırlanan modüller</summary><ul><li>Genel vergi hesabının tam kapsamı</li><li>Altın ve özel KDV</li><li>GK 235/3</li><li>TTB</li><li>GTİP ve kıymet araştırması</li></ul></details></nav>
@@ -63,7 +63,7 @@
 <p id="pool-fill-note" class="muted" aria-live="polite"></p>
 <label>Marka / model (isteğe bağlı)<input name="model" maxlength="300"></label>
 <label>GTİP (isteğe bağlı)<input name="gtip" data-gtip-picker inputmode="decimal" maxlength="20"></label>
-<label>Vergiye esas tarih<input type="date" name="taxDate"></label>
+<label>Vergiye esas tarih<input type="date" name="taxDate"><small id="tax-date-note" class="muted" aria-live="polite"></small></label>
 <label>Miktar<input name="quantity" type="number" min="0.000001" step="any" required></label>
 <label>Birim<input name="unit" list="kemt-units" maxlength="40" required></label>
 <datalist id="kemt-units"><option value="adet"><option value="kg"><option value="gram"><option value="litre"><option value="set"><option value="paket"><option value="karton"></datalist>

@@ -272,6 +272,19 @@ function resetCalculation(message='Vergi tutarlarını görmek için Hesapla’y
   }
 }
 const tariffFields=['mense','taxDate','exciseCount','exciseRetail','exciseLitres','exciseAbv','exciseImportBase','specificQuantity','specificUnit','specificRate','specificSince','specificSource'];
+// Vergiye esas tarih boşsa kendiliğinden dolar: belge bilgilerindeki olay tarihi, yoksa bugün (İstanbul).
+// Kullanıcının yazdığı veya kalemle kaydedilmiş tarih ezilmez; elle değiştirilince not kalkar.
+const bugunIstanbul=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+function otomatikVergiTarihi(form){
+  const alan=form.elements.taxDate, not=$('tax-date-note');
+  delete alan.dataset.otomatik;not.textContent='';
+  if(alan.value)return;
+  const olay=$('event-date').value;
+  alan.value=validDate(olay)?olay:bugunIstanbul();
+  alan.dataset.otomatik=validDate(olay)?'olay':'bugun';
+  not.textContent=validDate(olay)?'Olay tarihinden dolduruldu; farklıysa değiştir.':'Olay tarihi girilmediği için bugünün tarihi yazıldı; farklıysa değiştir.';
+}
+$('row-calc').elements.taxDate.addEventListener('input',e=>{delete e.target.dataset.otomatik;$('tax-date-note').textContent='';});
 function openCalculator(row, number, dialogFields=null) {
   activeRow=row;
   const prior=row._savedCalc;
@@ -281,6 +294,7 @@ function openCalculator(row, number, dialogFields=null) {
   form.elements.manualTariff.checked=prior?.manualTariff??(prior?.useTariff===false);
   form.elements.pureSpecific.checked=prior?.pureSpecific===true;
   for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
+  otomatikVergiTarihi(form);
   if(form.elements.mense.value)menseYukle();
   for(const name of ['description','model','gtip','quantity','unit']){
     const value=String(row[name]??'');form.elements[name].value=name==='quantity'?value.replace(',','.'):value;

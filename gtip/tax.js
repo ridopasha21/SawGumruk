@@ -2,6 +2,8 @@ import { gtipTaxes,taxGuidance,taxRateText,taxPeriodText } from '../modules/gtip
 import { gozetimYukle } from '../modules/gozetim.js';
 import { gozetimSatirlari } from '../modules/gozetim-gorunum.js';
 const gtip=document.getElementById('tariff-search'), date=document.getElementById('tariff-date');
+// Vergiye esas tarih kendiliğinden bugün (İstanbul saatiyle); kullanıcı değiştirebilir.
+if(!date.value)date.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
 const results=document.getElementById('tariff-tax-results'), gozetimKap=document.getElementById('tariff-gozetim');
 let gozetimIstek=0;
 // Gözetim satırları: kod 12 haneliyse resmî tebliğ verisinden (ilk ihtiyaçta yüklenir).
