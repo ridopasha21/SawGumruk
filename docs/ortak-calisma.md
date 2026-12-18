@@ -396,3 +396,12 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **İhtisas:** `scripts/import-ihtisas.py --kontrol 2026-12-19` → `data/gumruk/ihtisas.json`; kaynak Bakanlığın ihtisas sayfasındaki 28 .docx (`scripts/veri/ihtisas/NN.docx`). `KAPSAM` sözlüğündeki her cümle dosyada aranıyor; bulunamazsa betik durur. `modules/ihtisas.js` (`ihtisasYukle`, `ihtisasBul`). Önlem listesine `ihtisas` satırı eklendi.
 - **Açık iş:** kapsamı tebliğ ekinde olan 22 uygulama (tekstil 105, otomotiv 94, kozmetik 166 EK-1, saat 167, oyuncak 164 → TAREKS listesi, güneş paneli 188 vb.). Metinler mevzuat.gov.tr ve RG'de (bu oturumda kapalı). Ürün güvenliği (uygunluk) verisi gelince saptırma karşılaştırmasına “uygunluk denetiminden kaçar” da eklenecek.
 - **Testler:** `tests/saptirma.test.js` (4), `e2e/arastirma.spec.js` (+1). `npm test`: 175 birim + 31 tarayıcı testi.
+
+## 19 Aralık 2026 · Claude — tarım ürünlerinde tarife kontenjanları
+
+- **Kaynak:** ticaret.gov.tr > Askıya Alma ve Tarife Kontenjanı > Tarım Ürünlerinde Açılan Tarife Kontenjanları; Bakanlığın konsolide Karar dosyaları. `.doc` olanlar LibreOffice ile `.docx`'e çevrildi (içerik aynı); hepsi `scripts/veri/kontenjan/NN.docx`, başlık ve adres `NN.txt`.
+- **Veri:** `scripts/import-kontenjan.py --kontrol 2026-12-19` → `data/gumruk/kontenjan.json` (27 karar, 1.060 satır, ~246 KB; yalnız gerektiğinde yüklenir). Tablo satır ve hücre olarak okunuyor. İki satırlı başlık (“Uygulanacak” → GV ve EMY) destekleniyor. Boş miktar hücresi üst satırla ortak kontenjan sayılıyor. “Fasıl 7 (… hariç)” fasıl öneki oluyor. Sondaki “00” çiftleri 4 haneye kadar atılıyor (“0407.00” = 04.07'nin tamamı). Dipnotlar “(i): …” paragraflarından alınıyor.
+- **Bilinen sorun:** AB kararında “007.99.35.00.00” kaynakta yazım hatası; eşleşmiyor, tahminle düzeltilmedi.
+- **`modules/kontenjan.js`:** `kontenjanYukle`, `kontenjanBul`, `kontenjanSatiri`, `vergiMetni`. `vergi-onlem.js` `kota` satırı buna bağlandı (`kontenjan` verilmezse eskisi gibi “İşlenmedi”).
+- **Testler:** `tests/kontenjan.test.js` (4), `e2e/vergi-onlem.spec.js` (+1). Önlem satırını seçen testler artık satır başlığına bakıyor (kontenjan dipnotlarında “ek mali yükümlülük”, “korunma önlemi” sözcükleri geçiyor). `npm test`: 179 birim + 32 tarayıcı testi.
+- **Açık iş:** sanayi ürünleri tarife kontenjanları (1079x sayılı Kararlar ve 2026/1–3 sayılı tebliğler; RG).

@@ -38,7 +38,7 @@ test('Araştırma: tarife saptırması riski katlanmış; açınca iki yönlü l
   await kap.locator('summary').click();
   await expect(page.locator('#saptirma h3')).toHaveText(['Bu eşya şu kodlara saptırılabilir', 'Bu kod beyan edildiyse eşya aslında şu olabilir'], { timeout: 15000 });
   await expect(page.locator('#saptirma .saptirma-liste').first()).toContainText('8516.90');
-  await expect(page.locator('#onlemler .onlem-satir', { hasText: 'İhtisas gümrüğü' })).toContainText('Bilgi');
+  await expect(page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'İhtisas gümrüğü' }) })).toContainText('Bilgi');
   await page.goto('/kart/?gtip=220830300000');
-  await expect(page.locator('#onlemler .onlem-satir', { hasText: 'İhtisas gümrüğü' })).toContainText('Alkollü içkiler');
+  await expect(page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'İhtisas gümrüğü' }) })).toContainText('Alkollü içkiler');
 });
