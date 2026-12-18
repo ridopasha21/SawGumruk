@@ -102,3 +102,4 @@ small{font-size:.8rem}
 .gozetim-hucre.gozetim-alti{color:var(--warning)}
 .gozetim-hucre.gozetim-ustu{color:var(--ok)}
 @media (max-width:640px){.gozetim-tablo thead{display:none}.gozetim-tablo tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--line)}.gozetim-tablo td{border:0;padding:0}.gozetim-tablo td:first-child{grid-column:1/-1}}
+.breadcrumb a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 0;display:inline-block}
