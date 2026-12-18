@@ -118,3 +118,5 @@ small{font-size:.8rem}
 .onlem-yok .onlem-durum{color:var(--ok)}
 .onlem-metin,.onlem-satir .kaynak,.onlem-dipnot{font-size:.9rem}
 .onlem-satir .gozetim-satir{margin:2px 0;font-size:.9rem}
+.onlem-alt{margin:4px 0 2px;padding-left:1.1rem;font-size:.9rem;max-width:72ch;overflow-wrap:anywhere}
+.onlem-alt li{margin:2px 0}

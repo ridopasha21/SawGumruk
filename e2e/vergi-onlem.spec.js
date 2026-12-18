@@ -30,3 +30,26 @@ test('GTİP araştırması: televizyonda TRT bandrol oranları listeden gelir', 
   await expect(trt).toContainText('Televizyon %16');
   await expect(trt.getByRole('link', { name: /2022\/5610/ })).toHaveAttribute('href', /trt\.net\.tr\/bandrol/);
 });
+
+test('GTİP kartı: damping menşe seçimine göre, korunma vergiye esas tarihe göre', async ({ page }) => {
+  await page.goto('/kart/?gtip=902129000000&mense=G%C3%BCney%20Kore');
+  const d = page.locator('#onlemler .onlem-satir', { hasText: 'Damping ve telafi edici vergi' });
+  await expect(d).toContainText('Var');
+  await expect(d).toContainText('Güney Kore menşeli eşyada önlem var');
+  await expect(d).toContainText('firmaya göre');
+  await expect(d.getByRole('link')).toHaveAttribute('href', /ticaret\.gov\.tr/);
+  await page.goto('/kart/?gtip=902129000000&mense=ABD');
+  await expect(page.locator('#onlemler .onlem-satir', { hasText: 'Damping ve telafi edici vergi' })).toContainText('ABD menşei için önlem yok');
+  await page.goto('/kart/?gtip=390761000000&tarih=2027-01-15');
+  const k = page.locator('#onlemler .onlem-satir', { hasText: 'Korunma önlemi' });
+  await expect(k).toContainText('Var');
+  await expect(k).toContainText('115 ABD Doları/Ton');
+});
+
+test('GTİP araştırması: önlemsiz GTİP’te damping ve korunma “Yok”', async ({ page }) => {
+  await page.goto('/gtip/');
+  await page.fill('#tariff-search', '8516.32.00.00.19');
+  const o = page.locator('#tariff-onlemler');
+  await expect(o.locator('.onlem-satir', { hasText: 'Damping ve telafi edici vergi' })).toContainText('Yok');
+  await expect(o.locator('.onlem-satir', { hasText: 'Korunma önlemi' })).toContainText('Yok');
+});

@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 19.12.2026
+- Damping, telafi edici vergi ve korunma önlemleri artık “İşlenmedi” değil. Kaynak: Ticaret Bakanlığının yürürlükteki önlemler listeleri (damping ve sübvansiyon 26.11.2026 tarihli, 269 satır; korunma 30.07.2026 tarihli, 11 önlem). GTİP araştırmasında ve GTİP kartında her önlem ülke, oran veya miktar, tebliğ numarası ve RG tarihiyle yazılır.
+- GTİP kartında menşe ülke seçiliyse yalnız o ülkenin önlemi gösterilir; o ülkeye önlem yoksa “Yok” ve önlem uygulanan ülkeler yazılır. Avrupa Birliği satırları üye ülkelere uyar.
+- Firmaya göre değişen oranlar tahmin edilmez; “oran firmaya göre değişir, firma listesi tebliğde” yazar. Bakanlığın satır notları (ör. kısmi askıya alma, oran indirimi) aynen gösterilir.
+- Korunma önleminde vergiye esas tarihe düşen dönemin tutarı yazılır (ör. PET reçine 19.12.2026'da 120 ABD $/ton, 15.01.2027'de 115 ABD $/ton). Süresi dolmuş ve listede uzatma kaydı olmayan önlem (ör. PET cips, 12.12.2026) “Bilgi” olarak, kontrol uyarısıyla görünür.
+- Listede 2026 cetvelinde artık bulunmayan 14 kod tahminle eşleştirilmez; aynı alt pozisyonda “bu kod 2026 cetvelinde yok” uyarısı çıkar. KEMT'e dokunulmadı.
+
 ## 18.12.2026
 - TRT bandrol ücreti artık “İşlenmedi” değil: 2022/5610 sayılı Cumhurbaşkanı Kararının bandrole tabi cihaz ve oran listesi (TRT'nin resmî sitesinden, iki ayrı okumayla karşılaştırıldı) GTİP araştırmasında ve GTİP kartında. Örnek: televizyon %16, SIM kartlı cep telefonu %12, bilgisayar %4, kara taşıtı %0,8. Aynı kod birden çok cihaz satırındaysa hepsi yazılır. Matrah: KDV matrahı, ÖTV hariç; yalnız yayın alabilen cihazda ve ticari ithalatta. Listedeki 2022 tarihli bir kod (8517.14.00.00.01) 2026 cetvelinde olmadığı için tahminle eşleştirilmez, uyarı verilir. KEMT'e dokunulmadı.
 - GTİP araştırmasında ve GTİP kartında dört verginin altında tam liste: Ek Mali Yükümlülük, TRT bandrol ücreti, KKDF, gözetim, askıya alma (V), nihai kullanım (VI–VII), damping ve telafi edici vergi, korunma önlemi, ürün güvenliği ve denetimi, tarife kontenjanı ve kota, kullanılmış eşya. Her satırda durum yazar: Var, Yok, Bilgi ya da İşlenmedi. “İşlenmedi” satırları kaynak eklenene kadar Bakanlığın resmî listesine bağlanır; kayıt yoksa vergi sıfır sayılmaz. KEMT'in vergi düzeni değişmedi.
