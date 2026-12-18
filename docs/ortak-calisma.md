@@ -347,3 +347,14 @@ Proje sahibi: “Buradan yap” (Chrome kapalıyken).
 - **Eşleştirme (`modules/vergi-onlem.js`):** `trtOnek`: ulusal haneleri sıfır olan 12 haneli kod (“8517.13.00.00.00”) o tarihte bölünmemiş alt pozisyonun tamamıdır. 2026 cetvelinde olmayan tek kod (8517.14.00.00.01) eşleştirilmez; aynı alt pozisyonda “Bilgi” uyarısı çıkar (`trtOlasi`).
 - **KEMT'e dokunulmadı** (proje sahibinin isteği). KEMT'teki bandrol alanı elle girilmeye devam ediyor.
 - **Sunucudan erişim:** Kapsayıcının kabuğundan ticaret.gov.tr, mevzuat.gov.tr, resmigazete.gov.tr, trt.net.tr ve uygulama.gtb.gov.tr kapalı (vekil 403). WebFetch ticaret.gov.tr ve trt.net.tr sayfalarını özetleyerek okuyabiliyor; büyük tabloları (binlerce GTİP satırı) güvenilir aktaramıyor. Bu yüzden ürün güvenliği, damping, korunma, kota ve kullanılmış eşya listeleri için Chrome gerekiyor ya da proje sahibinin bu alan adlarına izin vermesi.
+
+## 19 Aralık 2026 · Claude — damping, telafi edici vergi ve korunma önlemleri
+
+- **Kaynak:** ticaret.gov.tr bu oturumda sunucudan açıktı. Bakanlığın iki xlsx listesi `scripts/veri/tpsa/` altında anlık görüntü olarak duruyor: damping ve sübvansiyon “Yürürlükteki Önlemler 26.11.2026” (“Kesin Önl.” ve “Geçici Önl.” sayfaları; gizli eski çalışma sayfaları alınmadı) ve korunma “Yürürlükteki Önlemler” (güncelleme 30.07.2026).
+- **Veri:** `scripts/import-tpsa.py --kontrol 2026-12-19 …` → `data/gumruk/tpsa.json` (~173 KB, yalnız gerektiğinde yüklenir). GTİP hücresi serbest metin: kodlar ve “(… hariç)” kodları ayıklanıyor. Ulusal haneleri sıfır olan 12 haneli kod, TRT listesindeki kuralla alt pozisyonun tamamı sayılıyor. Çelişkili hücre `DUZELTME` sözlüğünde, kaynağıyla elle düzeltildi (emniyet camı NGS.239.01.2020: kapsam aynı satırın açıklama sütunundan).
+- **Eşleştirme (`modules/tpsa.js`):** `dampingSatiri`, `korunmaSatiri`; ülke adları `mense.js` adlarına çevrildi (test ediliyor). AB satırları `AB` grubuna uyar. Korunmada dönem tutarı vergiye esas tarihe göre seçilir.
+- **`modules/vergi-onlem.js`:** `digerSatirlar(…, { tpsa, ulke })`; satıra isteğe bağlı `liste` (alt maddeler) eklendi. `kart/app.js` menşe seçimini geçiriyor. **`kemt/` dosyalarına dokunulmadı.**
+- **Açık işler:**
+  - 2026 cetvelinde olmayan 14 önlem kodunun resmî korelasyonu (ör. laminat parke 4411.13.90.00.11, menteşe 8302.42.00.00.01–03, boru bağlantı parçası 7307.93.11.00.11–12, 7019.31, 4412.32).
+  - Ürün güvenliği ve denetimi: tebliğ metinleri Resmî Gazete'de, liste ugdgm.ticaret.gov.tr'de; ikisi de bu oturumda kapalıydı (vekil 403). Proje sahibinin bu alan adlarına izin vermesi ya da Chrome gerekiyor.
+- **Testler:** `tests/tpsa.test.js` (7), `e2e/vergi-onlem.spec.js` (+2). `npm test`: 161 birim + 23 tarayıcı testi.

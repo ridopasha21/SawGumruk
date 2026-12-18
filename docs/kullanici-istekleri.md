@@ -74,13 +74,14 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Sıradaki eksikler (öncelik sırasıyla):
     1. İthalat denetimleri: 2026 ürün güvenliği ve denetimi tebliğleri (hangi kurum, hangi belge, TAREKS).
     2. BTB: Bakanlığın yayımladığı bağlayıcı tarife bilgileri (BTB no, tarih, GTİP, eşya tanımı, geçerlilik). Görseller için önce BTB sisteminin kullanım koşullarına bakılacak. Telif kuralı gereği varsayılan, görselin Bakanlığın kendi kaydından açılmasıdır; şirketlerin ürün fotoğrafları siteye kopyalanmaz. Koşullar izin veriyorsa proje sahibine ayrıca sorulur.
-    3. Damping ve korunma önlemleri: Ticaret Bakanlığının “Yürürlükteki Önlemler” listeleri.
+    3. ~~Damping ve korunma önlemleri: Ticaret Bakanlığının “Yürürlükteki Önlemler” listeleri.~~ 19.12.2026'da yapıldı.
     4. Kota ve tarife kontenjanları, kullanılmış eşya ve izne tabi eşya (2026 ithalat tebliğleri).
   - Bu işlerin hepsi resmî siteleri okumayı gerektiriyor; sunucudan erişim kapalı olduğu için proje sahibinin Chrome'u açıkken yapılır.
 
 - **Bütün vergiler ve önlemler** (18.12.2026): “Genel vergi araştırmasında yalnız dört vergi değil, bütün vergiler ve diğer ticaret politikası önlemleri olsun.” · “Vergiler yalnız KEMT'te sana anlattığım şekilde kalsın.”
   - Uygulama: GTİP araştırması ve GTİP kartı dört vergiye ek olarak Ek Mali Yükümlülük, TRT bandrol ücreti, KKDF, gözetim, V–VII sayılı listeler, damping ve telafi edici vergi, korunma önlemi, ürün güvenliği denetimi, kota ve kullanılmış eşya satırlarını durumuyla gösterir. KEMT'e dokunulmadı.
   - “İşlenmedi” satırları sıradaki işlerdir (tek site hedefi, yukarıda): kaynakları okununca birer birer “Var/Yok” olacak.
+  - 19.12.2026: Damping, telafi edici vergi ve korunma önlemleri işlendi (Ticaret Bakanlığının yürürlükteki önlemler listeleri). Kalan “İşlenmedi” satırları: ürün güvenliği ve denetimi, kota, kullanılmış eşya.
 
 ## 3. Değişmez kurallar
 
@@ -139,3 +140,4 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: mevzuat.net işleyişinden esinlenme isteği ve sınırı kaydedildi.
 - 17.12.2026 · Claude: Göz yormayan palet ve GTİP kartı eklendi.
 - 17.12.2026 · Claude: Menşe ülkeye göre GV (KEMT ve GTİP kartı), balıkçılık GV ve EMY, V–VII sayılı liste uyarıları eklendi.
+- 19.12.2026 · Claude: Damping, telafi edici vergi ve korunma önlemleri GTİP araştırmasına ve GTİP kartına eklendi.

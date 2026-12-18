@@ -15,7 +15,9 @@ test('dört vergi dışındaki bütün satırlar her GTİP için durumuyla gelir
   assert.equal(bul(s, 'askiya').durum, 'yok');
   // Kaynağı henüz işlenmeyen satırlar sıfır sayılmaz, resmî listeye bağlanır
   assert.equal(bul(s, 'trt').durum, 'yok');
-  for (const id of ['damping', 'korunma', 'denetim', 'kota', 'kullanilmis']) {
+  // Damping ve korunma: önlem verisi verilmezse “yüklenemedi” (bilgi), sıfır sayılmaz
+  for (const id of ['damping', 'korunma']) assert.equal(bul(s, id).durum, 'bilgi', id);
+  for (const id of ['denetim', 'kota', 'kullanilmis']) {
     assert.equal(bul(s, id).durum, 'islenmedi', id);
     assert.match(bul(s, id).kaynak.url, /^https:\/\/(www\.trt\.net\.tr|ticaret\.gov\.tr)\//, id);
   }

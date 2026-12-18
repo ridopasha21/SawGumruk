@@ -46,15 +46,15 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 
 - Her oran ve önlem resmî kaynağa, tarihe ve kontrol gününe bağlı. Doğrulama aralığı `modules/veri-kapsami.js` (şu an 31.12.2026'ya kadar).
 - Betikler: `scripts/import-tgtc.py`, `export-tgtc-kodlari.mjs`, `import-gv-igv.py`, `import-gv-ulkeler.py` (EK-2/EK-4 GTS sektörleri dahil), `import-gozetim.py` (+ `gozetim-tarayici.js`), `import-tarife-ogretim.py`, `import-mevzuat.py`. Yıl sonu sırası: `docs/yillik-guncelleme.md` (2027 kararları 29–31.12.2026'da bekleniyor).
-- Ağ: sunucudan ticaret.gov.tr ve uygulama.gtb.gov.tr açık (19.12.2026). mevzuat.gov.tr, resmigazete.gov.tr, trt.net.tr ve gib.gov.tr bu oturumda kapalıydı; proje sahibi izinleri claude.ai > Ayarlar > Yetenekler'den veriyor. Kapalıysa yol: proje sahibinin Chrome'u (Claude in Chrome) ya da WebFetch ile küçük sayfalar (büyük tablolar WebFetch ile aktarılmaz).
+- Ağ (19.12.2026): sunucudan ticaret.gov.tr açık; ugdgm.ticaret.gov.tr, uygulama.gtb.gov.tr, mevzuat.gov.tr ve resmigazete.gov.tr kapalı. trt.net.tr ve gib.gov.tr de kapalıydı; proje sahibi izinleri claude.ai > Ayarlar > Yetenekler'den veriyor. Kapalıysa yol: proje sahibinin Chrome'u (Claude in Chrome) ya da WebFetch ile küçük sayfalar (büyük tablolar WebFetch ile aktarılmaz).
 
 ## Sıradaki işler
 
 `docs/kullanici-istekleri.md` → “Tek site hedefi” ve “Bütün vergiler ve önlemler”. GTİP araştırmasında “İşlenmedi” görünen satırlar sırayla doldurulacak:
 1. Ürün güvenliği ve denetimi (2026 tebliğleri, hangi kurum, hangi belge)
-2. Damping ve telafi edici vergi (Ticaret Bakanlığı yürürlükteki önlemler)
-3. Korunma önlemi (ek gümrük vergisi)
+2. ~~Damping ve telafi edici vergi~~ (19.12.2026, `data/gumruk/tpsa.json`)
+3. ~~Korunma önlemi~~ (19.12.2026). Bakanlık listeleri güncellenince `scripts/import-tpsa.py` yeniden çalıştırılır.
 4. Tarife kontenjanı ve kota; kullanılmış veya yenileştirilmiş eşya
 5. BTB: yazılı bilgiler kartta, görseller Bakanlığın kendi kaydından açılır (telif kuralı; kopyalamak için proje sahibine ayrıca sorulur)
 
-Açık küçük işler: gözetimde 2026 cetvelinde olmayan 50 kodun resmî korelasyonu, 2004/8 sayılı gözetim tebliğinin metni, KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).
+Açık küçük işler: damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 50 kodun resmî korelasyonu, 2004/8 sayılı gözetim tebliğinin metni, KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).

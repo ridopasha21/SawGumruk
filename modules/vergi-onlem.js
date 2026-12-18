@@ -2,7 +2,8 @@
 // Her satırın durumu açıkça yazılır: kayıt var, kayıt yok ya da bu sitede henüz işlenmedi (resmî listeye bağlantıyla).
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
 import { gtipTaxes } from './gtip-tax.js';
-import { kosulluUyarilar } from './mense.js';
+import { kosulluUyarilar, ulkeBul } from './mense.js';
+import { tpsaYukle, dampingSatiri, korunmaSatiri } from './tpsa.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
@@ -45,9 +46,10 @@ const ISLENMEDI = 'Bu sitede henüz işlenmedi; resmî listeden kontrol et.';
 
 /**
  * Dört vergi dışındaki satırlar. kosullu: data/gumruk/kosullu.json (yoksa V–VII satırı “yüklenemedi” der).
- * Dönüş: [{ bolum: 'vergi'|'onlem', id, ad, durum: 'var'|'yok'|'islenmedi'|'bilgi', metin, kaynak? }]
+ * tpsa: data/gumruk/tpsa.json (yoksa damping ve korunma satırı “yüklenemedi” der). ulke: mense.js ULKELER kaydı ya da null.
+ * Dönüş: [{ bolum: 'vergi'|'onlem', id, ad, durum: 'var'|'yok'|'islenmedi'|'bilgi', metin, liste?, kaynak? }]
  */
-export function digerSatirlar(gtip, tarih, { kosullu = null } = {}) {
+export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke = null } = {}) {
   const d = String(gtip ?? '').replace(/\D/g, '');
   if (d.length !== 12) return [];
   const gv = gtipTaxes(d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5'), tarih).find(r => r.kind === 'GV');
@@ -72,8 +74,10 @@ export function digerSatirlar(gtip, tarih, { kosullu = null } = {}) {
       ...(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : askiya.length ? { durum: 'var', metin: kosMetin(askiya) + ' · Eşya tanımına bağlıdır; uyuyorsa indirimli GV uygulanır.' } : { durum: 'yok', metin: 'Bu GTİP için askıya alma satırı yok.' }) },
     { bolum: 'onlem', id: 'nihai', ad: 'Nihai kullanım (VI ve VII sayılı listeler)',
       ...(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : nihai.length ? { durum: 'var', metin: kosMetin(nihai) + ' · Nihai kullanım koşuluna bağlıdır.' } : { durum: 'yok', metin: 'Bu GTİP için nihai kullanım satırı yok.' }) },
-    { bolum: 'onlem', id: 'damping', ad: 'Damping ve telafi edici vergi', durum: 'islenmedi', metin: ISLENMEDI + ' Önlem menşe ülkeye ve firmaya göre değişir.', kaynak: RESMI.damping },
-    { bolum: 'onlem', id: 'korunma', ad: 'Korunma önlemi (ek gümrük vergisi)', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.korunma },
+    { bolum: 'onlem', id: 'damping', ad: 'Damping ve telafi edici vergi',
+      ...(tpsa ? dampingSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.damping }) },
+    { bolum: 'onlem', id: 'korunma', ad: 'Korunma önlemi (ek gümrük vergisi)',
+      ...(tpsa ? korunmaSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
     { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi (TAREKS)', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim },
     { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota },
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis },
@@ -108,6 +112,7 @@ function satirCiz(s) {
   const bas = el('p', '', 'onlem-bas');
   bas.append(el('strong', s.ad), el('span', DURUMLAR[s.durum], 'onlem-durum'));
   li.append(bas, el('p', s.metin, 'onlem-metin'));
+  if (s.liste?.length) { const ul = el('ul', '', 'onlem-alt'); for (const x of s.liste) ul.append(el('li', x)); li.append(ul); }
   if (s.kaynak?.url) {
     const a = Object.assign(el('a', s.kaynak.ad), { href: s.kaynak.url, target: '_blank', rel: 'noopener noreferrer' });
     const k = el('p', '', 'kaynak'); k.append(a); li.append(k);
@@ -119,12 +124,13 @@ function satirCiz(s) {
  * kap içine iki başlık altında tam listeyi çizer. atla: gösterilmeyecek satır kimlikleri (kartta ayrı bölümü olanlar).
  * gozetim: true ise önlemler başına gözetim satırları eklenir (GTİP araştırması).
  */
-export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, gecerli = () => true } = {}) {
-  let kosullu = null, gzVeri = null;
+export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, mense = '', gecerli = () => true } = {}) {
+  let kosullu = null, gzVeri = null, tpsa = null;
   try { kosullu = await kosulluYukle(); } catch {}
+  try { tpsa = await tpsaYukle(); } catch {}
   if (gozetim) { try { gzVeri = await gozetimYukle(); } catch {} }
   if (!gecerli()) return;
-  const satirlar = digerSatirlar(gtip, tarih, { kosullu }).filter(s => !atla.includes(s.id));
+  const satirlar = digerSatirlar(gtip, tarih, { kosullu, tpsa, ulke: ulkeBul(mense) }).filter(s => !atla.includes(s.id));
   kap.replaceChildren();
   if (!satirlar.length) return;
   for (const [bolum, baslik] of [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']]) {
