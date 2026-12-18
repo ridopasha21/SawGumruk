@@ -1,5 +1,6 @@
 import { renderExciseGuide, renderGeneralVatChoice } from '../modules/otv-guide-controls.js';
 import { validDate } from '../hesaplama.js';
+import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gtipTaxes,tariffRateFill,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { readDraft, saveDraft, clearDraft } from './draft.js';
 import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.js';
@@ -493,6 +494,8 @@ function updateCalcPreview() {
   const note=$('calc-tariff-note');note.replaceChildren();
   if(importing&&!context.manualTariff&&!validDate(context.taxDate)){
     note.textContent='Oranların otomatik dolması için vergiye esas tarihi gir.';
+  }else if(importing&&context.useTariff&&kapsamUyarisi(context.taxDate)){
+    note.textContent=kapsamUyarisi(context.taxDate)+' Geçerli oranı veya tutarı elle gir; manuel giriş önceliklidir.';
   }else if(importing&&context.useTariff){
     if(!/^\d{12}$/.test(form.elements.gtip.value.trim().replaceAll('.',''))){
       note.textContent='Otomatik oran için 12 haneli GTİP gir veya listeden seç.';

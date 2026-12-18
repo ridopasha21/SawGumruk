@@ -1,5 +1,6 @@
 import { gtipTaxes,taxGuidance,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
 import { gozetimYukle } from '../modules/gozetim.js';
+import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gozetimSatirlari } from '../modules/gozetim-gorunum.js';
 const gtip=document.getElementById('tariff-search'), date=document.getElementById('tariff-date');
 // Vergiye esas tarih kendiliğinden bugün (İstanbul saatiyle); kullanıcı değiştirebilir.
@@ -21,8 +22,10 @@ async function gozetim(){
 function render(){
   results.replaceChildren();
   gozetim();
-  const data=gtipTaxes(gtip.value,date.value);
+  const data=gtipTaxes(gtip.value,date.value), uyari=kapsamUyarisi(date.value);
+  if(uyari){const p=document.createElement('p');p.className='degisim kapsam-uyari';p.textContent=uyari;results.append(p);}
   if(!data.length){
+    if(uyari)return;
     results.textContent='Doğrulanmış kayıt bulunamadı. 12 haneli GTİP ve vergiye esas tarihi kontrol et. Kayıt yoksa vergi sıfır sayılmaz; TARA’dan doğrula.';
     return;
   }
