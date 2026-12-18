@@ -6,6 +6,9 @@ import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
+import { BELGELER } from '../data/mevzuat.js';
+import { REHBERLER } from '../data/rehberler.js';
+import { ara as mevzuatAra, parca } from '../modules/mevzuat-search.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -81,7 +84,6 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     const a = $(id); a.hidden = !kod;
     if (kod) { a.textContent = id === 'onceki' ? yon + noktali(kod) : noktali(kod) + ' ›'; a.href = '?gtip=' + kod; a.onclick = e => { e.preventDefault(); kartGoster(kod); }; }
   }
-  const hesap = new URL('../vergi/', location.href); hesap.searchParams.set('gtip', d); hesap.searchParams.set('date', tarih); $('hesaba').href = hesap.href;
 
   const ozet = vergiOzeti(d, tarih);
   $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
@@ -234,20 +236,47 @@ async function takipCiz() {
   }
 }
 
-// Arama: rakamla başlıyorsa GTİP öneki, değilse eşya adı.
+// Arama (tek kutu): rakamla başlıyorsa GTİP öneki; kelimeyse eşya adıyla GTİP ve ayrıca mevzuat. Sonuçlar türüne göre ayrı başlık altında.
 let aramaNo = 0, zaman;
+const metinler = {};
+let metinSoz = null;
+const metinYukle = () => metinSoz ??= Promise.all(BELGELER.filter(b => b.metin).map(async b => {
+  try { const r = await fetch(new URL('../' + b.metin, import.meta.url)); if (r.ok) metinler[b.id] = await r.json(); } catch {}
+}));
+const grupBasligi = (ad, sayi) => el('li', ad + (sayi ? ' · ' + sayi : ''), 'oneri-grup');
+function mevzuatSatiri(h, q) {
+  const li = el('li', '', 'oneri-mevzuat'), tur = { belge: 'Belge', madde: 'Madde', metin: 'Metin', rehber: 'Rehber', adim: 'Rehber adımı' }[h.tur];
+  if (h.tur === 'rehber' || h.tur === 'adim') {
+    const b = el('button'); b.type = 'button';
+    b.append(el('span', tur, 'oneri-tur'), ' ', h.rehber.baslik, el('small', h.tur === 'adim' ? h.adim.metin : h.rehber.ozet));
+    b.addEventListener('click', () => { $('oneriler').hidden = true; const d = $('rehber-' + h.rehber.id); d.open = true; d.scrollIntoView({ block: 'start' }); });
+    li.append(b);
+  } else {
+    const ad = h.belge.ad + (h.madde ? ' m.' + h.madde.no + (h.madde.baslik ? ' · ' + h.madde.baslik : '') : '');
+    const a = dis('', h.tur === 'madde' ? h.madde.url : h.belge.url);
+    a.append(el('span', tur, 'oneri-tur'), ' ', ad, el('small', h.tur === 'metin' ? parca(h.madde.metin, q) : h.tur === 'madde' ? h.madde.konu : h.belge.tur));
+    li.append(a);
+  }
+  return li;
+}
 async function ara() {
   const q = $('q').value.trim(), ol = $('oneriler'), no = ++aramaNo;
   if (q.length < 2) { ol.hidden = true; return; }
-  await cetvel(); if (no !== aramaNo) return;
-  const sonuc = /^[\d.\s]+$/.test(q) ? kodlaAra(satirlar, q, 12) : adaGoreAra(idx, q, 10);
-  ol.replaceChildren(...sonuc.map(s => {
+  const kodla = /^[\d.\s]+$/.test(q);
+  await Promise.all([cetvel(), kodla ? null : metinYukle()]); if (no !== aramaNo) return;
+  const sonuc = kodla ? kodlaAra(satirlar, q, 12) : adaGoreAra(idx, q, 5);
+  const gtipSatirlari = sonuc.map(s => {
     const li = el('li'), b = el('button'); b.type = 'button';
     b.append(el('span', noktali(s.gtip), 'num agac-kod'), ' ', s.tanim, el('small', s.ust));
     b.addEventListener('click', () => { ol.hidden = true; $('q').value = noktali(s.gtip); kartGoster(s.gtip); });
     li.append(b); return li;
-  }));
-  if (!sonuc.length) ol.replaceChildren(el('li', 'Sonuç yok. Daha kısa bir kod veya başka bir kelime dene.', 'muted'));
+  });
+  const mevzuat = kodla ? [] : mevzuatAra(q, { belgeler: BELGELER, rehberler: REHBERLER, metinler }, 6);
+  const parcalar = [];
+  if (!kodla) parcalar.push(grupBasligi('GTİP', gtipSatirlari.length));
+  parcalar.push(...(gtipSatirlari.length ? gtipSatirlari : [el('li', kodla ? 'Bu önekle kod yok. Daha kısa bir kod dene.' : 'Cetvel tanımlarında eşleşme yok.', 'muted')]));
+  if (!kodla) parcalar.push(grupBasligi('Mevzuat ve rehberler', mevzuat.length), ...(mevzuat.length ? mevzuat.map(h => mevzuatSatiri(h, q)) : [el('li', 'Mevzuatta eşleşme yok.', 'muted')]));
+  ol.replaceChildren(...parcalar);
   ol.hidden = false;
 }
 $('q').addEventListener('input', () => { clearTimeout(zaman); zaman = setTimeout(ara, 220); });
@@ -258,6 +287,27 @@ $('arama').addEventListener('submit', e => {
   if (d.length === 12) { $('oneriler').hidden = true; kartGoster(d); } else ara();
 });
 $('tarih').addEventListener('change', () => { if (aktif) kartGoster(aktif); });
+$('kopyala').addEventListener('click', async () => {
+  const b = $('kopyala');
+  try { await navigator.clipboard.writeText(noktali(aktif)); b.textContent = 'Kopyalandı'; } catch { b.textContent = 'Kopyalanamadı; kodu elle seç'; }
+  setTimeout(() => { b.textContent = 'GTİP’i kopyala'; }, 2500);
+});
+// Rehberler ve mevzuat dizini (eski “Mevzuat ve rehberler” sayfasının içeriği, burada katlanmış).
+const trT = d => d ? d.split('-').reverse().join('.') : '';
+const belgeById = new Map(BELGELER.map(b => [b.id, b]));
+$('rehberler').replaceChildren(...REHBERLER.map(r => {
+  const box = el('details', '', 'rehber'); box.id = 'rehber-' + r.id;
+  const sum = el('summary'); sum.append(el('strong', r.baslik)); box.append(sum, el('p', r.ozet, 'muted'));
+  const ol = el('ol');
+  for (const a of r.adimlar) {
+    const li = el('li', a.metin), refs = el('span', '', 'refs');
+    for (const d of a.dayanak) { const b = belgeById.get(d.belge); if (b) refs.append(' ', dis((b.no ? b.no + ' ' : '') + (d.madde ? 'm.' + d.madde : b.ad), (d.madde && b.maddeler?.find(m => m.no === d.madde)?.url) || b.url)); }
+    li.append(refs); ol.append(li);
+  }
+  box.append(ol, el('small', 'Son kontrol: ' + trT(r.kontrol), 'muted'));
+  return box;
+}));
+$('dizin').replaceChildren(...BELGELER.map(b => { const li = el('li'); li.append(dis(b.ad, b.url), el('small', ' ' + b.tur + (b.no ? ' · ' + b.no : '') + (b.kontrol ? ' · kontrol ' + trT(b.kontrol) : ''), 'muted')); return li; }));
 for (const u of ULKELER) { const o = el('option', u.ad); o.value = u.ad; $('mense').append(o); }
 $('mense').addEventListener('change', () => { if (aktif) kartGoster(aktif); });
 
@@ -267,4 +317,5 @@ $('mense').value = ulkeBul(params.get('mense') ?? '')?.ad ?? '';
 genelYukle().then(g => $('guncellik').replaceChildren(...guncellik(g.kaynak).map(s => { const li = el('li'); li.append(el('strong', s.ad + ': ')); li.append(s.url ? dis(s.metin, s.url) : s.metin); return li; })));
 takipCiz();
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
+if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
 if (ilk) kartGoster(ilk, { gecmis: false });
