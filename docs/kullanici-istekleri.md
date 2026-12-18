@@ -69,6 +69,15 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Proje sahibinin seçimi: KEMT'te olay tarihi, olay tarihi yoksa bugünün tarihi. Diğer sayfalarda bugünün tarihi.
   - Uygulama: Alan yalnız boşsa dolar; elle yazılan veya kalemle kaydedilmiş tarih ezilmez. KEMT'te tarihin nereden geldiği alanın altında yazar (“Olay tarihinden dolduruldu; farklıysa değiştir.”). Önceki “tarih tahmin edilmez, ayrıca girilir” kuralı bu istekle değişti; eğitim ve rehber metinleri de güncellendi.
 
+- **Tek site hedefi** (18.12.2026): “Bu siteyi, muayene memuru işini yaparken başka bir siteye ihtiyaç duymayacak şekilde yapmak istiyorum. BTB'ler görselleriyle birlikte eklenebilir.”
+  - Yön: GTİP kartı memurun tek masası olur; bir kod girilince o koda ait her şey aynı ekranda görünür. Şu an kartta vergiler, menşe ülkeye göre GV, Ek Mali Yükümlülük, V–VII sayılı liste uyarıları, gözetim, tarife ağacı, notlar ve okunuş var.
+  - Sıradaki eksikler (öncelik sırasıyla):
+    1. İthalat denetimleri: 2026 ürün güvenliği ve denetimi tebliğleri (hangi kurum, hangi belge, TAREKS).
+    2. BTB: Bakanlığın yayımladığı bağlayıcı tarife bilgileri (BTB no, tarih, GTİP, eşya tanımı, geçerlilik). Görseller için önce BTB sisteminin kullanım koşullarına bakılacak. Telif kuralı gereği varsayılan, görselin Bakanlığın kendi kaydından açılmasıdır; şirketlerin ürün fotoğrafları siteye kopyalanmaz. Koşullar izin veriyorsa proje sahibine ayrıca sorulur.
+    3. Damping ve korunma önlemleri: Ticaret Bakanlığının “Yürürlükteki Önlemler” listeleri.
+    4. Kota ve tarife kontenjanları, kullanılmış eşya ve izne tabi eşya (2026 ithalat tebliğleri).
+  - Bu işlerin hepsi resmî siteleri okumayı gerektiriyor; sunucudan erişim kapalı olduğu için proje sahibinin Chrome'u açıkken yapılır.
+
 ## 3. Değişmez kurallar
 
 - **Telif:** “Telif hakları konusunda başımı belaya sokma.” Satın alınmış programların (ör. Külliyat v3) içeriği, açıklamaları, düzeni veya verisi kullanılmaz. Yalnız **işlevinden esinlenilir**; içerik resmî kaynaktan kurulur (FSEK m.31).
