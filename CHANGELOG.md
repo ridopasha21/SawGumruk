@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · KEMT: otomatik vergiler, özel ÖTV, kişi bilgileri, temiz çıktı
+- Kalem penceresinde GTİP ve kıymet girilince vergiler kendiliğinden hesaplanıyor; “Hesapla”ya basmak gerekmiyor. “Standart ithalat” (ÖTV ve KDV matrahının zincirden hesabı) GTİP girilince kendiliğinden açılıyor; elle kapatılırsa kapalı kalıyor.
+- Ek Mali Yükümlülük oranı GV kaydından (menşe seçiliyse o ülkenin sütunundan) dolup kıymet üzerinden hesaplanıyor. TRT bandrolü 2022/5610 listesinden geliyor: listede yoksa 0; tek oran varsa o oran; birden çok cihaz satırı varsa (ör. televizyon) seçim düğmeleri çıkıyor. Kültür kesintisi için resmî kayıt olmadığından “uygulanmıyor” düğmesi duruyor; belirtilmeden kalem kaydedilmiyor.
+- Özel ÖTV (III sayılı liste): alkollü içki ve tütün mamullerinde genel hesap. ÖTV = nispi tutar ile asgari maktu tutardan büyük olan + maktu tutar (4760 m.12). Birimler: litre, saf alkol litresi, litre × derece, adet, gram. Nispi matrah alkolde ÖTV hariç KDV matrahı (standart ithalatta kendiliğinden), tütünde perakende satış fiyatı. Sigara ve malt birasında kaynaklı oranlar eskisi gibi kendiliğinden geliyor; diğer ürünlerde oran ve tutarlar resmî Karardan, kaynağı ve yürürlük tarihiyle yazılıyor (Resmî Gazete ve GİB bu oturumda sunucudan kapalıydı).
+- Kişi bilgileri: Adı, soyadı ve pasaport no; bölüm açık geliyor. Bilgiler yalnız çıktıya yazılıyor, hiçbir yere gönderilmiyor ve kaydedilmiyor.
+- Çıktı tek tür: “Kaçak Eşyaya Mahsus Tespit Varakası”. Taslak işareti, “resmî belge değildir” ve benzeri ifadeler çıktıdan kalktı. Eksik doğrulama uyarısı yalnız ekranda (yazdırılmaz); o kalemin gümrüklenmiş değeri boş kalır.
+
 ## 19.12.2026 · Tarife ağacı cetvel düzeninde
 - Araştırma'daki tarife ağacı artık resmî cetvelin satır sırasını ve tire düzeyini birebir gösteriyor: kodsuz ara başlıklar (“- - Diğerleri”, “- - - Bünyesinde bir fan olanlar”) dahil. Kaynak: Ticaret Bakanlığı 2026 TGTC paketi; yalnız kod ve tanım alındı.
 - Seçili kodun pozisyondan koda kadar üst satırları kalın; kod işaretli. Ağacın başında “Bölüm ve fasıllar” ile bütün bölüm ve fasıllar arasında gezilebiliyor; kod seçilmeden açıldığında bölüm listesi açık geliyor. “Tümünü aç” düğmesi var.

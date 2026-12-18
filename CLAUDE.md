@@ -18,6 +18,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 - **Proje sahibinin sözleri** belgelere ve PR'lara olduğu gibi yapıştırılmaz; Türkçe editörü gibi düzeltilerek yazılır.
 - **main'i güncelleme yetkisi var, onay sorulmaz.** Kendi kuralların: testler geçer, dal ve PR açılır, değişiklik `CHANGELOG.md` ve `docs/`'a yazılır; `kemt/` dosyalarına dokunulursa `docs/ortak-calisma.md`'ye not düşülür; **Maviş'in PR'ları birleştirilmez** (#38 ve #47 taslak).
 - **KEMT'in vergi düzeni** proje sahibinin anlattığı gibi kalır (18.12.2026). Tam vergi ve önlem listesi yalnız GTİP araştırması ve GTİP kartında.
+- **KEMT çıktısı imzalanacak belgedir (19.12.2026):** çıktıda taslak, “resmî değildir” gibi ifadeler olmaz; uyarılar yalnız ekranda. Kişi bilgileri (ad, soyad, pasaport no) yalnız çıktıya yazılır, kaydedilmez ve gönderilmez.
 - **Vergiye esas tarih** kendiliğinden dolar: KEMT'te olay tarihi, yoksa bugün; diğer sayfalarda bugün (Europe/Istanbul). Elle yazılan tarih ezilmez.
 - Dosya indirmek, form göndermek, ücret ödemek gibi işlerde güvenlik kuralları geçerli; tarayıcıya uzak kütüphane enjekte edilmez.
 
@@ -58,4 +59,4 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 4. Tarife kontenjanı ve kota; kullanılmış veya yenileştirilmiş eşya
 5. BTB: yazılı bilgiler kartta, görseller Bakanlığın kendi kaydından açılır (telif kuralı; kopyalamak için proje sahibine ayrıca sorulur)
 
-Açık küçük işler: damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 50 kodun resmî korelasyonu, 2004/8 sayılı gözetim tebliğinin metni, KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).
+Açık küçük işler: III sayılı listenin alkol ve diğer tütün oranları (RG ve GİB izni gerekiyor; `data/rates.js`), damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 50 kodun resmî korelasyonu, 2004/8 sayılı gözetim tebliğinin metni, KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).

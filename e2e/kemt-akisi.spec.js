@@ -39,14 +39,15 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await calculate.click();
     await expect(dialog.locator('#calc-preview')).toContainText('Koşullu');
     await expect(save).toBeDisabled();
-    await expect(field('trt-amount')).toHaveValue('');
+    // 8516.32 TRT bandrol listesinde yok: TRT 0 kendiliğinden yazılır; kültür kesintisi kullanıcıya bırakılır.
+    await expect(field('trt-amount')).toHaveValue('0');
     await expect(field('culture-amount')).toHaveValue('');
   });
 
   async function confirmOptionalTaxesAndExpectTotal(total) {
     // Yalnız bu kurgusal kalemde bandrol ve kültür kesintisi uygulanmıyor.
-    await dialog.locator('#calc-taxes tr').filter({ hasText: 'TRT bandrolü' })
-      .getByRole('button', { name: /uygulanmıyor/ }).click();
+    const trt = dialog.locator('#calc-taxes tr').filter({ hasText: 'TRT bandrolü' }).getByRole('button', { name: /uygulanmıyor/ });
+    if (await trt.isEnabled()) await trt.click();
     await dialog.locator('#calc-taxes tr').filter({ hasText: 'Kültür kesintisi' })
       .getByRole('button', { name: /uygulanmıyor/ }).click();
     await calculate.click();

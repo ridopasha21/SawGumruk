@@ -3,16 +3,16 @@
 <link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=kemt-vergi-tarihi"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kemt-gts-sektor"></script><link rel="stylesheet" href="../modules/gtip-picker.css"><script type="module" src="../modules/gtip-picker.js"></script><script type="module" src="../modules/ad-gtip-oneri.js"></script></head><body class="kemt-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
 <a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
 <p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../kart/"><span class="nav-code">01</span> Araştırma</a><a class="nav-link" href="../kemt/" aria-current="page"><span class="nav-code">02</span> KEMT varakası</a></nav>
-<p class="sidebar-note">Bağımsız test uygulaması. Resmî tahakkuk veya belge değildir.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / KEMT varakası</p>
+<p class="sidebar-note">Oranlar resmî kaynaklı kayıtlardan gelir; kayıt yoksa alan boş kalır, sıfır sayılmaz.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / KEMT varakası</p>
 <button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
-<header class="hero no-print"><p class="eyebrow">Çok kalemli belge</p><h1>KEMT varakası</h1><p class="muted">Excel’den getir, tabloda düzenle, tamamını tek PDF’ye aktar.</p><span class="status-badge">Taslak · Resmî belge değildir</span></header>
+<header class="hero no-print"><p class="eyebrow">Çok kalemli belge</p><h1>KEMT varakası</h1><p class="muted">Excel’den getir, tabloda düzenle, tamamını tek PDF’ye aktar.</p></header>
 <div class="controls no-print">
 <section class="panel setup"><div class="panel-header"><div><p class="eyebrow">01 · Dosya</p><h2>Belge bilgileri ve içe aktarım</h2></div></div>
-<p>Eşya listesini Excel’den yapıştır veya elle gir. Her satırdaki doğrulanmış TL tutarlarını girdiğin hâliyle toplar. Belge taslağı ve sepet, F5 sonrası geri gelsin diye yalnız bu sekmede tutulur. Sunucuya gönderilmez. Genel Vergi’de kaydettiğin ürünler bu tarayıcıda kalır. Pilot sürümde gerçek kişi, dosya veya kurum içi kayıt kullanma.</p>
+<p>Eşya listesini Excel’den yapıştır veya elle gir. Kalemler ve sepet, sayfa yenilense de geri gelsin diye yalnız bu sekmede tutulur; hiçbir yere gönderilmez.</p>
 <div class="fields"><label>Gümrük birimi (isteğe bağlı) <input id="office" maxlength="100"></label><label>Olay tarihi <input id="event-date" type="date"></label><label>Tespit tarihi <input id="detection-date" type="date"></label></div>
-<div class="buttons"><button type="button" id="draft-clear">Taslağı ve sepeti temizle</button><small id="draft-status" role="status">Taslak aynı sekmede otomatik saklanır.</small></div>
-<details id="case-people"><summary>Hakkında işlem yapılan kişiler (isteğe bağlı)</summary>
-<p class="muted">Yalnız önizlemeye ve çıktıya eklenir. Bu alanlar yenilemede silinir, taslağa ve yedeğe kaydedilmez. Pilot sürümde gerçek kişi bilgisi girmeyin.</p>
+<div class="buttons"><button type="button" id="draft-clear">Belgeyi ve sepeti temizle</button><small id="draft-status" role="status">Belge bu sekmede otomatik saklanır.</small></div>
+<details id="case-people" open><summary>Hakkında işlem yapılan kişiler</summary>
+<p class="muted">Adı, soyadı ve pasaport no yalnız çıktıya yazılır. Hiçbir yere gönderilmez ve kaydedilmez; sayfa yenilenince silinir, bu yüzden yazdırmadan önce yenileme.</p>
 <div id="case-person-entries"></div><button type="button" id="case-person-add">Kişi ekle</button></details>
 <details open><summary>Excel’den toplu giriş</summary>
 <p>İlk satır başlık olabilir. Yeni şablon 9 temel veya 15 ayrıntılı sütunlu. Eski 10, 19, 20 ve 21 sütunlu şablonlar da kabul edilir. Bilinmeyen tutarı boş bırak, sıfırsa 0 yaz. Tarife numarasını Excel’de metin biçiminde tut.</p>
@@ -43,11 +43,8 @@
 <div class="sheet-bar"><label for="filter" class="sheet-search">Kalemlerde ara <input type="search" id="filter" placeholder="Eşya, marka veya GTİP" autocomplete="off"></label><small id="filter-status" role="status"></small><button type="button" id="wide-table" aria-pressed="false">Geniş tablo</button></div>
 <div id="editor" class="scroll" tabindex="0" aria-label="Düzenlenebilir eşya tablosu"></div>
 <div class="buttons"><button id="add" type="button">Kalem ekle</button><button id="preview" type="button">Önizlemeyi güncelle</button><button id="print" class="primary" type="button">Yazdır / tek PDF kaydet</button></div>
-<fieldset id="print-mode" class="output-modes" aria-describedby="print-mode-note"><legend>Çıktı türü</legend>
-<label><input type="radio" name="print-mode" id="print-mode-draft" value="draft" checked><span>Taslak</span></label>
-<label><input type="radio" name="print-mode" id="print-mode-worksheet" value="worksheet"><span>İmzaya hazır hesap dökümü</span></label>
-</fieldset><small id="print-mode-note" role="status">Hesap dökümü resmî varakanın yerine geçmez.</small>
-<details class="sheet-notes"><summary>Ek notlar</summary><label for="notes">Çıktıya eklenecek not</label><textarea id="notes" maxlength="1200" rows="2" placeholder="Kurgusal örnek veya kıymet açıklaması. Kişi ve dosya bilgisi girmeyin."></textarea></details>
+<p id="print-check" class="warning no-print" role="status"></p>
+<details class="sheet-notes"><summary>Ek notlar</summary><label for="notes">Çıktıya eklenecek not</label><textarea id="notes" maxlength="1200" rows="2" placeholder="Kıymet açıklaması veya ek bilgi"></textarea></details>
 <p id="status" role="status" aria-live="polite"></p></section>
 </div>
 <aside id="kemt-summary" class="panel no-print" aria-label="Belge özeti" tabindex="-1"><p class="eyebrow">03 · Belge özeti</p>
@@ -55,7 +52,7 @@
 <p class="warning">Eksik tutarlar sıfır sayılmaz. Özet, tablodaki tüm kalemleri kapsar.</p></aside>
 <dialog id="row-dialog" aria-labelledby="calc-title">
 <form id="row-calc">
-<div class="panel-header"><div><p class="eyebrow">Kalem hesabı · Taslak</p><h2 id="calc-title">Kalemi hesapla</h2></div><button type="button" id="calc-close">Kapat</button></div>
+<div class="panel-header"><div><p class="eyebrow">Kalem hesabı</p><h2 id="calc-title">Kalemi hesapla</h2></div><button type="button" id="calc-close">Kapat</button></div>
 <p id="calc-item" class="muted"></p>
 <fieldset class="item-fields"><legend>Eşya bilgileri</legend><div class="fields">
 <label>Eşya cinsi / tanımı<input id="calc-description" name="description" required maxlength="300" list="pool-names" autocomplete="off" data-gtip-oneri="[name=gtip]"></label><datalist id="pool-names"></datalist>
@@ -93,6 +90,7 @@
 <p id="calc-tariff-note" class="muted" aria-live="polite"></p>
 <div id="calc-otv-guide" class="muted"></div>
 <div id="calc-kdv-guide" class="muted"></div>
+<div id="calc-trt-guide" class="muted"></div>
 <div class="fields" id="calc-cig-fields" hidden>
 <label>Toplam sigara adedi<input type="number" name="exciseCount" min="1" step="1"></label>
 <label>Toplam perakende satış fiyatı (TL)<input type="number" name="exciseRetail" min="0" step="0.01"></label>
@@ -110,7 +108,24 @@
 <label>Yürürlük tarihi<input type="date" name="specificSince"></label>
 <label>Resmî kaynak<input name="specificSource" maxlength="170"></label>
 <small>Yalnız salt maktu vergi için. Nispi/asgari maktu karşılaştırması veya maktu eklenen birleşik hesaplar için bu seçeneği kullanma.</small>
-</div></fieldset>
+</div>
+<label class="check-label" id="calc-ozel-sec" hidden><input type="checkbox" name="ozelOtv"> Özel ÖTV (III sayılı liste): nispi, asgari maktu ve maktu ile hesapla</label>
+<div id="calc-ozel-fields" hidden>
+<p class="muted">ÖTV = nispi tutar ile asgari maktu tutardan büyük olan + maktu tutar (<a href="https://gib.gov.tr/mevzuat/kanun/437/madde/8016">4760 m.12</a>). Oran ve tutarları yürürlükteki Cumhurbaşkanı Kararından yaz; sıfırsa 0 yaz.</p>
+<div class="fields">
+<label>Nispi oran (%)<input type="number" name="ozelOran" min="0" step="any"></label>
+<label>Asgari maktu (TL/birim)<input type="number" name="ozelAsgari" min="0" step="any"></label>
+<label>Asgari maktu birimi<select name="ozelBirim"><option value="">Seç</option><option value="litre">TL/litre</option><option value="saf-litre">TL/saf alkol litresi</option><option value="litre-derece">TL/litre × alkol derecesi</option><option value="adet">TL/adet</option><option value="gram">TL/gram</option></select></label>
+<label data-ozel="miktar">Vergi birimi miktarı (adet veya gram)<input type="number" name="ozelMiktar" min="0" step="any"></label>
+<label data-ozel="litre">Toplam hacim (L)<input type="number" name="ozelLitre" min="0" step="any"></label>
+<label data-ozel="derece">Alkol derecesi (%)<input type="number" name="ozelDerece" min="0" max="100" step="any"></label>
+<label data-ozel="alkol">ÖTV hariç ithalat KDV matrahı (TL; standart ithalatta boş bırakılırsa hesaplanır)<input type="number" name="ozelMatrah" min="0" step="0.01"></label>
+<label data-ozel="tutun">Toplam perakende satış fiyatı (TL)<input type="number" name="ozelPsf" min="0" step="0.01"></label>
+<label data-ozel="tutun">Maktu ÖTV (TL/ambalaj, varsa)<input type="number" name="ozelMaktu" min="0" step="any"></label>
+<label data-ozel="tutun">Maktu ambalaj sayısı (ör. paket)<input type="number" name="ozelMaktuAdet" min="0" step="any"></label>
+<label>Resmî kaynak (Karar sayısı, liste sıra no)<input name="ozelKaynak" maxlength="170"></label>
+<label>Yürürlük tarihi<input type="date" name="ozelYururluk"></label>
+</div></div></fieldset>
 <fieldset id="standard-import-fields"><legend>ÖTV ve KDV matrahı</legend>
 <label class="check-label"><input type="checkbox" name="standardImport" id="standard-import"> Standart ithalat: ÖTV ve KDV matrahlarını otomatik hesapla</label>
 <div id="standard-import-more" hidden><p class="muted">Nispi ÖTV için uygundur; tütün, asgari/maktu ÖTV, özel KDV matrahı veya istisna hesabı değildir. Uygulanabilir kalemleri gir; matraha dahil edilmemesi gereken tutarlar varsa bu modu kullanma. Matrahı elle yazarsan o satıra elle yazdığın değer uygulanır.</p>
@@ -137,7 +152,7 @@
 </form>
 </dialog>
 <section id="document" hidden aria-labelledby="document-title">
-<header class="document-heading"><p class="draft-mark" id="document-mark">TASLAK · RESMÎ BELGE DEĞİLDİR</p><h2 id="document-title">Kaçak Eşyaya Mahsus Tespit Varakası Taslağı</h2>
+<header class="document-heading"><h2 id="document-title">Kaçak Eşyaya Mahsus Tespit Varakası</h2>
 <dl id="metadata" class="document-meta"></dl>
 <div class="document-person" id="document-person"><strong>Hakkında işlem yapılan kişiler</strong><ol id="document-people" hidden></ol><span id="document-person-blank" class="write-line" aria-label="Ad soyad ve pasaport numarası için boş alan"></span></div></header>
 <div class="scroll"><table id="lines" aria-label="Eşya, kıymet ve ana vergi sütunları"><colgroup></colgroup><thead></thead><tbody></tbody></table></div>
@@ -146,8 +161,6 @@
 <section id="tax-appendix" hidden><h3>Ek vergi dökümü (TL)</h3><p><small>Eski şablondan gelen ek kalemler ve türü ayrılmamış tutarlar ana tablodaki vergi toplamının dökümüdür. Tekrar eklenmez.</small></p>
 <div class="scroll"><table id="tax-appendix-table"><thead></thead><tbody></tbody></table></div></section>
 <section id="doc-notes" hidden><h3>Ek notlar</h3><p id="notes-text"></p></section>
-<p id="direct-value-legend" class="muted" hidden>Kıymet sütunundaki tutarlar ön hesap girdisidir. Gümrüklenmiş değer için ithalatta CIF, ihracatta FOB ve ilgili vergilerin tamamı gerekir.</p>
-<section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><p>Toplamlar girilen/hesaplanan satırlardan alınmıştır. Vergi ve kıymet uygulamasını ayrıca doğrulayın.</p>
-<blockquote class="doc-disclaimer" id="document-disclaimer">Kıymet veya vergi doğrulaması eksikse bu taslak resmî işlemde kullanılmamalıdır.</blockquote>
-<p class="handover" id="document-handover">Teslim/ambar kaydı (varsa): ............................................................ <span>Tarih: .... / .... / ........</span></p><div class="signatures" aria-label="İmza alanları" id="document-signatures"><span>Ambar görevlisi</span><span>Teslim eden</span><span>İlgili kişi (varsa)</span><span>Muayene memuru</span></div></section>
+<p id="direct-value-legend" class="muted" hidden>Kıymet sütunundaki tutarlar tespit edilen kıymettir. Gümrüklenmiş değer ithalatta CIF, ihracatta FOB ve ilgili vergilerin tamamıyla hesaplanır.</p>
+<section id="totals"><div class="document-totals"><div><h3>Genel toplamlar (TL)</h3><dl id="summary"></dl></div><div><h3>Vergi türlerine göre (TL)</h3><dl id="tax-summary"></dl></div></div><p class="handover" id="document-handover">Teslim/ambar kaydı (varsa): ............................................................ <span>Tarih: .... / .... / ........</span></p><div class="signatures" aria-label="İmza alanları" id="document-signatures"><span>Ambar görevlisi</span><span>Teslim eden</span><span>İlgili kişi (varsa)</span><span>Muayene memuru</span></div></section>
 </section></main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../kart/">Araştırma</a><a href="../kemt/" aria-current="page">KEMT</a></nav></body></html>

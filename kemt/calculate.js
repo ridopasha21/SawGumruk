@@ -60,7 +60,7 @@ export function calculateItem(row, input, direction) {
   for(const [key,kind] of [['gv','GV'],['igv','İGV'],['otvTotal','ÖTV'],['kdv','KDV']]){
     const rule=rates.find(r=>r.kind===kind);
     const manual=taxInputs[key];
-    if(!rule||(key==='otvTotal'&&input.pureSpecific)||[manual?.rate,manual?.amount,manual?.base].some(entered))continue;
+    if(!rule||(key==='otvTotal'&&(input.pureSpecific||input.ozelOtv))||[manual?.rate,manual?.amount,manual?.base].some(entered))continue;
     if(['otvTotal','kdv'].includes(key)&&rule.method==='nispi'&&!input.standardImport)continue;
     automaticRates.set(key,rule);
     if(key!=='otvTotal'||rule.method==='nispi')taxInputs[key]={rate:rule.percent};
@@ -78,7 +78,7 @@ export function calculateItem(row, input, direction) {
   const extra=standard?money(input.vatExtras,'Matraha eklenecek diğer gider ve ödemeler')??0n:0n;
   const chainOrder=[...units,'culture','trt','otvTotal','kdv'];
   const usingAuto=key=>standard&&['trt','otvTotal','kdv'].includes(key)&&applicable(key);
-  const autoBasis=k=>usingAuto(k)||(['gv','igv'].includes(k)&&applicable(k));
+  const autoBasis=k=>usingAuto(k)||(['gv','igv','emy'].includes(k)&&applicable(k));
   let starting=null;
   for(const k of chainOrder){
     const [key,label,short]=taxColumns.find(entry=>entry[0]===k);
@@ -97,6 +97,52 @@ export function calculateItem(row, input, direction) {
       taxAmounts[key]=amount;
       audit.push({key,short,rate:input.specificRate+' TL/birim',basis:fixed(units,4)+' '+input.specificUnit,amount:plain(amount),
         notes:'Maktu ÖTV: '+plain(amount)+' TL · '+input.specificSource+' · yürürlük: '+input.specificSince});
+      continue;
+    }
+    if(key==='otvTotal'&&input.ozelOtv){
+      // III sayılı liste genel hesabı (4760 m.11–12): max(nispi, asgari maktu) + maktu. Oranlar resmî kaynaktan girilir.
+      if(direction!=='İthalat')throw new Error('Özel ÖTV hesabı yalnız ithalat içindir.');
+      if(input.pureSpecific||[calc.rate,calc.amount,calc.base].some(entered))throw new Error('Özel ÖTV hesabı açıkken ÖTV satırına ayrıca oran, matrah veya tutar girmeyin.');
+      if(!validDate(input.taxDate)||!validDate(input.ozelYururluk)||input.ozelYururluk>input.taxDate||!entered(input.ozelKaynak))
+        throw new Error('Özel ÖTV için resmî kaynak ve vergiye esas tarihten sonra olmayan yürürlük tarihi gerekli.');
+      const tutun=/^24/.test(String(row.gtip??'').replace(/\D/g,''));
+      const pct=decimal(entered(input.ozelOran)?input.ozelOran:'0','Özel ÖTV nispi oranı');
+      const birim=input.ozelBirim;
+      if(!['adet','gram','litre','saf-litre','litre-derece'].includes(birim))throw new Error('Özel ÖTV asgari maktu birimini seçin.');
+      let olcu;
+      if(birim==='adet'||birim==='gram')olcu=decimal(input.ozelMiktar,'Vergi birimi miktarı ('+birim+')',{positive:true});
+      else {
+        const litre=decimal(input.ozelLitre,'Toplam hacim (L)',{positive:true});
+        if(birim==='litre')olcu=litre;
+        else {
+          const derece=decimal(input.ozelDerece,'Alkol derecesi',{positive:true});
+          if(derece[0]>100n*derece[1])throw new Error('Alkol derecesi %100’ü aşamaz.');
+          olcu=birim==='litre-derece'?mul(litre,derece):divideBy(mul(litre,derece),100);
+        }
+      }
+      let base=decimal('0');
+      if(pct[0]!==0n){
+        if(tutun)base=decimal(input.ozelPsf,'Toplam perakende satış fiyatı (TL)',{positive:true});
+        else {
+          let m=input.ozelMatrah;
+          if(!entered(m)&&standard){
+            if(starting===null||['gv','igv','trt'].some(k=>taxAmounts[k]===null))
+              throw new Error('Özel ÖTV’nin otomatik matrahı için kıymet, GV, İGV ve TRT bandrolünü belirleyin.');
+            if((taxAmounts.culture??0n)>0n)throw new Error('Kültür kesintisi varsa özel ÖTV’nin doğrulanmış matrahını girin.');
+            m=plain(starting+taxAmounts.trt);
+          }
+          base=decimal(m,'ÖTV hariç ithalat KDV matrahı',{positive:true});
+        }
+      }
+      const maktuAdet=entered(input.ozelMaktu)&&decimal(input.ozelMaktu,'Maktu ÖTV')[0]!==0n?decimal(input.ozelMaktuAdet,'Maktu vergi birimi sayısı (ör. paket)',{positive:true}):decimal('0');
+      const result=exciseAmounts({base,percent:entered(input.ozelOran)?input.ozelOran:'0',units:olcu,minimum:entered(input.ozelAsgari)?input.ozelAsgari:'0',
+        packages:maktuAdet,specific:entered(input.ozelMaktu)?input.ozelMaktu:'0'});
+      const amount=money(fixed(result.total),'ÖTV tutarı');
+      taxAmounts[key]=amount;
+      const birimAd={adet:'adet',gram:'gram',litre:'L','saf-litre':'L saf alkol','litre-derece':'L × derece'}[birim];
+      audit.push({key,short,rate:'%'+(input.ozelOran||'0')+' · asgari '+(input.ozelAsgari||'0')+' TL/'+birimAd+(entered(input.ozelMaktu)?' · maktu '+input.ozelMaktu+' TL':''),
+        basis:(pct[0]!==0n?fixed(base)+' TL '+(tutun?'toplam PSF':'ÖTV hariç KDV matrahı')+' · ':'')+fixed(olcu,4)+' '+birimAd,amount:plain(amount),
+        notes:'Özel ÖTV (III sayılı liste): '+amountNotes(result)+' · kaynak: '+String(input.ozelKaynak).slice(0,170)+' · yürürlük: '+input.ozelYururluk});
       continue;
     }
     if(key==='otvTotal'&&specialMode){
@@ -134,8 +180,9 @@ export function calculateItem(row, input, direction) {
       throw new Error(label+': Ya doğrudan TL tutarını girin ya da oran ve matrahı girin.');
     if(!hasRate&&(hasBase||useValue))throw new Error(label+': Oran girin.');
     if(hasRate&&useValue&&hasBase)throw new Error(label+': Bir matrah seçin; kıymet ve elle matrah birlikte kullanılamaz.');
-    if(hasRate&&useValue&&!['gv','igv'].includes(key))throw new Error(label+' için matrahı açıkça girin.');
-    const defaultValue=hasRate&&!hasBase&&['gv','igv'].includes(key);
+    if(hasRate&&useValue&&!['gv','igv','emy'].includes(key))throw new Error(label+' için matrahı açıkça girin.');
+    // EMY de GV gibi gümrük kıymeti üzerinden alınır (3350 sayılı Karar, IV sayılı liste).
+    const defaultValue=hasRate&&!hasBase&&['gv','igv','emy'].includes(key);
     // %0 oran (ör. resmî listeye göre “ÖTV uygulanmaz”) matrahtan bağımsız olarak 0 TL'dir; matrah beklenmez.
     if(hasRate&&!hasBase&&!useValue&&parsePercent(calc.rate,label+' oranı')[0]===0n){
       taxAmounts[key]=0n;

@@ -374,3 +374,17 @@ Proje sahibi: tarife ağacı mevzuat.net'teki gibi olsun. Telif kuralı gereği 
 - **Not:** `scripts/import-tgtc.py`'deki `ust` metni de aynı girintili maddeleri ayrı satır sayıyor olabilir; etkisi yalnız arama önerisinin alt satırı. Yıllık güncellemede birlikte düzeltilmeli.
 - **`kart/app.js`:** `agacCiz(d, fasilNo)`, `bolumGezgini`, `pozisyonSatirlari`; `agacYolu` `modules/gtip-karti.js`'te (test edilir).
 - **Testler:** `tests/tarife-agac.test.js` (4: 12 haneli kodlar `TGTC_KODLARI` ile birebir), `e2e/tarife-agac.spec.js` (2). `npm test`: 166 birim + 28 tarayıcı testi.
+
+## 19 Aralık 2026 · Claude — KEMT: otomatik vergiler, özel ÖTV, kişi bilgileri, temiz çıktı (Maviş'in alanı)
+
+Proje sahibi: KEMT'te GTİP girilince vergiler otomatik dolsun; sigara, alkol ve tütündeki gibi özel ÖTV gerektirenlerde de hesap yapılabilsin. Çıktıda taslak olduğunu belirten ifadeler olmasın, çünkü varakayı bu siteden hazırlayıp imzalayacaklar. Kişi bilgileri (ad, soyad, pasaport no) girilebilsin. Doğrudan istek olduğu için KEMT'te çalışıldı; Maviş'e bilgi:
+- **`kemt/calculate.js`:** `input.ozelOtv` ile III sayılı liste genel hesabı (`ozelOran`, `ozelAsgari`, `ozelBirim`, `ozelMiktar`, `ozelLitre`, `ozelDerece`, `ozelMatrah`, `ozelPsf`, `ozelMaktu`, `ozelMaktuAdet`, `ozelKaynak`, `ozelYururluk`). EMY oranı girilirse GV gibi kıymet üzerinden (`defaultValue`).
+- **`kemt/app.js`:**
+  - `otomatikAlanlar()`: EMY ve TRT (`data-otomatik`; kullanıcı yazınca onun olur).
+  - Canlı hesap: `updateCalcPreview` sonunda başarılıysa `showCalculation(..., {sessiz:true})` ve `checkedCalculation`. Kayıt kuralı aynı: TRT ve kültür kesintisi belirtilmeden kaydedilmez.
+  - Standart ithalat GTİP girilince açılıyor (`dataset.kullanici` ile elle tercih korunuyor).
+  - Kişi alanları Adı, Soyadı ve Pasaport no.
+  - `show()`: tek çıktı; `#print-check` (yalnız ekranda) eksik doğrulamayı söylüyor, yazdırmayı engellemiyor.
+- **`kemt/index.html`:** `#print-mode`, `#document-mark` ve `#document-disclaimer` kaldırıldı; `#calc-ozel-*` ve `#calc-trt-guide` eklendi; kişi bölümü açık.
+- **Açık iş:** III sayılı listenin alkol ve diğer tütün satırları için kaynaklı oranlar (Cumhurbaşkanı Kararları; RG ve GİB bu oturumda kapalı). Proje sahibi `resmigazete.gov.tr` ve `gib.gov.tr` (`cdn.gib.gov.tr`) izni verirse `data/rates.js` `EXCISE_RATES`'e eklenip KEMT'te özel ÖTV alanları kendiliğinden dolar.
+- **Testler:** `tests/kemt-hesap.test.js` (+5), `e2e/kemt-toplam-imza.spec.js` (güncellendi, +2), `e2e/kemt-akisi.spec.js` (TRT artık 0 geliyor). `npm test`: 171 birim + 30 tarayıcı testi.
