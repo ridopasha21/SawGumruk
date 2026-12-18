@@ -1,6 +1,7 @@
 # Değişiklik geçmişi
 
 ## 18.12.2026
+- GTS hariç sektörleri artık çözülüyor: 3350 sayılı Kararın EK-2 (GYÜ) ve EK-4 (EAGÜ) ürün grubu listeleri işlendi. Pakistan, Bangladeş, Sri Lanka, Etiyopya, Kamboçya ve Nepal için eşya hariç sektördeyse o grubun indirimi düşer ve GV kalan en düşük uygun oranla (ör. D-8, TPS-OIC veya Diğer Ülkeler) kendiliğinden dolar; sektör dışındaysa indirim uygulanır. Önceden bu ülkelerde GV hiç dolmuyor, yalnız uyarı çıkıyordu.
 - Doğrulama aralığı uyarısı: vergiye esas tarih 31.12.2026'dan sonraysa (veya GV oranlarının işlendiği 27.08.2026'dan önceyse) GTİP araştırması, GTİP kartı, genel vergi hesabı ve KEMT açıkça uyarır. Oranlar önceki yıldan taşınmaz. Yıl sonu güncelleme adımları `docs/yillik-guncelleme.md` içinde.
 - Vergiye esas tarih kendiliğinden dolar. KEMT kalem penceresinde alan boşsa belge bilgilerindeki olay tarihi, olay tarihi yoksa bugünün tarihi (İstanbul saatiyle) yazılır; altında nereden geldiği görünür. Elle yazılan veya kalemle kaydedilmiş tarih ezilmez. GTİP araştırmasında tarih artık bugünle açılır; oranlar tarih girmeden gelir. Genel vergi hesabı, alkol ve tütün, GTİP kartı ve tarife sayfası zaten bugünle açılıyordu. Eğitim ve KEMT rehberi metinleri yeni davranışa göre güncellendi.
 

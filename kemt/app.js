@@ -7,7 +7,7 @@ import { autoPool, findRecipe, readBank, recipeFill } from '../modules/tax-bank.
 import { mountCart } from './cart.js';
 import { LIMIT, asTl, cents, columns, exciseInput, templateColumns, moneyKeys, parseTsv, primaryTaxes, kemtTaxColumns, taxColumns, validate, reportTotals } from './model.js';
 import { calculateItem } from './calculate.js';
-import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani } from '../modules/mense.js';
+import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
@@ -440,7 +440,7 @@ function menseHesapla(code,date){
     authority:m.karar+', '+m.liste+' · '+m.sayfa+' · satır '+m.satir+' · '+ulke.ad+': '+grup+' sütunu',
     start:meta.baslangic,checkedThrough:meta.bitis,verifiedOn:meta.kontrol,verificationOnly:true,table:true,footnotes:[]};
   const du=m.GV.digerUlkeler;
-  note.textContent=ulke.ad+': GV %'+m.GV.oran.replace('.',',')+' ('+grup+')'+(du!==null?' · Diğer Ülkeler %'+du.replace('.',','):'')+'. '+
+  note.textContent=(m.gtsDisi?gtsDisiMetni(ulke,m.gtsDisi)+' ':'')+ulke.ad+': GV %'+m.GV.oran.replace('.',',')+' ('+grup+')'+(du!==null?' · Diğer Ülkeler %'+du.replace('.',','):'')+'. '+
     (m.GV.tercihli?'Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi) uygulanır; belge yoksa “Diğer Ülkeler” seç.':'Bu GTİP’te bu ülke için GV indirimi yok.')+
     (m.EMY?.oran&&Number(m.EMY.oran)>0?' Ek Mali Yükümlülük %'+m.EMY.oran.replace('.',',')+' ayrıca uygulanır; “Diğer vergiler” satırına gir.':'')+
     (m.tarimdaSutunYok?' Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.':'');

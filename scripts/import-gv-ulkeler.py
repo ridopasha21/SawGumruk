@@ -4,7 +4,8 @@ Kullanım:
   python3 scripts/import-gv-ulkeler.py kaynak/2026/3350-konsolide.zip --baslangic 2026-08-27 --bitis 2026-12-31 --kontrol 2026-12-17
 
 Çıktılar (üretilmiş dosyalar; elle düzenlenmez, tarayıcıda yalnız GTİP kartı yükler):
-  data/gumruk/ulkeler.json  · I, II ve IV sayılı listelerin GV ve Ek Mali Yükümlülük (EMY) sütunları, sütun başlıkları
+  data/gumruk/ulkeler.json  · I, II ve IV sayılı listelerin GV ve Ek Mali Yükümlülük (EMY) sütunları, sütun başlıkları;
+                              EK-2 (GYÜ) ve EK-4 (EAGÜ) ürün grubu listelerinden GTS sektörleri (hariç sektör çözümü için)
   data/gumruk/kosullu.json  · V (askıya alınan), VI ve VII (nihai kullanım) sayılı listeler: eşya tanımına bağlı uyarılar
 
 Kurallar:
@@ -16,6 +17,7 @@ Kurallar:
 import argparse, hashlib, io, json, re, zipfile
 from pathlib import Path
 import openpyxl
+import xlrd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data' / 'gumruk'
@@ -24,6 +26,35 @@ SANAYI = {'1': 'S1', '2': 'KATAR', '3': 'BAE', '4': 'EAGÜ', '5': 'ÖTDÜ', '6':
 ADLAR = {'AB': 'AB', 'BK': 'BK', 'EFTA': 'EFTA', 'B-HER': 'B-HER', 'B-HER.': 'B-HER', 'F.ADA': 'F.ADA', 'G.KORE': 'G.KORE',
          'MLZ': 'MLZ', 'KOS': 'KOS', 'SNG': 'SNG', 'VNZ': 'VNZ', 'BAE': 'BAE', 'GÜR': 'GÜR', 'TPS-OIC': 'TPS-OIC', 'D-8': 'D-8',
          'EAGÜ': 'EAGÜ', 'ÖTDÜ': 'ÖTDÜ', 'GYÜ': 'GYÜ', 'DÜ': 'DÜ'}
+
+
+def gts_sektor(z):
+    """EK-2 (GYÜ) ve EK-4 (EAGÜ) ürün grubu listeleri: sektör (S-11a…) → GTİP önekleri ve aralıkları.
+    Önek “4202”, aralık “95030035-95030099” biçimindedir. EK-1'deki hariç sektörler bu listelerle çözülür."""
+    out = {}
+    for grup, dosya in (('GYÜ', 'EK-2.xls'), ('EAGÜ', 'EK-4.xls')):
+        sh = xlrd.open_workbook(file_contents=z.read(dosya)).sheet_by_index(0)
+        bas, bolum, sektor = None, '', {}
+        for r in range(sh.nrows):
+            v = [str(c).strip() for c in sh.row_values(r)] + [''] * 3
+            if v[0] == 'BÖLÜM':
+                bas = r; continue
+            if bas is None or not v[2]:
+                continue
+            if v[0]:
+                bolum = v[0][0].upper() + v[0][1:]
+            g = v[2]
+            m = re.match(r'^(\d{2})\.\s*Fas', g, re.I)
+            if m:
+                ogeler = [m.group(1)]
+            elif ' ila ' in g:
+                a_, b_ = (re.sub(r'\D', '', x) for x in g.split(' ila ', 1))
+                ogeler = [a_ + '-' + b_]
+            else:
+                ogeler = [re.sub(r'\D', '', k) for k in re.findall(r'\d{2}\.\d{2}(?:\.\d{2}){0,4}|\d{4}(?:\.\d{2}){0,4}', g)]
+            sektor.setdefault(bolum, []).extend(o for o in ogeler if o)
+        out[grup] = {k: sorted(set(v)) for k, v in sektor.items()}
+    return out
 
 
 def sha256(path):
@@ -139,7 +170,8 @@ def main():
     meta = {'karar': '3350 sayılı Karar', 'dosya': Path(a.zip3350).name, 'sha256': sha256(a.zip3350),
             'url': 'https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/rejim%202026%20%2827-08-2026%29.zip',
             'baslangic': a.baslangic, 'bitis': a.bitis, 'kontrol': a.kontrol}
-    (OUT / 'ulkeler.json').write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    gts = gts_sektor(z)
+    (OUT / 'ulkeler.json').write_text(json.dumps({'meta': meta, 'sayfalar': sayfalar, 'satirlar': paket, 'gtsSektor': gts}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
     # V, VI, VII: koşullu (eşya tanımı / nihai kullanım) uyarıları
     kosullu = {}

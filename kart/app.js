@@ -1,7 +1,7 @@
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
-import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar } from '../modules/mense.js';
+import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar, gtsDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
@@ -125,6 +125,7 @@ async function ekBilgiler(d, tarih, ozet) {
       blok.append(el('p', 'Menşe ' + ulke.ad + ': GV %' + m.GV.oran.replace('.', ',') + ' · ' + grup + ' sütunu' + (m.GV.digerUlkeler !== null ? ' · Diğer Ülkeler %' + m.GV.digerUlkeler.replace('.', ',') : '')));
       blok.append(el('p', m.GV.tercihli ? 'Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır (A.TR, EUR.1, EUR-MED, menşe beyanı, GTS belgesi).' : 'Bu GTİP’te bu ülke için GV indirimi yok.', 'muted'));
       if (m.gtsHaric) blok.append(el('p', 'GTS hariç sektörleri: ' + m.gtsHaric + '. Eşya bu sektördeyse tercih uygulanmaz.', 'degisim'));
+      if (m.gtsDisi) blok.append(el('p', gtsDisiMetni(ulke, m.gtsDisi), 'degisim'));
       if (m.tarimdaSutunYok) blok.append(el('p', 'Tarım ürünlerinde bu ülke için tabloda ayrı sütun yok; anlaşmadaki kota ve tavizleri ayrıca kontrol et.', 'muted'));
       const k = el('p', '', 'kaynak'); k.append(dis(m.karar + ', ' + m.liste + ' · ' + m.sayfa + ' · satır ' + m.satir, m.kaynak)); blok.append(k);
     }

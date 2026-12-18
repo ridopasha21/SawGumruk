@@ -50,25 +50,66 @@ export function satirCoz(veri, gtip) {
   return { sayfa: sema, satir: +satir, sutunlar: sema.sutunlar.map((c, i) => ({ ...c, oran: v[i] === '' ? null : v[i] })) };
 }
 
+// EK-1 hariç sektör metni → kurallar. "S-8b (yalnız 42. fasıl), S-11b" → [{sektor:'S-8b', yalniz:['42']}, {sektor:'S-11b', yalniz:null}]
+export function haricCoz(metin) {
+  if (!metin) return [];
+  return [...metin.matchAll(/(S-\d+[a-z]?)(?:\s*\(yalnız\s*([^)]*)\))?/gi)].map(m => ({
+    sektor: m[1].replace(/^s/, 'S'),
+    yalniz: m[2] ? [...m[2].matchAll(/(\d{2})\.\s*fasıl|(\d{4}(?:\.\d{2})*)/gi)].map(x => x[1] ?? x[2].replace(/\D/g, '')) : null,
+  }));
+}
+
+const ogeEslesir = (d, o) => {
+  if (!o.includes('-')) return d.startsWith(o);
+  const [a, b] = o.split('-'), p = d.slice(0, a.length);
+  return p >= a && p <= b;
+};
+
+// Bu GTİP, ülkenin hariç sektörlerinden birine giriyorsa o GTS grubunun (GYÜ/EAGÜ) tercihi uygulanmaz.
+// Sektörler 3350 EK-2 (GYÜ) ve EK-4 (EAGÜ) listelerinden gelir (ulkeler.json → gtsSektor).
+export function gtsHaricGruplar(veri, gtip, ulke) {
+  const d = String(gtip).replace(/\D/g, '');
+  const kurallar = haricCoz(ulke?.haric);
+  if (!kurallar.length || !veri?.gtsSektor) return null;
+  const out = [];
+  for (const grup of ['GYÜ', 'EAGÜ']) {
+    if (!ulke.gruplar.includes(grup)) continue;
+    const liste = veri.gtsSektor[grup] ?? {};
+    const vuran = kurallar.filter(k => k.yalniz ? k.yalniz.some(p => d.startsWith(p)) : (liste[k.sektor] ?? []).some(o => ogeEslesir(d, o)));
+    if (vuran.length) out.push({ grup, sektorler: vuran.map(k => k.sektor) });
+  }
+  return out;
+}
+
 const kucuk = (a, b) => a === null ? b : b === null ? a : (Number(b.oran) < Number(a.oran) ? b : a);
 
 // Seçilen ülke için GV ve EMY: uyan sütunlardan en düşük oran; Diğer Ülkeler karşılaştırma için ayrıca verilir.
+export const gtsDisiMetni = (ulke, gtsDisi) => gtsDisi?.length
+  ? 'Bu GTİP ' + ulke.ad + ' için GTS hariç sektöründe (' + gtsDisi.map(h => h.sektorler.join(', ') + ' · ' + h.grup).join('; ') + '): bu grubun indirimi uygulanmadı.'
+  : '';
+
 export function menseOrani(veri, gtip, ulke) {
   const c = satirCoz(veri, gtip);
   if (!c || !ulke) return null;
   const sonuc = {};
+  // GTS hariç sektörü: sektör listeleri varsa çözülür, o grup bu GTİP için hesaba katılmaz
+  const haric = gtsHaricGruplar(veri, gtip, ulke);
+  const disla = new Set((haric ?? []).map(h => h.grup));
+  const gruplar = ulke.gruplar.filter(g => !disla.has(g));
   for (const tur of ['GV', 'EMY']) {
     const sutun = c.sutunlar.filter(s => s.tur === tur);
     if (!sutun.length) continue;
     const du = sutun.find(s => s.gruplar.length === 1 && s.gruplar[0] === 'DÜ') ?? null;
-    const uyan = sutun.filter(s => s.oran !== null && s.gruplar.some(g => ulke.gruplar.includes(g)));
+    const uyan = sutun.filter(s => s.oran !== null && s.gruplar.some(g => gruplar.includes(g)));
     const en = uyan.reduce((a, s) => kucuk(a, s), null);
     sonuc[tur] = { oran: en?.oran ?? null, gruplar: en?.gruplar ?? [], digerUlkeler: du?.oran ?? null, uyanlar: uyan.map(s => ({ gruplar: s.gruplar, oran: s.oran })),
       tercihli: Boolean(en && du && en !== du && Number(en.oran) < Number(du.oran)) };
   }
   const gts = ['EAGÜ', 'ÖTDÜ', 'GYÜ'];
   return { ...sonuc, liste: c.sayfa.liste, sayfa: c.sayfa.sayfa, satir: c.satir, kaynak: veri.meta.url, karar: veri.meta.karar,
-    gtsHaric: ulke.haric && sonuc.GV?.gruplar.some(g => gts.includes(g)) ? ulke.haric : null,
+    // Sektör listesi yoksa (eski veri) eski davranış: uyarı ver, GV'yi otomatik doldurma
+    gtsHaric: haric === null && ulke.haric && sonuc.GV?.gruplar.some(g => gts.includes(g)) ? ulke.haric : null,
+    gtsDisi: haric?.length ? haric : null,
     tarimdaSutunYok: c.sayfa.liste !== 'II sayılı Liste' || !c.sayfa.sutunlar.some(s => s.gruplar.includes('S1')) ?
       ulke.gruplar.length > 1 && !c.sutunlar.some(s => s.gruplar.some(g => g !== 'DÜ' && ulke.gruplar.includes(g))) : false };
 }

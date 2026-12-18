@@ -285,7 +285,7 @@ Proje sahibi: “Direksiyon sende.” · “KEMT hazırlarken menşe ülke için
   - `kemt/style.css`: seçim kutusu.
   - EMY'nin KEMT'te otomatik doldurulması yok; not olarak “Diğer vergiler satırına gir” yazıyor.
 - **Testler:** `tests/mense.test.js`, `e2e/mense.spec.js`. `npm test`: 134 birim + 12 tarayıcı testi.
-- **Açık iş:** GTS hariç sektörlerin (S-8b, S-11a…) EK-2/EK-4 ürün grubu listelerinden otomatik çözümü. Şimdilik uyarı veriliyor ve GV otomatik dolmuyor.
+- ~~**Açık iş:** GTS hariç sektörlerin (S-8b, S-11a…) EK-2/EK-4 ürün grubu listelerinden otomatik çözümü.~~ 18.12.2026'da yapıldı (aşağıda).
 
 ## 17 Aralık 2026 · Claude — gözetim kıymetleri
 
@@ -317,3 +317,10 @@ Proje sahibi: “Vergiye esas tarih otomatik dolsun.” KEMT için seçimi: “O
 - Kullanıldığı yerler: `gtip/tax.js`, `kart/` (`#kapsam-uyari`), `vergi/app.js` (ÖTV ipucu alanı) ve **`kemt/app.js`** (kalem penceresindeki tarife notu; Maviş'in alanı, tek satırlık koşul).
 - Yıl sonu adımları: `docs/yillik-guncelleme.md`. 2027 kararları yayımlanınca (beklenen 29–31.12.2026) kim önce görürse o sırayla işler.
 - Testler: `tests/veri-kapsami.test.js`, `e2e/vergi-tarihi.spec.js` (3. test). `npm test`: 147 birim + 18 tarayıcı testi.
+
+## 18 Aralık 2026 · Claude — GTS hariç sektörlerin çözümü
+
+- **Veri:** `scripts/import-gv-ulkeler.py` 3350 paketindeki EK-2.xls (GYÜ) ve EK-4.xls (EAGÜ) ürün grubu listelerini de okuyor; `data/gumruk/ulkeler.json` içinde `gtsSektor` (sektör → fasıl, pozisyon, GTİP veya “a-b” aralığı). Mevcut satırlar ve sütunlar birebir aynı kaldı.
+- **`modules/mense.js`:** `haricCoz` EK-1 metnini (“S-8b (yalnız 42. fasıl), S-11b”) kurallara çevirir; `gtsHaricGruplar` GTİP'in hariç sektöre girip girmediğine bakar. Giriyorsa o grup (GYÜ veya EAGÜ) hesaba katılmaz, `gtsDisi` döner ve GV kalan en düşük uygun orandan dolar. Sektör listesi olmayan eski veride eski davranış (`gtsHaric` uyarısı, otomatik doldurma yok) korunur.
+- **`kemt/app.js` (Maviş'in alanı):** menşe notunun başına `gtsDisiMetni` eklendi; GV artık bu ülkelerde de otomatik doluyor. `kart/app.js`: aynı not.
+- **Testler:** `tests/mense.test.js` (yeni test; eski veri davranışı ayrıca korunuyor). `npm test`: 148 birim + 18 tarayıcı testi.
