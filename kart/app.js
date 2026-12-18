@@ -3,6 +3,7 @@ import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
+import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 
 const $ = id => document.getElementById(id);
@@ -83,6 +84,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
 
   const ozet = vergiOzeti(d, tarih);
   $('vergi-not').textContent = 'Diğer Ülkeler sütunu · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
+  const kapsam = kapsamUyarisi(tarih);
+  $('kapsam-uyari').textContent = kapsam; $('kapsam-uyari').hidden = !kapsam;
   $('vergiler').replaceChildren(...Object.entries(ozet).flatMap(([t, v]) => vergiSatiri(t, v)));
   ekBilgiler(d, tarih, ozet);
   gozetimGoster(d, tarih);

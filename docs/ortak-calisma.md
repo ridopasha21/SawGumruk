@@ -310,3 +310,10 @@ Proje sahibi: “Vergiye esas tarih otomatik dolsun.” KEMT için seçimi: “O
 - **`gtip/tax.js`:** `#tariff-date` boşsa bugün.
 - **Metinler:** `data/egitim.js` (KEMT dersi ve sorusu), `data/rehberler.js` (KEMT rehberi 2. adım). Eski “tahmin edilmez, ayrıca girilir” ifadesi kaldırıldı.
 - **Testler:** `e2e/vergi-tarihi.spec.js` (2 test). `npm test`: 145 birim + 17 tarayıcı testi.
+
+## 18 Aralık 2026 · Claude — doğrulama aralığı uyarısı ve yıl sonu planı
+
+- Vergiye esas tarih bugünle dolduğu için 1 Ocak 2027'de bütün otomatik oranlar “kayıt yok” görünecekti. Yeni `modules/veri-kapsami.js` ortak bitişi (`META` ve `KONTROL`) okuyup açık uyarı veriyor; oran önceki yıldan taşınmıyor.
+- Kullanıldığı yerler: `gtip/tax.js`, `kart/` (`#kapsam-uyari`), `vergi/app.js` (ÖTV ipucu alanı) ve **`kemt/app.js`** (kalem penceresindeki tarife notu; Maviş'in alanı, tek satırlık koşul).
+- Yıl sonu adımları: `docs/yillik-guncelleme.md`. 2027 kararları yayımlanınca (beklenen 29–31.12.2026) kim önce görürse o sırayla işler.
+- Testler: `tests/veri-kapsami.test.js`, `e2e/vergi-tarihi.spec.js` (3. test). `npm test`: 147 birim + 18 tarayıcı testi.

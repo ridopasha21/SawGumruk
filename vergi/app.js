@@ -3,6 +3,7 @@ import { fromGeneral, storeRecipe } from '../modules/tax-bank.js';
 import { formatMoney, moneyInput, readSheet, aggregate, rowAmounts, hasInput, COLUMNS, TAXES } from './sheet.js';
 import { readResearchHandoff } from '../modules/research-handoff.js';
 import { taxRateText } from '../modules/gtip-tax.js';
+import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { syncBandrol } from '../modules/bandrol-controls.js';
 import { calculateCustomsOnly, getCustomsRate, getNispiExcise, getStandardVat, normalizeTariff, validDate } from '../hesaplama.js';
 const $ = id => document.getElementById(id);
@@ -41,6 +42,8 @@ function controls(){
     hint.append(link,' · ');
   }
   if(otv||vat)hint.append('Standart ithalat matrahı açık ve ilgili satır boşsa oran otomatik uygulanır. “ÖTV uygulanmaz” her durumda %0’dır.');
+  const kapsam=kapsamUyarisi(date.value);
+  if(kapsam){const p=tag('p',kapsam);p.className='degisim';hint.prepend(p);}
   renderExciseGuide($('general-otv-guide'),{
     code:key,date:date.value,rate:form.elements.manualOtvRate,amount:form.elements.manualOtvAmount,
     onChoice:()=>{form.querySelector('#finish-taxes').open=true; form.elements.manualOtvRate.dispatchEvent(new Event('input',{bubbles:true}));}
