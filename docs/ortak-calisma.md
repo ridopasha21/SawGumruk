@@ -324,3 +324,9 @@ Proje sahibi: “Vergiye esas tarih otomatik dolsun.” KEMT için seçimi: “O
 - **`modules/mense.js`:** `haricCoz` EK-1 metnini (“S-8b (yalnız 42. fasıl), S-11b”) kurallara çevirir; `gtsHaricGruplar` GTİP'in hariç sektöre girip girmediğine bakar. Giriyorsa o grup (GYÜ veya EAGÜ) hesaba katılmaz, `gtsDisi` döner ve GV kalan en düşük uygun orandan dolar. Sektör listesi olmayan eski veride eski davranış (`gtsHaric` uyarısı, otomatik doldurma yok) korunur.
 - **`kemt/app.js` (Maviş'in alanı):** menşe notunun başına `gtsDisiMetni` eklendi; GV artık bu ülkelerde de otomatik doluyor. `kart/app.js`: aynı not.
 - **Testler:** `tests/mense.test.js` (yeni test; eski veri davranışı ayrıca korunuyor). `npm test`: 148 birim + 18 tarayıcı testi.
+
+## 18 Aralık 2026 · Claude — yan menüler ve telefonda ana sayfaya dönüş
+
+- `vergi/`, `alkol-tutun/` ve **`kemt/index.html`** (Maviş'in alanı; yalnız `<nav>` ve üst satır) yan menüleri ana sayfadaki listenin aynısı yapıldı. Daha önce Maviş'e not edilen “KEMT yan menüsü eski” işi böylece kapandı.
+- Telefonda yan menü gizli; bu üç sayfada üst satırdaki “sawmua” ana sayfa bağlantısı oldu (KEMT'te telefondan başka sayfaya geçiş yoktu).
+- `tests/gezinme.test.js`: yeni bir araç ana sayfaya eklenirse diğer yan menüler güncellenmeden test geçmez.
