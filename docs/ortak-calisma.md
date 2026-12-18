@@ -366,3 +366,11 @@ Proje sahibi: GTİP arama motorunda bir muayene memurunun bilmesi gereken her ş
 - **Araştırma (`kart/`):** başlık “Araştırma”. `ara()` kelimede `adaGoreAra` (5) ve `mevzuat-search.js` `ara` (6) sonuçlarını ayrı gruplarla gösterir; içe aktarılmış madde metinleri ilk kelime aramasında yüklenir. `?q=` ile açılabilir. Rehberler ve mevzuat dizini sayfa altında (`#mevzuat`). `#hesaba` kaldırıldı; yerine `#kopyala` ve KEMT bağlantısı.
 - **`gtip/`:** dokunulmadı, adresinden açılır; `e2e/gtip-arastirma.spec.js` artık doğrudan `/gtip/` ile başlıyor.
 - **Testler:** `e2e/arastirma.spec.js` (3). `npm test`: 162 birim + 26 tarayıcı testi.
+
+## 19 Aralık 2026 · Claude — tarife ağacı cetvel düzeninde
+
+Proje sahibi: tarife ağacı mevzuat.net'teki gibi olsun. Telif kuralı gereği yalnız işleyiş örnek alındı (bölümden koda kadar tam ağaç, girintili düzeyler, seçili yolun vurgusu); görünüş ve metinler resmî cetvelden.
+- **Veri:** `scripts/import-tarife-agac.py "2026 TGTC.zip"` → `data/tarife/agac/NN.json` (`[kod, tire, tanım]`, 97 fasıl, 24.394 satır, 1,6 MB; fasıl başına yalnız gerektiğinde yüklenir). Kaynak özellikleri: pozisyon satırı yazılmamış pozisyonlar (ör. 0501.00.00.00.00, 1101.00) tire 0 sayılır; 28 ve 29. fasıllarda tanım içindeki girintili “- …” maddeleri devam satırıdır (girinti ≥ 4 boşluk).
+- **Not:** `scripts/import-tgtc.py`'deki `ust` metni de aynı girintili maddeleri ayrı satır sayıyor olabilir; etkisi yalnız arama önerisinin alt satırı. Yıllık güncellemede birlikte düzeltilmeli.
+- **`kart/app.js`:** `agacCiz(d, fasilNo)`, `bolumGezgini`, `pozisyonSatirlari`; `agacYolu` `modules/gtip-karti.js`'te (test edilir).
+- **Testler:** `tests/tarife-agac.test.js` (4: 12 haneli kodlar `TGTC_KODLARI` ile birebir), `e2e/tarife-agac.spec.js` (2). `npm test`: 166 birim + 28 tarayıcı testi.

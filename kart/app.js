@@ -1,6 +1,6 @@
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
-import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali } from '../modules/gtip-karti.js';
+import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar, gtsDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
@@ -111,7 +111,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     li(Object.assign(el('a', 'Mevzuat ve rehberler'), { href: '../mevzuat/' })),
   );
 
-  takipDugmesi(); await agacCiz(d, fas);
+  takipDugmesi(); await agacCiz(d);
   if (gecmis) history.replaceState(null, '', '?gtip=' + d + (tarih !== bugun ? '&tarih=' + tarih : '') + ($('mense').value ? '&mense=' + encodeURIComponent($('mense').value) : ''));
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
 }
@@ -171,33 +171,81 @@ async function duEmy(d) {
 }
 const noktaliGuvenli = d => d.length === 12 ? noktali(d) : d;
 
-async function agacCiz(d, fas) {
-  const poz = d.slice(0, 4), host = $('agac');
-  $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · Fasıl ' + d.slice(0, 2)), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
-  const pozlar = Object.keys(fas?.tanimlar ?? {}).filter(k => k.length === 4).sort();
+// Tarife ağacı: resmî cetveldeki satır sırası ve tire düzeyi (data/tarife/agac, scripts/import-tarife-agac.py).
+// Bölüm › fasıl › pozisyon gezintisi; seçili kodun pozisyonu açık, üst satırları (yolu) vurgulu.
+const agacVeri = new URL('../data/tarife/agac/', import.meta.url), agaclar = new Map();
+const agacYukle = no => agaclar.get(no) ?? agaclar.set(no, fetch(new URL(no + '.json', agacVeri)).then(r => r.ok ? r.json() : null).catch(() => null)).get(no);
+const agacKod = k => k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.length === 12 ? noktali(k) : k.replace(/^(\d{4})(\d+)$/, (m, a, b) => a + '.' + b.match(/.{1,2}/g).join('.'));
+function bolumGezgini(fasilNo, acik = false) {
+  const det = el('details', '', 'agac-bolumler'), sum = el('summary', 'Bölüm ve fasıllar');
+  det.append(sum);
+  det.addEventListener('toggle', () => {
+    if (!det.open || det.childElementCount > 1) return;
+    const ul = el('ul');
+    for (const b of genel.bolumler) {
+      const li = el('li'), bd = el('details'); bd.open = b.fasillar.some(f => f.no === fasilNo);
+      const bs = el('summary'); bs.append(el('span', 'Bölüm ' + b.bolum, 'num agac-kod'), el('span', b.baslik, 'agac-metin')); bd.append(bs);
+      const fl = el('ul');
+      for (const f of b.fasillar) {
+        const fb = el('button', '', 'agac-fasil-sec'); fb.type = 'button';
+        fb.append(el('span', f.no, 'num agac-kod'), ' ', f.baslik);
+        if (f.no === fasilNo) fb.setAttribute('aria-current', 'true');
+        fb.addEventListener('click', () => agacCiz(aktif ?? '', f.no));
+        const fli = el('li'); fli.append(fb); fl.append(fli);
+      }
+      bd.append(fl); li.append(bd); ul.append(li);
+    }
+    det.append(ul);
+  });
+  det.open = acik;
+  return det;
+}
+async function agacCiz(d, fasilNo = d.slice(0, 2)) {
+  const host = $('agac'); await genelYukle();
+  const [agac, fas] = await Promise.all([agacYukle(fasilNo), fasilYukle(fasilNo)]);
+  const bolum = genel.bolumler.find(b => b.fasillar.some(f => f.no === fasilNo));
+  $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
+  if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu fasılın ağacı yüklenemedi.', 'muted')); return; }
+  const s = agac.satirlar, sec = s.findIndex(r => r[0] === d), yol = sec >= 0 ? agacYolu(s, sec) : new Set();
   const liste = el('ul', '', 'agac-pozlar');
-  for (const p of pozlar) {
-    const item = el('li'), det = el('details'); det.open = p === poz;
-    const sum = el('summary'); sum.append(el('span', p.slice(0, 2) + '.' + p.slice(2), 'num agac-kod'), el('span', fas.tanimlar[p], 'agac-metin')); sum.title = fas.tanimlar[p];
+  // Pozisyon grupları tire 0 satırlarından başlar; pozisyon satırı cetvelde yazılmamışsa ilk kodlu satır grubun başıdır.
+  let i = 0;
+  while (i < s.length) {
+    let j = i + 1; while (j < s.length && s[j][1] !== 0) j++;
+    const bas = i, son = j, item = el('li');
+    i = j;
+    if (s[bas][0].length === 12 && son === bas + 1) { item.append(pozisyonSatirlari(s, bas, son, d, yol)); liste.append(item); continue; }
+    const det = el('details');
+    det.open = sec >= bas && sec < son;
+    const sum = el('summary'); sum.append(el('span', agacKod(s[bas][0]), 'num agac-kod'), el('span', s[bas][2], 'agac-metin')); sum.title = s[bas][2];
     det.append(sum);
-    det.addEventListener('toggle', () => { if (det.open && det.childElementCount === 1) det.append(kodListesi(p, d)); });
-    if (det.open) det.append(kodListesi(p, d));
+    const doldur = () => { if (det.childElementCount === 1) det.append(pozisyonSatirlari(s, bas + 1, son, d, yol)); };
+    det.addEventListener('toggle', () => { if (det.open) doldur(); });
+    if (det.open) doldur();
     item.append(det); liste.append(item);
   }
-  host.replaceChildren(liste);
+  const arac = el('p', '', 'agac-arac'), hepsi = el('button', 'Tümünü aç'); hepsi.type = 'button';
+  hepsi.addEventListener('click', () => { const ac = hepsi.textContent === 'Tümünü aç'; liste.querySelectorAll(':scope > li > details').forEach(x => { x.open = ac; }); hepsi.textContent = ac ? 'Tümünü kapat' : 'Tümünü aç'; });
+  arac.append(hepsi);
+  host.replaceChildren(bolumGezgini(fasilNo), arac, liste);
   // Yalnız ağaç kutusunun içinde kaydır; sayfanın kendisi yerinde kalır.
-  const kutu = host.closest('.kart-agac'), sec = host.querySelector('[aria-current="true"]');
-  if (matchMedia('(max-width: 959px)').matches) $('agac-kap').open = false;
-  else if (kutu && sec) kutu.scrollTop = sec.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
+  const kutu = host.closest('.kart-agac'), secili = host.querySelector('[aria-current="true"]:not(.agac-fasil-sec)');
+  if (matchMedia('(max-width: 959px)').matches) { if (fasilNo === d.slice(0, 2)) $('agac-kap').open = false; }
+  else if (kutu && secili) kutu.scrollTop = secili.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
 }
-function kodListesi(p, d) {
+function pozisyonSatirlari(s, bas, son, d, yol) {
   const ul = el('ul', '', 'agac-kodlar');
-  for (const r of satirlar.filter(x => x[0].startsWith(p))) {
-    const a = Object.assign(el('a'), { href: '?gtip=' + r[0] });
-    a.append(el('span', noktali(r[0]), 'num agac-kod'), ' ', r[1]);
-    if (r[0] === d) a.setAttribute('aria-current', 'true');
-    a.addEventListener('click', e => { e.preventDefault(); kartGoster(r[0]); window.scrollTo({ top: 0 }); });
-    const li = el('li'); li.append(a); ul.append(li);
+  for (let k = bas; k < son; k++) {
+    const [kod, tire, metin] = s[k], li = el('li', '', 'agac-t' + Math.min(tire, 6) + (yol.has(k) ? ' agac-yol' : ''));
+    li.style.setProperty('--tire', tire);
+    const ic = [el('span', '- '.repeat(tire).trim(), 'agac-tire'), ...(kod ? [el('span', agacKod(kod), 'num agac-kod'), ' '] : []), metin];
+    if (kod.length === 12) {
+      const a = Object.assign(el('a'), { href: '?gtip=' + kod }); a.append(...ic);
+      if (kod === d) a.setAttribute('aria-current', 'true');
+      a.addEventListener('click', e => { e.preventDefault(); kartGoster(kod); window.scrollTo({ top: 0 }); });
+      li.append(a);
+    } else { const sp = el('span', '', 'agac-ara'); sp.append(...ic); li.append(sp); }
+    ul.append(li);
   }
   return ul;
 }
@@ -319,3 +367,4 @@ takipCiz();
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
 if (ilk) kartGoster(ilk, { gecmis: false });
+else genelYukle().then(() => { if (!aktif) $('agac').replaceChildren(bolumGezgini('', true)); });

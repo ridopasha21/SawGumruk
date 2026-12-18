@@ -20,8 +20,11 @@
 .agac-pozlar summary::before{content:'▸';color:var(--muted);flex:none}
 .agac-pozlar details[open]>summary::before{content:'▾'}
 .agac-metin{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}
-.agac-kodlar{padding:0 0 8px 6px}
-.agac-kodlar a{display:block;padding:5px 8px;border-radius:7px;color:var(--fg);text-decoration:none;font-size:.85rem;line-height:1.35}
+.agac-kodlar{padding:0 0 8px 2px}
+.agac-kodlar a,.agac-ara{display:block;padding:4px 8px 4px calc(8px + var(--tire,0) * 10px);border-radius:7px;color:var(--fg);text-decoration:none;font-size:.85rem;line-height:1.35;text-indent:calc(var(--tire,0) * -6px)}
+.agac-ara{color:var(--muted)}
+.agac-yol>a,.agac-yol>.agac-ara{color:var(--fg);font-weight:600}
+.agac-tire{color:var(--muted);margin-right:5px;font-weight:400;white-space:nowrap}
 .agac-kodlar a:hover{background:var(--sub)}
 .agac-kodlar a[aria-current=true]{background:var(--sub);box-shadow:inset 3px 0 var(--gold-fill);font-weight:600}
 .agac-kod{color:var(--muted);font-weight:600;white-space:nowrap}
@@ -102,3 +105,13 @@
 .mevzuat-bolum li{margin:4px 0;overflow-wrap:anywhere}
 .mevzuat-bolum .refs a{font-size:.86rem}
 .mevzuat-dizin small{display:block}
+/* Tarife ağacı: bölüm ve fasıl gezintisi */
+.agac-bolumler{margin:4px 0 6px;font-size:.88rem}
+.agac-bolumler>summary{cursor:pointer;font-weight:600;padding:4px 2px;color:var(--link)}
+.agac-bolumler ul{list-style:none;margin:0;padding:0 0 0 4px}
+.agac-bolumler li>details>summary{cursor:pointer;padding:5px 2px;display:flex;gap:6px;align-items:baseline;line-height:1.35}
+.agac-fasil-sec{all:unset;box-sizing:border-box;display:block;width:100%;padding:4px 8px;border-radius:7px;cursor:pointer;line-height:1.35}
+.agac-fasil-sec:hover,.agac-fasil-sec:focus-visible{background:var(--sub);outline:2px solid var(--link);outline-offset:-2px}
+.agac-fasil-sec[aria-current=true]{background:var(--sub);font-weight:600}
+.agac-arac{margin:2px 0 6px;text-align:right}
+.agac-arac button{font-size:.8rem;padding:3px 10px}

@@ -51,3 +51,11 @@ export function guncellik(tarifeKaynagi) {
     { ad: 'Kontrol', metin: 'Son kontrol ' + tr(KONTROL.verifiedOn) + ' · otomatik kullanım ' + tr(KONTROL.checkedThrough) + ' tarihine kadar; sonrası Resmî Gazete takibiyle yeniden doğrulanır.' },
   ].filter(Boolean);
 }
+
+// Tarife ağacında seçili satırın üst satırları (yolu): geriye doğru, tire düzeyi daha küçük olan ilk satırlar.
+// satirlar: [[kod, tire, tanım], ...] (data/tarife/agac/NN.json); dönüş: satır sıra numaraları.
+export function agacYolu(satirlar, i) {
+  const yol = new Set([i]); let t = satirlar[i][1];
+  for (let j = i - 1; j >= 0 && t > 0; j--) if (satirlar[j][1] < t) { yol.add(j); t = satirlar[j][1]; }
+  return yol;
+}

@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Tarife ağacı cetvel düzeninde
+- Araştırma'daki tarife ağacı artık resmî cetvelin satır sırasını ve tire düzeyini birebir gösteriyor: kodsuz ara başlıklar (“- - Diğerleri”, “- - - Bünyesinde bir fan olanlar”) dahil. Kaynak: Ticaret Bakanlığı 2026 TGTC paketi; yalnız kod ve tanım alındı.
+- Seçili kodun pozisyondan koda kadar üst satırları kalın; kod işaretli. Ağacın başında “Bölüm ve fasıllar” ile bütün bölüm ve fasıllar arasında gezilebiliyor; kod seçilmeden açıldığında bölüm listesi açık geliyor. “Tümünü aç” düğmesi var.
+
 ## 19.12.2026 · Site iki çalışma yerine indi
 - Menüde ve ana sayfada yalnız iki yer var: **Araştırma** ve **KEMT varakası**. Genel vergi hesabı, özel vergi hesabı, eski GTİP araştırması, mevzuat, eğitim ve tarife çalışma sayfaları menüden kalktı; hiçbir şey silinmedi, eski adresler açılmaya devam ediyor.
 - Araştırma (eski GTİP kartı, `kart/`): tek kutuya kod, eşya adı ya da mevzuat kelimesi yazılır. Kelimeyle aramada sonuçlar “GTİP” ve “Mevzuat ve rehberler” başlıkları altında ayrı gelir; kodla aramada yalnız GTİP. Rehber sonucu sayfanın altındaki rehberi açar; belge ve madde sonuçları resmî kaynakta açılır. Sayfanın altında rehberler ve mevzuat dizini katlanmış durur.
