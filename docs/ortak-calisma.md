@@ -358,3 +358,11 @@ Proje sahibi: “Buradan yap” (Chrome kapalıyken).
   - 2026 cetvelinde olmayan 14 önlem kodunun resmî korelasyonu (ör. laminat parke 4411.13.90.00.11, menteşe 8302.42.00.00.01–03, boru bağlantı parçası 7307.93.11.00.11–12, 7019.31, 4412.32).
   - Ürün güvenliği ve denetimi: tebliğ metinleri Resmî Gazete'de, liste ugdgm.ticaret.gov.tr'de; ikisi de bu oturumda kapalıydı (vekil 403). Proje sahibinin bu alan adlarına izin vermesi ya da Chrome gerekiyor.
 - **Testler:** `tests/tpsa.test.js` (7), `e2e/vergi-onlem.spec.js` (+2). `npm test`: 161 birim + 23 tarayıcı testi.
+
+## 19 Aralık 2026 · Claude — site iki çalışma yerine indi
+
+Proje sahibi: GTİP arama motorunda bir muayene memurunun bilmesi gereken her şey olmalı; GTİP ve mevzuat aynı potada erisin ama iç içe girip karmaşıklaşmasın. İki yer istiyor: KEMT varakası ve araştırma; diğer kısımlar gereksiz kalabalık yapıyor. Diğer sayfalar için seçimi “menüden kalksın” (silinmesin), düzen için “tek arama kutusu”. mevzuat.net yalnız işleyiş bakımından örnek alındı (tek kutu, türüne göre gruplanmış sonuç); içeriği ve görünüşü alınmadı.
+- **Menü:** `index.html`, `vergi/`, `alkol-tutun/` ve **`kemt/index.html`** (Maviş'in alanı; yalnız `<nav class="nav-list">` ve `<nav class="mobile-nav">`) üç bağlantı: Ana sayfa, Araştırma (`kart/`), KEMT varakası. Menüden kalkan sayfaların yan menüsünde işaretli bağlantı yok. `tests/gezinme.test.js` buna göre güncellendi.
+- **Araştırma (`kart/`):** başlık “Araştırma”. `ara()` kelimede `adaGoreAra` (5) ve `mevzuat-search.js` `ara` (6) sonuçlarını ayrı gruplarla gösterir; içe aktarılmış madde metinleri ilk kelime aramasında yüklenir. `?q=` ile açılabilir. Rehberler ve mevzuat dizini sayfa altında (`#mevzuat`). `#hesaba` kaldırıldı; yerine `#kopyala` ve KEMT bağlantısı.
+- **`gtip/`:** dokunulmadı, adresinden açılır; `e2e/gtip-arastirma.spec.js` artık doğrudan `/gtip/` ile başlıyor.
+- **Testler:** `e2e/arastirma.spec.js` (3). `npm test`: 162 birim + 26 tarayıcı testi.

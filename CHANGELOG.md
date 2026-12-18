@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Site iki çalışma yerine indi
+- Menüde ve ana sayfada yalnız iki yer var: **Araştırma** ve **KEMT varakası**. Genel vergi hesabı, özel vergi hesabı, eski GTİP araştırması, mevzuat, eğitim ve tarife çalışma sayfaları menüden kalktı; hiçbir şey silinmedi, eski adresler açılmaya devam ediyor.
+- Araştırma (eski GTİP kartı, `kart/`): tek kutuya kod, eşya adı ya da mevzuat kelimesi yazılır. Kelimeyle aramada sonuçlar “GTİP” ve “Mevzuat ve rehberler” başlıkları altında ayrı gelir; kodla aramada yalnız GTİP. Rehber sonucu sayfanın altındaki rehberi açar; belge ve madde sonuçları resmî kaynakta açılır. Sayfanın altında rehberler ve mevzuat dizini katlanmış durur.
+- Kod seçilince: “GTİP’i kopyala” (BTB aramasına yapıştırmak için) ve “KEMT varakasına geç”. Genel vergi hesabına aktarma düğmesi kalktı.
+
 ## 19.12.2026
 - Damping, telafi edici vergi ve korunma önlemleri artık “İşlenmedi” değil. Kaynak: Ticaret Bakanlığının yürürlükteki önlemler listeleri (damping ve sübvansiyon 26.11.2026 tarihli, 269 satır; korunma 30.07.2026 tarihli, 11 önlem). GTİP araştırmasında ve GTİP kartında her önlem ülke, oran veya miktar, tebliğ numarası ve RG tarihiyle yazılır.
 - GTİP kartında menşe ülke seçiliyse yalnız o ülkenin önlemi gösterilir; o ülkeye önlem yoksa “Yok” ve önlem uygulanan ülkeler yazılır. Avrupa Birliği satırları üye ülkelere uyar.

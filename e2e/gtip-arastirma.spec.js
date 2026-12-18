@@ -1,10 +1,10 @@
 import { test,expect } from '@playwright/test';
 
-test('ana sayfadan BTB ve GTİP araştırması, seçili kod ve tarihle hesap',async({page,context})=>{
+test('eski GTİP araştırması sayfası: BTB ve GTİP araştırması, seçili kod ve tarihle hesap',async({page,context})=>{
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
-  await page.getByRole('link',{name:/Araştırmaya başla/}).click();
+  // 19.12.2026'dan beri menüde yok; adresinden açılmaya devam eder.
+  await page.goto('/gtip/');
   await expect(page.getByRole('heading',{name:'GTİP ve BTB araştırması'})).toBeVisible();
   const btb=page.getByRole('region',{name:'BTB arama'});
   await expect(btb.getByRole('link',{name:/Bakanlığın BTB aramasını aç/})).toHaveAttribute('href','https://uygulama.gtb.gov.tr/BTBBasvuru/BtbWebArama');

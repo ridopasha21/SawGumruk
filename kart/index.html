@@ -1,10 +1,10 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTİP kartı · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=kart-6"></script></head>
+<title>Araştırma · sawmua</title><link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=arastirma-1"></script></head>
 <body><main id="workspace" class="workspace kart-sayfa">
-<div class="topbar"><p><a href="../">← Ana sayfa</a> · <a href="../gtip/">GTİP ve BTB araştırması</a> · <a href="../tarife/">Tarife çalışma</a></p><button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button></div>
+<div class="topbar"><p class="breadcrumb"><a href="../">sawmua</a> / Araştırma · <a href="../kemt/">KEMT varakası</a></p><button type="button" class="theme-control" data-theme-toggle><span data-theme-text>Tema</span></button></div>
 
 <form class="kart-arama" id="arama" role="search" autocomplete="off">
-  <label class="kart-arama-kutu">GTİP veya eşya adı<input id="q" type="search" placeholder="Örn. 8516.32.00.00.11 veya saç kurutma" inputmode="search"></label>
+  <label class="kart-arama-kutu">GTİP, eşya adı veya mevzuat<input id="q" type="search" placeholder="Örn. 8516.32, saç kurutma, muafiyet" inputmode="search" aria-controls="oneriler"></label>
   <label class="kart-tarih">Vergiye esas tarih<input id="tarih" type="date"></label>
   <label class="kart-mense">Menşe ülke<select id="mense"><option value="">Diğer Ülkeler</option></select></label>
   <ol id="oneriler" class="kart-oneriler" hidden></ol>
@@ -17,8 +17,8 @@
 
   <article class="kart" id="kart" aria-live="polite">
     <section class="kart-bos" id="bos">
-      <h1>GTİP kartı</h1>
-      <p>Bir koda ait vergileri, dayanaklarını, kodun hane hane okunuşunu ve bölüm-fasıl notlarını tek ekranda gösterir. Yukarıya 12 haneli GTİP’i veya eşyanın adını yaz.</p>
+      <h1>Araştırma</h1>
+      <p>Kod, eşya adı ya da mevzuat kelimesi yaz. Sonuçlar GTİP ve mevzuat diye ayrı gelir. Bir kod seçince o koda ait vergiler, önlemler, gözetim, okunuş ve notlar bu ekranda açılır.</p>
       <p class="muted">Örnekler: <a href="?gtip=851632000011">8516.32.00.00.11</a> · <a href="?gtip=330300100000">3303.00.10.00.00</a> · <a href="?gtip=640399930000">6403.99.93.00.00</a></p>
     </section>
     <div id="icerik" hidden>
@@ -28,7 +28,8 @@
         <p class="muted" id="ust"></p>
         <div class="kart-eylem">
           <button type="button" id="takip">Takibe al</button>
-          <a class="action" id="hesaba">Genel vergi hesabına aktar</a>
+          <button type="button" id="kopyala">GTİP’i kopyala</button>
+          <a class="action" href="../kemt/">KEMT varakasına geç</a>
           <nav class="komsu" aria-label="Komşu kodlar"><a class="action" id="onceki" rel="prev"></a><a class="action" id="sonraki" rel="next"></a></nav>
         </div>
       </header>
@@ -66,6 +67,13 @@
         <ul class="baglantilar" id="baglantilar"></ul>
       </section>
     </div>
+
+    <section class="mevzuat-bolum" aria-labelledby="mevzuat-baslik" id="mevzuat">
+      <h2 id="mevzuat-baslik">Mevzuat ve rehberler</h2>
+      <p class="muted">Yalnız resmî kaynaklar. Yukarıdaki kutuya kelime yazınca mevzuat sonuçları GTİP sonuçlarının altında listelenir.</p>
+      <div id="rehberler"></div>
+      <details class="mevzuat-dizin"><summary>Mevzuat dizini</summary><ul id="dizin"></ul></details>
+    </section>
 
     <section class="takip" aria-labelledby="takip-baslik">
       <h2 id="takip-baslik">Takip listem</h2>
