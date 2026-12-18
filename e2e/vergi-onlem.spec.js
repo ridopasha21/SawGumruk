@@ -18,7 +18,7 @@ test('GTİP kartı: ayrı bölümü olan satırlar tekrar edilmez', async ({ pag
   const o = page.locator('#onlemler');
   await expect(o.locator('.onlem-satir', { hasText: 'Korunma önlemi' })).toBeVisible();
   const basliklar = o.locator('.onlem-bas strong');
-  await expect(basliklar).toHaveText(['TRT bandrol ücreti', 'KKDF', 'Damping ve telafi edici vergi', 'Korunma önlemi (ek gümrük vergisi)',
+  await expect(basliklar).toHaveText(['TRT bandrol ücreti', 'KKDF', 'Damping ve telafi edici vergi', 'Korunma önlemi (ek gümrük vergisi)', 'İhtisas gümrüğü',
     'Ürün güvenliği ve denetimi (TAREKS)', 'Tarife kontenjanı ve kota', 'Kullanılmış veya yenileştirilmiş eşya']);
 });
 

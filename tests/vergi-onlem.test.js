@@ -10,7 +10,7 @@ const bul = (satirlar, id) => satirlar.find(s => s.id === id);
 
 test('dört vergi dışındaki bütün satırlar her GTİP için durumuyla gelir', () => {
   const s = digerSatirlar('8516.32.00.00.19', tarih, { kosullu });
-  assert.deepEqual(s.map(x => x.id), ['emy', 'trt', 'kkdf', 'askiya', 'nihai', 'damping', 'korunma', 'denetim', 'kota', 'kullanilmis']);
+  assert.deepEqual(s.map(x => x.id), ['emy', 'trt', 'kkdf', 'askiya', 'nihai', 'damping', 'korunma', 'ihtisas', 'denetim', 'kota', 'kullanilmis']);
   assert.equal(bul(s, 'emy').durum, 'yok');
   assert.equal(bul(s, 'askiya').durum, 'yok');
   // Kaynağı henüz işlenmeyen satırlar sıfır sayılmaz, resmî listeye bağlanır

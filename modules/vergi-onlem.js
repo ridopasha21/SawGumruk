@@ -4,6 +4,7 @@
 import { gtipTaxes } from './gtip-tax.js';
 import { kosulluUyarilar, ulkeBul } from './mense.js';
 import { tpsaYukle, dampingSatiri, korunmaSatiri } from './tpsa.js';
+import { ihtisasYukle, ihtisasBul } from './ihtisas.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
@@ -49,7 +50,7 @@ const ISLENMEDI = 'Bu sitede henüz işlenmedi; resmî listeden kontrol et.';
  * tpsa: data/gumruk/tpsa.json (yoksa damping ve korunma satırı “yüklenemedi” der). ulke: mense.js ULKELER kaydı ya da null.
  * Dönüş: [{ bolum: 'vergi'|'onlem', id, ad, durum: 'var'|'yok'|'islenmedi'|'bilgi', metin, liste?, kaynak? }]
  */
-export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke = null } = {}) {
+export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke = null, ihtisas = null } = {}) {
   const d = String(gtip ?? '').replace(/\D/g, '');
   if (d.length !== 12) return [];
   const gv = gtipTaxes(d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5'), tarih).find(r => r.kind === 'GV');
@@ -78,11 +79,23 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
       ...(tpsa ? dampingSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.damping }) },
     { bolum: 'onlem', id: 'korunma', ad: 'Korunma önlemi (ek gümrük vergisi)',
       ...(tpsa ? korunmaSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
+    { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...ihtisasSatiri(d, ihtisas) },
     { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi (TAREKS)', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim },
     { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota },
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis },
   );
   return satirlar;
+}
+
+function ihtisasSatiri(d, veri) {
+  const kaynak = { ad: 'Ticaret Bakanlığı · İhtisas gümrükleri', url: 'https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/ihtisas-gumrukleri-uygulamasi/ihtisas-gumrukleri' };
+  if (!veri) return { durum: 'bilgi', metin: 'İhtisas listesi yüklenemedi; resmî sayfadan kontrol et.', kaynak };
+  const k = ihtisasBul(veri, d);
+  const acik = veri.uygulamalar.filter(u => u.kurallar.length).map(u => u.ad.toLocaleLowerCase('tr-TR')).join(', ');
+  const kapali = veri.uygulamalar.filter(u => !u.kurallar.length).map(u => u.ad.toLocaleLowerCase('tr-TR')).join(', ');
+  if (k.length) return { durum: 'var', kaynak, metin: 'Serbest dolaşıma giriş yalnız yetkili gümrük müdürlüklerinden yapılır.',
+    liste: k.map(x => x.ad + (x.kosul ? ' (' + x.kosul + ')' : '') + ': ' + (x.idareler.length ? x.idareler.join(', ') : 'idareler için tebliğe bak') + ' · ' + x.teblig) };
+  return { durum: 'bilgi', kaynak, metin: 'GTİP kapsamı Bakanlık metninde açık olan uygulamalarda (' + acik + ') bu kod yok. Kapsamı tebliğ ekinde olan uygulamalar henüz GTİP ile eşleştirilmedi: ' + kapali + '. Eşya bunlardan birine giriyorsa tebliğe bak.' };
 }
 
 function trtSatiri(d) {
@@ -125,12 +138,13 @@ function satirCiz(s) {
  * gozetim: true ise önlemler başına gözetim satırları eklenir (GTİP araştırması).
  */
 export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, mense = '', gecerli = () => true } = {}) {
-  let kosullu = null, gzVeri = null, tpsa = null;
+  let kosullu = null, gzVeri = null, tpsa = null, ihtisas = null;
   try { kosullu = await kosulluYukle(); } catch {}
   try { tpsa = await tpsaYukle(); } catch {}
+  try { ihtisas = await ihtisasYukle(); } catch {}
   if (gozetim) { try { gzVeri = await gozetimYukle(); } catch {} }
   if (!gecerli()) return;
-  const satirlar = digerSatirlar(gtip, tarih, { kosullu, tpsa, ulke: ulkeBul(mense) }).filter(s => !atla.includes(s.id));
+  const satirlar = digerSatirlar(gtip, tarih, { kosullu, tpsa, ihtisas, ulke: ulkeBul(mense) }).filter(s => !atla.includes(s.id));
   kap.replaceChildren();
   if (!satirlar.length) return;
   for (const [bolum, baslik] of [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']]) {
