@@ -206,3 +206,5 @@ dialog::backdrop{background:#08101dc8}
 @media(max-width:620px){.case-person-entry{grid-template-columns:1fr}}
 .kemt-page label.mense-label{display:grid;gap:4px;margin-block:8px;max-width:30rem;font-weight:600}
 .kemt-page label.mense-label select{width:100%;max-width:100%;min-width:0}
+#tax-date-note{display:block;font-size:.82rem;font-weight:400;margin-top:2px}
+#tax-date-note:empty{display:none}

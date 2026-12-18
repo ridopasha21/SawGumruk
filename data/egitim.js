@@ -30,15 +30,15 @@ export const KONULAR = Object.freeze([
   },
   {
     id: 'kemt', baslik: 'KEMT varakası', durum: 'taslak', kontrol: '2026-12-17',
-    hedefler: ['Kalem bilgisini eksiksiz kaydetmek', 'Vergiye esas tarihi ayrı girmek', 'Taslak ile resmî belgeyi ayırmak'],
+    hedefler: ['Kalem bilgisini eksiksiz kaydetmek', 'Vergiye esas tarihi kontrol etmek', 'Taslak ile resmî belgeyi ayırmak'],
     dersler: [
       { baslik: 'Kalem bilgisi', metin: 'Her kalem için eşya cinsi, miktar ve birim yazılır. GTİP biliniyorsa 12 hane girilir; kısa numara kesin GTİP sayılmaz. Aynı eşya sonradan tekrar gelirse ürün havuzundan aynı bilgilerle eklenebilir.', dayanak: [{ belge: '10781' }, { belge: 'tara' }] },
-      { baslik: 'Vergiye esas tarih', metin: 'Oranlar vergiye esas tarihe göre seçilir. Bu tarih olay veya tespit tarihinden tahmin edilmez, ayrıca girilir. Aynı eşya farklı tarihte farklı orana tabi olabilir.', dayanak: [{ belge: '4458' }] },
+      { baslik: 'Vergiye esas tarih', metin: 'Oranlar vergiye esas tarihe göre seçilir. KEMT’te bu alan olay tarihiyle, olay tarihi yoksa bugünün tarihiyle kendiliğinden dolar. Memur tarihi kontrol eder, doğru değilse değiştirir. Aynı eşya farklı tarihte farklı orana tabi olabilir.', dayanak: [{ belge: '4458' }] },
       { baslik: 'Hesapla, sonra kaydet', metin: 'Önce “Hesapla” ile matrah ve tutarlar görülür; eksik kalem (ör. bandrol, kültür kesintisi) belirtilmeden kaydedilmez. Çıktı taslaktır; resmî varaka veya tahakkuk yerine geçmez.', dayanak: [{ belge: '5607', madde: '2/1-b' }] },
     ],
     sorular: [
-      { soru: 'Vergiye esas tarih nasıl belirlenir?', secenekler: ['Tespit tarihi otomatik kullanılır', 'Ayrıca ve açıkça girilir', 'Bugünün tarihi kullanılır', 'Fatura tarihi kullanılır'], dogru: 1,
-        aciklama: 'Uygulama vergiye esas tarihi tahmin etmez; memur ayrıca girer ve oranlar o tarihe göre seçilir.', dayanak: [{ belge: '4458' }] },
+      { soru: 'KEMT’te vergiye esas tarih alanı nasıl dolar?', secenekler: ['Tespit tarihinden', 'Olay tarihinden; olay tarihi yoksa bugünün tarihiyle, gerekirse memur değiştirir', 'Fatura tarihinden', 'Hiç dolmaz, boş kalır'], dogru: 1,
+        aciklama: 'Alan olay tarihiyle, olay tarihi girilmemişse bugünün tarihiyle kendiliğinden dolar. Oranlar bu tarihe göre seçildiği için memur tarihi kontrol eder ve gerekirse değiştirir.', dayanak: [{ belge: '4458' }] },
       { soru: '8516.32 gibi 6 haneli bir numara KEMT’te nasıl değerlendirilir?', secenekler: ['Kesin GTİP’tir', 'Kısa tarife numarasıdır, kesin GTİP değildir', 'Geçersizdir, kalem silinir', 'Otomatik olarak .00.00.00 tamamlanır'], dogru: 1,
         aciklama: 'Kısa numara taslakta saklanır ama 12 haneli GTİP yerine geçmez; otomatik oran için 12 hane gerekir.', dayanak: [{ belge: '10781' }] },
     ],

@@ -9,7 +9,7 @@ export const REHBERLER = Object.freeze([
     adimlar: Object.freeze([
       { metin: 'Eşya cinsini, miktarı ve birimi yaz. GTİP biliniyorsa 12 hane gir; kısa numara kesin GTİP sayılmaz, güncel kodu TARA’dan teyit et.',
         dayanak: [{ belge: '10781' }, { belge: 'tara' }] },
-      { metin: 'Vergiye esas tarihi ayrıca gir. Olay veya tespit tarihinden tahmin etme; oranlar bu tarihe göre seçilir.',
+      { metin: 'Vergiye esas tarih kendiliğinden dolar: olay tarihi girildiyse o, girilmediyse bugünün tarihi. Doğru tarih bu değilse değiştir; oranlar bu tarihe göre seçilir.',
         dayanak: [{ belge: '4458' }] },
       { metin: 'Kıymeti belirle: ithalatta CIF, ihracatta FOB esas alınır. Gümrüklenmiş değer, kıymete gümrük vergileri eklenerek bulunur.',
         dayanak: [{ belge: '5607', madde: '2/1-b' }] },
