@@ -46,7 +46,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 ## Veri ve kaynaklar
 
 - Her oran ve önlem resmî kaynağa, tarihe ve kontrol gününe bağlı. Doğrulama aralığı `modules/veri-kapsami.js` (şu an 31.12.2026'ya kadar).
-- Betikler: `scripts/import-tgtc.py`, `export-tgtc-kodlari.mjs`, `import-gv-igv.py`, `import-gv-ulkeler.py` (EK-2/EK-4 GTS sektörleri dahil), `import-gozetim.py` (+ `gozetim-tarayici.js`), `import-tarife-ogretim.py`, `import-mevzuat.py`. Yıl sonu sırası: `docs/yillik-guncelleme.md` (2027 kararları 29–31.12.2026'da bekleniyor).
+- Betikler: `scripts/import-tgtc.py`, `export-tgtc-kodlari.mjs`, `import-gv-igv.py`, `import-gv-ulkeler.py` (EK-2/EK-4 GTS sektörleri dahil), `import-gozetim.py` (+ `gozetim-tarayici.js`), `import-tarife-ogretim.py`, `import-tarife-agac.py` (tarife ağacı), `import-tpsa.py` (damping, korunma), `import-mevzuat.py`. Yıl sonu sırası: `docs/yillik-guncelleme.md` (2027 kararları 29–31.12.2026'da bekleniyor).
 - Ağ (19.12.2026): sunucudan ticaret.gov.tr açık; ugdgm.ticaret.gov.tr, uygulama.gtb.gov.tr, mevzuat.gov.tr ve resmigazete.gov.tr kapalı. trt.net.tr ve gib.gov.tr de kapalıydı; proje sahibi izinleri claude.ai > Ayarlar > Yetenekler'den veriyor. Kapalıysa yol: proje sahibinin Chrome'u (Claude in Chrome) ya da WebFetch ile küçük sayfalar (büyük tablolar WebFetch ile aktarılmaz).
 
 ## Sıradaki işler

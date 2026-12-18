@@ -12,6 +12,7 @@ Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/son
    - `python3 scripts/import-tgtc.py <2027-TGTC.zip>` → `data/tgtc/` (dosya adı deseni `FILENAME` 2027'ye göre güncellenir)
    - `node scripts/export-tgtc-kodlari.mjs` → `data/tgtc-kodlari.js`
    - `python3 scripts/import-tarife-ogretim.py <2027-TGTC.zip>` → `data/tarife/`
+   - `python3 scripts/import-tarife-agac.py <2027-TGTC.zip>` → `data/tarife/agac/` (tarife ağacı; `FILENAME` deseni 2027'ye göre)
    - Eski → yeni kod farkı (kaldırılan, eklenen) PR'da tablo olarak verilir. Resmî korelasyon tablosu yoksa eski kod “karşılığı doğrulanmadı” kalır.
 2. **GV ve İGV** (Ticaret Bakanlığı, İthalat Rejimi Kararı ve İGV Kararı konsolide ZIP'leri):
    - `python3 scripts/import-gv-igv.py <rejim.zip> <igv.zip> --baslangic-gv 2027-01-01 --baslangic-igv 2027-01-01 --bitis 2027-12-31 --kontrol <gün>`
