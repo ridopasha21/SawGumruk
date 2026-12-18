@@ -30,17 +30,14 @@ test('Hesapla, kaydetmeden kalemi ve belge toplamını gösterir',async({page})=
   await expect(dialog.locator('#calc-preview')).toContainText('Belge toplam gümrüklenmiş değeri (önizleme): 2.200,00 TL');
   await expect(page.locator('#sheet-count')).toHaveText('1 kalem');
   await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
-  await page.getByText('İmzaya hazır hesap dökümü',{exact:true}).click();
-  await expect(page.getByRole('radio',{name:'İmzaya hazır hesap dökümü'})).toBeChecked();
-  await expect(page.locator('#document-title')).toHaveText('KEMT Hesap Dökümü');
-  await expect(page.locator('#document-mark')).toBeHidden();
-  await expect(page.locator('#document-disclaimer')).not.toContainText(/taslak/i);
-  await expect(page.locator('#document-signatures')).toContainText('İmza');
-  await page.getByText('Taslak',{exact:true}).click();
-  await expect(page.locator('#document-mark')).toBeVisible();
+  // Tek çıktı: varakanın kendisi; çıktıda taslak veya “resmî değildir” ifadesi yok (19.12.2026).
+  await expect(page.locator('#document-title')).toHaveText('Kaçak Eşyaya Mahsus Tespit Varakası');
+  await expect(page.locator('#document')).not.toContainText(/taslak|resmî belge değil|yerine geçmez/i);
+  await expect(page.locator('#document-signatures')).toContainText('Muayene memuru');
+  await expect(page.locator('#print-mode')).toHaveCount(0);
 });
 
-test('Doğrudan kıymet yalnız ön hesap verir ve imzaya hazır yazdırılmaz',async({page})=>{
+test('Doğrudan kıymette gümrüklenmiş değer boş kalır; uyarı yalnız ekranda, yazdırma serbest',async({page})=>{
   await page.addInitScript(()=>{window.__printCalls=0;window.print=()=>{window.__printCalls++;};});
   await page.goto('/kemt/');
   const dialog=await calculate(page,'Kıymet üzerinden test',false);
@@ -48,16 +45,14 @@ test('Doğrudan kıymet yalnız ön hesap verir ve imzaya hazır yazdırılmaz',
   await expect(dialog.locator('#calc-preview')).toContainText('Kıymet + hesaplanan vergi (ön hesap): 1.100,00 TL');
   await expect(dialog.locator('#calc-bases')).toContainText('CIF gerekli');
   await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
-  await page.getByText('İmzaya hazır hesap dökümü',{exact:true}).click();
-  await expect(page.locator('#print-mode-note')).toContainText('yalnız taslak');
-  await page.locator('#print').click();
-  expect(await page.evaluate(()=>window.__printCalls)).toBe(0);
-  await page.getByText('Taslak',{exact:true}).click();
+  await expect(page.locator('#print-check')).toContainText('1. kalemi kontrol et');
+  await expect(page.locator('#print-check')).toHaveClass(/no-print/);
   await page.locator('#print').click();
   expect(await page.evaluate(()=>window.__printCalls)).toBe(1);
+  await expect(page.locator('#document')).not.toContainText(/taslak/i);
 });
 
-test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri taslağa kaydedilmez',async({page})=>{
+test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri kaydedilmez',async({page})=>{
   await page.goto('/kemt/');
   await page.locator('#paste').fill(['Örnek eşya','','','1','adet','','1000','','','100','0','','','',''].join('\t'));
   await page.locator('#append').click();
@@ -66,16 +61,17 @@ test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri tasla
   await expect(page.locator('#lines tbody tr').first().locator('td').nth(9)).toHaveText('0,00');
   await expect(page.locator('#tax-summary dt').filter({hasText:'TRT bandrolü'}).locator('+ dd')).toHaveText('-');
   await expect(page.locator('#document')).not.toContainText(/koşullu|kısmi|kalem eksik/i);
-  await page.locator('#case-people > summary').click();
-  for(const [i,name,passport] of [[0,'Örnek Bir','KURGU-123'],[1,'Örnek İki','KURGU-456']]){
+  await expect(page.locator('#case-people')).toHaveAttribute('open','');
+  for(const [i,ad,soyad,passport] of [[0,'Örnek','Bir','KURGU-123'],[1,'Örnek','İki','KURGU-456']]){
     await page.getByRole('button',{name:'Kişi ekle',exact:true}).click();
-    await page.getByLabel('Ad soyad',{exact:true}).nth(i).fill(name);
-    await page.getByLabel('Pasaport numarası',{exact:true}).nth(i).fill(passport);
-    await expect(page.locator('#document-people li').nth(i)).toHaveText('Ad soyad: '+name+' · Pasaport numarası: '+passport);
+    await page.getByLabel('Adı',{exact:true}).nth(i).fill(ad);
+    await page.getByLabel('Soyadı',{exact:true}).nth(i).fill(soyad);
+    await page.getByLabel('Pasaport no',{exact:true}).nth(i).fill(passport);
+    await expect(page.locator('#document-people li').nth(i)).toHaveText('Adı soyadı: '+ad+' '+soyad+' · Pasaport no: '+passport);
   }
   await page.getByRole('button',{name:'Kişiyi kaldır',exact:true}).first().click();
   await expect(page.locator('#document-people')).not.toContainText('KURGU-123');
-  await expect(page.locator('#draft-status')).toHaveText('Taslak bu sekmede kaydedildi.');
+  await expect(page.locator('#draft-status')).toHaveText('Belge bu sekmede kaydedildi.');
   const saved=await page.evaluate(()=>JSON.stringify([Object.entries(sessionStorage),Object.entries(localStorage)]));
   expect(saved).not.toMatch(/KURGU-|Örnek İki/);
   await page.reload();
@@ -100,8 +96,44 @@ test('Doğrulanmış CIF seçilince aynı tutar gümrüklenmiş değere ve imzal
   await dialog.getByRole('button',{name:'Hesapla',exact:true}).click();
   await expect(dialog.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 18.690,00 TL');
   await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
-  await page.getByText('İmzaya hazır hesap dökümü',{exact:true}).click();
-  await expect(page.locator('#document-title')).toHaveText('KEMT Hesap Dökümü');
-  await expect(page.locator('#document-mark')).toBeHidden();
+  await expect(page.locator('#print-check')).toHaveText('');
   await expect(page.locator('#summary dt').filter({hasText:'Toplam gümrüklenmiş değer'}).locator('+ dd')).toHaveText('18.690,00 TL');
+});
+
+test('GTİP ve kıymet girilince vergiler kendiliğinden hesaplanır; TRT listeden, standart ithalat kendiliğinden',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const dialog=page.locator('#row-dialog'), field=name=>dialog.locator('[name="'+name+'"]');
+  await field('description').fill('Televizyon');
+  await field('quantity').fill('1');
+  await field('unit').fill('adet');
+  await field('taxDate').fill('2026-12-18');
+  await field('gtip').fill('8528.72.10.00.00');
+  await field('directValue').fill('10000');
+  await dialog.locator('#calc-trt-guide').getByRole('button',{name:'Televizyon %16'}).click();
+  await expect(field('trt-rate')).toHaveValue('16');
+  await expect(dialog.locator('#standard-import')).toBeChecked();
+  // Hesapla’ya basmadan sonuç görünür; kültür kesintisi belirtilene kadar kaydedilemez
+  await expect(dialog.locator('#calc-results')).toBeVisible();
+  await expect(dialog.locator('#calc-preview')).toContainText('Koşullu');
+  await dialog.locator('#calc-taxes tr').filter({hasText:'Kültür kesintisi'}).getByRole('button',{name:/uygulanmıyor/}).click();
+  await expect(dialog.locator('#calc-preview')).not.toContainText('Koşullu');
+  await expect(dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true})).toBeEnabled();
+});
+
+test('III sayılı listedeki GTİP’te özel ÖTV hesabı açılır',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const dialog=page.locator('#row-dialog'), field=name=>dialog.locator('[name="'+name+'"]');
+  await field('description').fill('Viski');
+  await field('quantity').fill('1');
+  await field('unit').fill('şişe');
+  await field('taxDate').fill('2026-12-18');
+  await field('gtip').fill('2208.30.30.00.00');
+  await expect(dialog.locator('#calc-ozel-sec')).toBeVisible();
+  await field('ozelOtv').check();
+  await expect(dialog.locator('#calc-ozel-fields')).toBeVisible();
+  await field('ozelBirim').selectOption('saf-litre');
+  await expect(field('ozelDerece')).toBeVisible();
+  await expect(field('ozelPsf')).toBeHidden();
 });

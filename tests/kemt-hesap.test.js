@@ -75,3 +75,39 @@ test('Dyson Airwrap: doğrudan 11.000 TL kıymetten GV, İGV, ÖTV ve KDV ön he
   assert.throws(()=>calculateItem(dyson,{directValue:'11000',cif:'11000'},'İthalat'),/birlikte/);
   assert.throws(()=>calculateItem(dyson,{directValue:'11000',standardImport:false,taxes:rates},'İthalat'),/Matrah eksik/);
 });
+
+// 19.12.2026: III sayılı liste genel hesabı ve EMY'nin kıymet üzerinden otomatik matrahı.
+const ozelOrtak={taxDate:'2026-12-19',ozelOtv:true,ozelKaynak:'Test Kararı, liste sıra 1',ozelYururluk:'2026-07-03'};
+test('özel ÖTV alkol: saf alkol litresi üzerinden asgari maktu nispi tutardan büyükse o alınır',()=>{
+  const row={description:'Viski',quantity:'1',unit:'şişe',gtip:'2208.30.30.00.00'};
+  const v=calculateItem(row,{...ozelOrtak,cif:'1000',ozelOran:'10',ozelMatrah:'1500',ozelAsgari:'1000',ozelBirim:'saf-litre',ozelLitre:'0.7',ozelDerece:'40',
+    taxes:{gv:{amount:'0'}}},'İthalat');
+  // nispi 150 TL, asgari 0,7 × 40/100 × 1000 = 280 TL → 280 TL
+  assert.equal(v.fields.otvTotal,'280,00');
+  assert.match(v.audit.find(a=>a.key==='otvTotal').notes,/Test Kararı/);
+});
+test('özel ÖTV alkol: standart ithalatta nispi matrah zincirden gelir',()=>{
+  const row={description:'Likör',quantity:'1',unit:'şişe',gtip:'2208.70.10.00.00'};
+  const v=calculateItem(row,{...ozelOrtak,cif:'1000',standardImport:true,ozelOran:'50',ozelAsgari:'0',ozelBirim:'litre',ozelLitre:'1',
+    taxes:{gv:{amount:'100'},igv:{amount:'0'},trt:{amount:'0'},culture:{amount:'0'},kdv:{rate:'20'}}},'İthalat');
+  // matrah 1000+100 = 1100 → ÖTV 550; KDV (1100+550) × %20 = 330
+  assert.deepEqual([v.fields.otvTotal,v.fields.kdv],['550,00','330,00']);
+});
+test('özel ÖTV tütün: PSF üzerinden nispi, gram asgari maktu ve paket başına maktu toplanır',()=>{
+  const row={description:'Nargile tütünü',quantity:'10',unit:'paket',gtip:'2403.11.00.00.00'};
+  const v=calculateItem(row,{...ozelOrtak,cif:'500',ozelOran:'50',ozelPsf:'1000',ozelAsgari:'1',ozelBirim:'gram',ozelMiktar:'500',ozelMaktu:'2',ozelMaktuAdet:'10',
+    taxes:{gv:{amount:'0'}}},'İthalat');
+  // max(500, 500) + 20 = 520
+  assert.equal(v.fields.otvTotal,'520,00');
+});
+test('özel ÖTV: kaynak ve yürürlük tarihi zorunlu; yürürlük vergiye esas tarihten sonra olamaz',()=>{
+  const row={description:'Rakı',quantity:'1',unit:'şişe',gtip:'2208.90.48.00.00'};
+  const temel={cif:'100',ozelOtv:true,taxDate:'2026-12-19',ozelOran:'0',ozelAsgari:'1',ozelBirim:'litre',ozelLitre:'1',taxes:{gv:{amount:'0'}}};
+  assert.throws(()=>calculateItem(row,{...temel,ozelYururluk:'2026-07-03'},'İthalat'),/resmî kaynak/);
+  assert.throws(()=>calculateItem(row,{...temel,ozelKaynak:'X',ozelYururluk:'2027-01-01'},'İthalat'),/resmî kaynak/);
+  assert.throws(()=>calculateItem(row,{...temel,ozelKaynak:'X',ozelYururluk:'2026-07-03',taxes:{gv:{amount:'0'},otvTotal:{amount:'5'}}},'İthalat'),/ayrıca oran/);
+});
+test('EMY oranı girildiğinde GV gibi kıymet üzerinden hesaplanır',()=>{
+  const v=calculateItem({description:'Balık',quantity:'1',unit:'kg'},{cif:'1000',taxes:{gv:{rate:'10'},emy:{rate:'14'}}},'İthalat');
+  assert.deepEqual([v.fields.gv,v.fields.emy],['100,00','140,00']);
+});
