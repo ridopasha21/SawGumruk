@@ -5,10 +5,34 @@ import { gtipTaxes } from './gtip-tax.js';
 import { kosulluUyarilar } from './mense.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
+import { TRT_BANDROL } from '../data/trt-bandrol.js';
+
+import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+
+// Listedeki kod → önek. "8517.13.00.00.00" gibi ulusal hanesi sıfır olan kod, o tarihte bölünmemiş alt pozisyonun tamamıdır (851713).
+export const trtOnek = k => { let d = k.replace(/\D/g, ''); if (d.length === 12) d = d.replace(/(00)+$/, ''); return d.length < 6 ? k.replace(/\D/g, '') : d; };
+let tgtc = null;
+const tgtcte = onek => {
+  tgtc ??= TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); });
+  return tgtc.some(c => c.startsWith(onek));
+};
+
+// TRT bandrol listesinde bu GTİP'i kapsayan satırlar (aynı kod birden çok cihaz satırında olabilir; eşyaya uyan seçilir).
+export function trtBandrolSatirlari(gtip) {
+  const d = String(gtip ?? '').replace(/\D/g, '');
+  if (d.length !== 12) return [];
+  return TRT_BANDROL.satirlar.filter(s => s.kodlar.some(k => d.startsWith(trtOnek(k))));
+}
+// Listede 2022 cetveline göre yazılmış, 2026 cetvelinde artık bulunmayan kodlardan aynı alt pozisyondakiler (eşleştirme tahmin edilmez).
+export function trtOlasi(gtip) {
+  const d = String(gtip ?? '').replace(/\D/g, '');
+  if (d.length !== 12) return [];
+  return TRT_BANDROL.satirlar.flatMap(s => s.kodlar.filter(k => { const o = trtOnek(k); return o.length > 6 && !tgtcte(o) && d.startsWith(o.slice(0, 6)); }).map(k => ({ ...s, kod: k })));
+}
 
 const TB = 'https://ticaret.gov.tr/ithalat/';
 export const RESMI = Object.freeze({
-  trt: { ad: '3093 sayılı Kanun ve ekli liste', url: 'https://www.trt.net.tr/bandrol/mevzuat/3093-sayili-turkiye-radyo-televizyon-kurumu-gelirleri-kanunu' },
+  trt: { ad: 'TRT Bandrol · 2022/5610 sayılı Cumhurbaşkanı Kararı', url: 'https://www.trt.net.tr/bandrol/mevzuat/2022-5610-sayili-cumhurbaskani-karari' },
   damping: { ad: 'Ticaret Bakanlığı · Damping ve sübvansiyon önlemleri', url: TB + 'ticaret-politikasi-savunma-araclari/damping-ve-subvansiyon' },
   korunma: { ad: 'Ticaret Bakanlığı · Yürürlükteki korunma önlemleri', url: TB + 'ticaret-politikasi-savunma-araclari/korunma-onlemleri/yururlukteki-onlemler' },
   denetim: { ad: 'Ticaret Bakanlığı · 2026 ithalat tebliğleri', url: TB + 'ithalat-mevzuati/ithalat-rejimi-karari-igv-karari-ve-ithalat-tebligleri/3-ithalat-tebligleri-2026-yili' },
@@ -35,8 +59,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null } = {}) {
         : cay ? { durum: 'var', metin: 'Çayda kilogram başına ABD doları olarak alınır; hesap için Özel vergi hesabı sayfasını kullan.' }
           : { durum: gv ? 'yok' : 'bilgi', metin: gv ? 'Diğer Ülkeler sütununda Ek Mali Yükümlülük yok.' : 'GV kaydı olmadığı için kontrol edilemedi.' }),
       kaynak: gv ? { ad: gv.authority, url: gv.source } : null },
-    { bolum: 'vergi', id: 'trt', ad: 'TRT bandrol ücreti', durum: 'islenmedi',
-      metin: 'Ticari ithalatta 3093 sayılı Kanunun ekli listesindeki cihazlardan alınır. ' + ISLENMEDI, kaynak: RESMI.trt },
+    trtSatiri(d),
     { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi',
       metin: 'Kaynak Kullanımını Destekleme Fonu GTİP’e değil ödeme şekline bağlıdır (ör. vadeli ithalat); GTİP’ten belirlenmez.' },
   ];
@@ -56,6 +79,20 @@ export function digerSatirlar(gtip, tarih, { kosullu = null } = {}) {
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis },
   );
   return satirlar;
+}
+
+function trtSatiri(d) {
+  const s = trtBandrolSatirlari(d), oran = o => '%' + o.replace('.', ',');
+  const ortak = { bolum: 'vergi', id: 'trt', ad: 'TRT bandrol ücreti', kaynak: RESMI.trt };
+  if (!s.length) {
+    const o = trtOlasi(d);
+    if (o.length) return { ...ortak, durum: 'bilgi', metin: 'Listede bu alt pozisyondan ' + o.map(x => x.kod + ' (' + x.cihaz + ' ' + oran(x.oran) + ')').join(', ') +
+      ' var; bu kod 2026 cetvelinde yok. Eşya o cihazsa satır uygulanabilir; yeni koda karşılığını kontrol et.' };
+    return { ...ortak, durum: 'yok', metin: 'Bandrole tabi cihaz listesinde bu GTİP yok. Listede adı geçmeyen ve yayın alabilen diğer cihazlarda oran %0.' };
+  }
+  return { ...ortak, durum: 'var',
+    metin: s.map(x => x.cihaz + ' ' + oran(x.oran)).join(' · ') + (s.length > 1 ? ' (eşyaya uyan satır uygulanır)' : '') +
+      '. Yalnız yayın alabilen cihazda ve ticari ithalatta alınır; matrah ' + TRT_BANDROL.matrah.charAt(0).toLowerCase() + TRT_BANDROL.matrah.slice(1) + '.' };
 }
 
 export const DURUMLAR = Object.freeze({ var: 'Var', yok: 'Yok', islenmedi: 'İşlenmedi', bilgi: 'Bilgi' });

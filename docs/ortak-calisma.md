@@ -338,3 +338,12 @@ Proje sahibi: “Genel vergi araştırmasında bütün vergiler ve önlemler ols
 - `gtip/` (tam liste, gözetim dahil) ve `kart/` (ayrı bölümü olan EMY, V–VII ve gözetim atlanır). **`kemt/` dosyalarına dokunulmadı.**
 - “İşlenmedi” satırları resmî listeye bağlanır. Kaynak okunup veri eklenince ilgili satır `var/yok` durumuna geçer; sıra `docs/kullanici-istekleri.md` → “Tek site hedefi”.
 - Testler: `tests/vergi-onlem.test.js`, `e2e/vergi-onlem.spec.js`; `e2e/gozetim.spec.js` yeni kap kimliğine (`#tariff-onlemler`) uyarlandı.
+
+## 18 Aralık 2026 · Claude — TRT bandrol listesi
+
+Proje sahibi: “Buradan yap” (Chrome kapalıyken).
+- **Kaynak:** TRT Bandrol resmî sitesi, 2022/5610 sayılı Cumhurbaşkanı Kararı sayfası; TRT açıklamalar sayfası güncel oranların bu Kararla belirlendiğini yazıyor. Tablo iki ayrı okumada karşılaştırıldı (aynı çıktı). RG tarihi 26.05.2022 (aynı gün 2022/5609 ve 2022/5611 de yayımlandı); sayı doğrulanmadığı için boş.
+- **Veri:** `data/trt-bandrol.js` (10 satır, 10. satır “diğer yayın alabilen cihazlar %0”, GTİP yok). `data/mevzuat.js`'e `ck-2022-5610` eklendi.
+- **Eşleştirme (`modules/vergi-onlem.js`):** `trtOnek`: ulusal haneleri sıfır olan 12 haneli kod (“8517.13.00.00.00”) o tarihte bölünmemiş alt pozisyonun tamamıdır. 2026 cetvelinde olmayan tek kod (8517.14.00.00.01) eşleştirilmez; aynı alt pozisyonda “Bilgi” uyarısı çıkar (`trtOlasi`).
+- **KEMT'e dokunulmadı** (proje sahibinin isteği). KEMT'teki bandrol alanı elle girilmeye devam ediyor.
+- **Sunucudan erişim:** Kapsayıcının kabuğundan ticaret.gov.tr, mevzuat.gov.tr, resmigazete.gov.tr, trt.net.tr ve uygulama.gtb.gov.tr kapalı (vekil 403). WebFetch ticaret.gov.tr ve trt.net.tr sayfalarını özetleyerek okuyabiliyor; büyük tabloları (binlerce GTİP satırı) güvenilir aktaramıyor. Bu yüzden ürün güvenliği, damping, korunma, kota ve kullanılmış eşya listeleri için Chrome gerekiyor ya da proje sahibinin bu alan adlarına izin vermesi.
