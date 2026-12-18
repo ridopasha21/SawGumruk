@@ -330,3 +330,11 @@ Proje sahibi: “Vergiye esas tarih otomatik dolsun.” KEMT için seçimi: “O
 - `vergi/`, `alkol-tutun/` ve **`kemt/index.html`** (Maviş'in alanı; yalnız `<nav>` ve üst satır) yan menüleri ana sayfadaki listenin aynısı yapıldı. Daha önce Maviş'e not edilen “KEMT yan menüsü eski” işi böylece kapandı.
 - Telefonda yan menü gizli; bu üç sayfada üst satırdaki “sawmua” ana sayfa bağlantısı oldu (KEMT'te telefondan başka sayfaya geçiş yoktu).
 - `tests/gezinme.test.js`: yeni bir araç ana sayfaya eklenirse diğer yan menüler güncellenmeden test geçmez.
+
+## 18 Aralık 2026 · Claude — dört vergi dışındaki yükümlülükler ve önlemler
+
+Proje sahibi: “Genel vergi araştırmasında bütün vergiler ve önlemler olsun, yalnız dört değil.” · “KEMT'te vergiler anlattığım gibi kalsın.”
+- `modules/vergi-onlem.js`: `digerSatirlar(gtip, tarih, {kosullu})` saf işlev (test edilir), `vergiOnlemCiz` çizer. Satırlar: EMY (GV kaydındaki `emy`, çayda özel not), TRT bandrolü, KKDF (bilgi), gözetim, V, VI–VII, damping, korunma, ürün güvenliği, kota, kullanılmış eşya.
+- `gtip/` (tam liste, gözetim dahil) ve `kart/` (ayrı bölümü olan EMY, V–VII ve gözetim atlanır). **`kemt/` dosyalarına dokunulmadı.**
+- “İşlenmedi” satırları resmî listeye bağlanır. Kaynak okunup veri eklenince ilgili satır `var/yok` durumuna geçer; sıra `docs/kullanici-istekleri.md` → “Tek site hedefi”.
+- Testler: `tests/vergi-onlem.test.js`, `e2e/vergi-onlem.spec.js`; `e2e/gozetim.spec.js` yeni kap kimliğine (`#tariff-onlemler`) uyarlandı.

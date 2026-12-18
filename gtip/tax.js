@@ -1,27 +1,21 @@
 import { gtipTaxes,taxGuidance,taxRateText,taxPeriodText } from '../modules/gtip-tax.js';
-import { gozetimYukle } from '../modules/gozetim.js';
 import { kapsamUyarisi } from '../modules/veri-kapsami.js';
-import { gozetimSatirlari } from '../modules/gozetim-gorunum.js';
+import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
 const gtip=document.getElementById('tariff-search'), date=document.getElementById('tariff-date');
 // Vergiye esas tarih kendiliğinden bugün (İstanbul saatiyle); kullanıcı değiştirebilir.
 if(!date.value)date.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
-const results=document.getElementById('tariff-tax-results'), gozetimKap=document.getElementById('tariff-gozetim');
-let gozetimIstek=0;
-// Gözetim satırları: kod 12 haneliyse resmî tebliğ verisinden (ilk ihtiyaçta yüklenir).
-async function gozetim(){
-  const no=++gozetimIstek, kod=gtip.value.replace(/\D/g,'');
-  gozetimKap.replaceChildren();
+const results=document.getElementById('tariff-tax-results'), onlemKap=document.getElementById('tariff-onlemler');
+let onlemIstek=0;
+// Dört vergi dışındaki yükümlülükler ve ticaret politikası önlemleri (gözetim dahil); veriler ilk ihtiyaçta yüklenir.
+function onlemler(){
+  const no=++onlemIstek, kod=gtip.value.replace(/\D/g,'');
+  onlemKap.replaceChildren();
   if(kod.length!==12)return;
-  try{
-    const veri=await gozetimYukle();
-    if(no===gozetimIstek)gozetimKap.replaceChildren(...gozetimSatirlari(veri,kod,{tarih:date.value}));
-  }catch{
-    if(no===gozetimIstek)gozetimKap.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Gözetim verisi yüklenemedi. Önlemleri TARA’dan kontrol et.'}));
-  }
+  vergiOnlemCiz(onlemKap,kod,date.value,{gozetim:true,gecerli:()=>no===onlemIstek});
 }
 function render(){
   results.replaceChildren();
-  gozetim();
+  onlemler();
   const data=gtipTaxes(gtip.value,date.value), uyari=kapsamUyarisi(date.value);
   if(uyari){const p=document.createElement('p');p.className='degisim kapsam-uyari';p.textContent=uyari;results.append(p);}
   if(!data.length){

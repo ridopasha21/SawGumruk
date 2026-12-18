@@ -103,3 +103,18 @@ small{font-size:.8rem}
 .gozetim-hucre.gozetim-ustu{color:var(--ok)}
 @media (max-width:640px){.gozetim-tablo thead{display:none}.gozetim-tablo tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--line)}.gozetim-tablo td{border:0;padding:0}.gozetim-tablo td:first-child{grid-column:1/-1}}
 .breadcrumb a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 0;display:inline-block}
+
+/* Diğer vergiler ve önlemler (GTİP araştırması ve GTİP kartı) */
+.onlem-baslik{font-size:1rem;margin:16px 0 6px}
+.onlem-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.onlem-satir{padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;background:var(--panel)}
+.onlem-satir p{margin:2px 0;max-width:72ch}
+.onlem-var{border-left-color:var(--warning)}
+.onlem-yok{border-left-color:var(--ok)}
+.onlem-islenmedi{border-left-color:var(--muted)}
+.onlem-bas{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}
+.onlem-durum{font-size:.8rem;font-weight:650;color:var(--muted)}
+.onlem-var .onlem-durum{color:var(--warning)}
+.onlem-yok .onlem-durum{color:var(--ok)}
+.onlem-metin,.onlem-satir .kaynak,.onlem-dipnot{font-size:.9rem}
+.onlem-satir .gozetim-satir{margin:2px 0;font-size:.9rem}

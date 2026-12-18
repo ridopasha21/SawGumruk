@@ -30,8 +30,8 @@ test('GTİP kartı: koşula bağlı eşikler tek tabloda, kayda alma ve kodu de�
 test('GTİP araştırması: kod girilince gözetim satırı gelir', async ({ page }) => {
   await page.goto('/gtip/');
   await page.fill('#tariff-search', '8708.99.93.99.17');
-  await expect(page.locator('#tariff-gozetim')).toContainText('birim gümrük kıymeti 10 ABD $/kg (brüt ağırlık) altındaysa gözetim belgesi');
-  await expect(page.locator('#tariff-gozetim').getByRole('link', { name: 'Tebliğ 2026/45' })).toBeVisible();
+  await expect(page.locator('#tariff-onlemler')).toContainText('birim gümrük kıymeti 10 ABD $/kg (brüt ağırlık) altındaysa gözetim belgesi');
+  await expect(page.locator('#tariff-onlemler').getByRole('link', { name: 'Tebliğ 2026/45' })).toBeVisible();
   await page.fill('#tariff-search', '0101.21.00.00.00');
-  await expect(page.locator('#tariff-gozetim')).toContainText('yürürlükteki gözetim tebliğlerinde kayıt yok');
+  await expect(page.locator('#tariff-onlemler')).toContainText('yürürlükteki gözetim tebliğlerinde kayıt yok');
 });
