@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Araştırma: menşeye göre vergiler
+- Vergiler bölümünde katlanır “Menşeye göre vergiler” tablosu var. Bütün ülkeler için GV, İGV ve (varsa) EMY hesaplanıyor; aynı oranları alan ülkeler tek satırda toplanıyor ve en düşük toplam üstte. Seçili menşe vurgulanıyor.
+- İGV artık menşeye göre: 3351 sayılı Kararın Ek-1, Ek-2 ve Ek-3 tablolarındaki bütün ülke sütunları içeri alındı (4.618 GTİP; Diğer Ülkeler sütunu mevcut tabloyla birebir aynı). Menşe seçilince İGV satırının altında o ülkenin oranı, sütunu ve dipnotu görünüyor.
+- Dipnotta ülkesi adıyla geçen oranlar uygulanıyor (ör. Pakistan menşeli için “%19,09 uygulanır”). “DTÖ üyesi olmayan ülkeler” gibi dipnotlar yalnız metin olarak gösteriliyor.
+- GTS hariç sektörleri İGV'de de dikkate alınıyor. Tabloda sayısal oran yoksa “—” yazıyor, sıfır sayılmıyor.
+
 ## 19.12.2026 · Cetvel 11507 sayılı Kararla güncel
 - Gümrük tarife cetveli (kod listesi, tarife ağacı, eşya adı araması) artık 11.07.2026 tarihli 11507 sayılı Cumhurbaşkanı Kararını içeriyor. 95 kod girdi, 44 kod çıktı. Değişenler: oyuncaklar (95.03), akıllı saatler (8517.62.00.90), kablosuz kulaklıklar (8518.30), polietilen ve polipropilen kompaundları, kağıt ve karton, vanalar, fren ve debriyaj aksamı vb.
 - Sorun şuydu: Gümrük vergisi tabloları (3350, Ağustos 2026 konsolide) yeni kodları kullanıyordu, cetvelimiz Ocak sürümündeydi. Örneğin 9503.00.10.00.11 için vergi kaydı vardı ama kart “cetvelde yok” diyordu. Artık açılıyor. Ürün güvenliği tebliğlerindeki “cetvelde yok” 34 kodun hepsi de çözüldü; gözetimde bu tür kodlar 50'den 25'e indi.

@@ -474,3 +474,10 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Kart:** Kaldırılan kod için yeni kodlar gösteriliyor. `modules/kullanilmis.js` eski kodla yazılmış liste satırını yeni kodda buluyor.
 - **2027:** Yeni TGTC paketi gelince bu yama gerekmez; `import-tgtc.py` yeni paketle çalıştırılır, `tgtc-degisiklik.js` boşaltılır ya da 2027 değişiklikleriyle yeniden üretilir.
 - **Testler:** Kod sayısı 15.717 → 15.768. 199 birim ve 38 tarayıcı testi geçiyor.
+
+## 19 Aralık 2026 · Claude — menşeye göre GV, İGV ve EMY
+
+- **İstek:** Proje sahibi Araştırma'da vergilerin menşeye göre de verilmesini istedi.
+- **Veri:** `scripts/import-igv-ulkeler.py scripts/veri/igv/3351-IGV.zip --baslangic 2026-07-11 --bitis 2026-12-31 --kontrol 2026-12-19` → `data/gumruk/igv-ulkeler.json` (ulkeler.json ile aynı şema; satıra dipnot numarası eklendi; dipnot metinleri `dipnotlar`). Sütun başlıklarını `import-gv-ulkeler.py`'nin `sema()` fonksiyonu okuyor; Ek-2 ve Ek-3'teki kısaltmalar (MLZY, SİNG, E.A.G.Ü…) eklendi. Ek-3'te İran'a ayrı sütun var: `mense.js`'te İran'a `İRAN` grubu eklendi (yalnız İGV'yi etkiler).
+- **Kod:** `modules/mense.js` → `menseIgv` (en düşük uyan sütun, GTS hariç sektörü dışlanır, ülkeyi adıyla anan dipnot uygulanır) ve `menseTablosu` (bütün ülkeler, oran üçlüsüne göre gruplu). `kart/app.js` → `#mense-kap` katlanmış bölüm (açılınca hesaplanır) ve seçili menşe için İGV satırı.
+- **Testler:** `tests/mense-igv.test.js` (4), `e2e/arastirma.spec.js` (+1). 203 birim ve 39 tarayıcı testi geçiyor.
