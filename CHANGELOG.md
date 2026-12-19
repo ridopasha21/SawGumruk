@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Kullanılmış veya yenileştirilmiş eşya
+- Önlem listesindeki son “İşlenmedi” satırı da doldu. Kaynak: Kullanılmış veya Yenileştirilmiş Eşya İthalatına İlişkin Tebliğ (İthalat: 2026/9), Ek-1 listesi (1.310 GTİP).
+- GTİP listedeyse kart, beyannamede “0970-TPS-İzin Belgesi (Kullanılmış Eşya-Liste)” arandığını yazar. Ayrıca grubu gösterir: Grup 1'de yaş sınırı ve en düşük birim gümrük kıymeti, Grup 2'de sivil havacılık veya deniz taşıtı için Ulaştırma ve Altyapı Bakanlığı uygunluk yazısı. Dipnotlar da tebliğdeki metniyle verilir.
+- Listede değilse satır “Bilgi” durumundadır: kullanılmış eşya ise ithalatı yine izne tabidir ve “0962 (Liste Dışı)” izin belgesi aranır.
+- Liste Resmî Gazete'de taranmış görüntü olarak yayımlandığı için görüntüden okundu. Her GTİP 2026 cetveliyle doğrulandı; iki okumanın uyuşmadığı 129 satır sayfa görüntüsüyle tek tek kontrol edildi.
+
 ## 19.12.2026 · Sanayi ürünlerinde tarife kontenjanları
 - “Tarife kontenjanı ve kota” satırı artık sanayi ürünlerini de gösteriyor. Kaynaklar: 10792, 10793, 10794 ve 11487 sayılı Cumhurbaşkanı Kararları, 11484 ve 11486 sayılı değişiklikleriyle (konsolide metinler mevzuat.gov.tr'den; 10794 ve 11487 Resmî Gazete görüntüsünden elle aktarıldı). Toplam 39 satır.
 - Her satırda eşya tanımı, kontenjan miktarı ve birimi, GV veya İGV oranı, geçerlilik dönemi, dipnotun anlamı (yalnız tanımdaki ürün; (a) ise nihai kullanım) ve Karar künyesi yazar. Sanayi kontenjanı menşeden bağımsızdır, menşe seçilse de görünür.
