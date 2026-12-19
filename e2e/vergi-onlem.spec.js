@@ -82,3 +82,10 @@ test('GTİP kartı: sanayi ürünü tarife kontenjanı menşeden bağımsız gö
   await expect(k).toContainText('yazarkasa');
   await expect(k).toContainText('10792');
 });
+
+test('GTİP kartı: kullanılmış eşya Ek-1 satırı yaş ve birim kıymetle', async ({ page }) => {
+  await page.goto('/kart/?gtip=843352000012');
+  const k = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Kullanılmış veya yenileştirilmiş eşya' }) });
+  await expect(k).toContainText('0970');
+  await expect(k).toContainText('en çok 10 yıl');
+});

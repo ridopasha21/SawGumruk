@@ -444,3 +444,12 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Kod:** `modules/kontenjan.js` `sanayiBul(gtip, tarih)`. `kontenjanSatiri(veri, gtip, ulke, tarih)` sanayi satırlarını menşeden bağımsız ekliyor. `vergi-onlem.js` tarihi geçiriyor. Kayıt yoksa durum artık `yok`.
 - **Bilinmeyen:** 11486'dan önceki 10793 satır değerleri işlenmedi; o satırlarda “1.7.2026 öncesi için ilk metne bak” notu var.
 - **Testler:** `tests/kontenjan.test.js` (+1, bir beklenti güncellendi), `e2e/vergi-onlem.spec.js` (+1). 191 birim ve 36 tarayıcı testi geçiyor.
+
+## 19 Aralık 2026 · Claude — kullanılmış eşya (İthalat: 2026/9)
+
+- **Kaynak:** RG 31.12.2025/33124 (3. Mük.) `20251231M3-14.pdf`, kopyası `scripts/veri/kullanilmis/`. PDF'in metin katmanı bozuk. mevzuat.gov.tr'de MevzuatNo 42854; ana metin iframe'den okunuyor ama “9.5.42854 Ek.doc” eki sunucudan inmiyor (404).
+- **Okuma:** `scripts/kullanilmis-ocr/`. Sayfalar 300 dpi'ye çevrildi ve yaklaşık 0,3° eğiklik düzeltildi. `grid.py` tablo çizgilerini bulup her hücreyi ayrı okuyor. GTİP hücresi birkaç denemeyle okunuyor ve cetvelde olan ilk sonuç alınıyor. X işaretleri mürekkep oranından. `duzelt.py` cetvel ve sıra kısıtıyla düzeltiyor. `reocr.py` değer ve dipnot hücrelerini ikinci kez okuyor. İki okuma uyuşmazsa satır `sheet.py` ile görüntü olarak çıkarılıp gözle kontrol edildi (129 satır; sonuçlar `son.py` içindeki M tablosunda). Betiklerdeki /tmp yolları o oturuma ait; yeniden çalıştırmak gerekirse yolları düzelt.
+- **Veri:** `data/gumruk/kullanilmis.json` (1.310 satır, 57 KB): `[gtip, dipnot, grup1, sivil, deniz, kiymet, birim, yas, sayfa]`. 820719100000 ve 846229000000 tebliğde var, 2026 cetvelinde yok (tahmin edilmedi). Dipnotlar (a), (b), (c), (ç) aynen.
+- **Kod:** `modules/kullanilmis.js` (`kullanilmisYukle`, `kullanilmisBul`, `kullanilmisSatiri`). `vergi-onlem.js` `kullanilmis` satırı buna bağlandı. Listede yoksa durum `bilgi`: 0962 gerekir.
+- **Testler:** `tests/kullanilmis.test.js` (3), `e2e/vergi-onlem.spec.js` (+1). 194 birim ve 37 tarayıcı testi geçiyor.
+- **2027:** Yeni tebliğ çıkınca ek yine görüntü olabilir; aynı betikler kullanılır. Ek Word dosyası indirilebilirse doğrudan ondan okunmalı.
