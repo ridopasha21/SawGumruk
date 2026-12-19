@@ -1,4 +1,5 @@
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
+import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, kosulluUyarilar, gtsDisiMetni } from '../modules/mense.js';
@@ -66,7 +67,14 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const d = String(gtip).replace(/\D/g, '');
   await cetvel(); await genelYukle();
   const satir = satirlar.find(r => r[0] === d);
-  if (!satir || d.length !== 12) { $('bos').hidden = false; $('icerik').hidden = true; $('bos').querySelector('p').textContent = d ? noktaliGuvenli(d) + ' 2026 cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.' : ''; return; }
+  if (!satir || d.length !== 12) {
+    $('bos').hidden = false; $('icerik').hidden = true;
+    const yeni = TGTC_DEGISIKLIK.kaldirilan[d];
+    $('bos').querySelector('p').textContent = !d ? '' : yeni
+      ? noktaliGuvenli(d) + ' ' + TGTC_DEGISIKLIK.rg.split('/')[0] + ' tarihli ' + TGTC_DEGISIKLIK.karar + 'yla cetvelden kaldırıldı. Aynı alt pozisyondaki yeni kodlar: ' + yeni.map(noktaliGuvenli).join(', ') + '. Eşyaya uyanı seç.'
+      : noktaliGuvenli(d) + ' 2026 cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.';
+    return;
+  }
   aktif = d;
   const fas = await fasilYukle(d.slice(0, 2)), k = kodOku(d, { genel, fasil: fas, satir }), tarih = $('tarih').value || bugun;
   $('bos').hidden = true; $('icerik').hidden = false;

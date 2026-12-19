@@ -8,9 +8,9 @@ import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 const veri = JSON.parse(readFileSync(new URL('../data/gumruk/kullanilmis.json', import.meta.url)));
 const cetvel = new Set(TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); }));
 
-test('Ek-1: 1310 satır; iki kod dışında hepsi 2026 cetvelinde, her satırda en az bir grup', () => {
+test('Ek-1: 1310 satır; 11507 ile bölünen iki kod ve bir kod dışında hepsi 2026 cetvelinde, her satırda en az bir grup', () => {
   assert.equal(veri.satirlar.length, 1310);
-  assert.deepEqual(veri.satirlar.filter(s => !cetvel.has(s[0])).map(s => s[0]).sort(), ['820719100000', '846229000000']);
+  assert.deepEqual(veri.satirlar.filter(s => !cetvel.has(s[0])).map(s => s[0]).sort(), ['820719100000', '842430900000', '851762009000']);
   for (const s of veri.satirlar) assert.ok(s[2] || s[3] || s[4], s[0]);
 });
 
@@ -29,4 +29,10 @@ test('satır: listede 0970, listede değilse 0962; önlem listesinde yer alır',
   assert.equal(yok.durum, 'bilgi'); // listede değil ama izin yine gerekir
   assert.match(yok.metin, /0962/);
   assert.equal(digerSatirlar('843352000012', '2026-12-19', { kullanilmis: veri }).find(x => x.id === 'kullanilmis').durum, 'var');
+});
+
+test('11507 ile bölünen kod: yeni kodda eski liste satırı notla gösterilir', () => {
+  const s = kullanilmisSatiri(veri, '851762009011');
+  assert.equal(s.durum, 'var');
+  assert.match(s.metin, /8517\.62\.00\.90\.00/);
 });

@@ -92,10 +92,8 @@ test('CIF eşikli eski tebliğ ve muafiyet: yumurta viyolü (2006/21)', () => {
 
 test('gözetim olmayan kod ve kodu değişmiş satır uyarısı', () => {
   assert.deepEqual(bul('0101.21.00.00.00'), { kesin: [], olasi: [] });
-  // 2019/6 oyuncak satırları 2026 cetvelinde yok: kesin eşleşme yapılmaz, yalnız uyarı verilir
-  const o = bul('9503.00.10.11.00');
-  assert.equal(o.kesin.length, 0);
-  assert.ok(o.olasi.length > 0 && o.olasi.every(k => k.tgtcDisi && k.teblig === '2019/6'));
+  // 2019/6 oyuncak satırlarının kodları 11507 sayılı Kararla (11.07.2026) cetvele girdi: artık kesin eşleşir
+  assert.ok(bul('9503.00.10.00.11').kesin.some(k => k.teblig === '2019/6'));
 });
 
 test('TGTC dışı işaretli kodlar gerçekten 2026 cetvelinde yok, diğerleri var', () => {

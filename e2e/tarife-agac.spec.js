@@ -36,3 +36,12 @@ test('Tarife ağacı: alt açılımlar düzeyine göre renkli gruplar', async ({
   const ust = await sec.evaluate(a => getComputedStyle(a.closest('.agac-grup').parentElement.closest('.agac-grup')).borderLeftColor);
   expect(renk).not.toBe(ust);
 });
+
+test('11507 değişikliği: yeni kod kartta açılır, kaldırılan eski kod yeni kodları gösterir', async ({ page }) => {
+  await page.goto('/kart/?gtip=851762009011');
+  await expect(page.locator('#icerik')).toBeVisible();
+  await expect(page.locator('#agac a[aria-current="true"]')).toContainText('Akıllı saatler');
+  await page.goto('/kart/?gtip=851762009000');
+  await expect(page.locator('#bos')).toContainText('cetvelden kaldırıldı');
+  await expect(page.locator('#bos')).toContainText('8517.62.00.90.11');
+});
