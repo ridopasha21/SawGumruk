@@ -89,6 +89,10 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Seçimleri: diğer sayfalar menüden kalkar ama silinmez; araştırmada tek arama kutusu.
   - Uygulama: menüde yalnız Araştırma (`kart/`) ve KEMT. Araştırmada kod, eşya adı ve mevzuat aynı kutuda; sonuçlar türüne göre ayrı başlıkta. mevzuat.net'ten yalnız işleyiş bakımından esinlenildi (telif kuralı).
 
+- **GTİP Saptırması Avcısı** (19.12.2026): Üçüncü ana bölüm. Proje sahibinin sözleriyle: sistem, sırf daha yüksek vergili bir GTİP bulundu diye saptırma iddiasında bulunmayacak; önce doğru sınıflandırmayı araştıracak, sonra olası vergi veya belge avantajını gösterecek. En değerli kısım muayene kontrol önerisi: kodun neden farklı olabileceği, hangi teknik özelliğin belirleyici olduğu ve memurun neyi kontrol etmesi gerektiği.
+  - Kurallar: sistemde olmayan GTİP veya emsal üretilmez; hassas bilgi açıklamadan harici yapay zekâ servisine gönderilmez; çalışmayan özellik çalışıyor gibi gösterilmez; açık onay olmadan main'e birleştirilmez.
+  - Uygulama: `avci/` sayfası ve `modules/avci.js` (dal `saptirma-avcisi`, PR açık, onay bekliyor). Bu istekle “yalnız iki çalışma yeri” kuralı üçe çıktı.
+
 - **Bütün vergiler ve önlemler** (18.12.2026): “Genel vergi araştırmasında yalnız dört vergi değil, bütün vergiler ve diğer ticaret politikası önlemleri olsun.” · “Vergiler yalnız KEMT'te sana anlattığım şekilde kalsın.”
   - Uygulama: GTİP araştırması ve GTİP kartı dört vergiye ek olarak Ek Mali Yükümlülük, TRT bandrol ücreti, KKDF, gözetim, V–VII sayılı listeler, damping ve telafi edici vergi, korunma önlemi, ürün güvenliği denetimi, kota ve kullanılmış eşya satırlarını durumuyla gösterir. KEMT'e dokunulmadı.
   - “İşlenmedi” satırları sıradaki işlerdir (tek site hedefi, yukarıda): kaynakları okununca birer birer “Var/Yok” olacak.
