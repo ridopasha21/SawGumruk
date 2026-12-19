@@ -208,3 +208,8 @@ dialog::backdrop{background:#08101dc8}
 .kemt-page label.mense-label select{width:100%;max-width:100%;min-width:0}
 #tax-date-note{display:block;font-size:.82rem;font-weight:400;margin-top:2px}
 #tax-date-note:empty{display:none}
+
+/* Gümrüklenmiş değer belirgin (Maviş #67'den, 19.12.2026) */
+.calc-preview strong,.calc-preview span{display:block}
+.calc-preview strong{font-size:1rem;margin-bottom:3px}
+.customs-value{font-weight:750}

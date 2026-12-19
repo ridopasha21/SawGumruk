@@ -88,7 +88,7 @@ export function validate(rows) {
   const byTax=Object.fromEntries(taxColumns.map(([k])=>[k,subtotal()]));
   let unallocated=0n;
   const items=afterBlanks.map(({row:r,num})=>{
-    const item={};
+    const item={num};
     for (const [key,label] of validationColumns) {
       const value=String(r[key]??'').trim();
       if(value.length>300) throw new Error(num+'. kalem: '+label+' alanı en fazla 300 karakter olmalı.');
@@ -148,7 +148,7 @@ export function validate(rows) {
 export function reportTotals(items,direction) {
   const provisional={amount:0n,missing:0,entered:0};
   const basisKey=direction==='İhracat'?'fob':'cif';
-  const firstUnchecked=items.findIndex(row=>
+  const unchecked=items.map(row=>
     row[basisKey]===null || row.directValue!==null || row.tax===null || row.taxPartial ||
     row.otvPartial || (!row.calculated && kemtTaxColumns.some(([key])=>row.taxes[key]===null)) ||
     row.unallocatedTax>0n || row.value===null || row.value!==row[basisKey]+row.tax);
@@ -158,7 +158,7 @@ export function reportTotals(items,direction) {
     provisional.entered++;
     provisional.amount+=row.directValue+row.tax;
   }
-  return {provisional,firstUnchecked,basisKey};
+  return {provisional,unchecked,firstUnchecked:unchecked.indexOf(true),basisKey};
 }
 
 export function primaryTaxes(item) {

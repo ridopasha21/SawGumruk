@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · KEMT: gümrüklenmiş değer belirgin (Maviş #67'den)
+- Hesap penceresinde kalemin gümrüklenmiş değeri kalın ve ayrı satırda; belge toplamı ve vergi toplamı ayrı satırlarda. Kalem koşulluyken (TRT bandrolü veya kültür kesintisi belirtilmemişken) değer gösterilmez.
+- Varakada gümrüklenmiş değer sütunu ve genel toplam belirgin. Doğrulanmamış kalemin değeri ve kalemlerden biri doğrulanmamışsa genel toplam “-” (sıfır sayılmaz). Satırlar kalemin gerçek sıra numarasıyla.
+- Proje sahibinin kararıyla yazdırma engellenmiyor: eksik kalem varken varaka basılır, o kalemin değeri boş kalır, uyarı yalnız ekranda. Sayfa başlığındaki “Taslağı” sözcüğü kaldırıldı (tarayıcı PDF üstbilgisine yazabiliyordu).
+
 ## 19.12.2026 · Tarım ürünlerinde tarife kontenjanları
 - “Tarife kontenjanı ve kota” satırı artık “İşlenmedi” değil (tarım ürünleri). Kaynak: Ticaret Bakanlığının 27 konsolide tarife kontenjanı Kararı (AB, Birleşik Krallık, EFTA ülkeleri, Balkanlar, İsrail, Mısır, Fas, İran, Şili, Morityus vb.), 1.060 satır. Her satırda menşe, madde ismi, kontenjan miktarı ve dönemi, uygulanacak vergi (dipnot varsa aynen, ör. “DÜ gümrük vergisinin %50'si”) ve Karar künyesi yazar. Menşe seçilirse yalnız o ülke gösterilir; AB satırları üye ülkelere uyar. Birleşik hücrelerde ortak kontenjan işaretlenir.
 - Kayıt yoksa satır “Bilgi”: sanayi ürünleri kontenjanları (Resmî Gazete'de, bu oturumda kapalıydı) henüz işlenmedi; korunma kapsamındaki kontenjanlar korunma satırında.
