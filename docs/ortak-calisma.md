@@ -405,3 +405,8 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **`modules/kontenjan.js`:** `kontenjanYukle`, `kontenjanBul`, `kontenjanSatiri`, `vergiMetni`. `vergi-onlem.js` `kota` satırı buna bağlandı (`kontenjan` verilmezse eskisi gibi “İşlenmedi”).
 - **Testler:** `tests/kontenjan.test.js` (4), `e2e/vergi-onlem.spec.js` (+1). Önlem satırını seçen testler artık satır başlığına bakıyor (kontenjan dipnotlarında “ek mali yükümlülük”, “korunma önlemi” sözcükleri geçiyor). `npm test`: 179 birim + 32 tarayıcı testi.
 - **Açık iş:** sanayi ürünleri tarife kontenjanları (1079x sayılı Kararlar ve 2026/1–3 sayılı tebliğler; RG).
+
+## 19 Aralık 2026 · Claude — Maviş'in #67 ve #68 PR'ları
+
+- **#67 (KEMT gümrüklenmiş değer):** Proje sahibi yazdırmanın engellenmemesini seçti (“yazdırsın, boş bıraksın”). #67'nin gösterim kısmı Claude'un PR'ıyla alındı: `calc-preview` (değer kalın ve ayrı satırda), `customs-value` sınıfı, doğrulanmamış kalemde değer “-”, `item.num` ve `reportTotals().unchecked`. Alınmayanlar: yazdırma engeli, `#print-notice` / `beforeprint` ve özet etiketindeki “(ön hesap)”. Yazdırma engeli ve `beforeprint` dışında #67'nin kalan kısmı bu PR'la main'de; #67'yi kapatmak ya da yeniden tabanlamak Maviş'e ve proje sahibine kalıyor.
+- **#68 (ürün güvenliği kaynak paketi):** Okundu, birleştirilmedi. Proje sahibi ürün güvenliği satırının Resmî Gazete erişimi açılınca tek seferde doldurulmasını istedi (“bekle”). Paketteki 36 belge dizini, 2026/5 ve 2026/19 PDF'leri ve oyuncak Ek-1 64 kod listesi o iş için kullanılacak.
