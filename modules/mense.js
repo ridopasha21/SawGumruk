@@ -6,7 +6,7 @@ export const GRUP_ADLARI = Object.freeze({
   S1: 'AB, EFTA ve serbest ticaret anlaşması ülkeleri (sanayi listesi 1. sütun)', KATAR: 'Katar (sanayi listesi 2. sütun)', BAE: 'Birleşik Arap Emirlikleri',
   EAGÜ: 'En Az Gelişmiş Ülkeler (GTS)', ÖTDÜ: 'Özel Teşvik Düzenlemesi Ülkeleri (GTS)', GYÜ: 'Gelişme Yolundaki Ülkeler (GTS)', DÜ: 'Diğer Ülkeler',
   AB: 'Avrupa Birliği', BK: 'Birleşik Krallık', EFTA: 'EFTA', 'B-HER': 'Bosna-Hersek', 'F.ADA': 'Faroe Adaları', 'G.KORE': 'Güney Kore', MLZ: 'Malezya',
-  KOS: 'Kosova', SNG: 'Singapur', VNZ: 'Venezuela', GÜR: 'Gürcistan', 'TPS-OIC': 'TPS-OIC (İİT tercihli ticaret sistemi)', 'D-8': 'D-8 (Gelişen Sekiz Ülke)',
+  KOS: 'Kosova', İRAN: 'İran (yalnız İGV Ek-3)', SNG: 'Singapur', VNZ: 'Venezuela', GÜR: 'Gürcistan', 'TPS-OIC': 'TPS-OIC (İİT tercihli ticaret sistemi)', 'D-8': 'D-8 (Gelişen Sekiz Ülke)',
 });
 
 const AB = ['Almanya', 'Avusturya', 'Belçika', 'Bulgaristan', 'Çekya', 'Danimarka', 'Estonya', 'Finlandiya', 'Fransa', 'Güney Kıbrıs Rum Yönetimi', 'Hırvatistan',
@@ -30,7 +30,7 @@ const LISTE = [
   ['Malezya', ['MLZ', 'S1', 'TPS-OIC', 'D-8']], ['Fas', ['S1', 'TPS-OIC']],
   ['Katar', ['KATAR', 'TPS-OIC']], ['Birleşik Arap Emirlikleri', ['BAE', 'TPS-OIC']],
   ...['Bahreyn', 'Kuveyt', 'Suudi Arabistan', 'Umman', 'Ürdün'].map(a => [a, ['TPS-OIC']]),
-  ['İran', ['TPS-OIC', 'D-8']], ['Endonezya', ['D-8']],
+  ['İran', ['TPS-OIC', 'D-8', 'İRAN']], ['Endonezya', ['D-8']],
   ['Pakistan', ['TPS-OIC', 'D-8', 'GYÜ'], 'S-8b, S-11a, S-11b'], ['Bangladeş', ['TPS-OIC', 'D-8', 'EAGÜ'], 'S-11a, S-11b'],
   ['Nijerya', ['D-8', 'GYÜ']], ['Sri Lanka', ['GYÜ'], 'S-11b'],
   ...GYU.map(a => [a, ['GYÜ']]),
@@ -115,6 +115,44 @@ export function menseOrani(veri, gtip, ulke) {
 }
 
 // V (askıya alınan), VI ve VII (nihai kullanım) sayılı listeler: eşya tanımına veya kullanıma bağlı uyarılar.
+// İGV (3351 Ek-1/2/3): seçilen ülke için uyan sütunlardan en düşük oran; GTS hariç sektörü GV'deki gibi dışlanır.
+// Satırdaki dipnot (Pakistan, Azerbaycan, DTÖ üyesi olmayanlar gibi ülkeye özgü oranlar) otomatik uygulanmaz, metniyle döner.
+export function menseIgv(igvVeri, gvVeri, gtip, ulke) {
+  const d = String(gtip).replace(/\D/g, ''), s = igvVeri?.satirlar?.[d];
+  if (!s || !ulke) return null;
+  const [sayfa, satir, degerler, dipnot] = s.split('|'), sema = igvVeri.sayfalar[+sayfa], v = degerler.split(',');
+  const sutun = sema.sutunlar.map((c, i) => ({ ...c, oran: v[i] === '' ? null : v[i] }));
+  const disla = new Set((gtsHaricGruplar(gvVeri, gtip, ulke) ?? []).map(h => h.grup));
+  const gruplar = ulke.gruplar.filter(g => !disla.has(g));
+  const du = sutun.find(c => c.gruplar.length === 1 && c.gruplar[0] === 'DÜ') ?? null;
+  const en = sutun.filter(c => c.oran !== null && c.gruplar.some(g => gruplar.includes(g))).reduce((a, c) => kucuk(a, c), null);
+  const dipnotlar = (dipnot || '').split(/[,;.]/).map(x => x.replace(/[()]/g, '').trim()).filter(Boolean)
+    .map(n => ({ no: n, metin: igvVeri.dipnotlar?.[sayfa]?.[n] ?? null }));
+  // Dipnot ülkeyi adıyla anıyorsa (“Pakistan İslam Cumhuriyeti menşeli olanlar için %19,09 uygulanır”) o oran uygulanır.
+  const ozel = dipnotlar.map(x => x.metin?.match(/^(.+?) menşeli olanlar için %\s*([\d,]+) uygulanır\.?$/)).find(m => m && m[1].startsWith(ulke.ad));
+  if (ozel) return { oran: ozel[2].replace(',', '.'), gruplar: [], dipnotUygulandi: true, digerUlkeler: du?.oran ?? null, ek: sema.liste, satir: +satir, dipnotlar,
+    tercihli: Boolean(du && Number(ozel[2].replace(',', '.')) < Number(du.oran)) };
+  return { oran: en?.oran ?? null, gruplar: en?.gruplar ?? [], digerUlkeler: du?.oran ?? null, ek: sema.liste, satir: +satir, dipnotlar,
+    tercihli: Boolean(en && du && en !== du && Number(en.oran) < Number(du.oran)) };
+}
+
+// Bütün ülkeler için GV, İGV ve EMY; aynı oranları alan ülkeler bir satırda toplanır (en düşük toplam önce).
+export function menseTablosu(gvVeri, igvVeri, gtip) {
+  const satirlar = new Map();
+  for (const u of ULKELER) {
+    const m = menseOrani(gvVeri, gtip, u), i = menseIgv(igvVeri, gvVeri, gtip, u);
+    const gv = m?.GV?.oran ?? null, emy = m?.EMY?.oran ?? null, igv = i ? i.oran : (igvVeri ? '0' : null);
+    const anahtar = [gv, igv, emy].join('|');
+    if (!satirlar.has(anahtar)) satirlar.set(anahtar, { gv, igv, emy, ulkeler: [], tercihli: false, gtsDisi: [] });
+    const s = satirlar.get(anahtar);
+    s.ulkeler.push(u.ad);
+    s.tercihli ||= Boolean(m?.GV?.tercihli || i?.tercihli);
+    if (m?.gtsDisi?.length) s.gtsDisi.push(u.ad);
+  }
+  const top = s => (s.gv === null ? 999 : Number(s.gv)) + (s.igv === null ? 0 : Number(s.igv));
+  return [...satirlar.values()].sort((a, b) => top(a) - top(b));
+}
+
 export function kosulluUyarilar(kosullu, gtip) {
   const d = String(gtip).replace(/\D/g, '');
   if (!kosullu?.onekler || d.length !== 12) return [];

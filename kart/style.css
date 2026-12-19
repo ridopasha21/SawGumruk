@@ -132,3 +132,14 @@
 .saptirma-liste a{font-weight:600}
 .saptirma-ust{display:block}
 .saptirma-liste ul{margin:2px 0 0;padding-left:1.1rem;font-size:.9rem}
+
+/* Menşeye göre vergiler */
+.mense-kap{margin-top:12px}
+.mense-kap>summary{cursor:pointer}
+.mense-kap>summary h3{display:inline;font-size:1.02rem;margin:0}
+.mense-tablo{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+.mense-tablo th,.mense-tablo td{border-top:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+.mense-tablo td.num,.mense-tablo th.num{text-align:right;white-space:nowrap}
+.mense-tablo tr.secili td{background:var(--sub);font-weight:600}
+.mense-ulkeler{overflow-wrap:anywhere}
+.mense-ulkeler details summary{cursor:pointer;color:var(--link)}
