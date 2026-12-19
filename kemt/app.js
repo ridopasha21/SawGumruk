@@ -115,18 +115,35 @@ $('case-person-add').addEventListener('click',()=>{
 personEntries.addEventListener('input',()=>renderPeople());
 window.addEventListener('pagehide',()=>{personEntries.replaceChildren();renderPeople();});
 const belgeBasligi='Kaçak Eşyaya Mahsus Tespit Varakası';
-function show({printing=false}={}) {
+function focusUncheckedRow(num){
+  $('filter').value='';
+  applyFilter();
+  $('editor').querySelector('button[aria-label="'+num+'. kalemi hesapla"]')?.focus();
+}
+function printProblem(message){
+  $('print-check').textContent=message;
+  $('print-notice').textContent=message;
+}
+function show({printing=false,focus=false}={}) {
+  printProblem('');
   // The selection affects the copy only, never stored rows or tax rules.
   try {
     const direction=documentDirection;
     const stale=rows.findIndex(row=>row._savedCalc && (row._calcStale || row._calcDirection!==direction));
-    if(stale>=0)throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
+    if(stale>=0){
+      if(focus)focusUncheckedRow(stale+1);
+      throw new Error((stale+1)+'. kalemin girdisi veya işlem yönü değişti. Satırdan yeniden hesaplayın.');
+    }
     const {items,sums,byTax,unallocated}=validate(rows);
-    const {provisional,firstUnchecked,basisKey}=reportTotals(items,direction);
-    // Tek çıktı: varakanın kendisi. Eksik doğrulama yalnız ekranda uyarılır, çıktıya yazılmaz.
-    $('print-check').textContent=firstUnchecked>=0
-      ? (firstUnchecked+1)+'. kalemi kontrol et: '+basisKey.toUpperCase()+' ve vergilerin tamamı girilmeden gümrüklenmiş değer hesaplanmaz; çıktıda o kalemin değeri boş kalır.'
-      : '';
+    const {provisional,unchecked,firstUnchecked,basisKey}=reportTotals(items,direction);
+    if(firstUnchecked>=0){
+      const num=items[firstUnchecked].num;
+      printProblem(num+'. kalemi kontrol et: Yazdırmak için '+basisKey.toUpperCase()+' kıymetini ve vergilerin tamamını doğrula, sonra kalemi yeniden hesaplayıp kaydet.');
+      if(printing){
+        if(focus)focusUncheckedRow(num);
+        return false;
+      }
+    }
     $('document-title').textContent=belgeBasligi;
     document.title=belgeBasligi+' · sawmua';
     renderPeople();
@@ -146,14 +163,15 @@ function show({printing=false}={}) {
     head.replaceChildren();makeHeader(head,false,direct,sums.tax.missing>0);body.replaceChildren();summary.replaceChildren();taxSummary.replaceChildren();
     let anyPartial=false;
     items.forEach((row,i)=>{
-      const tr=tag('tr');tr.append(tag('td',i+1));
+      const tr=tag('tr');tr.append(tag('td',row.num));
       const taxes=primaryTaxes(row);
       for (const [key] of documentColumns(direct)) {
         const entry=taxes[key];
         const numerical=Boolean(entry)||key==='directValue'||moneyKeys.includes(key);
-        const value=entry?entry.amount:row[key];
+        const value=key==='value'&&unchecked[i]?null:entry?entry.amount:row[key];
         const td=tag('td',numerical?(value===null?'-':asTl(value)):(value||'—'));
         if(numerical) td.className='amount';
+        if(key==='value')td.classList.add('customs-value');
         if(key==='gtip'&&row.shortGtip)td.append(tag('sup','†'));
         if(key==='description'&&row.bankDate)td.append(tag('small',' · Hesap kaydı '+row.bankDate.split('-').reverse().join('.')));
         if(entry?.partial)anyPartial=true;
@@ -175,9 +193,9 @@ function show({printing=false}={}) {
       if(showUnallocated)eh.append(tag('th','Türlere ayrılmamış'));
       for(const th of eh.children)th.scope='col';
       t.tHead.replaceChildren(eh);t.tBodies[0].replaceChildren();
-      items.forEach((row,i)=>{
+      items.forEach(row=>{
         if(!extraKeys.some(([key])=>row.taxes[key]!==null&&row.taxes[key]!==0n) && !(showUnallocated&&row.unallocatedTax>0n))return;
-        const tr=tag('tr');tr.append(tag('td',i+1));
+        const tr=tag('tr');tr.append(tag('td',row.num));
         for(const [key] of extraKeys){const td=tag('td',row.taxes[key]===null?'-':asTl(row.taxes[key]));td.className='amount';tr.append(td);}
         if(showUnallocated){const td=tag('td',row.unallocatedTax?asTl(row.unallocatedTax):'—');td.className='amount';tr.append(td);}
         t.tBodies[0].append(tr);
@@ -185,9 +203,12 @@ function show({printing=false}={}) {
     }
     const describe=({amount,entered})=> !entered ? '-' : asTl(amount)+' TL';
     for(const [key,title] of columns.filter(([key])=>moneyKeys.includes(key))) {
-      summary.append(tag('dt',key==='value'?'Toplam gümrüklenmiş değer (TL)':key==='tax'&&sums.tax.missing?'Hesaplanan vergiler (TL)':title),tag('dd',describe(sums[key])));
+      const label=tag('dt',key==='value'?'Toplam gümrüklenmiş değer (TL)':key==='tax'&&sums.tax.missing?'Hesaplanan vergiler (TL)':title);
+      const amount=tag('dd',key==='value'&&firstUnchecked>=0?'-':describe(sums[key]));
+      if(key==='value'){label.className='customs-value';amount.className='customs-value';}
+      summary.append(label,amount);
     }
-    if(provisional.entered||provisional.missing)summary.append(tag('dt','Kıymet + hesaplanan vergi'),tag('dd',describe(provisional)));
+    if(provisional.entered||provisional.missing)summary.append(tag('dt','Kıymet + hesaplanan vergi (ön hesap)'),tag('dd',describe(provisional)));
     for(const [key,title] of [...kemtTaxColumns,...extraKeys]) {
       taxSummary.append(tag('dt',title),tag('dd',describe(byTax[key])));
     }
@@ -202,7 +223,7 @@ function show({printing=false}={}) {
     taxSection.append(tag('summary','Vergi türleri'),liveTaxes);
     $('screen-summary').replaceChildren(live,taxSection);
     return true;
-  } catch(err) { $('document').hidden=true; resetSummary(); status(err.message); return false; }
+  } catch(err) { $('document').hidden=true; resetSummary(); status(err.message); if(printing)printProblem(err.message); return false; }
 }
 $('template').addEventListener('click',async()=>{
   const text=templateColumns.map(([,label])=>label).join('\t');
@@ -239,7 +260,8 @@ $('editor').addEventListener('keydown',event=>{
   if(input){event.preventDefault();input.focus();input.select();}
 });
 $('preview').addEventListener('click',()=>show());
-$('print').addEventListener('click',()=>{if(show({printing:true}))window.print();});
+$('print').addEventListener('click',()=>{if(show({printing:true,focus:true}))window.print();});
+window.addEventListener('beforeprint',()=>{show({printing:true});});
 for (const id of ['office','event-date','detection-date']) $(id).addEventListener('change',invalidate);
 editor();
 
@@ -601,10 +623,12 @@ function showCalculation(result,pending=[],draft,{sessiz=false}={}){
   }
   putAutoBases(result,pending.length>0);
   const provisional=!result.complete?' (ön hesap)':'';
-  $('calc-preview').textContent=(pending.length?'Koşullu: '+pendingLabel(pending)+' uygulanmıyorsa. ':'')+'Vergi toplamı'+provisional+': '+result.knownTax+' TL'
-    +' · Kalemin gümrüklenmiş değeri: '+(f.value?asTl(cents(f.value))+' TL':'—')
-    +' · Belge toplam gümrüklenmiş değeri (önizleme): '+documentValuePreview(result,draft)
-    +(result.directTotal?' · Kıymet + hesaplanan vergi (ön hesap): '+asTl(cents(result.directTotal))+' TL':'');
+  const calcValue=pending.length?null:f.value;
+  const valueSummary=tag('strong','Kalemin gümrüklenmiş değeri: '+(calcValue?asTl(cents(calcValue))+' TL':'—'));
+  const documentSummary=tag('span','Belge toplam gümrüklenmiş değeri (önizleme): '+(pending.length?'—':documentValuePreview(result,draft)));
+  const taxSummary=tag('span',(pending.length?'Koşullu: '+pendingLabel(pending)+' uygulanmıyorsa. ':'')+'Vergi toplamı'+provisional+': '+result.knownTax+' TL');
+  $('calc-preview').replaceChildren(valueSummary,documentSummary,taxSummary);
+  if(result.directTotal)$('calc-preview').append(tag('span','Kıymet + hesaplanan vergi (ön hesap): '+asTl(cents(result.directTotal))+' TL'));
   $('calc-bases').textContent=[
     ...(pending.length?['Kaydetmek için '+pendingLabel(pending)+' durumunu belirt. Uygulanmıyorsa aşağıdaki düğmeyle doğrula. Uygulanıyorsa vergi satırına tutar veya matrah ve oran girip tekrar hesapla.']:[]),
     ...result.audit.filter(t=>t.notes).map(t=>t.notes),

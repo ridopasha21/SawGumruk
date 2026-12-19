@@ -20,6 +20,7 @@ async function calculate(page,label,withCif){
 }
 
 test('Hesapla, kaydetmeden kalemi ve belge toplamını gösterir',async({page})=>{
+  await page.addInitScript(()=>{window.__printCalls=0;window.print=()=>{window.__printCalls++;};});
   await page.goto('/kemt/');
   let dialog=await calculate(page,'Birinci test kalemi',true);
   await expect(dialog.locator('#calc-preview')).toContainText('Kalemin gümrüklenmiş değeri: 1.100,00 TL');
@@ -30,6 +31,12 @@ test('Hesapla, kaydetmeden kalemi ve belge toplamını gösterir',async({page})=
   await expect(dialog.locator('#calc-preview')).toContainText('Belge toplam gümrüklenmiş değeri (önizleme): 2.200,00 TL');
   await expect(page.locator('#sheet-count')).toHaveText('1 kalem');
   await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
+  await page.locator('#print').click();
+  expect(await page.evaluate(()=>window.__printCalls)).toBe(1);
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('#document')).toBeVisible();
+  await expect(page.locator('#summary .customs-value').last()).toHaveText('2.200,00 TL');
+  await expect(page.locator('#lines tbody tr td.customs-value')).toHaveText(['1.100,00','1.100,00']);
   // Tek çıktı: varakanın kendisi; çıktıda taslak veya “resmî değildir” ifadesi yok (19.12.2026).
   await expect(page.locator('#document-title')).toHaveText('Kaçak Eşyaya Mahsus Tespit Varakası');
   await expect(page.locator('#document')).not.toContainText(/taslak|resmî belge değil|yerine geçmez/i);
@@ -37,19 +44,28 @@ test('Hesapla, kaydetmeden kalemi ve belge toplamını gösterir',async({page})=
   await expect(page.locator('#print-mode')).toHaveCount(0);
 });
 
-test('Doğrudan kıymette gümrüklenmiş değer boş kalır; uyarı yalnız ekranda, yazdırma serbest',async({page})=>{
+test('CIF’i eksik kalem PDF toplamı oluşturmaz ve yazdırmayı durdurur',async({page})=>{
   await page.addInitScript(()=>{window.__printCalls=0;window.print=()=>{window.__printCalls++;};});
   await page.goto('/kemt/');
+  const valid=await calculate(page,'CIF üzerinden test',true);
+  await valid.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
   const dialog=await calculate(page,'Kıymet üzerinden test',false);
   await expect(dialog.locator('#calc-preview')).toContainText('Belge toplam gümrüklenmiş değeri (önizleme): —');
   await expect(dialog.locator('#calc-preview')).toContainText('Kıymet + hesaplanan vergi (ön hesap): 1.100,00 TL');
   await expect(dialog.locator('#calc-bases')).toContainText('CIF gerekli');
   await dialog.getByRole('button',{name:'Kaydet ve kapat',exact:true}).click();
-  await expect(page.locator('#print-check')).toContainText('1. kalemi kontrol et');
-  await expect(page.locator('#print-check')).toHaveClass(/no-print/);
+  await expect(page.locator('#print-check')).toContainText('2. kalemi kontrol et');
+  await expect(page.locator('#summary .customs-value').last()).toHaveText('-');
+  await expect(page.locator('#lines tbody tr td.customs-value')).toHaveText(['1.100,00','-']);
   await page.locator('#print').click();
-  expect(await page.evaluate(()=>window.__printCalls)).toBe(1);
-  await expect(page.locator('#document')).not.toContainText(/taslak/i);
+  expect(await page.evaluate(()=>window.__printCalls)).toBe(0);
+  await expect(page.getByRole('button',{name:'2. kalemi hesapla'})).toBeFocused();
+  // Ctrl+P'de tarayıcı diyaloğu durdurulamaz, ancak eksik varaka yerine uyarı basılır.
+  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('#document')).toBeHidden();
+  await expect(page.locator('#print-notice')).toContainText('2. kalemi kontrol et');
+  await expect(page.locator('#print-notice')).toBeVisible();
 });
 
 test('Çıktıda boş vergi tire, girilen sıfır sıfır; kişi bilgileri kaydedilmez',async({page})=>{
