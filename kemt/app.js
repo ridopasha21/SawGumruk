@@ -10,6 +10,7 @@ import { calculateItem } from './calculate.js';
 import { ULKELER, GRUP_ADLARI, ulkeBul, menseOrani, gtsDisiMetni } from '../modules/mense.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js';
+import { ucuncuListeBul, ucuncuListeMetni, maktuTabani } from '../modules/ucuncu-liste.js';
 
 const $=id=>document.getElementById(id);
 const tag=(type,text='')=>Object.assign(document.createElement(type),{textContent:text});
@@ -291,6 +292,8 @@ function openCalculator(row, number, dialogFields=null) {
   form.elements.manualTariff.checked=prior?.manualTariff??(prior?.useTariff===false);
   form.elements.pureSpecific.checked=prior?.pureSpecific===true;
   form.elements.ozelOtv.checked=prior?.ozelOtv===true;
+  delete form.elements.ozelOtv.dataset.kullanici;delete form.elements.ozelOtv.dataset.otomatik;delete form.dataset.ozelSecim;
+  if(prior?.ozelOtv===true)form.elements.ozelOtv.dataset.kullanici='true';
   delete $('standard-import').dataset.kullanici;
   for(const name of tariffFields)form.elements[name].value=prior?.[name]??'';
   otomatikVergiTarihi(form);
@@ -517,7 +520,7 @@ function updateCalcPreview() {
       if(missing.length)note.append('Otomatik kayıt yok: '+missing.join(', ')+'. Geçerli tutarı gir; uygulanmıyorsa 0 yaz. Manuel giriş önceliklidir.');
       if(kind==='nispi'&&!context.standardImport)note.append(' Kaynaklı nispi ÖTV ve KDV için standart ithalat matrahını aç. Alternatif olarak oran ve matrahı elle gir.');
       if(otoNot)note.append(' '+otoNot);
-      if(ozelGtip&&!context.ozelOtv)note.append(' Bu GTİP III sayılı listede (özel ÖTV). “Özel ÖTV” hesabını aç; oran ve tutarları yürürlükteki Karardan yaz.');
+      if(ozelGtip&&!context.ozelOtv)note.append(' Bu GTİP III sayılı listede (özel ÖTV). “Özel ÖTV” hesabını aç'+(ucuncuListeBul(code,date).length?'; oran ve tutarlar kayıttan dolar.':'; bu kod için kayıtlı satır yok, oran ve tutarları yürürlükteki listeden yaz.'));
     }
   }
 
@@ -547,11 +550,13 @@ function hesapImzasi(draft,request,direction){
 }
 // GTİP'ten kendiliğinden dolan diğer alanlar: Ek Mali Yükümlülük (GV kaydı veya menşe tablosu) ve TRT bandrolü (2022/5610 listesi).
 // Kullanıcı alana yazarsa değer onun olur ve bir daha ezilmez. Kayıt yoksa alan boş kalır; sıfır sayılmaz.
-const OTO_ALANLAR=['emy-rate','trt-rate','trt-amount'];
+const OTO_ALANLAR=['emy-rate','trt-rate','trt-amount','ozelOran','ozelAsgari','ozelBirim','ozelMaktu','ozelMaktuAdet','ozelKaynak','ozelYururluk'];
 function otomatikAlanlar(code,date,matches,importing){
   const form=$('row-calc'), d=dig(code);
   $('calc-trt-guide').replaceChildren();
   for(const n of OTO_ALANLAR){const f=form.elements[n];if(f?.dataset.otomatik==='true'){f.value='';f.removeAttribute('title');delete f.dataset.otomatik;}}
+  $('calc-ozel-guide').replaceChildren();
+  if(form.elements.ozelOtv.dataset.otomatik==='true'){form.elements.ozelOtv.checked=false;delete form.elements.ozelOtv.dataset.otomatik;}
   if(!importing||form.elements.manualTariff.checked||d.length!==12||!validDate(date)||kapsamUyarisi(date))return '';
   const bos=key=>['rate','base','amount'].every(t=>!form.elements[key+'-'+t]?.value.trim());
   const yaz=(n,v,baslik)=>{const f=form.elements[n];f.value=v;f.dataset.otomatik='true';f.title=baslik;};
@@ -575,6 +580,34 @@ function otomatikAlanlar(code,date,matches,importing){
       }
     }
     else if(!trtOlasi(d).length){yaz('trt-amount','0','2022/5610 sayılı Karar listesinde yok');not.push('TRT bandrolü: bu GTİP bandrol listesinde yok, 0 yazıldı.');}
+  }
+  // III sayılı liste (alkol, tütün): oran, asgari maktu, maktu, kaynak ve yürürlük kayıttan dolar.
+  // Bira (13.12.2026'dan) ve sigara kendi yardımcılarıyla hesaplanır; birden çok satır varsa kullanıcı seçer.
+  const ozel=matches.some(r=>r.kind==='ÖTV'&&['sigara','bira'].includes(r.method))?[]:ucuncuListeBul(d,date);
+  const ozelYaz=x=>{
+    const elle=['ozelOran','ozelAsgari','ozelBirim','ozelMaktu','ozelKaynak','ozelYururluk'].some(n=>form.elements[n].value.trim()&&form.elements[n].dataset.otomatik!=='true');
+    if(elle)return false;
+    if(!form.elements.ozelOtv.checked&&!form.elements.ozelOtv.dataset.kullanici){form.elements.ozelOtv.checked=true;form.elements.ozelOtv.dataset.otomatik='true';}
+    const baslik=x.dayanak;
+    yaz('ozelOran',x.oran,baslik);yaz('ozelAsgari',x.asgari,baslik);yaz('ozelBirim',x.birim,baslik);
+    if(x.maktu){yaz('ozelMaktu',x.maktu,baslik);
+      const miktar=Number(form.elements.ozelMiktar.value), taban=maktuTabani(x);
+      if(miktar>0&&!(form.elements.ozelMaktuAdet.value.trim()&&form.elements.ozelMaktuAdet.dataset.otomatik!=='true'))yaz('ozelMaktuAdet',String(Math.round(miktar/taban*10000)/10000),'Maktu tutar '+taban+' '+x.maktuBirim+' başına: '+miktar+' ÷ '+taban);}
+    yaz('ozelKaynak',(x.dayanak+' · '+x.gtip).slice(0,170),baslik);yaz('ozelYururluk',x.baslangic,baslik);
+    return true;
+  };
+  const secili=ozel.length>1?ozel.find(x=>form.dataset.ozelSecim===d+':'+x.secim):null;
+  const tek=ozel.length===1?ozel[0]:secili;
+  if(tek&&ozelYaz(tek))not.push('Özel ÖTV (III sayılı liste '+tek.gtip+(secili?', '+tek.ad:'')+'): '+ucuncuListeMetni(tek)+' kayıttan dolduruldu'+(tek.maktu?'; maktu tutar '+maktuTabani(tek)+' '+tek.maktuBirim+' başına, ambalaj sayısı miktardan hesaplanır':'')+'.');
+  if(ozel.length>1){
+    const kap=$('calc-ozel-guide');
+    kap.append(tag('p','Özel ÖTV: bu kod III sayılı listede birden çok satırda. Eşyaya uyanı seç:'));
+    for(const x of ozel){
+      const b=tag('button',x.ad.replace('Tütün yerine geçen maddelerden yapılmış ','')+' · '+ucuncuListeMetni(x));b.type='button';b.title=x.dayanak;
+      if(secili===x)b.setAttribute('aria-pressed','true');
+      b.addEventListener('click',()=>{form.dataset.ozelSecim=d+':'+x.secim;form.elements.gtip.dispatchEvent(new Event('input',{bubbles:true}));});
+      kap.append(b,' ');
+    }
   }
   return not.join(' ');
 }
@@ -711,6 +744,7 @@ $('row-calc').elements.quantity.addEventListener('input',followPoolQuantity);
 $('row-calc').addEventListener('input',event=>{
   if(event.target.closest('#calc-pool'))return; // Havuz adı hesabı değiştirmez.
   if(event.target.dataset.otomatik==='true'){delete event.target.dataset.otomatik;event.target.removeAttribute('title');}
+  if(event.target.name==='ozelOtv')event.target.dataset.kullanici='true';
   if(event.target.id==='standard-import')event.target.dataset.kullanici='true';
   else if($('direction').value==='İthalat'&&!$('standard-import').dataset.kullanici&&/^\d{12}$/.test(dig(event.target.form.elements.gtip.value))&&['gtip','directValue','cif','totalFob','unitFob'].includes(event.target.name))
     $('standard-import').checked=true;

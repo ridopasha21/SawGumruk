@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · III sayılı liste: alkol ve tütün ÖTV'si kendiliğinden
+- Alkollü içkiler (2203–2208) ve tütün mamulleri (2402.10, 2402.90, 24.03, makaron) için ÖTV oranı, asgari maktu ve maktu tutar artık kayıtlı. Kaynak: GİB'in 4760/12-3 uyarınca güncellediği III sayılı liste (yürürlük 3.7.2026; 13.12.2026 listesinde yalnız bira değişti) ve biradaki 12129 sayılı Cumhurbaşkanı Kararı.
+- Birimler Kanunun 12/2 maddesine göre: bira litre × alkol derecesi; şarap, vermut ve fermente içkiler litre; distile içkiler saf alkol litresi; tütün gram veya adet, maktu 50 gram veya 20 adet başına.
+- KEMT: Bu kodlarda “Özel ÖTV” hesabı kendiliğinden açılır. Oran, asgari maktu, maktu, kaynak ve yürürlük dolar; tütünde maktu ambalaj sayısı miktardan hesaplanır. 2402.90'da eşyaya uyan satır (puro mu sigara mı) düğmeyle seçilir. Elle yazılan değer ezilmez.
+- GTİP kartında ÖTV satırı “özel hesap” yerine tutarları gösterir.
+- Listede pozisyonun hariç tuttuğu kodlarda (2207.10, 2208.90.91/99, 2403.91, 2403.99.90) ve 2404'te tutar yazılmaz; kartta bu not çıkar.
+- Tutarlar 31.12.2026'ya kadar geçerli; Ocak 2027 ÜFE güncellemesi işlenmeden sonraki tarihlere taşınmaz.
+
 ## 19.12.2026 · Ürün güvenliği ve denetimi
 - GTİP kartı ve araştırmasında “Ürün güvenliği ve denetimi” satırı artık “İşlenmedi” değil. Kaynak: Mevzuat Bilgi Sistemi'ndeki 2026 Ürün Güvenliği ve Denetimi tebliğlerinin konsolide metinleri (Temmuz 2026 değişiklikleri dahil). 23 tebliğden 19'unun eklerindeki 3.285 GTİP satırı işlendi.
 - Her eşleşmede tebliğ adı ve numarası, ek, sıra numarası, ekin başlığı, TAREKS ve tebliğdeki belgeler yazar. İthali yasak ve bildirime tabi eklerde (ör. 2026/19 dökme alkollü içkiler, 2026/6 yasak kimyasallar, 2026/23 metal hurdalar) satırdaki tanım da tırnak içinde verilir, çünkü yasak çoğu zaman tanımdaki koşula bağlıdır.

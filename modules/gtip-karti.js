@@ -3,6 +3,7 @@
 import { gtipTaxes, taxGuidance, taxRateText, taxPeriodText } from './gtip-tax.js';
 import { tabloKapsami } from './gumruk-tablosu.js';
 import { KAYNAKLAR, KONTROL } from '../data/ithalat-otv-kdv.js';
+import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, BIRIM_ADI } from './ucuncu-liste.js';
 
 export const TURLER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 export const noktali = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
@@ -26,6 +27,16 @@ export function vergiOzeti(gtip, tarih) {
     const r = rehber.find(x => x.kind === tur);
     if (r?.choices) return [tur, { durum: 'secim', metin: 'eşyanın niteliğine bağlı: ' + r.choices.map(c => c.label + ' %' + c.percent.replace('.', ',')).join(' · '),
       dayanak: r.authority, kaynak: r.source, aciklama: r.message, secenekler: r.choices }];
+    if (r && tur === 'ÖTV') {
+      const u = ucuncuListeBul(d, tarih);
+      if (u.length) return [tur, { durum: 'ozel', metin: 'III sayılı liste: ' + u.map(x => (u.length > 1 ? x.ad + ': ' : '') + ucuncuListeMetni(x)).join(' · '),
+        dayanak: u[0].dayanak, kaynak: u[0].kaynak, sure: u[0].baslangic.split('-').reverse().join('.') + ' – ' + u[0].bitis.split('-').reverse().join('.'),
+        aciklama: (u.length > 1 ? 'Eşyanın cinsine göre satır seçilir. ' : '') + 'Vergi, nispi tutar ile asgari maktu tutarın büyüğüdür' +
+          (u.some(x => x.maktu) ? '; tütün mamullerinde maktu tutar buna eklenir' : '') + '. Asgari maktu birimi: ' + [...new Set(u.map(x => BIRIM_ADI[x.birim]))].join(', ') +
+          '. KEMT varakasında “Özel ÖTV” hesabı bu değerlerle kendiliğinden dolar.' }];
+      if (!ucuncuListedeMi(d)) return [tur, { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source,
+        aciklama: r.message + ' III sayılı listenin güncel hâlinde (GİB, 13.12.2026) bu kod için satır yok: pozisyonun hariç tuttuğu kod olabilir. Kesin durum için listeyi kontrol et; tutar tahmin edilmez.' }];
+    }
     if (r) return [tur, { durum: 'ozel', metin: 'özel hesap', dayanak: r.authority, kaynak: r.source, aciklama: r.message }];
     return [tur, { durum: 'yok', metin: 'bu tarih için otomatik kayıt yok', aciklama: 'Sıfır sayılmaz. Bileşik veya maktu oran ya da doğrulama penceresinin dışı olabilir; TARA’dan kontrol et.' }];
   }));
