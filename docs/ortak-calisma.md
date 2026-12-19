@@ -405,3 +405,12 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **`modules/kontenjan.js`:** `kontenjanYukle`, `kontenjanBul`, `kontenjanSatiri`, `vergiMetni`. `vergi-onlem.js` `kota` satırı buna bağlandı (`kontenjan` verilmezse eskisi gibi “İşlenmedi”).
 - **Testler:** `tests/kontenjan.test.js` (4), `e2e/vergi-onlem.spec.js` (+1). Önlem satırını seçen testler artık satır başlığına bakıyor (kontenjan dipnotlarında “ek mali yükümlülük”, “korunma önlemi” sözcükleri geçiyor). `npm test`: 179 birim + 32 tarayıcı testi.
 - **Açık iş:** sanayi ürünleri tarife kontenjanları (1079x sayılı Kararlar ve 2026/1–3 sayılı tebliğler; RG).
+
+## 19 Aralık 2026 · Maviş — KEMT hesap ve PDF'de gümrüklenmiş değer
+
+- **PR:** [#67](https://github.com/ridopasha21/Sawmua/pull/67).
+- **Doğrulama:** 179 birim ve 32 Chromium testi geçti. Chromium’dan alınan PDF’lerde tam toplam ve eksik kalemdeki yazdırma uyarısı ayrı ayrı doğrulandı.
+- **Kapsam:** Hesaplama penceresinde kalemin gümrüklenmiş değeri ile belge toplamı ayrı gösterilir. Doğrudan kıymetle çıkan ön hesap bunlardan ayrı kalır. İthalatta CIF, ihracatta FOB ve vergiler doğrulanmadan eksik tutarlar sıfır sayılmaz (5607 m.2/1-b).
+- **Çıktı:** Tüm kalemler doğrulanmadığında genel gümrüklenmiş değer boş kalır. Yazdır düğmesi ilk eksik kalemin Hesapla düğmesine gider. Ctrl+P'de eksik varaka yerine açıklama yazdırılır. Tam varakada taslak ibaresi yoktur.
+- **Dosyalar:** `kemt/app.js`, `kemt/index.html`, `kemt/style.css`, `kemt/model.js`, `e2e/kemt-toplam-imza.spec.js`, `docs/kullanici-istekleri.md` ve bu not. Vergi veri setleri değişmedi.
+- **Açık kalanlar:** Açık yayın onayı beklenir. Uygulama, kullanıcının girdiği CIF/FOB'un hukuki geçerliliğini kendiliğinden teyit etmez.
