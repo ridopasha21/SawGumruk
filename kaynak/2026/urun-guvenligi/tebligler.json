@@ -66,14 +66,14 @@
       "rgDate": "2025-12-31",
       "rgNumber": 33124,
       "rgDuplicate": 4,
-      "archive": null,
+      "archive": "2026-05.pdf",
       "additionalSources": [
         {
           "role": "consolidated",
           "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42872.pdf"
         },
         {
-          "role": "official-copy-download-failed",
+          "role": "archived-official-copy",
           "url": "https://zkm.tarimorman.gov.tr/hatay/Lists/Duyuru/Attachments/11/2026-5%20%C3%9CR%C3%9CN%20G%C3%9CVENL%C4%B0%C4%9E%C4%B0%20VE%20DENET%C4%B0M%C4%B0%20TEBL%C4%B0%C4%9E%C4%B0.pdf"
         }
       ]
@@ -535,6 +535,15 @@
   ],
   "archives": [
     {
+      "file": "2026-05.pdf",
+      "source": "https://zkm.tarimorman.gov.tr/hatay/Lists/Duyuru/Attachments/11/2026-5%20%C3%9CR%C3%9CN%20G%C3%9CVENL%C4%B0%C4%9E%C4%B0%20VE%20DENET%C4%B0M%C4%B0%20TEBL%C4%B0%C4%9E%C4%B0.pdf",
+      "downloadedOn": "2026-12-19",
+      "sha256": "1adc9f9a746f957c06a0d9219df8d8e1dfd51a475920c2088c2ac97355691052",
+      "size": 3090790,
+      "pages": 48,
+      "textLayer": "Karma; metin çıkarımı ek tablolarını güvenle aktarmıyor. Görsel karşılaştırma şart."
+    },
+    {
       "file": "2026-19.pdf",
       "source": "https://www.tarimorman.gov.tr/TADAB/Belgeler/Tebli%C4%9Fler/2926_19_UGD_Teblig.pdf",
       "downloadedOn": "2026-12-19",
@@ -628,6 +637,17 @@
       "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/32%20Say%C4%B1l%C4%B1%20%C3%9CGD%20Rehberi.pdf",
       "size": 6898224,
       "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    }
+  ],
+  "reviewFixtures": [
+    {
+      "file": "2026-10-ek1-kod-kontrol.csv",
+      "source": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42882.pdf#page=5",
+      "pages": "5–7",
+      "dateFrom": "2026-07-11",
+      "rows": 64,
+      "legalAnnex": "2026/10 Ek-1; 2026/38 değişikliği",
+      "note": "Sıra ve GTİP sütunu kontrol listesi. Eşya tanımı, istisnalar ve uygulama koşulları dahil değil. Doğrudan içe aktarmayın."
     }
   ]
 }

@@ -408,8 +408,8 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 
 ## 19 Aralık 2026 · Maviş — Ürün güvenliği resmî kaynak paketi
 
-- **PR:** [ÜGD kaynak paketi](https://github.com/ridopasha21/Sawmua/tree/mavis/ugd-2026-resmi-kaynaklar) (doğrudan PR numarası açılıştan sonra yazılır).
-- **Kapsam:** 2026 serisinde bu kontrolde tespit edilen 36 belge, yürürlük/değişiklik bağlantıları ve 14 Bakanlık rehberi. 2026/19 PDF’i Bakanlıktan alındı, dosya ve SHA-256 depoda. Kapsam, kaynak durumları ve Claude'a eşleştirme notları: [KAYNAKLAR](../kaynak/2026/urun-guvenligi/KAYNAKLAR.md).
-- **Dosyalar:** `kaynak/2026/urun-guvenligi/{KAYNAKLAR.md,tebligler.json,2026-19.pdf}`, `docs/kullanici-istekleri.md`, bu dosya. Uygulama, KEMT ve canlı değişmedi.
+- **PR:** [#68 — ÜGD kaynak paketi](https://github.com/ridopasha21/Sawmua/pull/68).
+- **Kapsam:** 2026 serisinde bu kontrolde tespit edilen 36 belge, yürürlük/değişiklik bağlantıları ve 14 Bakanlık rehberi. 2026/5 ve 2026/19 PDF’leri Bakanlıktan alındı; dosyalar ve SHA-256 depoda. 2026/38 sonrası oyuncak Ek-1 için 64 satırlık kod kontrol listesi de hazır. Kapsam, kaynak durumları ve Claude'a eşleştirme notları: [KAYNAKLAR](../kaynak/2026/urun-guvenligi/KAYNAKLAR.md).
+- **Dosyalar:** `kaynak/2026/urun-guvenligi/{KAYNAKLAR.md,tebligler.json,2026-05.pdf,2026-19.pdf,2026-10-ek1-kod-kontrol.csv}`, `docs/kullanici-istekleri.md`, bu dosya. Uygulama, KEMT ve canlı değişmedi.
 - **Doğrulama:** Aynı main tabanında `npm test`: 179 birim + 32 Chromium. PDF başlığı render ile kontrol edildi, Git blobu dosya ile aynı.
-- **Açık:** Resmî ana PDF/eklerin kalanı indirilmedi. 2026/38 oyuncak görsel eki 11 Temmuz sonrası için zorunlu girdi. Kaynak gelmeden kapsama yok denmez; GTİP eşleştirmesini Claude ayrı dalda yapar.
+- **Açık:** Resmî ana PDF/eklerin kalanı indirilmedi. 2026/38 oyuncak eki için konsolide metinden kodlar alındı; tanım ve istisnaları ikinci kez doğrulamak gerekir. Kaynak gelmeden kapsama yok denmez; GTİP eşleştirmesini Claude ayrı dalda yapar.
