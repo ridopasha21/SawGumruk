@@ -453,3 +453,11 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Kod:** `modules/kullanilmis.js` (`kullanilmisYukle`, `kullanilmisBul`, `kullanilmisSatiri`). `vergi-onlem.js` `kullanilmis` satırı buna bağlandı. Listede yoksa durum `bilgi`: 0962 gerekir.
 - **Testler:** `tests/kullanilmis.test.js` (3), `e2e/vergi-onlem.spec.js` (+1). 194 birim ve 37 tarayıcı testi geçiyor.
 - **2027:** Yeni tebliğ çıkınca ek yine görüntü olabilir; aynı betikler kullanılır. Ek Word dosyası indirilebilirse doğrudan ondan okunmalı.
+
+## 19 Aralık 2026 · Claude — ihtisas gümrüğü kapsamları
+
+- **Kaynak:** Tebliğ metinleri mevzuat.gov.tr'den. Arama yapılan adres: `POST /Anasayfa/MevzuatDatatable`, `AranacakYer: Baslik`. Metin: `/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=9&MevzuatNo=…&MevzuatTertip=5` (HTML). Ek dosyaları (`9.5.<no>-ek.doc/pdf`) sunucudan 404 veriyor. Metinler `scripts/veri/ihtisas/teblig/<seri>.txt`.
+- **Betik:** `scripts/import-ihtisas.py`. `TEBLIG_KAPSAM` metinden gelen kurallar; her kuralın cümle parçası tebliğ metninde aranıyor, bulunamazsa betik duruyor. Halı kodları metinden okunuyor. `UG_KAPSAM` ve `UG_TARIM`: kapsam `data/gumruk/urun-guvenligi.json`'daki ekten alınıyor. 114 (ozon) eski İthalat 2023/14'e, 103 eski TTTE tebliğine atıf yapıyor; yerlerini alan ÜG 2026/6 ve 2026/8 kullanıldı (kartta yazıyor). Kurallarda artık `haric`, `olasi` ve `kaynak` alanları var.
+- **Kod:** `modules/ihtisas.js` hariçleri uyguluyor. `vergi-onlem.js` “Olası” etiketini gösteriyor; eşleşme yoksa durum `bilgi`, çünkü 3 uygulama hâlâ eşleşmiyor.
+- **Bilinen:** Oyuncak ekindeki bazı kodlar 2026 cetvelinden farklı yazılmış (ÜG notundaki sorun); bunlar eşleşmez.
+- **Testler:** `tests/ihtisas.test.js` (3). 197 birim ve 37 tarayıcı testi geçiyor.

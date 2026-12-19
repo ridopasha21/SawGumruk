@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · İhtisas gümrüğü: 28 uygulamanın 25'inde GTİP kapsamı
+- Önceden yalnız 6 uygulamanın GTİP kapsamı vardı; şimdi 25'inin var. Kapsam üç yerden geliyor. Bakanlık sayfası. Tebliğin kendi metni: tekstil (50–63. fasıl ve 3926.20), mobilya, cam, saat, güneş paneli, gübre, halı listesi, oyun alet ve makineleri. Atıf yapılan ürün güvenliği eki: pil ve akümülatör, telsiz ekipmanı (cep telefonu hariç), oyuncak (96.09 hariç), ozon ve florlu gazlar, atık ve metal hurda, zirai karantina, canlı hayvan ve hayvansal ürün, üretim materyali.
+- Tebliğde hariç tutulanlar eşleşmez; örneğin mobilyada 9401.30, 9403.10 ve 9403.60.30.00.00, camda 7005.30.00.00.00.
+- Otomotiv, ham petrol ve akaryakıt ve LPG tebliğleri GTİP değil tanım veriyor. Bu uygulamalarda pozisyonlar tanıma göre eklendi ve kartta “Olası” diye işaretlendi.
+- Henüz eşleşmeyen üç uygulama var: solvent (tebliğ eki indirilemedi), kozmetik (Ek-1 indirilemedi) ve boru hattı (GTİP'e değil taşıma şekline bağlı).
+
 ## 19.12.2026 · Kullanılmış veya yenileştirilmiş eşya
 - Önlem listesindeki son “İşlenmedi” satırı da doldu. Kaynak: Kullanılmış veya Yenileştirilmiş Eşya İthalatına İlişkin Tebliğ (İthalat: 2026/9), Ek-1 listesi (1.310 GTİP).
 - GTİP listedeyse kart, beyannamede “0970-TPS-İzin Belgesi (Kullanılmış Eşya-Liste)” arandığını yazar. Ayrıca grubu gösterir: Grup 1'de yaş sınırı ve en düşük birim gümrük kıymeti, Grup 2'de sivil havacılık veya deniz taşıtı için Ulaştırma ve Altyapı Bakanlığı uygunluk yazısı. Dipnotlar da tebliğdeki metniyle verilir.
