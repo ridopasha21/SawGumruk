@@ -100,6 +100,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - 19.12.2026: Sanayi ürünlerinde tarife kontenjanları işlendi (10792, 10793, 10794, 11487 sayılı Kararlar).
   - 19.12.2026: Kullanılmış eşya işlendi (İthalat 2026/9 Ek-1, 1.310 GTİP). Önlem listesinde “İşlenmedi” satırı kalmadı.
   - 19.12.2026: Ürün güvenliği ve denetimi işlendi (2026 tebliğleri, 3.285 GTİP satırı; tebliğ, ek, sıra, belgeler, ithal yasakları). Kalan: 2026/21 ticari kalite, 2026/35 helal; sanayi kontenjanları ve kullanılmış eşya.
+  - 19.12.2026: 2026/21 ticari kalite tebliğinin ekleri işlendi (168 GTİP). Proje sahibi Resmî Gazete PDF'ini yükledi; kodlar görüntüden okundu.
   - 19.12.2026: Damping, telafi edici vergi ve korunma önlemleri işlendi (Ticaret Bakanlığının yürürlükteki önlemler listeleri). Kalan “İşlenmedi” satırları: ürün güvenliği ve denetimi, kota, kullanılmış eşya.
 
 ## 3. Değişmez kurallar

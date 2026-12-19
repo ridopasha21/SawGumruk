@@ -53,7 +53,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 ## Sıradaki işler
 
 `docs/kullanici-istekleri.md` → “Tek site hedefi” ve “Bütün vergiler ve önlemler”. GTİP araştırmasında “İşlenmedi” görünen satırlar sırayla doldurulacak:
-1. ~~Ürün güvenliği ve denetimi~~ (19.12.2026, `import-urun-guvenligi.py`; 2026/35 helal de işlendi; 2026/21 ticari kalite kaldı)
+1. ~~Ürün güvenliği ve denetimi~~ (19.12.2026, `import-urun-guvenligi.py`; 2026/35 helal ve 2026/21 ticari kalite de işlendi)
 2. ~~Damping ve telafi edici vergi~~ (19.12.2026, `data/gumruk/tpsa.json`)
 3. ~~Korunma önlemi~~ (19.12.2026). Bakanlık listeleri güncellenince `scripts/import-tpsa.py` yeniden çalıştırılır.
 4. ~~Tarife kontenjanı~~: tarım (`import-kontenjan.py`) ve sanayi (`data/sanayi-kontenjan.js`, elle; yılbaşı ve Temmuz kararlarıyla yenilenir) yapıldı (19.12.2026). Kullanılmış veya yenileştirilmiş eşya da yapıldı (19.12.2026, `data/gumruk/kullanilmis.json`, `scripts/kullanilmis-ocr/`)

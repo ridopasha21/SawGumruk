@@ -41,8 +41,7 @@ test('taşıt maddesi: 87.03 kapsamda, 8703.10.11 hariç', () => {
 test('eşleşme yoksa yok ve doğrulanmayan tebliğler yazılır; veri yoksa işlenmedi', () => {
   const yok = ugdSatiri(veri, '9999.99.99.99.99');
   assert.equal(yok.durum, 'yok');
-  assert.match(yok.metin, /2026\/21/);
-  assert.doesNotMatch(yok.metin, /2026\/13/);
+  assert.doesNotMatch(yok.metin, /2026\/13|eşleştirilmedi/);
   const d = digerSatirlar('851632000011', '2026-12-19').find(x => x.id === 'denetim');
   assert.equal(d.durum, 'islenmedi');
   assert.equal(digerSatirlar('851632000011', '2026-12-19', { ugd: veri }).find(x => x.id === 'denetim').durum, 'var');
@@ -53,4 +52,14 @@ test('helal (2026/35): Resmî Gazete ekindeki 34 GTİP', () => {
   assert.equal(h.ekler[0].satirlar.length, 34);
   assert.ok(ugdSatiri(veri, '1806.31.00.00.00').liste.some(x => x.includes('2026/35')));
   assert.ok(!veri.dogrulanmadi.some(x => x.no === '2026/35'));
+});
+
+test('ticari kalite (2026/21): Resmî Gazete eklerindeki 168 GTİP, hepsi 2026 cetvelinde', () => {
+  const t = veri.tebligler.find(x => x.no === '2026/21');
+  assert.deepEqual(t.ekler.map(e => e.ek), ['Ek-1/A', 'Ek-1/B', 'Ek-1/C', 'Ek-1/D', 'Ek-2']);
+  assert.equal(t.ekler.reduce((n, e) => n + e.satirlar.length, 0), 168);
+  for (const g of ['1509.20.00.00.11', '0805.10.22.00.00', '0709.99.90.00.11', '1515.60.99.00.00', '2005.70.00.00.29', '0407.21.00.00.00'])
+    assert.ok(ugdBul(veri, g).kesin.some(x => x.teblig.no === '2026/21'), g);
+  assert.ok(!ugdBul(veri, '0709.99.90.00.14').kesin.some(x => x.teblig.no === '2026/21'));
+  assert.ok(!veri.dogrulanmadi.some(x => x.no === '2026/21'));
 });
