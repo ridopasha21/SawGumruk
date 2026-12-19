@@ -46,3 +46,10 @@ test('eşleşme yoksa yok ve doğrulanmayan tebliğler yazılır; veri yoksa iş
   assert.equal(d.durum, 'islenmedi');
   assert.equal(digerSatirlar('851632000011', '2026-12-19', { ugd: veri }).find(x => x.id === 'denetim').durum, 'var');
 });
+
+test('helal (2026/35): Resmî Gazete ekindeki 34 GTİP', () => {
+  const h = veri.tebligler.find(t => t.no === '2026/35');
+  assert.equal(h.ekler[0].satirlar.length, 34);
+  assert.ok(ugdSatiri(veri, '1806.31.00.00.00').liste.some(x => x.includes('2026/35')));
+  assert.ok(!veri.dogrulanmadi.some(x => x.no === '2026/35'));
+});

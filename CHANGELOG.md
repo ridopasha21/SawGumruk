@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Helal uygunluk belgesi (Ürün Güvenliği ve Denetimi: 2026/35)
+- Helal tebliğinin ekindeki 34 GTİP ürün güvenliği satırına eklendi: çikolata, şekerleme, bisküvi, maya, soya sosu, jelatin, gliserol, lesitin vb. Tebliğ 25.9.2026'da yürürlüğe girdi; denetim TAREKS üzerinden.
+- Ek, Resmî Gazete'de taranmış tek sayfa olarak yayımlandığı için görüntüden aktarıldı. 34 kodun hepsi 2026 cetvelinde var.
+
 ## 19.12.2026 · İhtisas gümrüğü: 28 uygulamanın 25'inde GTİP kapsamı
 - Önceden yalnız 6 uygulamanın GTİP kapsamı vardı; şimdi 25'inin var. Kapsam üç yerden geliyor. Bakanlık sayfası. Tebliğin kendi metni: tekstil (50–63. fasıl ve 3926.20), mobilya, cam, saat, güneş paneli, gübre, halı listesi, oyun alet ve makineleri. Atıf yapılan ürün güvenliği eki: pil ve akümülatör, telsiz ekipmanı (cep telefonu hariç), oyuncak (96.09 hariç), ozon ve florlu gazlar, atık ve metal hurda, zirai karantina, canlı hayvan ve hayvansal ürün, üretim materyali.
 - Tebliğde hariç tutulanlar eşleşmez; örneğin mobilyada 9401.30, 9403.10 ve 9403.60.30.00.00, camda 7005.30.00.00.00.
