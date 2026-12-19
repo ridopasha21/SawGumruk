@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Resmî Gazete günlük takibi
+- `scripts/rg-takip.py` Resmî Gazete'nin günlük fihristini (asıl sayı ve mükerrerler) doğrudan okuyor ve sawmua'yı ilgilendiren başlıkları konusu ve etkilenen veri dosyalarıyla listeliyor: tarife cetveli, ithalat rejimi, İGV, ÖTV, KDV, gümrük mevzuatı, ihtisas, ürün güvenliği, gözetim, damping ve korunma, kontenjan, kullanılmış eşya, TRT bandrolü, serbest ticaret ve menşe, EMY.
+- Haftalık ve yoğun dönem takipleri tek bir günlük görevde birleşti; Bakanlık ve GİB sayfaları her ayın ilk günü ayrıca kontrol ediliyor.
+
 ## 19.12.2026 · Ticari kalite denetimi (Ürün Güvenliği ve Denetimi: 2026/21)
 - Bazı tarım ürünlerinin ithalatında ticari kalite denetimine tabi 168 GTİP Araştırma'daki ürün güvenliği satırına ve Saptırma Avcısı'nın karşılaştırmasına eklendi: bitkisel yemeklik yağlar, kuru ve kurutulmuş ürünler, yaş meyve ve sebzeler, yumurta ve Ek-2'deki diğer ürünler.
 - Ekler Resmî Gazete'de taranmış görüntü olarak yayımlandığı için görüntüden okundu; her kod görüntüyle ayrıca karşılaştırıldı ve 2026 cetveliyle doğrulandı.
