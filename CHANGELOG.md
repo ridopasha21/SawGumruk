@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · İhtisas gümrüğü: solvent ve kozmetik listeleri; Airwrap ÖTV ve KDV doğrulandı
+- Solvent ve bazı petrol ürünleri (Seri No: 100) ile kozmetik (Seri No: 166) ihtisas gümrüklerinin GTİP listeleri Resmî Gazete'deki eklerden aktarıldı. Kozmetikte Seri No: 204 ile kaldırılan satır (3401.20.10) listede yok. 28 uygulamanın 27'si artık GTİP'e bağlı; kalan, doğası gereği GTİP'i olmayan boru hattı ve elektrik taşımacılığı.
+- Ekteki kodlardan 2026 cetvelinde bölünmüş olanlar “olası” olarak gösteriliyor; doğrudan karşılığı olmayanlar (ör. 3402.11, 2710.20.15) uygulamanın koşul metninde yazıyor.
+- 8516.32 (saç şekillendirme cihazları) için ÖTV %6,7 ve KDV %20, GİB'in güncel (IV) sayılı liste ve KDV oranları PDF'leriyle yeniden doğrulandı; otomatik kullanım 31.12.2026'ya kadar uzatıldı.
+
 ## 19.12.2026 · Resmî Gazete günlük takibi
 - `scripts/rg-takip.py` Resmî Gazete'nin günlük fihristini (asıl sayı ve mükerrerler) doğrudan okuyor ve sawmua'yı ilgilendiren başlıkları konusu ve etkilenen veri dosyalarıyla listeliyor: tarife cetveli, ithalat rejimi, İGV, ÖTV, KDV, gümrük mevzuatı, ihtisas, ürün güvenliği, gözetim, damping ve korunma, kontenjan, kullanılmış eşya, TRT bandrolü, serbest ticaret ve menşe, EMY.
 - Haftalık ve yoğun dönem takipleri tek bir günlük görevde birleşti; Bakanlık ve GİB sayfaları her ayın ilk günü ayrıca kontrol ediliyor.

@@ -53,7 +53,7 @@ export const EXCISE_RATES = Object.freeze([
 
 const ivSource='https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf';
 export const AIRWRAP_RULE=Object.freeze({kind:'ÖTV',method:'nispi',percent:'6.7',source:ivSource,authority:'4760 sayılı Kanun, IV sayılı Liste · 85.16',
-  start:'2026-12-15',checkedThrough:'2026-12-17',verificationOnly:true});
+  start:'2026-12-15',checkedThrough:'2026-12-31',verifiedOn:'2026-12-19',verificationOnly:true});
 
 export const AIRWRAP_VAT=Object.freeze({kind:'KDV',method:'nispi',percent:'20',
   authority:'2007/13033 sayılı Karar m.1/1-a · 7346 sayılı Karar',

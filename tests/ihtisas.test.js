@@ -29,5 +29,14 @@ test('tanıma göre eklenen kapsam “olası” işaretli; halı listesi metinde
   assert.ok(adlar('570110100000').includes('Halı'));
   assert.ok(adlar('620342310000').includes('Tekstil'));
   const kapsamsiz = veri.uygulamalar.filter(u => !u.kurallar.length).map(u => u.no);
-  assert.deepEqual(kapsamsiz, [5, 6, 20]);
+  assert.deepEqual(kapsamsiz, [6]);
+});
+
+test('solvent (Seri 100) ve kozmetik (Seri 166) ek listeleri Resmî Gazete ekinden', () => {
+  assert.ok(adlar('271019810000').includes('Solvent ve bazı petrol ürünleri (petrokimya)'));
+  assert.ok(adlar('290230000000').includes('Solvent ve bazı petrol ürünleri (petrokimya)'));
+  assert.ok(adlar('330300100000').includes('Kozmetik'));
+  assert.ok(!adlar('340120100000').includes('Kozmetik'), 'Seri 204 ile kaldırılan satır');
+  const k = ihtisasBul(veri, '330499009000').find(x => x.ad === 'Kozmetik');
+  assert.equal(k.olasi, true, 'ekteki 3304.99.00.90.13 2026 cetvelinde bölünmüş');
 });

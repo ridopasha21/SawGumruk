@@ -59,4 +59,4 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 4. ~~Tarife kontenjanı~~: tarım (`import-kontenjan.py`) ve sanayi (`data/sanayi-kontenjan.js`, elle; yılbaşı ve Temmuz kararlarıyla yenilenir) yapıldı (19.12.2026). Kullanılmış veya yenileştirilmiş eşya da yapıldı (19.12.2026, `data/gumruk/kullanilmis.json`, `scripts/kullanilmis-ocr/`)
 5. BTB: yazılı bilgiler kartta, görseller Bakanlığın kendi kaydından açılır (telif kuralı; kopyalamak için proje sahibine ayrıca sorulur)
 
-Açık küçük işler: ihtisas gümrüğünde solvent (Seri 100 eki) ve kozmetik (Seri 166 Ek-1) GTİP listeleri (ekler sunucudan inmiyor), damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 25 kodun resmî korelasyonu (11507 işlendi, 19.12.2026), 2004/8 sayılı gözetim tebliğinin metni, KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).
+Açık küçük işler: damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 25 kodun resmî korelasyonu (11507 işlendi, 19.12.2026), 2004/8 sayılı gözetim tebliğinin metni, KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).
