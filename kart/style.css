@@ -21,12 +21,18 @@
 .agac-pozlar details[open]>summary::before{content:'▾'}
 .agac-metin{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}
 .agac-kodlar{padding:0 0 8px 2px}
-.agac-kodlar a,.agac-ara{display:block;padding:4px 8px 4px calc(8px + var(--tire,0) * 10px);border-radius:7px;color:var(--fg);text-decoration:none;font-size:.85rem;line-height:1.35;text-indent:calc(var(--tire,0) * -6px)}
-.agac-ara{color:var(--muted)}
-.agac-yol>a,.agac-yol>.agac-ara{color:var(--fg);font-weight:600}
-.agac-tire{color:var(--muted);margin-right:5px;font-weight:400;white-space:nowrap}
-.agac-kodlar a:hover{background:var(--sub)}
-.agac-kodlar a[aria-current=true]{background:var(--sub);box-shadow:inset 3px 0 var(--gold-fill);font-weight:600}
+/* Tire düzeyleri: 1 petrol, 2 hardal, 3 mor, 4 mavi, 5+ kiremit. Grup = kenar çizgisi + hafif zemin. */
+.kart-agac{--d1:#2b6f69;--d2:#93670f;--d3:#7a4f8a;--d4:#2f5f8f;--d5:#9c4b34}
+:root[data-theme=dark] .kart-agac{--d1:#7cc4b9;--d2:#e0b65a;--d3:#c9a3d6;--d4:#8db8e6;--d5:#e59a85}
+.agac-d1{--dc:var(--d1)}.agac-d2{--dc:var(--d2)}.agac-d3{--dc:var(--d3)}.agac-d4{--dc:var(--d4)}.agac-d5{--dc:var(--d5)}
+.agac-grup{margin:2px 0 4px 6px;padding:2px 0 2px 4px;border-left:3px solid var(--dc);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--dc) 7%,transparent)}
+.agac-kodlar a,.agac-ara{display:block;padding:4px 8px;border-radius:7px;color:var(--fg);text-decoration:none;font-size:.85rem;line-height:1.35}
+.agac-ara{color:var(--fg);font-weight:600}
+.agac-ara .agac-yazi{color:var(--dc)}
+.agac-yol>a,.agac-yol>.agac-ara{font-weight:700}
+.agac-kodlar a:hover{background:color-mix(in srgb,var(--dc,var(--line)) 16%,transparent)}
+.agac-kodlar a[aria-current=true]{background:color-mix(in srgb,var(--dc,var(--gold-fill)) 20%,transparent);box-shadow:inset 3px 0 var(--gold-fill);font-weight:700}
+.agac-kodlar li>a .agac-kod,.agac-kodlar li>.agac-ara .agac-kod{color:var(--dc,var(--muted))}
 .agac-kod{color:var(--muted);font-weight:600;white-space:nowrap}
 .kart{padding:24px 26px}
 .kart h2{font-size:1.05rem;margin:28px 0 8px;letter-spacing:0}
