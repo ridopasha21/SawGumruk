@@ -490,3 +490,10 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Menü:** dört sayfanın yan ve mobil menüsüne “03 Saptırma avcısı”, ana sayfaya üçüncü araç kartı. `tests/gezinme.test.js` ve `e2e/arastirma.spec.js` buna göre güncellendi. `kemt/index.html`'de yalnız menü satırı değişti.
 - **Testler:** `tests/avci.test.js` (9: yanlış pozitif, yalnız GTİP, kaldırılan ve olmayan kod, cetvel dışı kod üretmeme, TL tutarlılığı, menşe), `e2e/avci.spec.js` (2: ağ isteği ve localStorage yazımı yok). 212 birim ve 41 tarayıcı testi geçiyor.
 - **Bilinen sınırlar:** BTB ve emsal karar verisi yok (kontrol önerisinde yalnız yönlendirme var); eşleşme kelime köküne dayalı, eş anlamlıları tanımaz; KDV indirimli oranlar ve özel ÖTV tutarı hesaba girmez (yalnız var/yok).
+
+## 19 Aralık 2026 · Claude — ticari kalite tebliği (2026/21) ekleri
+
+- **Kaynak:** Proje sahibinin yüklediği Resmî Gazete PDF'i (31.12.2025, 33124 4. mükerrer, `20251231M4-68.pdf`). Ekler taranmış görüntü; metin katmanı bozuk. Proje sahibinin önce gönderdiği lexpera bağlantısı kullanılmadı (ticari site kuralı).
+- **Okuma:** `scripts/ticari-kalite-ocr/grid.py`: 400 dpi özgün görüntüde tablo çizgileri bulunur, GTİP hücresi satır satır okunur, kod 2026 cetveliyle doğrulanır. Sonra 169 kodun hepsi görüntüyle tek tek karşılaştırıldı. Düzeltilenler: 1315.60.99 → 1515.60.99, 0709.99.90.00.14 → .11 (ikisi de cetvelde geçerli olduğu için yalnız gözle yakalandı), üç kodda eksik son hane.
+- **Veri:** `scripts/veri/urun-guvenligi/42906-ek.tsv` (ek, RG sayfası, GTİP) → `import-urun-guvenligi.py` → `urun-guvenligi.json` içinde Ek-1/A–D ve Ek-2, 168 GTİP. Ek-1/C sıra 48 (7. ve 8. fasılda karışık olarak 3 kg'a kadar ambalajlanmış yaş sebze ve meyveler) fasıl yazdığı için kodlara bağlanmadı, tebliğin notunda.
+- **Kod:** `ugdSatiri` doğrulanmayan tebliğ kalmayınca boş cümle yazmıyor. Test: `tests/urun-guvenligi.test.js` (+1).

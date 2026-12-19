@@ -14,7 +14,8 @@ Kurallar:
 - Form, belge örneği ve yazı ekleri (“… FORMU”, “… YAZISI”, “… BELGESİ”) kod listesi sayılmaz; adları
   tebliğin belgeleri olarak listelenir.
 - GTİP eşleşmesi denetimin kesin olduğu anlamına gelmez: tanım, istisna, rejim ve muafiyet koşulları tebliğdedir.
-- Ekleri konsolide metne alınmamış ya da metin katmanı olmayan tebliğler (2026/21) “doğrulanmadı” listesinde.
+- 2026/21 (ticari kalite): ekler konsolide metinde yok, Resmî Gazete PDF'i taranmış. Kodlar görüntüden okundu ve tek tek
+  karşılaştırıldı: scripts/veri/urun-guvenligi/42906-ek.tsv (scripts/ticari-kalite-ocr/grid.py).
 """
 import argparse, collections, json, re, subprocess
 from pathlib import Path
@@ -61,8 +62,6 @@ MADDE_KAPSAMI = {
 
 DOGRULANMADI = [
     {'no': '2026/13', 'ad': '7223 Sayılı Kanun Kapsamındaki İdari Para Cezaları Tebliği', 'neden': 'GTİP listesi yok (usul ve ceza).'},
-    {'no': '2026/21', 'ad': 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği',
-     'neden': 'Ekleri konsolide metinde yok; Resmî Gazete PDF’i taranmış görüntü (metin katmanı yok).'},
     {'no': '2026/30', 'ad': 'Uluslararası Gözetim Kuruluşu Statüsüne İlişkin Tebliğ', 'neden': 'GTİP listesi yok (kuruluş statüsü).'},
 ]
 
@@ -156,6 +155,33 @@ def helal():
                        'satirlar': [[k.replace('.', ''), i + 1] for i, k in enumerate(kodlar)]}]}
 
 
+# Ticari kalite (2026/21): Ek-1/A–D (Türk standartlarına göre) ve Ek-2 (diğer ürünler); ithalatta da uygulanır (madde 2, 17).
+TICARI_KALITE_BASLIK = {
+    'Ek-1/A': 'TÜRK STANDARTLARINA GÖRE TİCARİ KALİTE DENETİMİNE TABİ ÜRÜNLER: Bitkisel Yemeklik Yağlar',
+    'Ek-1/B': 'TÜRK STANDARTLARINA GÖRE TİCARİ KALİTE DENETİMİNE TABİ ÜRÜNLER: Kuru ve Kurutulmuş Ürünler',
+    'Ek-1/C': 'TÜRK STANDARTLARINA GÖRE TİCARİ KALİTE DENETİMİNE TABİ ÜRÜNLER: Yaş Meyve ve Sebzeler',
+    'Ek-1/D': 'TÜRK STANDARTLARINA GÖRE TİCARİ KALİTE DENETİMİNE TABİ ÜRÜNLER: Diğer Ürünler',
+    'Ek-2': 'TİCARİ KALİTE DENETİMİNE TABİ DİĞER ÜRÜNLER',
+}
+
+
+def ticari_kalite():
+    ekler = {}
+    for l in (VERI / '42906-ek.tsv').read_text(encoding='utf-8').splitlines():
+        if not l.startswith('Ek'): continue
+        ek, _, kod = l.split('\t')
+        if not re.fullmatch(r'\d{12}', kod): raise SystemExit('ticari kalite: ' + l)
+        s = ekler.setdefault(ek, [])
+        if not any(x[0] == onek(kod) for x in s): s.append([onek(kod), None])
+    return {'no': '2026/21', 'ad': 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği', 'mevzuatNo': 42906,
+            'url': 'https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-68.pdf', 'tareks': True, 'yururluk': '2026-01-01',
+            'belgeler': ['Ek-5: Başvuru Formu', 'Ek-6: Uygunluk Belgesi'],
+            'notlar': ['Ekler Resmî Gazete görüntüsünden aktarıldı (31.12.2025, 33124 4. mükerrer).',
+                       'Ek-1/C sıra 48: 7. ve 8. fasılda karışık olarak 3 kg’a kadar ambalajlanmış yaş sebze ve meyveler de kapsamda (TS 13286); bu satır GTİP yerine fasıl yazdığı için kodlarla eşleştirilmedi.',
+                       'Gıda güvenliği kontrolleri bu tebliğin kapsamında değildir (madde 2/2).'],
+            'ekler': [{'ek': ek, 'baslik': TICARI_KALITE_BASLIK[ek], 'tur': 'denetim', 'satirlar': s} for ek, s in ekler.items()]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kontrol', required=True)
@@ -184,6 +210,7 @@ def main():
         liste.append({'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in tam,
                       'belgeler': belgeler, 'notlar': notlar, 'ekler': ekl})
         print(f'{no:8} {sum(len(e["satirlar"]) for e in ekl):4} kod, {len(ekl)} ek, belgeler: {len(belgeler)}')
+    liste.append(ticari_kalite())
     liste.append(helal())
     veri = {'meta': {'kaynak': 'Mevzuat Bilgi Sistemi · 2026 Ürün Güvenliği ve Denetimi tebliğleri (konsolide)', 'kontrol': a.kontrol,
                      'tareks': 'https://ticaret.gov.tr/urun-guvenligi/tareks'},

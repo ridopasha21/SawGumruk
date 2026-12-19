@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Ticari kalite denetimi (Ürün Güvenliği ve Denetimi: 2026/21)
+- Bazı tarım ürünlerinin ithalatında ticari kalite denetimine tabi 168 GTİP Araştırma'daki ürün güvenliği satırına ve Saptırma Avcısı'nın karşılaştırmasına eklendi: bitkisel yemeklik yağlar, kuru ve kurutulmuş ürünler, yaş meyve ve sebzeler, yumurta ve Ek-2'deki diğer ürünler.
+- Ekler Resmî Gazete'de taranmış görüntü olarak yayımlandığı için görüntüden okundu; her kod görüntüyle ayrıca karşılaştırıldı ve 2026 cetveliyle doğrulandı.
+- 7. ve 8. fasılda karışık olarak 3 kg'a kadar ambalajlanmış yaş sebze ve meyveler de kapsamda; bu satır GTİP değil fasıl yazdığı için yalnız tebliğ notunda.
+
 ## 19.12.2026 · GTİP Saptırması Avcısı (üçüncü bölüm, onay bekliyor)
 - Menüde üçüncü çalışma yeri: “Saptırma avcısı” (`avci/`). Beyan edilen 12 haneli GTİP ve eşya açıklaması girilir; ticari ad, malzeme, işlev, kullanım amacı, marka, menşe, tarih, kıymet, miktar ve belge notu isteğe bağlıdır.
 - Alternatif kodlar yalnız 2026 cetvelinden gelir: eşya bilgisinin cetvel tanımlarıyla örtüşmesi, bölüm ve fasıl notlarındaki pozisyon atıfları ve aynı pozisyondaki komşu kodlar. Sıralama önce teknik uyuma göre yapılır; daha yüksek vergili kod sırf vergisi için öne çıkmaz.
