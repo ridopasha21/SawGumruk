@@ -1,0 +1,633 @@
+{
+  "verifiedOn": "2026-12-19",
+  "scope": "2026 Ürün Güvenliği ve Denetimi serisi: Resmî Gazete fihristinde ve resmî aramada tespit edilen belgeler. Fihrist, eksik ek veya uygulama koşulu hakkında yokluk kanıtı değildir.",
+  "releaseReady": false,
+  "entryCount": 36,
+  "documents": [
+    {
+      "id": "2026/1",
+      "title": "İthalatta Standartlara Uygunluk Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-48.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/2",
+      "title": "Karayolu Dışında Kullanılan Hareketli Makinaların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-49.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/3",
+      "title": "Çevrenin Korunması Yönünden Kontrol Altında Tutulan Atıkların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-50.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42869&MevzuatTur=9&MevzuatTertip=5"
+        }
+      ]
+    },
+    {
+      "id": "2026/4",
+      "title": "Sağlık Bakanlığının Özel İznine Tabi Maddelerin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-51.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42870&MevzuatTur=9&MevzuatTertip=5"
+        }
+      ]
+    },
+    {
+      "id": "2026/5",
+      "title": "Tarım ve Orman Bakanlığının Kontrolüne Tabi Ürünlerin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-52.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42872.pdf"
+        },
+        {
+          "role": "official-copy-download-failed",
+          "url": "https://zkm.tarimorman.gov.tr/hatay/Lists/Duyuru/Attachments/11/2026-5%20%C3%9CR%C3%9CN%20G%C3%9CVENL%C4%B0%C4%9E%C4%B0%20VE%20DENET%C4%B0M%C4%B0%20TEBL%C4%B0%C4%9E%C4%B0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/6",
+      "title": "Çevrenin Korunması Yönünden Kontrol Altında Tutulan Kimyasalların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-53.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42873&MevzuatTur=9&MevzuatTertip=5"
+        }
+      ]
+    },
+    {
+      "id": "2026/7",
+      "title": "Çevrenin Korunması Yönünden Kontrol Altında Tutulan Katı Yakıtların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-54.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42874&MevzuatTur=9&MevzuatTertip=5"
+        }
+      ]
+    },
+    {
+      "id": "2026/8",
+      "title": "Telsiz Ekipmanlarının İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-55.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/9",
+      "title": "“CE” İşareti Taşıması Gereken Bazı Ürünlerin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-56.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42879.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/10",
+      "title": "Oyuncakların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-57.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42882.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/11",
+      "title": "Kişisel Koruyucu Donanımların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-58.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42884.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026/12",
+      "title": "Tüketici Ürünlerinin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-59.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42886.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/13",
+      "title": "7223 Sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanunu ile Düzenlenmiş Olan İdari Para Cezalarının Yeni Değerlerinin Duyurulmasına İlişkin Tebliğ",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-60.pdf",
+      "kind": "genel",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/14",
+      "title": "Yapı Malzemelerinin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-61.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/15",
+      "title": "Pil ve Akümülatörlerin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-62.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/16",
+      "title": "Tıbbi Cihazların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-63.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/17",
+      "title": "Anne ve Bebek Ürünlerinin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-64.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.42898.htm"
+        }
+      ]
+    },
+    {
+      "id": "2026/18",
+      "title": "Tekstil ve Deri Ürünlerinin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-65.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/19",
+      "title": "Tütün, Tütün Mamulleri, Alkol ve Alkollü İçkilerin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-66.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": "2026-19.pdf",
+      "additionalSources": [
+        {
+          "role": "archived-official-copy",
+          "url": "https://www.tarimorman.gov.tr/TADAB/Belgeler/Tebli%C4%9Fler/2926_19_UGD_Teblig.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/20",
+      "title": "Sağlık Bakanlığınca Denetlenen Bazı Ürünlerin İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-67.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42904&MevzuatTur=9&MevzuatTertip=5"
+        }
+      ]
+    },
+    {
+      "id": "2026/21",
+      "title": "Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-68.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/23",
+      "title": "Çevrenin Korunması Yönünden Kontrol Altında Tutulan Metal Hurdaların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-69.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": [
+        {
+          "role": "consolidated",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42907&MevzuatTur=9&MevzuatTertip=5"
+        },
+        {
+          "role": "official-copy-download-failed",
+          "url": "https://webdosya.csb.gov.tr/v2/ced/2026/01/EVREN-N-KORUNMASI-Y-N-NDEN-KONTROL-ALTINDA-TUTULAN-METAL-HURDALARIN-THALAT-DENET-M-TEBL-2026-23-20260107153358.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/25",
+      "title": "Araç Parçalarının İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-70.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/30",
+      "title": "Uluslararası Gözetim Kuruluşu Statüsüne İlişkin Tebliğ",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-71.pdf",
+      "kind": "genel",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/31",
+      "title": "Karayolu Taşıt Araçlarının İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-72.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/32",
+      "title": "Makinaların İthalat Denetimi Tebliği",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4-73.pdf",
+      "kind": "ana",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 4,
+      "archive": null,
+      "additionalSources": []
+    },
+    {
+      "id": "2026/33",
+      "title": "Bazı elektrikli ve haricen şarj edilebilir hibrit araçların ithalat denetimi",
+      "kind": "değişiklik",
+      "rgDate": "2025-12-31",
+      "rgNumber": 33124,
+      "rgDuplicate": 3,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M3-25.pdf",
+      "archive": null,
+      "changes": [
+        "İthalat: 2025/7"
+      ],
+      "applicability": "Ana metin 2024, 2026/33 adı değişiklikle verildi; yürürlük ve kapsam maddeleri birlikte okunmalı.",
+      "additionalSources": [
+        {
+          "role": "original",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2024/12/20241231M3-11.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/34",
+      "title": "Tarım ve Orman Bakanlığı ürünlerinde değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-04-03",
+      "rgNumber": 33213,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/04/20260403-11.htm",
+      "archive": null,
+      "changes": [
+        "2026/5"
+      ],
+      "applicability": "m.3–5: 2026-07-01. Diğer maddeler: 2026-04-03 (m.7).",
+      "additionalSources": []
+    },
+    {
+      "id": "2026/35",
+      "title": "Helal uygunluk belgeli ürünlerin ithalat denetimi",
+      "kind": "ana",
+      "rgDate": "2026-06-25",
+      "rgNumber": 33291,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260625-6.htm",
+      "archive": null,
+      "changes": [],
+      "applicability": "m.17: yayımdan üç ay sonra. GTİP tek başına yeterli değil; helal ibaresi ve rejim şartlarını koruyun.",
+      "additionalSources": [
+        {
+          "role": "annex",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260625-6-1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "2026/36",
+      "title": "Telsiz ekipmanlarında değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-07-11",
+      "rgNumber": 33307,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-53.htm",
+      "archive": null,
+      "changes": [
+        "2026/8"
+      ],
+      "applicability": "2026-07-11; Ek-1.",
+      "additionalSources": []
+    },
+    {
+      "id": "2026/37",
+      "title": "CE kapsamındaki ürünlerde değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-07-11",
+      "rgNumber": 33307,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-54.htm",
+      "archive": null,
+      "changes": [
+        "2026/9"
+      ],
+      "applicability": "2026-07-11; Ek-2.",
+      "additionalSources": []
+    },
+    {
+      "id": "2026/38",
+      "title": "Oyuncaklarda değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-07-11",
+      "rgNumber": 33307,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-55.htm",
+      "archive": null,
+      "changes": [
+        "2026/10"
+      ],
+      "applicability": "2026-07-11; Ek-1 bütünüyle değişti. Yeni ek RG sayfasında görsel; eski ek bu tarihten sonra kullanılmamalı.",
+      "additionalSources": [
+        {
+          "role": "annex-image",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-55_dosyalar/image006.jpg"
+        }
+      ]
+    },
+    {
+      "id": "2026/39",
+      "title": "Tüketici ürünlerinde değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-07-11",
+      "rgNumber": 33307,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-56.htm",
+      "archive": null,
+      "changes": [
+        "2026/12"
+      ],
+      "applicability": "2026-07-11; Ek-1.",
+      "additionalSources": []
+    },
+    {
+      "id": "2026/40",
+      "title": "Anne ve bebek ürünlerinde değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-07-11",
+      "rgNumber": 33307,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-57.htm",
+      "archive": null,
+      "changes": [
+        "2026/17"
+      ],
+      "applicability": "2026-07-11; Ek-2.",
+      "additionalSources": []
+    },
+    {
+      "id": "2026/41",
+      "title": "Makinalarda değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-07-11",
+      "rgNumber": 33307,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-58.htm",
+      "archive": null,
+      "changes": [
+        "2026/32"
+      ],
+      "applicability": "2026-07-11'de yayımlandı; 2026-01-01'den geçerli. Ek-2/A sıra 8 kaldırıldı.",
+      "additionalSources": []
+    },
+    {
+      "id": "2026/42",
+      "title": "Tarım ve Orman Bakanlığı ürünlerinde ikinci değişiklik",
+      "kind": "değişiklik",
+      "rgDate": "2026-07-28",
+      "rgNumber": 33323,
+      "rgDuplicate": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260728-5.htm",
+      "archive": null,
+      "changes": [
+        "2026/5"
+      ],
+      "applicability": "2026-07-28; Ek-2.",
+      "additionalSources": []
+    }
+  ],
+  "commonSources": [
+    "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M4.htm",
+    "https://ticaret.gov.tr/urun-guvenligi/ithalatta-urun-guvenligi-denetimleri/ithalatta-denetimi-gerceklestirilen-urun-gruplari",
+    "https://ticaret.gov.tr/urun-guvenligi/tareks",
+    "https://www.resmigazete.gov.tr/08-08-2025"
+  ],
+  "archives": [
+    {
+      "file": "2026-19.pdf",
+      "source": "https://www.tarimorman.gov.tr/TADAB/Belgeler/Tebli%C4%9Fler/2926_19_UGD_Teblig.pdf",
+      "downloadedOn": "2026-12-19",
+      "sha256": "89b771f6bfa14ba205a0e2b71a6aeaa1e2b2737a7acd4e4dc434a1e5f2358689",
+      "size": 272845,
+      "pages": 7,
+      "textLayer": "Karma; metin gömülü fakat karakter eşlemesi bozuk, ekler görüntüyle doğrulanmalı."
+    }
+  ],
+  "guides": [
+    {
+      "document": "2026/1",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/1%20Say%C4%B1l%C4%B1%20%C3%9Cr%C3%BCn%20G%C3%BCvenli%C4%9Fi%20ve%20Denetimi%20Tebli%C4%9Fi%20Rehberi.pdf",
+      "size": 6797755,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/2",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/2%20Say%C4%B1l%C4%B1%20%C3%9CGD%20Rehberi.pdf",
+      "size": 1141438,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/8",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/8%20Say%C4%B1l%C4%B1%20%C3%9Cr%C3%BCn%20G%C3%BCvenli%C4%9Fi%20ve%20Denetimi%20Tebli%C4%9Fi%20Rehberi.pdf",
+      "size": 6997453,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/9",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/CE%209%20Say%C4%B1l%C4%B1%20%C3%9Cr%C3%BCn%20G%C3%BCvenli%C4%9Fi%20ve%20Denetimi%20Tebli%C4%9Fi%20Rehberi.pdf",
+      "size": 6843040,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/10",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/10%20Say%C4%B1l%C4%B1%20Tebli%C4%9F%20Denetim%20Rehberi.pdf",
+      "size": 991581,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/11",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/11%20Say%C4%B1l%C4%B1%20%C3%9Cr%C3%BCn%20G%C3%BCvenli%C4%9Fi%20ve%20Denetimi%20Tebli%C4%9Fi%20Rehberi.pdf",
+      "size": 7448014,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/12",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/12%20Say%C4%B1l%C4%B1%20Tebli%C4%9F%20Denetim%20Rehberi.pdf",
+      "size": 1062128,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/14",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/14%20Say%C4%B1l%C4%B1%20%C3%9CGD%20Tebli%C4%9Fi%20Rehberi.pdf",
+      "size": 7260187,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/15",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/15%20Say%C4%B1l%C4%B1%20%C3%9Cr%C3%BCn%20G%C3%BCvenli%C4%9Fi%20ve%20Denetimi%20Tebli%C4%9Fi%20Rehberi.pdf",
+      "size": 1000642,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/16",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/16%20Say%C4%B1l%C4%B1%20Rehber%20%C3%87al%C4%B1%C5%9Fmas%C4%B1%20Taslak.pdf",
+      "size": 1309671,
+      "note": "Dosya adı taslak olarak geçiyor."
+    },
+    {
+      "document": "2026/17",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/17%20Say%C4%B1l%C4%B1%20Tebli%C4%9F%20Denetim%20Rehberi.pdf",
+      "size": 2979355,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/18",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/18%20Say%C4%B1l%C4%B1%20Tebli%C4%9F%20Denetim%20Rehberi.pdf",
+      "size": 797604,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/25",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/25%20Say%C4%B1l%C4%B1%20%C3%9Cr%C3%BCn%20G%C3%BCvenli%C4%9Fi%20ve%20Denetimi%20Tebli%C4%9Fi%20Rehberi.pdf",
+      "size": 6787213,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    },
+    {
+      "document": "2026/32",
+      "url": "https://ticaret.gov.tr/data/5b8f93aa13b8761f041fe997/Rehberler/32%20Say%C4%B1l%C4%B1%20%C3%9CGD%20Rehberi.pdf",
+      "size": 6898224,
+      "note": "Uygulama rehberi, tebliğ eki yerine geçmez."
+    }
+  ]
+}

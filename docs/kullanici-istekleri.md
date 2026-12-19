@@ -154,3 +154,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
 - 17.12.2026 · Claude: Menşe ülkeye göre GV (KEMT ve GTİP kartı), balıkçılık GV ve EMY, V–VII sayılı liste uyarıları eklendi.
 - 19.12.2026 · Claude: Damping, telafi edici vergi ve korunma önlemleri GTİP araştırmasına ve GTİP kartına eklendi.
 - 19.12.2026 · Claude: Site iki çalışma yerine indi (Araştırma ve KEMT); diğer sayfalar menüden kalktı.
+
+## 19 Aralık 2026 · Ürün güvenliği kaynak devri
+
+Proje sahibi: “Claude için tüm ürün güvenliği tebliğlerini sisteme ekle ki o da tarifelere eklesin.” Resmî metin, ek, değişiklik, yürürlük ve erişim durumu ayrı kaynak paketinde tutulacak. GTİP eşleştirmesi ayrı iş; doğrulanmayan kapsam için “Yok” gösterilmez. Bk. [2026 kaynak paketi](../kaynak/2026/urun-guvenligi/KAYNAKLAR.md).
