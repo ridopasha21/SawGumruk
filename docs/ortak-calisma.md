@@ -497,3 +497,9 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Okuma:** `scripts/ticari-kalite-ocr/grid.py`: 400 dpi özgün görüntüde tablo çizgileri bulunur, GTİP hücresi satır satır okunur, kod 2026 cetveliyle doğrulanır. Sonra 169 kodun hepsi görüntüyle tek tek karşılaştırıldı. Düzeltilenler: 1315.60.99 → 1515.60.99, 0709.99.90.00.14 → .11 (ikisi de cetvelde geçerli olduğu için yalnız gözle yakalandı), üç kodda eksik son hane.
 - **Veri:** `scripts/veri/urun-guvenligi/42906-ek.tsv` (ek, RG sayfası, GTİP) → `import-urun-guvenligi.py` → `urun-guvenligi.json` içinde Ek-1/A–D ve Ek-2, 168 GTİP. Ek-1/C sıra 48 (7. ve 8. fasılda karışık olarak 3 kg'a kadar ambalajlanmış yaş sebze ve meyveler) fasıl yazdığı için kodlara bağlanmadı, tebliğin notunda.
 - **Kod:** `ugdSatiri` doğrulanmayan tebliğ kalmayınca boş cümle yazmıyor. Test: `tests/urun-guvenligi.test.js` (+1).
+
+## 19 Aralık 2026 · Claude — ihtisas ekleri, Airwrap, günlük Resmî Gazete takibi
+
+- **İhtisas:** Seri 100 ve Seri 166 eklerinin mevzuat.gov.tr kopyası sunucudan inmiyor; Resmî Gazete'deki özgün ekler (20121113-13-1.pdf, 20200602-15-1.pdf) indi, görüntü olduğu için elle aktarıldı: `scripts/veri/ihtisas/ek/{100,166}.tsv`. Konsolide metinler `teblig/{100,166}.txt`. Seri 166'nın tek ek değişikliği Seri 204 (sıra 41 kaldırıldı). `import-ihtisas.py` → `EK_KAPSAM`: cetvelde olan kod kesin, bölünmüş kod en uzun ortak önekle olası, karşılıksız kod koşul metninde.
+- **Airwrap (#36):** GİB (IV) sayılı liste (24.10.2025, 10521) ve KDV oranları PDF'i sunucudan indirildi; 85.16 için %6,7 ve genel KDV %20 aynı. 2026'da (IV) listeyi değiştiren karar bulunamadı. `AIRWRAP_RULE.checkedThrough` 31.12.2026.
+- **Resmî Gazete takibi:** `scripts/rg-takip.py`; zamanlanmış “sawmua Resmî Gazete günlük takip” her gün 07:47'de çalışır, bulguda issue açar, makinece okunabilen kaynakta PR hazırlar ama birleştirmez. Eski yoğun dönem görevi kapatıldı.

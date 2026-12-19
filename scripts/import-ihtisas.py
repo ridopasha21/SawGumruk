@@ -139,7 +139,45 @@ def teblig_kurallari():
         k.setdefault(no, []).append({'onekler': ug_kodlar(eks), 'haric': haric, 'kosul': kosul, 'metin': parca, 'olasi': False, 'kaynak': 'ürün güvenliği eki'})
     for no, eks, kosul in UG_TARIM:
         k.setdefault(no, []).append({'onekler': ug_kodlar(eks), 'haric': [], 'kosul': kosul, 'metin': kosul, 'olasi': False, 'kaynak': 'ürün güvenliği eki'})
+    for no, dosya, kosul, parca in EK_KAPSAM:
+        if parca not in re.sub(r'\s+', ' ', metni(dosya)): raise SystemExit(f'{no}: tebliğ cümlesi bulunamadı: {parca!r}')
+        kesin, olasi, karsiliksiz = ek_kodlari(dosya)
+        nokta = lambda d: '.'.join([d[:4], d[4:6], d[6:8], d[8:10], d[10:]])
+        ek_not = ('. Ekteki ' + ', '.join(map(nokta, karsiliksiz)) + ' kodlarının 2026 cetvelinde doğrudan karşılığı yok; eşya ekteki tanıma uyuyorsa tebliğden kontrol et') if karsiliksiz else ''
+        k.setdefault(no, []).append({'onekler': kesin, 'haric': [], 'kosul': kosul + ek_not, 'metin': parca, 'olasi': False, 'kaynak': 'tebliğ eki (Resmî Gazete)'})
+        if olasi:
+            k[no].append({'onekler': olasi, 'haric': [], 'kosul': kosul + '. Ekteki kod 2026 cetvelinde bölünmüş veya değişmiş; eşya ekteki tanıma uyuyorsa kapsamda',
+                          'metin': parca, 'olasi': True, 'kaynak': 'tebliğ eki (Resmî Gazete)'})
+        if karsiliksiz:
+            print(f'  {no}: 2026 cetvelinde karşılığı bulunamayan ek kodları:', ', '.join(karsiliksiz))
     return k
+
+
+# Ek listesi Resmî Gazete'de görüntü olarak yayımlanan uygulamalar: kodlar scripts/veri/ihtisas/ek/<seri>.tsv'de (elle aktarıldı).
+# Ekteki kod 2026 cetvelinde varsa kesin; yoksa aynı 8 haneli alt pozisyon “olası”; o da yoksa yalnız raporlanır.
+EK_KAPSAM = [
+    (5, '100', 'Ticari nitelikli ithalat; sanayici kendi ihtiyacı, gıda sanayii, 25 kg/25 litreye kadar ticari olmayan ve petrol arama hâlleri m.3’te ayrı',
+     'Ekli listede Gümrük Tarife İstatistik Pozisyonu ve tanımı yer alan eşyanın'),
+    (20, '166', 'Avrupa Birliği veya Birleşik Krallık menşeli olmayan; dahilde işleme, yatırım teşviki, geri gelen ve ticari nitelik arz etmeyen eşya m.3/2’de ayrı',
+     'Ek-1’deki Gümrük Tarife İstatistik Pozisyonunda yer alan eşyanın'),
+]
+
+
+def ek_kodlari(dosya):
+    tgtc = set()
+    for i in range(10):
+        tgtc |= {r[0] for r in json.loads((KOK / 'data' / 'tgtc' / f'{i}.json').read_text(encoding='utf-8')) if re.fullmatch(r'\d{12}', r[0])}
+    kesin, olasi, yok = set(), set(), []
+    for l in (VERI / 'ek' / f'{dosya}.tsv').read_text(encoding='utf-8').splitlines():
+        if not l.strip() or l.startswith('#'): continue
+        d = l.split('\t')[0].replace('.', '').strip()
+        if len(d) < 12 or d in tgtc: kesin.add(d)
+        else:
+            # En uzun ortak önek (10 ya da 8 hane) olası sayılır: 3304.99.00.90.13 → 3304.99.00.90
+            n = next((n for n in (10, 8) if any(c.startswith(d[:n]) for c in tgtc)), None)
+            if n: olasi.add(d[:n])
+            else: yok.append(d)
+    return sorted(kesin), sorted(olasi), yok
 
 
 def metin(yol):
