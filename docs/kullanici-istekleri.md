@@ -79,7 +79,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Bu işlerin hepsi resmî siteleri okumayı gerektiriyor; sunucudan erişim kapalı olduğu için proje sahibinin Chrome'u açıkken yapılır.
 
 - **Tarife saptırması riski** (19.12.2026): “Muayene memuru için kötü niyetli mükelleflerin tarife saptırması yapabileceği yerleri bul: vergi avantajı olan, uygunluk gerektirmeyen, gözetim kıymetinden kaçılan yerler; mesela ihtisas gümrüğü gerektiren eşyalar.” · “Eşya bazlı git: bu GTİP'e verilmesi gerekirken şu GTİP'e saptırabilir gibi.”
-  - Uygulama: Araştırma'da katlanmış “Tarife saptırması riski” bölümü (iki yönlü liste, nedenleriyle) ve önlemler listesinde “İhtisas gümrüğü” satırı. Uygunluk (ürün güvenliği) verisi kaynak açılınca eklenecek.
+  - Uygulama: Araştırma'da katlanmış “Tarife saptırması riski” bölümü (iki yönlü liste, nedenleriyle) ve önlemler listesinde “İhtisas gümrüğü” satırı. Uygunluk denetimi ve ithal yasağı kaçışı 19.12.2026'da eklendi.
 
 - **KEMT ile imzalanacak varaka** (19.12.2026): “KEMT'te GTİP girildiğinde vergiler otomatik dolsun; sigara, alkol ve tütündeki gibi özel ÖTV hesabı gerektirenler için bile hesap yapılabilsin. Oraya da bir çeki düzen ver. KEMT çıktısı alırken taslak olduğunu belirten ifadeler de çıktıda olmasın, çünkü biz bu siteden KEMT yapıp imzalayacağız.” · “KEMTV'ye kişi bilgileri de girebilelim: isim, soyisim, pasaport no.”
   - Uygulama: vergiler canlı hesaplanır, EMY ve TRT kendiliğinden dolar, III sayılı liste için genel özel ÖTV hesabı var; çıktı tek tür ve taslak ifadesiz; kişi bilgileri yalnız çıktıya yazılır, kaydedilmez. Kural korunuyor: bilinmeyen tutar sıfır sayılmaz (kültür kesintisi belirtilmeden kalem kaydedilmez).
@@ -93,6 +93,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Uygulama: GTİP araştırması ve GTİP kartı dört vergiye ek olarak Ek Mali Yükümlülük, TRT bandrol ücreti, KKDF, gözetim, V–VII sayılı listeler, damping ve telafi edici vergi, korunma önlemi, ürün güvenliği denetimi, kota ve kullanılmış eşya satırlarını durumuyla gösterir. KEMT'e dokunulmadı.
   - “İşlenmedi” satırları sıradaki işlerdir (tek site hedefi, yukarıda): kaynakları okununca birer birer “Var/Yok” olacak.
   - 19.12.2026: Tarım ürünlerinde tarife kontenjanları işlendi (27 Karar). Sanayi kontenjanları, ürün güvenliği ve kullanılmış eşya kaldı.
+  - 19.12.2026: Ürün güvenliği ve denetimi işlendi (2026 tebliğleri, 3.285 GTİP satırı; tebliğ, ek, sıra, belgeler, ithal yasakları). Kalan: 2026/21 ticari kalite, 2026/35 helal; sanayi kontenjanları ve kullanılmış eşya.
   - 19.12.2026: Damping, telafi edici vergi ve korunma önlemleri işlendi (Ticaret Bakanlığının yürürlükteki önlemler listeleri). Kalan “İşlenmedi” satırları: ürün güvenliği ve denetimi, kota, kullanılmış eşya.
 
 ## 3. Değişmez kurallar

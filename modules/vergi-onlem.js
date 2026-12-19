@@ -6,6 +6,7 @@ import { kosulluUyarilar, ulkeBul } from './mense.js';
 import { tpsaYukle, dampingSatiri, korunmaSatiri } from './tpsa.js';
 import { ihtisasYukle, ihtisasBul } from './ihtisas.js';
 import { kontenjanYukle, kontenjanSatiri } from './kontenjan.js';
+import { ugdYukle, ugdSatiri } from './urun-guvenligi.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
@@ -51,7 +52,7 @@ const ISLENMEDI = 'Bu sitede henüz işlenmedi; resmî listeden kontrol et.';
  * tpsa: data/gumruk/tpsa.json (yoksa damping ve korunma satırı “yüklenemedi” der). ulke: mense.js ULKELER kaydı ya da null.
  * Dönüş: [{ bolum: 'vergi'|'onlem', id, ad, durum: 'var'|'yok'|'islenmedi'|'bilgi', metin, liste?, kaynak? }]
  */
-export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke = null, ihtisas = null, kontenjan = undefined } = {}) {
+export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke = null, ihtisas = null, kontenjan = undefined, ugd = undefined } = {}) {
   const d = String(gtip ?? '').replace(/\D/g, '');
   if (d.length !== 12) return [];
   const gv = gtipTaxes(d.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5'), tarih).find(r => r.kind === 'GV');
@@ -81,7 +82,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
     { bolum: 'onlem', id: 'korunma', ad: 'Korunma önlemi (ek gümrük vergisi)',
       ...(tpsa ? korunmaSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
     { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...ihtisasSatiri(d, ihtisas) },
-    { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi (TAREKS)', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim },
+    { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi', ...(ugd === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim } : ugdSatiri(ugd, d)) },
     { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : kontenjanSatiri(kontenjan, d, ulke)) },
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis },
   );
@@ -143,11 +144,12 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
   try { kosullu = await kosulluYukle(); } catch {}
   try { tpsa = await tpsaYukle(); } catch {}
   try { ihtisas = await ihtisasYukle(); } catch {}
-  let kontenjan = null;
+  let kontenjan = null, ugd = null;
   try { kontenjan = await kontenjanYukle(); } catch {}
+  try { ugd = await ugdYukle(); } catch {}
   if (gozetim) { try { gzVeri = await gozetimYukle(); } catch {} }
   if (!gecerli()) return;
-  const satirlar = digerSatirlar(gtip, tarih, { kosullu, tpsa, ihtisas, kontenjan, ulke: ulkeBul(mense) }).filter(s => !atla.includes(s.id));
+  const satirlar = digerSatirlar(gtip, tarih, { kosullu, tpsa, ihtisas, kontenjan, ugd, ulke: ulkeBul(mense) }).filter(s => !atla.includes(s.id));
   kap.replaceChildren();
   if (!satirlar.length) return;
   for (const [bolum, baslik] of [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']]) {

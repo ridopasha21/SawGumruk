@@ -7,6 +7,7 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { vergiOnlemCiz } from '../modules/vergi-onlem.js';
 import { saptirmaRiski, ihtisasYukle } from '../modules/saptirma.js';
 import { tpsaYukle } from '../modules/tpsa.js';
+import { ugdYukle } from '../modules/urun-guvenligi.js';
 import { gozetimCiz } from '../modules/gozetim-gorunum.js';
 import { BELGELER } from '../data/mevzuat.js';
 import { REHBERLER } from '../data/rehberler.js';
@@ -266,7 +267,7 @@ async function saptirmaCiz() {
   const host = $('saptirma'); host.dataset.kod = is.d + is.tarih + is.mense;
   host.replaceChildren(el('p', 'Hesaplanıyor…', 'muted'));
   const veri = {};
-  await Promise.all([['gozetim', gozetimYukle], ['tpsa', tpsaYukle], ['ihtisas', ihtisasYukle]].map(([k, f]) => f().then(v => { veri[k] = v; }).catch(() => { veri[k] = null; })));
+  await Promise.all([['gozetim', gozetimYukle], ['tpsa', tpsaYukle], ['ihtisas', ihtisasYukle], ['ugd', ugdYukle]].map(([k, f]) => f().then(v => { veri[k] = v; }).catch(() => { veri[k] = null; })));
   await cetvel();
   await new Promise(r => setTimeout(r, 0));
   if (saptirmaIcin !== is) return;
@@ -289,7 +290,7 @@ async function saptirmaCiz() {
     kap.append(ol); return kap;
   };
   host.replaceChildren(
-    el('p', 'Yalnız resmî kaynaklı verilerle (GV, İGV, ÖTV, KDV, EMY, TRT, gözetim, damping, korunma, ihtisas gümrüğü, özel ÖTV) aynı pozisyondaki kodlar karşılaştırılır.' +
+    el('p', 'Yalnız resmî kaynaklı verilerle (GV, İGV, ÖTV, KDV, EMY, TRT, gözetim, damping, korunma, ihtisas gümrüğü, ürün güvenliği denetimi ve ithal yasakları, özel ÖTV) aynı pozisyondaki kodlar karşılaştırılır.' +
       (ulke ? ' Damping ve korunma ' + ulke.ad + ' menşeine göre.' : ' Menşe seçilirse damping ve korunma o ülkeye göre süzülür.') +
       ' Kaydı olmayan vergi karşılaştırılmaz. Sınıflandırma eşyanın tanımına göre yapılır; bu liste muayenede nereye bakılacağını gösterir.', 'muted'),
     liste('Bu eşya şu kodlara saptırılabilir', 'Eşya gerçekten ' + noktali(is.d) + ' ise, aşağıdaki kodlarla beyan edildiğinde yükümlülük azalır.', r.asagi),

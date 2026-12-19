@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Ürün güvenliği ve denetimi
+- GTİP kartı ve araştırmasında “Ürün güvenliği ve denetimi” satırı artık “İşlenmedi” değil. Kaynak: Mevzuat Bilgi Sistemi'ndeki 2026 Ürün Güvenliği ve Denetimi tebliğlerinin konsolide metinleri (Temmuz 2026 değişiklikleri dahil). 23 tebliğden 19'unun eklerindeki 3.285 GTİP satırı işlendi.
+- Her eşleşmede tebliğ adı ve numarası, ek, sıra numarası, ekin başlığı, TAREKS ve tebliğdeki belgeler yazar. İthali yasak ve bildirime tabi eklerde (ör. 2026/19 dökme alkollü içkiler, 2026/6 yasak kimyasallar, 2026/23 metal hurdalar) satırdaki tanım da tırnak içinde verilir, çünkü yasak çoğu zaman tanımdaki koşula bağlıdır.
+- Uyarı ekranda: GTİP eşleşmesi denetimin kesin olduğu anlamına gelmez; eşyanın tanımı, istisnalar ve rejim şartı tebliğden kontrol edilmeli.
+- Tebliğde yazan kod 2026 cetvelinde yoksa (34 kod, ör. oyuncaklarda 9503.00.10.00.11) tahminle eşleştirilmez; aynı 8 haneli alt pozisyondaki kod için “Bilgi” notu çıkar.
+- İşlenmeyenler ekranda adıyla yazılır: 2026/21 ticari kalite denetimi (Resmî Gazete'deki ekleri taranmış görüntü) ve 2026/35 helal. 2026/3'ün Ek-2/A'sı GTİP yerine atık kodu kullandığı için eşleştirilmedi.
+- Tarife saptırması riski bölümüne “Uygunluk denetiminden kaçar” ve “İthal yasağından kaçar” nedenleri eklendi.
+
 ## 19.12.2026 · KEMT: gümrüklenmiş değer belirgin (Maviş #67'den)
 - Hesap penceresinde kalemin gümrüklenmiş değeri kalın ve ayrı satırda; belge toplamı ve vergi toplamı ayrı satırlarda. Kalem koşulluyken (TRT bandrolü veya kültür kesintisi belirtilmemişken) değer gösterilmez.
 - Varakada gümrüklenmiş değer sütunu ve genel toplam belirgin. Doğrulanmamış kalemin değeri ve kalemlerden biri doğrulanmamışsa genel toplam “-” (sıfır sayılmaz). Satırlar kalemin gerçek sıra numarasıyla.

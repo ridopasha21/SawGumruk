@@ -9,6 +9,7 @@ import { trtBandrolSatirlari } from './vergi-onlem.js';
 import { requiresSpecialExcise } from './ithalat-otv-kdv.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { ihtisasBul } from './ihtisas.js';
+import { ugdOzeti } from './urun-guvenligi.js';
 export { ihtisasBul, ihtisasYukle } from './ihtisas.js';
 
 const rakam = g => String(g ?? '').replace(/\D/g, '');
@@ -42,6 +43,7 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
     damping: dmp && [...new Set(dmp.map(r => r.ulke + ' ' + r.oran))],
     korunma: krn && krn.map(r => r.madde + ': ' + korunmaDonemi(r, tarih).miktar),
     ihtisas: veri.ihtisas ? ihtisasBul(veri.ihtisas, d).map(k => k.ad + (k.kosul ? ' (' + k.kosul + ')' : '')) : null,
+    ugd: veri.ugd ? ugdOzeti(veri.ugd, d) : null,
   };
 }
 
@@ -67,6 +69,8 @@ export function avantaj(dogru, saptirilan) {
   kacis('Damping/telafi edici vergiden kaçar', dogru.damping, saptirilan.damping, 25);
   kacis('Korunma önleminden kaçar', dogru.korunma, saptirilan.korunma, 20);
   kacis('İhtisas gümrüğünden kaçar', dogru.ihtisas, saptirilan.ihtisas, 10);
+  kacis('Uygunluk denetiminden kaçar', dogru.ugd?.denetim, saptirilan.ugd?.denetim, 15);
+  kacis('İthal yasağından kaçar', dogru.ugd?.yasak, saptirilan.ugd?.yasak, 40);
   if (dogru.trt && !saptirilan.trt) { puan += 5; maddeler.push('TRT bandrolü listesinden çıkar'); }
   if (dogru.ozelOtv && !saptirilan.ozelOtv) { puan += 30; maddeler.push('Özel ÖTV’den (III sayılı liste: alkol, tütün) çıkar'); }
   return { puan, maddeler, vergiFarki };

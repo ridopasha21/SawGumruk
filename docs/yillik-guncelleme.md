@@ -2,7 +2,7 @@
 
 Bütün otomatik oranlar **31.12.2026'ya kadar** doğrulandı. Vergiye esas tarih artık kendiliğinden bugünle dolduğu için 1 Ocak 2027'den itibaren her sayfada şu uyarı çıkar: “Otomatik oranlar 31.12.2026 tarihine kadar doğrulandı … yeni yılın kararları ve cetveli henüz işlenmedi; oranlar kendiliğinden gelmez ve önceki yıldan taşınmaz.” Uyarının kaynağı `modules/veri-kapsami.js`. Aşağıdaki adımlar bitince `KAPSAM.bitis` yeni tarihe kendiliğinden geçer.
 
-Beklenen yayın: 2027 TGTC, İthalat Rejimi Kararı (3350'nin yerine geçen karar) ve İGV kararı, Resmî Gazete'nin 29–31.12.2026 tarihli mükerrer sayıları. Gözetim ve ürün güvenliği tebliğleri de genellikle 31 Aralık'ta yenilenir.
+Beklenen yayın: 2027 TGTC, İthalat Rejimi Kararı (3350'nin yerine geçen karar) ve İGV kararı, Resmî Gazete'nin 29–31.12.2026 tarihli mükerrer sayıları. Gözetim ve ürün güvenliği tebliğleri de genellikle 31 Aralık'ta yenilenir. Ürün güvenliği: yeni MevzuatNo'lar `scripts/import-urun-guvenligi.py` içindeki TEBLIGLER haritasına yazılır, PDF'ler `scripts/veri/urun-guvenligi/`'ne indirilir, betik yeniden çalıştırılır; satır sayısı ile en büyük sıra numarası karşılaştırılır.
 
 ## Sıra
 
