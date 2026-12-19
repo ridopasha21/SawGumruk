@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Tarife ağacı: renkli gruplar
+- Proje sahibi tire işaretli düz listeyi pratik bulmadı. Alt açılımlar artık iç içe gruplar hâlinde: her tire düzeyinin kendi rengi var (1 petrol, 2 hardal, 3 mor, 4 mavi, 5 ve sonrası kiremit). Grup, o renkte bir kenar çizgisi ve hafif bir zemin tonuyla ayrılıyor. Kod numarası da düzeyin renginde. Ara başlıklar (kodsuz satırlar) kalın yazılıyor. Koyu temada renkler açık tonlarla veriliyor.
+
 ## 19.12.2026 · III sayılı liste: alkol ve tütün ÖTV'si kendiliğinden
 - Alkollü içkiler (2203–2208) ve tütün mamulleri (2402.10, 2402.90, 24.03, makaron) için ÖTV oranı, asgari maktu ve maktu tutar artık kayıtlı. Kaynak: GİB'in 4760/12-3 uyarınca güncellediği III sayılı liste (yürürlük 3.7.2026; 13.12.2026 listesinde yalnız bira değişti) ve biradaki 12129 sayılı Cumhurbaşkanı Kararı.
 - Birimler Kanunun 12/2 maddesine göre: bira litre × alkol derecesi; şarap, vermut ve fermente içkiler litre; distile içkiler saf alkol litresi; tütün gram veya adet, maktu 50 gram veya 20 adet başına.

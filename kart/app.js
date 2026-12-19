@@ -237,21 +237,29 @@ async function agacCiz(d, fasilNo = d.slice(0, 2)) {
   if (matchMedia('(max-width: 959px)').matches) { if (fasilNo === d.slice(0, 2)) $('agac-kap').open = false; }
   else if (kutu && secili) kutu.scrollTop = secili.getBoundingClientRect().top - kutu.getBoundingClientRect().top + kutu.scrollTop - kutu.clientHeight / 3;
 }
+// Alt açılımlar iç içe gruplar: her tire düzeyi kendi rengindeki kenar çizgisi ve zemin tonuyla ayrılır.
 function pozisyonSatirlari(s, bas, son, d, yol) {
-  const ul = el('ul', '', 'agac-kodlar');
-  for (let k = bas; k < son; k++) {
-    const [kod, tire, metin] = s[k], li = el('li', '', 'agac-t' + Math.min(tire, 6) + (yol.has(k) ? ' agac-yol' : ''));
-    li.style.setProperty('--tire', tire);
-    const ic = [el('span', '- '.repeat(tire).trim(), 'agac-tire'), ...(kod ? [el('span', agacKod(kod), 'num agac-kod'), ' '] : []), metin];
-    if (kod.length === 12) {
-      const a = Object.assign(el('a'), { href: '?gtip=' + kod }); a.append(...ic);
-      if (kod === d) a.setAttribute('aria-current', 'true');
-      a.addEventListener('click', e => { e.preventDefault(); kartGoster(kod); window.scrollTo({ top: 0 }); });
-      li.append(a);
-    } else { const sp = el('span', '', 'agac-ara'); sp.append(...ic); li.append(sp); }
-    ul.append(li);
-  }
-  return ul;
+  const grup = (a, b, duzey) => {
+    const ul = el('ul', '', 'agac-kodlar' + (duzey ? ' agac-grup agac-d' + Math.min(duzey, 5) : ''));
+    let k = a;
+    while (k < b) {
+      const [kod, tire, metin] = s[k];
+      let e = k + 1; while (e < b && s[e][1] > tire) e++;
+      const li = el('li', '', 'agac-d' + Math.min(Math.max(tire, 1), 5) + (yol.has(k) ? ' agac-yol' : ''));
+      const ic = [...(kod ? [el('span', agacKod(kod), 'num agac-kod'), ' '] : []), el('span', metin, 'agac-yazi')];
+      if (kod.length === 12) {
+        const a2 = Object.assign(el('a'), { href: '?gtip=' + kod }); a2.append(...ic);
+        if (kod === d) a2.setAttribute('aria-current', 'true');
+        a2.addEventListener('click', ev => { ev.preventDefault(); kartGoster(kod); window.scrollTo({ top: 0 }); });
+        li.append(a2);
+      } else { const sp = el('span', '', 'agac-ara'); sp.append(...ic); li.append(sp); }
+      if (e > k + 1) li.append(grup(k + 1, e, s[k + 1][1]));
+      ul.append(li);
+      k = e;
+    }
+    return ul;
+  };
+  return grup(bas, son, 0);
 }
 
 // Tarife saptırması riski: katlanmış bölüm açılınca hesaplanır (aynı pozisyondaki bütün kodlar karşılaştırılır).

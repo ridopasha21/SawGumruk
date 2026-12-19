@@ -431,3 +431,8 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Kart:** `gtip-karti.js` `vergiOzeti` ÖTV `ozel` satırında tutarları yazıyor.
 - **Not:** `data/ithalat-otv-kdv.js` 2207.10, 2208.90.91/99, 2403.91, 2403.99.90 ve 2404'ü “özel” sayıyor; güncel III sayılı listede bunların satırı yok. Sınıflandırmayı değiştirmedim. Kartta “satır yok, kontrol et” notu çıkıyor.
 - **Testler:** `tests/ucuncu-liste.test.js` (5), `e2e/kemt-toplam-imza.spec.js` (viski 0,7 L %40 → 623,82 TL; 2402.90 seçimi). 190 birim ve 34 tarayıcı testi geçiyor.
+
+## 19 Aralık 2026 · Claude — tarife ağacında renkli gruplar
+
+- Proje sahibinin isteğiyle `kart/app.js` `pozisyonSatirlari` artık tire düzeyine göre iç içe `ul.agac-grup.agac-dN` üretiyor. Satırın alt satırları (daha büyük tireli olanlar) onun grubuna giriyor. Renkler `kart/style.css` içinde `--d1`–`--d5`, koyu tema için `:root[data-theme=dark]`. Tire işaretleri (`.agac-tire`) kalktı.
+- Test: `e2e/tarife-agac.spec.js` (+1). Yol vurgusu seçicisi `.agac-yol > .agac-ara` oldu.
