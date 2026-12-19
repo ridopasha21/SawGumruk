@@ -436,3 +436,11 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 
 - Proje sahibinin isteğiyle `kart/app.js` `pozisyonSatirlari` artık tire düzeyine göre iç içe `ul.agac-grup.agac-dN` üretiyor. Satırın alt satırları (daha büyük tireli olanlar) onun grubuna giriyor. Renkler `kart/style.css` içinde `--d1`–`--d5`, koyu tema için `:root[data-theme=dark]`. Tire işaretleri (`.agac-tire`) kalktı.
 - Test: `e2e/tarife-agac.spec.js` (+1). Yol vurgusu seçicisi `.agac-yol > .agac-ara` oldu.
+
+## 19 Aralık 2026 · Claude — sanayi ürünlerinde tarife kontenjanları
+
+- **Kaynak:** ticaret.gov.tr “Sanayi ürünlerinde açılan tarife kontenjanları” sayfası 10792, 10793 ve 10794'ü listeliyor. Temmuz'da çıkanlar RG 1.7.2026 fihristinden alındı: 11484 (10792'den 3815.19.90'ı kaldırdı), 11486 (10793'te 5 satırı değiştirdi) ve 11487 (yeni). RG PDF'lerinin metin katmanı bozuk. 10792 ve 10793'ün mevzuat.gov.tr konsolide PDF'leri (`MevzuatMetin/20.5.<no>.pdf`) okunabilir metin. 10794 ve 11487'nin konsolide hâli de görüntü olduğu için bu ikisi sayfa görüntüsünden elle aktarıldı. Kodlar ve miktarlar konsolide metinle karşılaştırıldı. Kopyalar `scripts/veri/sanayi-kontenjan/`.
+- **Veri:** `data/sanayi-kontenjan.js` (39 satır; dönem Karar düzeyinde, kaldırılan satırda `bitis`). 10794 İGV'dir ve yalnız girdi olarak kullanan sanayiciler içindir.
+- **Kod:** `modules/kontenjan.js` `sanayiBul(gtip, tarih)`. `kontenjanSatiri(veri, gtip, ulke, tarih)` sanayi satırlarını menşeden bağımsız ekliyor. `vergi-onlem.js` tarihi geçiriyor. Kayıt yoksa durum artık `yok`.
+- **Bilinmeyen:** 11486'dan önceki 10793 satır değerleri işlenmedi; o satırlarda “1.7.2026 öncesi için ilk metne bak” notu var.
+- **Testler:** `tests/kontenjan.test.js` (+1, bir beklenti güncellendi), `e2e/vergi-onlem.spec.js` (+1). 191 birim ve 36 tarayıcı testi geçiyor.

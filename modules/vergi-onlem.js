@@ -83,7 +83,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
       ...(tpsa ? korunmaSatiri(tpsa, d, tarih, ulke) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
     { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...ihtisasSatiri(d, ihtisas) },
     { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi', ...(ugd === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim } : ugdSatiri(ugd, d)) },
-    { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : kontenjanSatiri(kontenjan, d, ulke)) },
+    { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : kontenjanSatiri(kontenjan, d, ulke, tarih)) },
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis },
   );
   return satirlar;

@@ -93,6 +93,7 @@ Proje sahibinin isteği (17.12.2026): “GTİP seçildiğinde vergi oranları ve
   - Uygulama: GTİP araştırması ve GTİP kartı dört vergiye ek olarak Ek Mali Yükümlülük, TRT bandrol ücreti, KKDF, gözetim, V–VII sayılı listeler, damping ve telafi edici vergi, korunma önlemi, ürün güvenliği denetimi, kota ve kullanılmış eşya satırlarını durumuyla gösterir. KEMT'e dokunulmadı.
   - “İşlenmedi” satırları sıradaki işlerdir (tek site hedefi, yukarıda): kaynakları okununca birer birer “Var/Yok” olacak.
   - 19.12.2026: Tarım ürünlerinde tarife kontenjanları işlendi (27 Karar). Sanayi kontenjanları, ürün güvenliği ve kullanılmış eşya kaldı.
+  - 19.12.2026: Sanayi ürünlerinde tarife kontenjanları işlendi (10792, 10793, 10794, 11487 sayılı Kararlar). Kalan “İşlenmedi”: kullanılmış eşya.
   - 19.12.2026: Ürün güvenliği ve denetimi işlendi (2026 tebliğleri, 3.285 GTİP satırı; tebliğ, ek, sıra, belgeler, ithal yasakları). Kalan: 2026/21 ticari kalite, 2026/35 helal; sanayi kontenjanları ve kullanılmış eşya.
   - 19.12.2026: Damping, telafi edici vergi ve korunma önlemleri işlendi (Ticaret Bakanlığının yürürlükteki önlemler listeleri). Kalan “İşlenmedi” satırları: ürün güvenliği ve denetimi, kota, kullanılmış eşya.
 
