@@ -405,3 +405,11 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **`modules/kontenjan.js`:** `kontenjanYukle`, `kontenjanBul`, `kontenjanSatiri`, `vergiMetni`. `vergi-onlem.js` `kota` satırı buna bağlandı (`kontenjan` verilmezse eskisi gibi “İşlenmedi”).
 - **Testler:** `tests/kontenjan.test.js` (4), `e2e/vergi-onlem.spec.js` (+1). Önlem satırını seçen testler artık satır başlığına bakıyor (kontenjan dipnotlarında “ek mali yükümlülük”, “korunma önlemi” sözcükleri geçiyor). `npm test`: 179 birim + 32 tarayıcı testi.
 - **Açık iş:** sanayi ürünleri tarife kontenjanları (1079x sayılı Kararlar ve 2026/1–3 sayılı tebliğler; RG).
+
+## 19 Aralık 2026 · Maviş — Ürün güvenliği resmî kaynak paketi
+
+- **PR:** [#68 — ÜGD kaynak paketi](https://github.com/ridopasha21/Sawmua/pull/68).
+- **Kapsam:** 2026 serisinde bu kontrolde tespit edilen 36 belge, yürürlük/değişiklik bağlantıları ve 14 Bakanlık rehberi. 2026/5 ve 2026/19 PDF’leri Bakanlıktan alındı; dosyalar ve SHA-256 depoda. 2026/38 sonrası oyuncak Ek-1 için 64 satırlık kod kontrol listesi de hazır. Kapsam, kaynak durumları ve Claude'a eşleştirme notları: [KAYNAKLAR](../kaynak/2026/urun-guvenligi/KAYNAKLAR.md).
+- **Dosyalar:** `kaynak/2026/urun-guvenligi/{KAYNAKLAR.md,tebligler.json,2026-05.pdf,2026-19.pdf,2026-10-ek1-kod-kontrol.csv}`, `docs/kullanici-istekleri.md`, bu dosya. Uygulama, KEMT ve canlı değişmedi.
+- **Doğrulama:** Aynı main tabanında `npm test`: 179 birim + 32 Chromium. PDF başlığı render ile kontrol edildi, Git blobu dosya ile aynı.
+- **Açık:** Resmî ana PDF/eklerin kalanı indirilmedi. 2026/38 oyuncak eki için konsolide metinden kodlar alındı; tanım ve istisnaları ikinci kez doğrulamak gerekir. Kaynak gelmeden kapsama yok denmez; GTİP eşleştirmesini Claude ayrı dalda yapar.
