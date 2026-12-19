@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · GTİP Saptırması Avcısı (üçüncü bölüm, onay bekliyor)
+- Menüde üçüncü çalışma yeri: “Saptırma avcısı” (`avci/`). Beyan edilen 12 haneli GTİP ve eşya açıklaması girilir; ticari ad, malzeme, işlev, kullanım amacı, marka, menşe, tarih, kıymet, miktar ve belge notu isteğe bağlıdır.
+- Alternatif kodlar yalnız 2026 cetvelinden gelir: eşya bilgisinin cetvel tanımlarıyla örtüşmesi, bölüm ve fasıl notlarındaki pozisyon atıfları ve aynı pozisyondaki komşu kodlar. Sıralama önce teknik uyuma göre yapılır; daha yüksek vergili kod sırf vergisi için öne çıkmaz.
+- Göstergeler: tanım uyuşmazlığı, “Diğerleri” beyan edilmişken daha özel alt kod (GYK 3(a)), parça ve komple, set (GYK 3(b)), malzeme ile fasıl uyuşmazlığı. Risk düzeyi (yüksek, orta, düşük, yetersiz veri) gerekçeleriyle yazılır. Yüksek risk için hem teknik gösterge hem önemli vergi veya belge farkı gerekir.
+- Sonuç ekranı: beyan ve alternatif yan yana, vergi farkı (kıymet girilirse TL olarak), belge ve önlem farkı (gözetim, TAREKS, ihtisas, damping, korunma), muayene memuruna önerilen kontroller, alternatif kartları (neden, ayırt edici tanım, dayanak, belirsizlik), 14 satırlık karşılaştırma tablosu, eksik bilgiler ve kaynaklar. Menşe seçilirse GV ve İGV o ülkenin oranıyla hesaplanır.
+- Rapor yazdırılabilir ve PDF olarak kaydedilebilir; rapor kesin idari tespit olmadığını açıkça yazar.
+- Girilen bilgiler kaydedilmez ve gönderilmez. Yapay zekâ katmanı kapalıdır (`modules/avci-yz.js`).
+
 ## 19.12.2026 · Araştırma: menşeye göre vergiler
 - Vergiler bölümünde katlanır “Menşeye göre vergiler” tablosu var. Bütün ülkeler için GV, İGV ve (varsa) EMY hesaplanıyor; aynı oranları alan ülkeler tek satırda toplanıyor ve en düşük toplam üstte. Seçili menşe vurgulanıyor.
 - İGV artık menşeye göre: 3351 sayılı Kararın Ek-1, Ek-2 ve Ek-3 tablolarındaki bütün ülke sütunları içeri alındı (4.618 GTİP; Diğer Ülkeler sütunu mevcut tabloyla birebir aynı). Menşe seçilince İGV satırının altında o ülkenin oranı, sütunu ve dipnotu görünüyor.

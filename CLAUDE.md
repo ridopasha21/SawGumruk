@@ -7,7 +7,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 - **sawmua**: gümrük muayene memurları için bağımsız test, hesaplama ve eğitim aracı. Proje sahibi bir muayene memuru; Türkçe yazar, çoğu zaman telefondan.
 - Canlı site: https://ridopasha21.github.io/Sawmua/ (GitHub Pages, **main = canlı**). Durağan site, ES modülleri, derleme yok.
 - Hedef (18.12.2026): Memur işini yaparken başka siteye ihtiyaç duymasın. GTİP kartı tek masa: bir kod girilince o koda ait her şey aynı ekranda.
-- **Yalnız iki çalışma yeri (19.12.2026):** Araştırma (`kart/`; GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı) ve KEMT varakası. Diğer sayfalar menüde yok ama silinmedi. Yeni özellik bu iki yerden birine girer; menüye yeni sayfa eklenmez. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
+- **Üç çalışma yeri (19.12.2026):** Araştırma (`kart/`; GTİP, eşya adı ve mevzuat tek kutuda, sonuçlar türüne göre ayrı), KEMT varakası ve GTİP Saptırması Avcısı (`avci/`, motor `modules/avci.js`; proje sahibinin açık onayı olmadan main'e birleştirilmez). Diğer sayfalar menüde yok ama silinmedi. Yeni özellik bu üç yerden birine girer; menüye yeni sayfa eklenmez. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
 - İki yardımcı var: Claude ve Maviş (ChatGPT). Ortak not defteri `docs/ortak-calisma.md`.
 
 ## Proje sahibinin kuralları (değişmez)

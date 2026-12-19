@@ -1,0 +1,37 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTİP Saptırması Avcısı · sawmua</title>
+<link rel="stylesheet" href="../panel.css"><link rel="stylesheet" href="./style.css?v=avci-1"><script type="module" src="../panel.js"></script><script type="module" src="./app.js?v=avci-1"></script></head><body class="avci-page"><a class="skip" href="#workspace">Çalışma alanına geç</a><aside class="sidebar" aria-label="Çalışma paneli">
+<a class="brand" href="../"><span class="mark" aria-hidden="true">SM</span><span><strong>sawmua</strong><small>Muayene çalışma paneli</small></span></a>
+<p class="nav-label">Kullanılabilir araçlar</p><nav class="nav-list" aria-label="Kullanılabilir araçlar"><a class="nav-link" href="../"><span class="nav-code">00</span> Ana sayfa</a><a class="nav-link" href="../kart/"><span class="nav-code">01</span> Araştırma</a><a class="nav-link" href="../kemt/"><span class="nav-code">02</span> KEMT varakası</a><a class="nav-link" href="../avci/" aria-current="page"><span class="nav-code">03</span> Saptırma avcısı</a></nav>
+<p class="sidebar-note">Analiz bu cihazda yapılır; girilen bilgiler kaydedilmez ve gönderilmez.</p></aside><main class="workspace" id="workspace"><div class="topbar no-print"><p class="breadcrumb"><a href="../">sawmua</a> / Saptırma avcısı</p>
+<button type="button" class="theme-control" data-theme-toggle><span aria-hidden="true">◐</span><span data-theme-text>Tema</span></button></div>
+<header class="hero no-print"><p class="eyebrow">Tarife uyuşmazlığı ön incelemesi</p><h1>GTİP Saptırması Avcısı</h1>
+<p class="muted">Beyan edilen GTİP’i eşya bilgisiyle karşılaştırır, makul alternatif kodları, vergi ve belge farkını ve muayenede neye bakılacağını gösterir. Sonuç risk göstergesidir; saptırma kanıtı veya kesin idari tespit değildir.</p></header>
+
+<form id="avci-form" class="panel avci-form no-print" autocomplete="off">
+  <div class="avci-ana">
+    <label>Beyan edilen GTİP <span class="zorunlu">zorunlu</span><input id="gtip" inputmode="numeric" placeholder="8516.32.00.00.11" required></label>
+    <label class="avci-genis">Eşya açıklaması<textarea id="aciklama" rows="2" placeholder="Elektrikli cihaz, model ve teknik özellikler…"></textarea></label>
+  </div>
+  <details class="avci-ek"><summary>Ek bilgiler (isteğe bağlı, sonucu güçlendirir)</summary>
+    <div class="avci-alanlar">
+      <label>Ticari ad<input id="ad" placeholder="Örn. saç kurutma makinesi"></label>
+      <label>Malzeme veya bileşim<input id="malzeme" placeholder="Örn. paslanmaz çelik"></label>
+      <label>Temel işlev<input id="islev" placeholder="Örn. saç kurutma"></label>
+      <label>Kullanım amacı<input id="amac" placeholder="Örn. ev tipi, sanayi"></label>
+      <label>Marka / model<input id="marka"></label>
+      <label>Menşe ülke<select id="mense"><option value="">Diğer Ülkeler</option></select></label>
+      <label>Vergiye esas tarih<input id="tarih" type="date"></label>
+      <label>Kıymet (CIF, TL)<input id="kiymet" inputmode="decimal" placeholder="Örn. 100000"></label>
+      <label>Miktar<input id="miktar" inputmode="decimal"></label>
+      <label>Birim<input id="birim" placeholder="adet, kg"></label>
+      <label class="avci-genis">Belge notu<input id="belge" placeholder="Örn. CE yok, fatura tanımı farklı"></label>
+    </div>
+  </details>
+  <button type="submit" class="primary avci-dugme" id="analiz-dugme">Saptırma Analizi Yap</button>
+  <p class="muted avci-gizlilik" id="yz-durum"></p>
+</form>
+
+<section id="sonuc" class="avci-sonuc" aria-live="polite" hidden></section>
+<footer class="footer">Bağımsız test uygulaması. Sonuçlar ön inceleme göstergesidir; kesin idari tespit, tahakkuk veya resmî belge değildir. Kurum içi veri ve kişi bilgisi girmeyin.</footer>
+</main><nav class="mobile-nav" aria-label="Mobil gezinme"><a href="../">Ana sayfa</a><a href="../kart/">Araştırma</a><a href="../kemt/">KEMT</a><a href="../avci/" aria-current="page">Avcı</a></nav></body></html>

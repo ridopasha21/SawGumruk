@@ -1,0 +1,76 @@
+/* GTİP Saptırması Avcısı. Renkler panel.css belirteçlerinden; risk düzeyi tek vurgu. */
+.avci-page{--r-y:#a2462f;--r-o:#93670f;--r-d:#2b6f69;--r-v:#5d6b78}
+:root[data-theme=dark] .avci-page{--r-y:#e59a85;--r-o:#e0b65a;--r-d:#7cc4b9;--r-v:#a9b6c2}
+.avci-form{display:grid;gap:14px;margin-bottom:18px}
+.avci-form label{display:grid;gap:4px;font-weight:600;color:var(--muted);font-size:.9rem;min-width:0}
+.avci-form input,.avci-form select,.avci-form textarea{font:inherit;font-size:1rem;color:var(--fg);min-width:0;width:100%;box-sizing:border-box}
+.avci-form textarea{resize:vertical}
+.avci-ana{display:grid;gap:12px;grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.avci-ana #gtip{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.02em}
+.zorunlu{font-weight:500;font-size:.75rem;color:var(--muted)}
+.avci-ek>summary{cursor:pointer;font-weight:650;padding:4px 0}
+.avci-alanlar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-top:10px}
+.avci-genis{grid-column:1/-1}
+.avci-dugme{width:100%;min-height:48px;font-size:1.02rem}
+.avci-gizlilik{margin:0;font-size:.84rem}
+.avci-sonuc{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.avci-rapor-bas{display:none}
+.avci-hata{border-color:var(--warning);background:var(--warning-bg);margin:0}
+.avci-ozet{--rc:var(--r-v);border-top:4px solid var(--rc)}
+.avci-yuksek{--rc:var(--r-y)}.avci-orta{--rc:var(--r-o)}.avci-dusuk{--rc:var(--r-d)}.avci-yetersiz{--rc:var(--r-v)}
+.avci-ozet-ust{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.avci-ozet h2,.avci-kontrol h2{margin:0;font-size:1.08rem}
+.avci-rozet{padding:3px 10px;border-radius:999px;font-weight:700;font-size:.85rem;color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent);border:1px solid color-mix(in srgb,var(--rc) 40%,transparent)}
+.avci-karsi{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;margin:14px 0}
+.avci-karsi>div:last-child{text-align:right}
+.avci-karsi .eyebrow{margin:0 0 2px}
+.avci-karsi a{font-weight:750;font-size:1.08rem;text-decoration:none;color:var(--fg)}
+.avci-tanim{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.avci-ok{font-size:1.3rem;color:var(--muted);padding-top:18px}
+.avci-risk{border:1px solid color-mix(in srgb,var(--rc) 35%,var(--line));background:color-mix(in srgb,var(--rc) 6%,transparent);border-radius:11px;padding:10px 14px}
+.avci-risk h3{margin:0 0 4px;font-size:.98rem;color:var(--rc)}
+.avci-risk ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.92rem}
+.avci-farklar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.avci-fark{border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}
+.avci-fark .eyebrow{margin:0}
+.avci-fark strong{display:block;font-size:1.15rem;margin:2px 0}
+.avci-fark p,.avci-fark ul{margin:2px 0 0;font-size:.85rem}
+.avci-fark ul{padding-left:16px;overflow-wrap:anywhere}
+.avci-kontrol{border-left:4px solid var(--gold-fill)}
+.avci-kontrol ol{margin:8px 0 0;padding-left:20px;display:grid;gap:7px;line-height:1.45}
+.avci-bolum h2{font-size:1.02rem;margin:4px 0 8px}
+.avci-alt{margin-bottom:8px;padding:10px 14px}
+.avci-alt>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;line-height:1.4}
+.avci-alt-ad{flex:1 1 12ch;min-width:0}
+.avci-kolon{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.avci-belirsiz{font-size:.78rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.avci-b-d{color:var(--r-d)}.avci-b-o{color:var(--r-o)}.avci-b-y{color:var(--r-y)}
+.avci-dl{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:6px 14px;margin:10px 0;font-size:.9rem}
+.avci-dl dt{color:var(--muted);font-weight:600}.avci-dl dd{margin:0;overflow-wrap:anywhere}
+.avci-tablo-kap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.avci-tablo{border-collapse:collapse;width:100%;font-size:.84rem;min-width:560px}
+.avci-tablo th,.avci-tablo td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.avci-tablo thead th{background:var(--sub)}
+.avci-tablo thead .avci-kolon{display:block}
+.avci-tablo tbody th{color:var(--muted);font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--panel)}
+.avci-tablo td.farkli{background:color-mix(in srgb,var(--gold-fill) 16%,transparent);font-weight:600}
+.avci-kaynak ul{font-size:.88rem;color:var(--muted)}
+@media(max-width:640px){
+  .avci-ana{grid-template-columns:minmax(0,1fr)}
+  .avci-farklar{grid-template-columns:minmax(0,1fr)}
+  .avci-karsi{grid-template-columns:minmax(0,1fr)}
+  .avci-karsi>div:last-child{text-align:left}
+  .avci-ok{padding:0;transform:rotate(90deg);justify-self:start}
+  .avci-dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .avci-dl dd{margin-bottom:6px}
+}
+@media print{
+  .avci-rapor-bas{display:block;margin-bottom:8px}.avci-rapor-bas h1{font-size:16pt;margin:0}
+  .avci-uyari{border:1px solid #333;padding:6px 8px;font-size:9.5pt}
+  .avci-alt{break-inside:avoid}.avci-alt:not([open])>*:not(summary){display:block}
+  details>*{display:block}
+  .avci-tablo-kap{overflow:visible}.avci-tablo{min-width:0;font-size:8pt}
+  .avci-tablo tbody th{position:static}
+  .avci-ozet,.avci-kontrol{border-left:0;border-top:0}
+  .hero,.avci-form{display:none}
+}
