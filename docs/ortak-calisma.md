@@ -422,3 +422,12 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Kod:** `modules/urun-guvenligi.js` (`ugdYukle`, `ugdBul`, `ugdSatiri`, `ugdOzeti`). `vergi-onlem.js` `denetim` satırı buna bağlandı. Başlık “Ürün güvenliği ve denetimi” oldu, “(TAREKS)” düştü, çünkü her tebliğ TAREKS değil. `saptirma.js`: uygunluk denetimi ve ithal yasağı kaçışı.
 - **Testler:** `tests/urun-guvenligi.test.js` (6), `e2e/vergi-onlem.spec.js` (+1). 185 birim ve 33 tarayıcı testi geçiyor.
 - **Açık:** 2026/21 ticari kalite (RG ekleri taranmış), 2026/35 helal, 2026/3 Ek-2/A atık kodları. KEMT'e dokunulmadı.
+
+## 19 Aralık 2026 · Claude — III sayılı liste (alkol, tütün) ve KEMT özel ÖTV
+
+- **Kaynak:** gib.gov.tr artık sunucudan açık (tarayıcı UA ile). GİB'in “(III) sayılı liste, 12/3 uyarınca güncellenen liste” PDF'leri: yürürlük 3.7.2026 (`03072026_3sayili.pdf`) ve 13.12.2026 (`13122026_IIIsayili.pdf`). Kopyalar `scripts/veri/otv/`. Konsolide 4760 metni (mevzuat.gov.tr 1.5.4760) Temmuz ÜFE güncellemesini içermiyor (otomatik güncelleme metne işlenmez). Bu yüzden tutarlar GİB listesinden alındı; konsolide metin yalnız birimleri (12/2) ve 12129 sayılı Kararı doğrulamak için kullanıldı.
+- **Veri:** `data/ucuncu-liste.js` (26 satır, elle aktarıldı; iki GİB listesiyle karşılaştırıldı). `modules/ucuncu-liste.js`: `ucuncuListeBul(gtip, tarih)` en özel satırı döndürür, pozisyonun hariç tuttuğu kodlarda `[]` döner. `ucuncuListeMetni`, `maktuTabani`.
+- **KEMT (`kemt/app.js`, `kemt/index.html`):** `otomatikAlanlar` III sayılı liste kaydından `ozelOtv`'yi işaretler; ozelOran, ozelAsgari, ozelBirim, ozelMaktu, ozelMaktuAdet (miktar ÷ 20 veya 50), ozelKaynak ve ozelYururluk alanlarını `data-otomatik` ile doldurur. Kullanıcı bir alanı elle yazarsa ya da kutunun işaretini kaldırırsa dokunulmaz. 2402.90 için `#calc-ozel-guide` düğmeleri var; seçim `form.dataset.ozelSecim` içinde tutuluyor. Sigara (2402.20) ve bira (13.12.2026'dan) eskisi gibi kendi yardımcılarıyla hesaplanıyor. Maviş: EMY otomatiği aynı fonksiyonda; bu değişiklik ona dokunmadı.
+- **Kart:** `gtip-karti.js` `vergiOzeti` ÖTV `ozel` satırında tutarları yazıyor.
+- **Not:** `data/ithalat-otv-kdv.js` 2207.10, 2208.90.91/99, 2403.91, 2403.99.90 ve 2404'ü “özel” sayıyor; güncel III sayılı listede bunların satırı yok. Sınıflandırmayı değiştirmedim. Kartta “satır yok, kontrol et” notu çıkıyor.
+- **Testler:** `tests/ucuncu-liste.test.js` (5), `e2e/kemt-toplam-imza.spec.js` (viski 0,7 L %40 → 623,82 TL; 2402.90 seçimi). 190 birim ve 34 tarayıcı testi geçiyor.

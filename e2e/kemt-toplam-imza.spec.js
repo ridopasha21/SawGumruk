@@ -139,9 +139,33 @@ test('III sayılı listedeki GTİP’te özel ÖTV hesabı açılır',async({pag
   await field('taxDate').fill('2026-12-18');
   await field('gtip').fill('2208.30.30.00.00');
   await expect(dialog.locator('#calc-ozel-sec')).toBeVisible();
-  await field('ozelOtv').check();
+  // III sayılı liste kaydından kendiliğinden açılır ve dolar
+  await expect(field('ozelOtv')).toBeChecked();
   await expect(dialog.locator('#calc-ozel-fields')).toBeVisible();
-  await field('ozelBirim').selectOption('saf-litre');
+  await expect(field('ozelBirim')).toHaveValue('saf-litre');
+  await expect(field('ozelAsgari')).toHaveValue('2227.9277');
+  await expect(field('ozelYururluk')).toHaveValue('2026-07-03');
   await expect(field('ozelDerece')).toBeVisible();
   await expect(field('ozelPsf')).toBeHidden();
+  await field('directValue').fill('1000');
+  await field('ozelLitre').fill('0.7');
+  await field('ozelDerece').fill('40');
+  // 0,7 L × %40 = 0,28 saf alkol litresi × 2.227,9277 TL = 623,82 TL
+  await expect(dialog.locator('#calc-results')).toContainText('623,82');
+});
+
+test('Tütün yerine geçen maddeden üründe III sayılı liste satırı seçilir',async({page})=>{
+  await page.goto('/kemt/');
+  await page.getByRole('button',{name:'Kalem ekle',exact:true}).click();
+  const dialog=page.locator('#row-dialog'), field=name=>dialog.locator('[name="'+name+'"]');
+  await field('description').fill('Bitkisel sigara');
+  await field('quantity').fill('1');
+  await field('unit').fill('paket');
+  await field('taxDate').fill('2026-12-18');
+  await field('gtip').fill('2402.90.00.00.00');
+  await dialog.locator('#calc-ozel-guide').getByRole('button',{name:/sigaralar/}).click();
+  await expect(field('ozelOtv')).toBeChecked();
+  await expect(field('ozelOran')).toHaveValue('42');
+  await expect(field('ozelBirim')).toHaveValue('adet');
+  await expect(field('ozelMaktu')).toHaveValue('23.7404');
 });
