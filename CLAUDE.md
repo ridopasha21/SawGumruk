@@ -56,7 +56,7 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 1. ~~Ürün güvenliği ve denetimi~~ (19.12.2026, `import-urun-guvenligi.py`; 2026/21 ticari kalite ve 2026/35 helal kaldı)
 2. ~~Damping ve telafi edici vergi~~ (19.12.2026, `data/gumruk/tpsa.json`)
 3. ~~Korunma önlemi~~ (19.12.2026). Bakanlık listeleri güncellenince `scripts/import-tpsa.py` yeniden çalıştırılır.
-4. Tarife kontenjanı: tarım ürünleri yapıldı (19.12.2026, `import-kontenjan.py`); sanayi kontenjanları (RG) ve kullanılmış veya yenileştirilmiş eşya kaldı
+4. ~~Tarife kontenjanı~~: tarım (`import-kontenjan.py`) ve sanayi (`data/sanayi-kontenjan.js`, elle; yılbaşı ve Temmuz kararlarıyla yenilenir) yapıldı (19.12.2026). Kullanılmış veya yenileştirilmiş eşya kaldı
 5. BTB: yazılı bilgiler kartta, görseller Bakanlığın kendi kaydından açılır (telif kuralı; kopyalamak için proje sahibine ayrıca sorulur)
 
 Açık küçük işler: ihtisas gümrüğünde kapsamı tebliğ ekinde olan 22 uygulamanın GTİP listesi, damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 50 kodun resmî korelasyonu, 2004/8 sayılı gözetim tebliğinin metni, ürün güvenliği tebliğlerinde 2026 cetvelinde olmayan 34 kod (TGTC yıl içi sürümüyle karşılaştırılmalı), KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).

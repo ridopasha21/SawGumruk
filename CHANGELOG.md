@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Sanayi ürünlerinde tarife kontenjanları
+- “Tarife kontenjanı ve kota” satırı artık sanayi ürünlerini de gösteriyor. Kaynaklar: 10792, 10793, 10794 ve 11487 sayılı Cumhurbaşkanı Kararları, 11484 ve 11486 sayılı değişiklikleriyle (konsolide metinler mevzuat.gov.tr'den; 10794 ve 11487 Resmî Gazete görüntüsünden elle aktarıldı). Toplam 39 satır.
+- Her satırda eşya tanımı, kontenjan miktarı ve birimi, GV veya İGV oranı, geçerlilik dönemi, dipnotun anlamı (yalnız tanımdaki ürün; (a) ise nihai kullanım) ve Karar künyesi yazar. Sanayi kontenjanı menşeden bağımsızdır, menşe seçilse de görünür.
+- Vergiye esas tarihe göre süzülür: örneğin 3815.19.90'da 30.6.2026'ya kadar 10792, 1.7.2026'dan itibaren 11487 sayılı Karar çıkar.
+- Kayıt yoksa satır artık “Bilgi” değil “Yok”: tarım ve sanayi kontenjanlarının ikisi de işlendi.
+
 ## 19.12.2026 · Tarife ağacı: renkli gruplar
 - Proje sahibi tire işaretli düz listeyi pratik bulmadı. Alt açılımlar artık iç içe gruplar hâlinde: her tire düzeyinin kendi rengi var (1 petrol, 2 hardal, 3 mor, 4 mavi, 5 ve sonrası kiremit). Grup, o renkte bir kenar çizgisi ve hafif bir zemin tonuyla ayrılıyor. Kod numarası da düzeyin renginde. Ara başlıklar (kodsuz satırlar) kalın yazılıyor. Koyu temada renkler açık tonlarla veriliyor.
 

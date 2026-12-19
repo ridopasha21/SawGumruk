@@ -74,3 +74,11 @@ test('GTİP kartı: ürün güvenliği tebliğ, ek ve sıra ile; dökme alkol it
   await expect(a).toContainText('ithali yasak');
   await expect(a).toContainText('dökme');
 });
+
+test('GTİP kartı: sanayi ürünü tarife kontenjanı menşeden bağımsız gösterilir', async ({ page }) => {
+  await page.goto('/kart/?gtip=850760000021');
+  const k = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Tarife kontenjanı ve kota' }) });
+  await expect(k).toContainText('Var');
+  await expect(k).toContainText('yazarkasa');
+  await expect(k).toContainText('10792');
+});

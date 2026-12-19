@@ -39,8 +39,22 @@ test('“0407.00” gibi eski yazım pozisyonun tamamını kapsar; “hariç” 
   assert.ok(gurcu.kodlar.includes('07'));
 });
 
-test('ortak listede kontenjan satırı: kayıt yoksa “Bilgi” (sanayi kontenjanları işlenmedi), varsa “Var”', () => {
+test('ortak listede kontenjan satırı: kayıt yoksa “Yok”, varsa “Var”', () => {
   const bul = (s, id) => s.find(x => x.id === id);
-  assert.equal(bul(digerSatirlar('8516.32.00.00.11', '2026-12-19', { kontenjan: veri }), 'kota').durum, 'bilgi');
+  assert.equal(bul(digerSatirlar('8516.32.00.00.11', '2026-12-19', { kontenjan: veri }), 'kota').durum, 'yok');
   assert.equal(bul(digerSatirlar('0603.11.00.00.00', '2026-12-19', { kontenjan: veri }), 'kota').durum, 'var');
+});
+
+test('sanayi kontenjanı: her menşede, tarihe göre; kaldırılan satır yalnız kendi döneminde', async () => {
+  const { sanayiBul } = await import('../modules/kontenjan.js');
+  const v = veri;
+  const tv = kontenjanSatiri(v, '850760000021', null, '2026-12-19');
+  assert.equal(tv.durum, 'var');
+  assert.ok(tv.liste.some(x => x.includes('yazarkasa') && x.includes('100.000 Adet')));
+  // menşe seçilse de sanayi kontenjanı görünür (erga omnes)
+  assert.equal(kontenjanSatiri(v, '850760000021', ulkeBul('Çin'), '2026-12-19').durum, 'var');
+  assert.equal(sanayiBul('381519900000', '2026-03-01')[0].kararNo, 10792);
+  assert.equal(sanayiBul('381519900000', '2026-12-19')[0].kararNo, 11487);
+  assert.equal(sanayiBul('292145000000', '2026-02-10').length, 0); // 10793: 16.2.2026'dan
+  assert.match(kontenjanSatiri(v, '590310909000', null, '2026-12-19').liste[0], /İGV %0/);
 });
