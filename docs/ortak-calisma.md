@@ -461,3 +461,7 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 - **Kod:** `modules/ihtisas.js` hariçleri uyguluyor. `vergi-onlem.js` “Olası” etiketini gösteriyor; eşleşme yoksa durum `bilgi`, çünkü 3 uygulama hâlâ eşleşmiyor.
 - **Bilinen:** Oyuncak ekindeki bazı kodlar 2026 cetvelinden farklı yazılmış (ÜG notundaki sorun); bunlar eşleşmez.
 - **Testler:** `tests/ihtisas.test.js` (3). 197 birim ve 37 tarayıcı testi geçiyor.
+
+## 19 Aralık 2026 · Claude — helal tebliği (ÜG 2026/35)
+
+- Ana metin mevzuat.gov.tr'den (MevzuatNo 46305, `scripts/veri/urun-guvenligi/46305.txt`). Ek RG 25.6.2026 `20260625-6-1.pdf` (taranmış tek sayfa, `46305-ek-rg.pdf`). 34 kod elle aktarıldı ve 2026 cetveliyle doğrulandı. `scripts/import-urun-guvenligi.py` `HELAL` sabiti; çıktıda `yururluk: 2026-09-25`. `dogrulanmadi` listesinden çıkarıldı.

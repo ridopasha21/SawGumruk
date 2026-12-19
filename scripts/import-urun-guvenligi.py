@@ -64,7 +64,6 @@ DOGRULANMADI = [
     {'no': '2026/21', 'ad': 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği',
      'neden': 'Ekleri konsolide metinde yok; Resmî Gazete PDF’i taranmış görüntü (metin katmanı yok).'},
     {'no': '2026/30', 'ad': 'Uluslararası Gözetim Kuruluşu Statüsüne İlişkin Tebliğ', 'neden': 'GTİP listesi yok (kuruluş statüsü).'},
-    {'no': '2026/35', 'ad': 'Helal uygunluk belgeli ürünlerin ithalat denetimi', 'neden': 'Henüz işlenmedi.'},
 ]
 
 KOD = r'(\d{4}\.\d{2}(?:\.\d{2}){0,3}|\d{2}\.\d{2})'
@@ -136,6 +135,27 @@ def satirlar(L, i, son, tanimli=False):
     return out
 
 
+# Helal (2026/35): ek RG'de taranmış tek sayfa (20260625-6-1.pdf, kopyası 46305-ek-rg.pdf); görüntüden elle aktarıldı,
+# kodlar 2026 cetveliyle doğrulandı. Ana metin mevzuat.gov.tr (46305.txt). Yürürlük: yayımdan (25.6.2026) üç ay sonra.
+HELAL = ('2026/35', 'Helal Uygunluk Belgeli Ürünlerin İthalat Denetimi Tebliği', 46305, [
+    '1302.39.00.10.00', '1520.00.00.10.00', '1704.90.30.00.00', '1704.90.65.00.00', '1806.20.10.00.00', '1806.31.00.00.00',
+    '1806.32.10.00.00', '1806.32.90.00.00', '1901.10.00.19.00', '1901.90.95.00.00', '1905.31.11.00.00', '1905.31.19.00.00',
+    '1905.32.11.00.00', '1905.32.19.00.00', '2007.99.33.00.00', '2101.12.92.10.00', '2101.12.98.10.00', '2102.10.10.00.00',
+    '2102.10.31.00.00', '2102.10.90.90.00', '2102.20.19.90.00', '2103.10.00.00.00', '2103.90.90.00.18', '2104.20.00.00.00',
+    '2202.10.00.00.12', '2202.10.00.00.13', '2905.45.00.00.00', '2923.20.00.10.00', '3002.59.00.00.00', '3302.10.40.10.00',
+    '3503.00.10.10.00', '3504.00.90.00.19', '3507.90.90.00.19', '3912.20.19.00.11'])
+
+
+def helal():
+    no, ad, mno, kodlar = HELAL
+    t = (VERI / f'{mno}.txt').read_text(encoding='utf-8')
+    if 'Ek’te yer alan ürünleri kapsamaktadır' not in t: raise SystemExit('helal: kapsam cümlesi yok')
+    return {'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in t, 'yururluk': '2026-09-25',
+            'belgeler': [], 'notlar': ['Yürürlük 25.9.2026. Ek Resmî Gazete görüntüsünden aktarıldı.'],
+            'ekler': [{'ek': 'Ek', 'baslik': 'HELAL UYGUNLUK BELGESİ KONTROL EDİLECEK ÜRÜNLER', 'tur': 'denetim',
+                       'satirlar': [[k.replace('.', ''), i + 1] for i, k in enumerate(kodlar)]}]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kontrol', required=True)
@@ -164,6 +184,7 @@ def main():
         liste.append({'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in tam,
                       'belgeler': belgeler, 'notlar': notlar, 'ekler': ekl})
         print(f'{no:8} {sum(len(e["satirlar"]) for e in ekl):4} kod, {len(ekl)} ek, belgeler: {len(belgeler)}')
+    liste.append(helal())
     veri = {'meta': {'kaynak': 'Mevzuat Bilgi Sistemi · 2026 Ürün Güvenliği ve Denetimi tebliğleri (konsolide)', 'kontrol': a.kontrol,
                      'tareks': 'https://ticaret.gov.tr/urun-guvenligi/tareks'},
             'tebligler': liste, 'dogrulanmadi': DOGRULANMADI}
