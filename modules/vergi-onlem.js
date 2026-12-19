@@ -94,11 +94,10 @@ function ihtisasSatiri(d, veri) {
   const kaynak = { ad: 'Ticaret Bakanlığı · İhtisas gümrükleri', url: 'https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/ihtisas-gumrukleri-uygulamasi/ihtisas-gumrukleri' };
   if (!veri) return { durum: 'bilgi', metin: 'İhtisas listesi yüklenemedi; resmî sayfadan kontrol et.', kaynak };
   const k = ihtisasBul(veri, d);
-  const acik = veri.uygulamalar.filter(u => u.kurallar.length).map(u => u.ad.toLocaleLowerCase('tr-TR')).join(', ');
   const kapali = veri.uygulamalar.filter(u => !u.kurallar.length).map(u => u.ad.toLocaleLowerCase('tr-TR')).join(', ');
   if (k.length) return { durum: 'var', kaynak, metin: 'Serbest dolaşıma giriş yalnız yetkili gümrük müdürlüklerinden yapılır.',
-    liste: k.map(x => x.ad + (x.kosul ? ' (' + x.kosul + ')' : '') + ': ' + (x.idareler.length ? x.idareler.join(', ') : 'idareler için tebliğe bak') + ' · ' + x.teblig) };
-  return { durum: 'bilgi', kaynak, metin: 'GTİP kapsamı Bakanlık metninde açık olan uygulamalarda (' + acik + ') bu kod yok. Kapsamı tebliğ ekinde olan uygulamalar henüz GTİP ile eşleştirilmedi: ' + kapali + '. Eşya bunlardan birine giriyorsa tebliğe bak.' };
+    liste: k.map(x => (x.olasi ? 'Olası · ' : '') + x.ad + (x.kosul ? ' (' + x.kosul + ')' : '') + ': ' + (x.idareler.length ? x.idareler.join(', ') : 'idareler için tebliğe bak') + ' · ' + x.teblig) };
+  return { durum: 'bilgi', kaynak, metin: 'GTİP kapsamı belli olan ' + veri.uygulamalar.filter(u => u.kurallar.length).length + ' uygulamada bu kod yok. Kapsamı tebliğ ekinde olup henüz GTİP ile eşleştirilmeyenler: ' + kapali + '. Eşya bunlardan birine giriyorsa tebliğe bak.' };
 }
 
 function trtSatiri(d) {

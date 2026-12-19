@@ -68,6 +68,80 @@ KAPSAM = {
 }
 
 
+# Kapsamı Bakanlık sayfasında değil, tebliğin kendisinde yazan uygulamalar (mevzuat.gov.tr konsolide metni, scripts/veri/ihtisas/teblig/).
+# (no, dosya, önekler, hariç, koşul, metindeki cümle parçası, olası mı)
+# olası=True: tebliğ GTİP değil tanım veriyor (ör. “trafik tescil plakası zorunlu motorlu kara taşıtları”); pozisyon tanıma göre eklendi, kartta “olası” yazar.
+TEBLIG_KAPSAM = [
+    (1, '105', [str(f) for f in range(50, 64)] + ['392620'], [], 'Ek-1’deki eşya kapsam dışı (ek listesi işlenmedi); pamuk, yün, sanayici hammaddesi gibi istisnalar m.3/4’te',
+     '50 ila 63 üncü (50 ve 63 dâhil) fasılları kapsamındaki tekstil eşyası', False),
+    (2, '94', ['8701', '8702', '8703', '8704', '8705', '8711'], [], 'Yalnız trafik tescil plakası zorunlu motorlu kara taşıtları; tebliğ GTİP yazmıyor',
+     'trafik tescil plakasına sahip olma zorunluluğu bulunan motorlu kara taşıtlarının', True),
+    (3, '99', ['2709', '2710'], [], 'Yalnız 5015 sayılı Kanundaki ham petrol ve akaryakıt tanımına girenler; tebliğ GTİP yazmıyor',
+     'Petrol Piyasası Kanununun 2 nci maddesinde tanımlanan ham petrol ve akaryakıt', True),
+    (4, '98', ['271112', '271113'], [], 'Yalnız LPG (propan, bütan); tebliğ GTİP yazmıyor', 'sıvılaştırılmış petrol gazlarının (LPG) serbest dolaşıma', True),
+    (7, 'S13', ['950430100000', '950430200000', '950430900000', '950450000000', '950490800000'], [], 'Kanun kapsamı dışında kalan ve m.6/2 koşullarını taşıyan oyun alet ve makineleri',
+     '9504.30.10.00.00, 9504.30.20.00.00, 9504.30.90.00.00, 9504.50.00.00.00 ve 9504.90.80.00.00', False),
+    (8, '95', ['310230', '310240', '310250', '310260'], [], '3102.30’da narkoz gazı imaline mahsus saf amonyum nitrat hariç', '3102.40 Amonyum nitratın kalsiyum karbonatla', False),
+    (12, '93', [], [], None, '5701.10 (Tarife Alt Pozisyonunun Tamamı)', False),
+    (15, '90', ['9401', '9402', '9403', '940410', '940421', '940429'], ['940130', '940190', '940310', '940330', '940360300000'], ABBK,
+     '9401.30, 9401.90 tarife alt pozisyonlarında yer alan eşya hariç', False),
+    (17, '97', ['7004', '7005', '7007', '7013', '7020'], ['700530000000'], ABBK, '70.04, 70.05, 70.07, 70.13 ve 70.20 tarife pozisyonunda', False),
+    (19, '167', ['9101', '9102'], [], 'Avrupa Birliği, EFTA veya Birleşik Krallık menşeli olmayan', '91.01 ve 91.02 tarife pozisyonlarında yer alan eşyanın', False),
+    (21, '188', ['854143000000'], [], ABBK, '8541.43.00.00.00 Gümrük Tarife İstatistik Pozisyonunda', False),
+]
+# Halı (Seri No: 93) listesi metinden okunur: 12 haneli kodlar ve “(Tarife Alt Pozisyonunun Tamamı)” yazan 6 haneliler.
+# Ürün güvenliği tebliğine atıf yapan uygulamalar: kapsam data/gumruk/urun-guvenligi.json'daki ekten alınır.
+# (no, dosya, [(ÜG tebliğ no, ek)], hariç, koşul, metindeki cümle parçası)
+UG_KAPSAM = [
+    (9, '104', [('2026/3', 'Ek-1'), ('2026/23', 'Ek-1')], [], 'Atık ve metal hurda ithalat denetimi tebliğleri kapsamındakiler (ÜG 2026/3 ve 2026/23 Ek-1)',
+     'Atıkların ve Metal Hurdaların İthalat Denetimi Tebliğleri kapsamı'),
+    (10, '103', [('2026/8', 'Ek-1')], ['851713'], 'Cep telefonu hariç; tebliğ eski “Telsiz ve Telekomünikasyon Terminal Ekipmanları” tebliğine atıf yapıyor, yerini alan ÜG 2026/8 Ek-1 kullanıldı',
+     'cep telefonu hariç'),
+    (11, '102', [('2026/15', 'Ek-1')], [], 'Pil ve Akümülatörlerin İthalat Denetimi Tebliği (ÜG 2026/15) kapsamındakiler', 'Pil ve Akümülatörlerin İthalat Denetimi Tebliği kapsamı'),
+    (13, '114', [('2026/6', 'Ek-1/A'), ('2026/6', 'Ek-1/B'), ('2026/6', 'Ek-1/C'), ('2026/6', 'Ek-2')], [],
+     'Tebliğ İthalat 2023/14’e atıf yapıyor; yerini alan ÜG 2026/6 Ek-1 ve Ek-2 kullanıldı', 'Ek-1 ve Ek-2 listelerinde GTİP ve tanımı yer alan eşyanın'),
+    (18, '164', [('2026/10', 'Ek-1')], ['9609'], ABBK + '; 96.09 hariç', 'Oyuncak Güvenliği Yönetmeliği Kapsamında İthalatta Denetime Tabi Ürünlerin Listesinde'),
+]
+# Tarım ve Orman uygulamaları: kontrol listeleri ÜG 2026/5 eklerinde.
+UG_TARIM = [
+    (23, [('2026/5', 'Ek-7')], 'Zirai karantina kontrolüne tabi ürünler (ÜG 2026/5 Ek-7)'),
+    (24, [('2026/5', 'Ek-1/A'), ('2026/5', 'Ek-1/B')], 'Veteriner kontrollerine tabi hayvan ve ürünler (ÜG 2026/5 Ek-1/A ve Ek-1/B)'),
+    (26, [('2026/5', 'Ek-3')], 'Tohum, fide, fidan ve çiçek soğanları gibi üretim materyali (ÜG 2026/5 Ek-3)'),
+]
+
+
+def ug_kodlar(eks):
+    v = json.loads((KOK / 'data' / 'gumruk' / 'urun-guvenligi.json').read_text(encoding='utf-8'))
+    out = []
+    for no, ek in eks:
+        t = next(t for t in v['tebligler'] if t['no'] == no)
+        e = next(e for e in t['ekler'] if e['ek'] == ek)
+        out += [s[0] for s in e['satirlar']]
+    return sorted(set(out))
+
+
+def teblig_kurallari():
+    k = {}
+    def metni(dosya):
+        return (VERI / 'teblig' / f'{dosya}.txt').read_text(encoding='utf-8')
+    for no, dosya, onek, haric, kosul, parca, olasi in TEBLIG_KAPSAM:
+        t = metni(dosya)
+        if parca not in t: raise SystemExit(f'{no}: tebliğ cümlesi bulunamadı: {parca!r}')
+        if no == 12:
+            i = t.find('MADDE 3'); j = t.find('(2)', i)
+            bolum = t[i:j]
+            onek = sorted({x.replace('.', '') for x in re.findall(r'\b\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2}\b', bolum)} |
+                          {m.replace('.', '') for m in re.findall(r'(\d{4}\.\d{2}) \(Tarife Alt Pozisyonunun Tamamı\)', bolum)})
+            kosul = ABBK + '; listede olmayan 57. fasıl halıları tekstil ihtisas gümrüklerinden'
+        k.setdefault(no, []).append({'onekler': onek, 'haric': haric, 'kosul': kosul, 'metin': parca, 'olasi': olasi, 'kaynak': 'tebliğ m.3'})
+    for no, dosya, eks, haric, kosul, parca in UG_KAPSAM:
+        if parca not in metni(dosya): raise SystemExit(f'{no}: tebliğ cümlesi bulunamadı: {parca!r}')
+        k.setdefault(no, []).append({'onekler': ug_kodlar(eks), 'haric': haric, 'kosul': kosul, 'metin': parca, 'olasi': False, 'kaynak': 'ürün güvenliği eki'})
+    for no, eks, kosul in UG_TARIM:
+        k.setdefault(no, []).append({'onekler': ug_kodlar(eks), 'haric': [], 'kosul': kosul, 'metin': kosul, 'olasi': False, 'kaynak': 'ürün güvenliği eki'})
+    return k
+
+
 def metin(yol):
     x = zipfile.ZipFile(yol).read('word/document.xml').decode('utf-8')
     out = []
@@ -83,6 +157,7 @@ def main():
     ap.add_argument('--kontrol', required=True)
     a = ap.parse_args()
     liste = []
+    tk = teblig_kurallari()
     for no, (ad, bakanlik, teblig) in UYGULAMALAR.items():
         p = metin(VERI / f'{no:02d}.docx')
         idareler = list(dict.fromkeys(x for x in p if x.endswith('Gümrük Müdürlüğü') and not x.startswith(('Yetkili', 'Serbest', 'Türkiye'))))
@@ -90,12 +165,13 @@ def main():
         if not idareler:
             # İdareler tablo yerine cümle içinde yazılmış (ör. “… Rize Gümrük Müdürlüğünden gerçekleştirilir”)
             idareler = list(dict.fromkeys(m + ' Gümrük Müdürlüğü' for m in re.findall(r'((?:[A-ZÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ]*\s)*?[A-ZÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ]*) Gümrük Müdürlüğü', ozet)))
-        kurallar = [{'onekler': o, 'kosul': k, 'metin': m} for o, k, m in KAPSAM.get(no, [])]
+        kurallar = [{'onekler': o, 'haric': [], 'kosul': k, 'metin': m, 'olasi': False, 'kaynak': 'Bakanlık sayfası'} for o, k, m in KAPSAM.get(no, [])]
         for kural in kurallar:
             # Metindeki cümle dosyada gerçekten geçmeli (elle girilen kapsamın kaynağa bağlılığı)
             parca = kural['metin'].split('…')[-1].strip(' “”')[:30]
             if not any(parca in x for x in p):
                 raise SystemExit(f'{no}: kapsam cümlesi dosyada bulunamadı: {parca!r}')
+        kurallar += tk.get(no, [])
         liste.append({'no': no, 'ad': ad, 'bakanlik': bakanlik, 'teblig': teblig, 'ozet': ozet, 'idareler': idareler, 'kurallar': kurallar})
     veri = {'meta': {'kaynak': 'Ticaret Bakanlığı · İhtisas gümrükleri', 'url': SAYFA, 'kontrol': a.kontrol}, 'uygulamalar': liste}
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
