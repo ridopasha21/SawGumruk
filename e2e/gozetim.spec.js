@@ -22,9 +22,10 @@ test('GTİP kartı: koşula bağlı eşikler tek tabloda, kayda alma ve kodu de�
   await page.goto('/kart/?gtip=610910000000');
   await expect(page.locator('#gozetim')).toContainText('Kayda alma');
   await expect(page.locator('#gozetim')).toContainText('İstanbul Tekstil ve Konfeksiyon');
-  await page.goto('/kart/?gtip=950300101100');
+  // 2026/37 tebliği 11507 ile bölünen eski kodu (8481.80.81.00.00) yazıyor: yeni kodda “olası” uyarısı
+  await page.goto('/kart/?gtip=848180810011');
   await expect(page.locator('#gozetim .gozetim-olasi')).toHaveAttribute('open', '');
-  await expect(page.locator('#gozetim')).toContainText('9503.00.10.00.11');
+  await expect(page.locator('#gozetim')).toContainText('8481.80.81.00.00');
 });
 
 test('GTİP araştırması: kod girilince gözetim satırı gelir', async ({ page }) => {

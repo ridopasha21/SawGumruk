@@ -465,3 +465,12 @@ Proje sahibi: muayene memuru için kötü niyetli mükelleflerin tarife saptırm
 ## 19 Aralık 2026 · Claude — helal tebliği (ÜG 2026/35)
 
 - Ana metin mevzuat.gov.tr'den (MevzuatNo 46305, `scripts/veri/urun-guvenligi/46305.txt`). Ek RG 25.6.2026 `20260625-6-1.pdf` (taranmış tek sayfa, `46305-ek-rg.pdf`). 34 kod elle aktarıldı ve 2026 cetveliyle doğrulandı. `scripts/import-urun-guvenligi.py` `HELAL` sabiti; çıktıda `yururluk: 2026-09-25`. `dogrulanmadi` listesinden çıkarıldı.
+
+## 19 Aralık 2026 · Claude — TGTC yıl içi değişikliği (11507)
+
+- **Bulgu:** `data/gumruk-2026.js` (3350 Ağustos konsolide) 95 kodu içeriyordu ama `data/tgtc` (10781, Ocak) içermiyordu. Bu 95 kodun 94'ü 11507 sayılı Kararla (RG 11.07.2026/33307) girmiş; biri (846229000000) TGTC paketinin içeri alınmasında düşmüş.
+- **Kaynak:** Karar PDF'inin metin katmanı bozuk, konsolide hâli de görüntü. Kod kümesi 3350 listelerinden (metin) alındı; tire ve tanım Karar görüntüsünden okundu ve gözle kontrol edildi: `scripts/veri/tgtc-11507/yeni-kodlar.tsv`. Çıkan kodlar: cetvelde olup 3350'de olmayan ve yeni kodlarla aynı 8 haneli alt pozisyondaki 44 kod.
+- **Betik:** `scripts/apply-tgtc-11507.py` (tek sefer; işlenmişse durur) `data/tgtc`, `data/tarife/agac`, `data/tarife/fasil` birimlerini günceller ve `data/tgtc-degisiklik.js`'i (`kaldirilan: eski → yeni kodlar`) yazar. Sonra `node scripts/export-tgtc-kodlari.mjs` çalıştırılır. Ağaçta bölünen eski satır ara başlık olur (Karardaki düzen). Gözetim `import-gozetim.py --kontrol 2026-12-17` ile yeniden üretildi (TGTC dışı 50 → 25).
+- **Kart:** Kaldırılan kod için yeni kodlar gösteriliyor. `modules/kullanilmis.js` eski kodla yazılmış liste satırını yeni kodda buluyor.
+- **2027:** Yeni TGTC paketi gelince bu yama gerekmez; `import-tgtc.py` yeni paketle çalıştırılır, `tgtc-degisiklik.js` boşaltılır ya da 2027 değişiklikleriyle yeniden üretilir.
+- **Testler:** Kod sayısı 15.717 → 15.768. 199 birim ve 38 tarayıcı testi geçiyor.

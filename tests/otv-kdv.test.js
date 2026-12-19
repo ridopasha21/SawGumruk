@@ -7,7 +7,7 @@ const date = '2026-12-17';
 
 test('bütün 12 haneli GTİP’ler için karar var; kesin oran payı yüksek', () => {
   const k = kapsam();
-  assert.equal(k.toplam, 15717);
+  assert.equal(k.toplam, 15768);
   const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
   assert.equal(sum(k.KDV), k.toplam);
   assert.equal(sum(k.ÖTV), k.toplam);

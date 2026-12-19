@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 19.12.2026 · Cetvel 11507 sayılı Kararla güncel
+- Gümrük tarife cetveli (kod listesi, tarife ağacı, eşya adı araması) artık 11.07.2026 tarihli 11507 sayılı Cumhurbaşkanı Kararını içeriyor. 95 kod girdi, 44 kod çıktı. Değişenler: oyuncaklar (95.03), akıllı saatler (8517.62.00.90), kablosuz kulaklıklar (8518.30), polietilen ve polipropilen kompaundları, kağıt ve karton, vanalar, fren ve debriyaj aksamı vb.
+- Sorun şuydu: Gümrük vergisi tabloları (3350, Ağustos 2026 konsolide) yeni kodları kullanıyordu, cetvelimiz Ocak sürümündeydi. Örneğin 9503.00.10.00.11 için vergi kaydı vardı ama kart “cetvelde yok” diyordu. Artık açılıyor. Ürün güvenliği tebliğlerindeki “cetvelde yok” 34 kodun hepsi de çözüldü; gözetimde bu tür kodlar 50'den 25'e indi.
+- Kaldırılan bir kod girilince kart, Kararın tarihini ve aynı alt pozisyondaki yeni kodları gösteriyor.
+- Kullanılmış eşya listesi eski kodla yazılmışsa (8517.62.00.90.00 gibi) yeni kodda o satır notla gösteriliyor.
+- 2026 TGTC paketinin içeri alınmasında düşmüş 8462.29.00.00.00 “Diğerleri” satırı eklendi.
+
 ## 19.12.2026 · Helal uygunluk belgesi (Ürün Güvenliği ve Denetimi: 2026/35)
 - Helal tebliğinin ekindeki 34 GTİP ürün güvenliği satırına eklendi: çikolata, şekerleme, bisküvi, maya, soya sosu, jelatin, gliserol, lesitin vb. Tebliğ 25.9.2026'da yürürlüğe girdi; denetim TAREKS üzerinden.
 - Ek, Resmî Gazete'de taranmış tek sayfa olarak yayımlandığı için görüntüden aktarıldı. 34 kodun hepsi 2026 cetvelinde var.

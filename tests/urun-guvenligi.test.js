@@ -25,11 +25,12 @@ test('alkol: dökme ithal yasak, perakende bildirim; tanım koşulu yazılır', 
   assert.equal(ugdOzeti(veri, '220830300000').yasak.length, 1);
 });
 
-test('cetvelde olmayan tebliğ kodu: tahmin edilmez, olası not', () => {
+test('11507 sayılı Kararla gelen kod artık kesin eşleşir; kaldırılan eski kod için tahmin yapılmaz', () => {
+  assert.ok(ugdBul(veri, '950300100011').kesin.some(x => x.teblig.no === '2026/10'));
+  // eski kod (9503.00.10.11.00) cetvelden kalktı; tebliğde aynı alt pozisyondan kod var, kesin sayılmaz
   const { kesin, olasi } = ugdBul(veri, '950300101100');
   assert.equal(kesin.length, 0);
-  assert.ok(olasi.some(x => x.kod === '950300100011'));
-  assert.equal(ugdSatiri(veri, '950300101100').durum, 'bilgi');
+  assert.ok(olasi.length === 0 || olasi.every(x => x.kod.startsWith('95030010')));
 });
 
 test('taşıt maddesi: 87.03 kapsamda, 8703.10.11 hariç', () => {

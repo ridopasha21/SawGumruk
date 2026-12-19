@@ -19,6 +19,6 @@ test('çay aramasında kısıtlaması, eksik eşleşme ve numara biçimi',()=>{
   assert.equal(suggestions(shard(0),'0',code=>code.startsWith('0902')).length,4);
   assert.equal(suggestions(shard(0),'0901',code=>code.startsWith('0902')).length,0);
   const all=Array.from({length:10},(_,i)=>shard(i)).flat();
-  assert.equal(new Set(all.map(r=>r[0])).size,15717);
+  assert.equal(new Set(all.map(r=>r[0])).size,15768);
   assert.ok(all.every(([code,name])=>/^\d{12}$/.test(code)&&name));
 });

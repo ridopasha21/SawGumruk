@@ -1,5 +1,7 @@
 // Kullanılmış veya yenileştirilmiş eşya ithalatı (İthalat: 2026/9). Ek-1 listesi: data/gumruk/kullanilmis.json.
 // Kullanılmış eşyanın serbest dolaşıma girişi her durumda izne tabidir (m.4): listede ise 0970, değilse 0962 izin belgesi.
+import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+
 let soz = null;
 export const kullanilmisYukle = (url = new URL('../data/gumruk/kullanilmis.json', import.meta.url)) =>
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
@@ -10,10 +12,15 @@ const KAYNAK = { ad: 'İthalat: 2026/9 · Kullanılmış veya yenileştirilmiş 
 export function kullanilmisBul(veri, gtip) {
   const d = rakam(gtip);
   if (!veri || d.length !== 12) return null;
-  const s = veri.satirlar.find(x => x[0] === d);
+  let s = veri.satirlar.find(x => x[0] === d), eski = null;
+  if (!s) {
+    // Tebliğ 11507 sayılı Kararla (11.07.2026) bölünen eski kodu yazıyor olabilir
+    eski = Object.keys(TGTC_DEGISIKLIK.kaldirilan).find(o => TGTC_DEGISIKLIK.kaldirilan[o].includes(d) && veri.satirlar.some(x => x[0] === o)) ?? null;
+    s = eski && veri.satirlar.find(x => x[0] === eski);
+  }
   if (!s) return null;
   const [kod, dipnot, grup1, sivil, deniz, kiymet, birim, yas, sayfa] = s;
-  return { kod, dipnot: dipnot ? dipnot.split('+') : [], grup1: !!grup1, sivil: !!sivil, deniz: !!deniz, kiymet, birim, yas, sayfa };
+  return { kod, eski, dipnot: dipnot ? dipnot.split('+') : [], grup1: !!grup1, sivil: !!sivil, deniz: !!deniz, kiymet, birim, yas, sayfa };
 }
 
 export function kullanilmisSatiri(veri, gtip) {
@@ -33,5 +40,7 @@ export function kullanilmisSatiri(veri, gtip) {
   for (const d of x.dipnot) if (veri.dipnotlar[d]) liste.push('Dipnot (' + d + '): ' + veri.dipnotlar[d]);
   liste.push('Kaynak: Ek-1, Resmî Gazete PDF sayfa ' + x.sayfa + '.');
   return { durum: 'var', kaynak, liste,
-    metin: 'Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir. Bu GTİP Ek-1 listesinde: beyannamede “0970-TPS-İzin Belgesi (Kullanılmış Eşya-Liste)” aranır. İzin belgesi 6 ay geçerlidir.' };
+    metin: 'Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir. ' + (x.eski
+      ? 'Ek-1 listesinde bu kodun bölündüğü eski kod (' + x.eski.replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1.$2.$3.$4.$5') + ', 11507 sayılı Kararla 11.07.2026’da bölündü) var; liste eski kodla yazılmış. '
+      : 'Bu GTİP Ek-1 listesinde. ') + 'Beyannamede “0970-TPS-İzin Belgesi (Kullanılmış Eşya-Liste)” aranır. İzin belgesi 6 ay geçerlidir.' };
 }
