@@ -47,16 +47,16 @@ Bu dosya yeni bir Claude oturumunun projeyi kaldığı yerden sürdürmesi için
 ## Veri ve kaynaklar
 
 - Her oran ve önlem resmî kaynağa, tarihe ve kontrol gününe bağlı. Doğrulama aralığı `modules/veri-kapsami.js` (şu an 31.12.2026'ya kadar).
-- Betikler: `scripts/import-tgtc.py`, `export-tgtc-kodlari.mjs`, `import-gv-igv.py`, `import-gv-ulkeler.py` (EK-2/EK-4 GTS sektörleri dahil), `import-gozetim.py` (+ `gozetim-tarayici.js`), `import-tarife-ogretim.py`, `import-tarife-agac.py` (tarife ağacı), `import-tpsa.py` (damping, korunma), `import-ihtisas.py` (ihtisas gümrükleri), `import-kontenjan.py` (tarım kontenjanları), `import-mevzuat.py`. Yıl sonu sırası: `docs/yillik-guncelleme.md` (2027 kararları 29–31.12.2026'da bekleniyor).
-- Ağ (19.12.2026): sunucudan ticaret.gov.tr açık; ugdgm.ticaret.gov.tr, uygulama.gtb.gov.tr, mevzuat.gov.tr ve resmigazete.gov.tr kapalı. trt.net.tr ve gib.gov.tr de kapalıydı; proje sahibi izinleri claude.ai > Ayarlar > Yetenekler'den veriyor. Kapalıysa yol: proje sahibinin Chrome'u (Claude in Chrome) ya da WebFetch ile küçük sayfalar (büyük tablolar WebFetch ile aktarılmaz).
+- Betikler: `scripts/import-tgtc.py`, `export-tgtc-kodlari.mjs`, `import-gv-igv.py`, `import-gv-ulkeler.py` (EK-2/EK-4 GTS sektörleri dahil), `import-gozetim.py` (+ `gozetim-tarayici.js`), `import-tarife-ogretim.py`, `import-tarife-agac.py` (tarife ağacı), `import-tpsa.py` (damping, korunma), `import-ihtisas.py` (ihtisas gümrükleri), `import-kontenjan.py` (tarım kontenjanları), `import-mevzuat.py`, `import-urun-guvenligi.py` (ürün güvenliği tebliğleri). Yıl sonu sırası: `docs/yillik-guncelleme.md` (2027 kararları 29–31.12.2026'da bekleniyor).
+- Ağ (19.12.2026): sunucudan ticaret.gov.tr açık; resmigazete.gov.tr ve mevzuat.gov.tr proje sahibinin izniyle açık, ama yalnız tarayıcı User-Agent'ıyla (`curl -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'`). ugdgm.ticaret.gov.tr ve uygulama.gtb.gov.tr kapalı. mevzuat.net erişilebilir ama kullanılmaz (ticari, robots.txt). trt.net.tr ve gib.gov.tr de kapalıydı; proje sahibi izinleri claude.ai > Ayarlar > Yetenekler'den veriyor. Kapalıysa yol: proje sahibinin Chrome'u (Claude in Chrome) ya da WebFetch ile küçük sayfalar (büyük tablolar WebFetch ile aktarılmaz).
 
 ## Sıradaki işler
 
 `docs/kullanici-istekleri.md` → “Tek site hedefi” ve “Bütün vergiler ve önlemler”. GTİP araştırmasında “İşlenmedi” görünen satırlar sırayla doldurulacak:
-1. Ürün güvenliği ve denetimi (2026 tebliğleri, hangi kurum, hangi belge)
+1. ~~Ürün güvenliği ve denetimi~~ (19.12.2026, `import-urun-guvenligi.py`; 2026/21 ticari kalite ve 2026/35 helal kaldı)
 2. ~~Damping ve telafi edici vergi~~ (19.12.2026, `data/gumruk/tpsa.json`)
 3. ~~Korunma önlemi~~ (19.12.2026). Bakanlık listeleri güncellenince `scripts/import-tpsa.py` yeniden çalıştırılır.
 4. Tarife kontenjanı: tarım ürünleri yapıldı (19.12.2026, `import-kontenjan.py`); sanayi kontenjanları (RG) ve kullanılmış veya yenileştirilmiş eşya kaldı
 5. BTB: yazılı bilgiler kartta, görseller Bakanlığın kendi kaydından açılır (telif kuralı; kopyalamak için proje sahibine ayrıca sorulur)
 
-Açık küçük işler: ihtisas gümrüğünde kapsamı tebliğ ekinde olan 22 uygulamanın GTİP listesi, III sayılı listenin alkol ve diğer tütün oranları (RG ve GİB izni gerekiyor; `data/rates.js`), damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 50 kodun resmî korelasyonu, 2004/8 sayılı gözetim tebliğinin metni, KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).
+Açık küçük işler: ihtisas gümrüğünde kapsamı tebliğ ekinde olan 22 uygulamanın GTİP listesi, III sayılı listenin alkol ve diğer tütün oranları (RG artık açık; GİB izni gerekebilir; `data/rates.js`), damping listesinde 2026 cetvelinde olmayan 14 kodun korelasyonu, gözetimde 2026 cetvelinde olmayan 50 kodun resmî korelasyonu, 2004/8 sayılı gözetim tebliğinin metni, ürün güvenliği tebliğlerinde 2026 cetvelinde olmayan 34 kod (TGTC yıl içi sürümüyle karşılaştırılmalı), KEMT'te EMY'nin otomatik dolması (Maviş'in alanı, önce ona sorulur).
